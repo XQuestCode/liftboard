@@ -44,6 +44,33 @@ so after checking them `XQ_IGNORE_FE=1 scripts/xquest-update.sh` goes on.
 To go back to plain openGym: remove `docker-compose.override.yml`, `git checkout main`,
 `docker compose pull && docker compose up -d`. The diet files in `data/nutrition/` stay put.
 
+## Deploying: one push
+
+GitHub (private): `XQuestCode/xquest-fit`, branch `xquest`. A push there runs
+`.github/workflows/xquest-deploy.yml`: API and MCP tests, then an SSH login to the VPS with a key
+that can run only `scripts/xquest-deploy.sh` (forced command in `~/.ssh/authorized_keys`).
+That script fast-forwards the VPS checkout to `origin/xquest`, backs up `data/`, rebuilds, restarts
+and checks `/api/health`. If the health check fails it goes back to the previous commit and
+rebuilds that. Secrets: `VPS_HOST`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`. Upstream's own workflows
+are disabled in that repo (they publish images and mirror releases).
+
+Upstream releases still come in with `scripts/xquest-update.sh` on the VPS. It pushes the merge to
+GitHub when it is done, and the deploy that push starts sees the commit is already live.
+
+## Backlog
+
+1. **Steps from Apple Health** (first): an iOS Shortcut automation posts today's steps (and
+   active kcal, weight, sleep) to a token endpoint, `POST /api/token/health`, scope
+   `health:apply`. Steps on the Diet tab and the Home card with a daily goal, a `log_health`
+   MCP tool so Claude sees them. Apple has no web API, so the Shortcut is the way in.
+2. Reminders through the app's push: water when behind by midday, supplements at their time.
+3. Food search (Open Food Facts) in the Log sheet; Claude does the maths already, so this is
+   only for logging by hand.
+4. Automatic offsite backups of `data/` (WebDAV or the GitHub repo's releases, encrypted).
+5. Show the app as "XQuest Fit" (name, icon, manifest) if wanted.
+6. Clean up subshare leftovers: the `subshare` / `*.subshare` DNS records and those names on the
+   shared `xquest.dev` certificate.
+
 ## Licence
 
 openGym is AGPL-3.0-or-later, and so are these changes. Anyone who uses this instance over the

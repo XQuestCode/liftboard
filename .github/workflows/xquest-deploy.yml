@@ -1,0 +1,48 @@
+# xquest: push to the xquest branch -> test -> deploy to fit.xquest.dev.
+# The VPS key in VPS_SSH_KEY can only run scripts/xquest-deploy.sh there (a forced command), so this
+# workflow cannot do anything else on the server. Upstream's own workflows are disabled in this repo.
+name: xquest deploy
+
+on:
+  push:
+    branches: [xquest]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: api tests
+        working-directory: api
+        run: npm ci --no-audit --no-fund && npm test
+      - name: mcp tests
+        working-directory: mcp
+        run: npm ci --no-audit --no-fund && npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Deploy to the VPS
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "deploy@$HOST" deploy
