@@ -1,0 +1,100 @@
+/* xquest: the nutrition routes end to end against the real server.js in a child: the app's session
+   routes, the token routes and their scopes, one profile never reaching another's log, and the
+   log going with the account. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { boundPort } from './helpers.mjs';
+
+const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SECRET = crypto.randomBytes(32).toString('hex');
+function mintSession(uid, sv = 0) {
+  const payload = `${uid}:${Date.now() + 86400000}:${sv}:c`;
+  return payload + '.' + crypto.createHmac('sha256', SECRET).update(payload).digest('base64url');
+}
+const USERS = [
+  { id: 'u_n_1', name: 'One', created: new Date().toISOString() },
+  { id: 'u_n_2', name: 'Two', created: new Date().toISOString() }
+];
+
+async function startServer(t) {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-nutrition-'));
+  fs.writeFileSync(path.join(dataDir, 'secret'), SECRET, { mode: 0o600 });
+  fs.writeFileSync(path.join(dataDir, 'db.json'), JSON.stringify({ users: USERS, creds: [], subs: [], invites: [] }));
+  for (const u of USERS) fs.writeFileSync(path.join(dataDir, `state-${u.id}.json`), JSON.stringify({ _rev: 1, unit: 'kg' }));
+  const child = spawn(process.execPath, ['server.js'], {
+    cwd: API, stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, PORT: '0', DATA_DIR: dataDir, ORIGIN: 'http://localhost:8080', RP_ID: 'localhost', ADMIN_UIDS: 'u_n_1' }
+  });
+  const h = { log: '', dataDir };
+  child.stdout.on('data', d => h.log += d);
+  child.stderr.on('data', d => h.log += d);
+  t.after(() => { child.kill('SIGKILL'); fs.rmSync(dataDir, { recursive: true, force: true }); });
+  h.api = `http://127.0.0.1:${await boundPort(child, () => h.log)}`;
+  h.call = async (method, p, { headers = {}, body } = {}) => {
+    const r = await fetch(h.api + p, { method, headers: body ? { ...headers, 'Content-Type': 'application/json' } : headers, body: body && JSON.stringify(body) });
+    return { status: r.status, body: await r.json().catch(() => null) };
+  };
+  return h;
+}
+const page = uid => ({ Cookie: `gymsid=${mintSession(uid)}`, 'Sec-Fetch-Site': 'same-origin' });
+const bearer = tok => ({ Authorization: 'Bearer ' + tok });
+
+test('the app logs food, water and supplements for its own profile only', async t => {
+  const h = await startServer(t);
+  assert.equal((await h.call('GET', '/api/nutrition')).status, 401);
+  const first = await h.call('GET', '/api/nutrition', { headers: page('u_n_1') });
+  assert.equal(first.status, 200);
+  assert.equal(first.body.supplements[0].id, 'creatine');
+  const w = await h.call('POST', '/api/nutrition', { headers: page('u_n_1'), body: { ops: [
+    { op: 'addFood', date: '2026-12-12', meal: 'lunch', name: 'Rice and chicken', kcal: 650, protein: 50 },
+    { op: 'addWater', date: '2026-12-12', ml: 500 },
+    { op: 'takeSupplement', date: '2026-12-12', supplement: 'creatine' },
+  ] } });
+  assert.equal(w.status, 200);
+  assert.equal(w.body.view.days[0].totals.kcal, 650);
+  assert.equal(w.body.view.days[0].due.length, 0);
+  // Another site cannot write with the cookie.
+  assert.equal((await h.call('POST', '/api/nutrition', { headers: { ...page('u_n_1'), 'Sec-Fetch-Site': 'cross-site' }, body: { op: 'addWater', ml: 100 } })).status, 403);
+  // A bad op changes nothing.
+  assert.equal((await h.call('POST', '/api/nutrition', { headers: page('u_n_1'), body: { ops: [{ op: 'addWater', date: '2026-12-12', ml: 100 }, { op: 'addFood', name: '' }] } })).status, 400);
+  const day = (await h.call('GET', '/api/nutrition?from=2026-12-12&to=2026-12-12', { headers: page('u_n_1') })).body.days[0];
+  assert.equal(day.totals.waterMl, 500);
+  const other = (await h.call('GET', '/api/nutrition?from=2026-12-12&to=2026-12-12', { headers: page('u_n_2') })).body.days[0];
+  assert.equal(other.totals.kcal, 0, "another profile's log is its own");
+});
+
+test('a token reads with Nutrition at See and writes only at Change directly', async t => {
+  const h = await startServer(t);
+  const mk = async scopes => (await h.call('POST', '/api/tokens', { headers: page('u_n_1'), body: { scopes } })).body.token;
+  const none = await mk({ workouts: 'view' });
+  const see = await mk({ nutrition: 'view' });
+  const change = await mk({ nutrition: 'apply' });
+  assert.ok(see && change && none);
+  assert.equal((await h.call('GET', '/api/token/nutrition', { headers: bearer(none) })).status, 403);
+  assert.equal((await h.call('GET', '/api/token/nutrition', { headers: bearer(see) })).status, 200);
+  assert.equal((await h.call('POST', '/api/token/nutrition', { headers: bearer(see), body: { op: 'addWater', ml: 250 } })).status, 403);
+  const ok = await h.call('POST', '/api/token/nutrition', { headers: bearer(change), body: { ops: [
+    { op: 'saveSupplement', name: 'Omega 3', dose: 2, unit: 'capsule', when: 'with-meal' },
+    { op: 'addWater', date: '2026-12-12', ml: 750 },
+  ] } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.results[0].supplement.name, 'Omega 3');
+  const mine = await h.call('GET', '/api/nutrition?from=2026-12-12&to=2026-12-12', { headers: page('u_n_1') });
+  assert.equal(mine.body.days[0].totals.waterMl, 750, 'the app sees what the token wrote');
+  // The token routes take no session, the session routes take no token.
+  assert.equal((await h.call('GET', '/api/token/nutrition', { headers: page('u_n_1') })).status, 401);
+  assert.equal((await h.call('GET', '/api/nutrition', { headers: bearer(change) })).status, 401);
+  // The log goes with the account (the admin deletes the second profile).
+  await h.call('POST', '/api/nutrition', { headers: page('u_n_2'), body: { op: 'addWater', ml: 300 } });
+  assert.ok(fs.existsSync(path.join(h.dataDir, 'nutrition', 'u_n_2.json')));
+  const del = await h.call('POST', '/api/admin/user/delete', { headers: page('u_n_1'), body: { id: 'u_n_2' } });
+  assert.equal(del.status, 200, JSON.stringify(del.body));
+  assert.ok(!fs.existsSync(path.join(h.dataDir, 'nutrition', 'u_n_2.json')));
+  assert.ok(fs.existsSync(path.join(h.dataDir, 'nutrition', 'u_n_1.json')), 'only that profile\'s log');
+});

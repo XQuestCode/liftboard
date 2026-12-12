@@ -1,0 +1,129 @@
+/* xquest addition: the nutrition tools (food, water, supplements), over api/nutrition/routes.js.
+   They read and write through the api with the request's token like the plan's write tools: a
+   scoped token on /api/token/nutrition (Nutrition at See to read, Change directly to write), a
+   paired session on the app's own /api/nutrition. */
+import { z } from 'zod'
+import { apiConfig, apiFetch, isScoped } from './api-client.js'
+
+const MEALS = ['breakfast', 'lunch', 'dinner', 'snack']
+const WHEN = ['any', 'morning', 'midday', 'evening', 'bedtime', 'pre-workout', 'post-workout', 'with-meal']
+const date = () => z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD')
+const amount = (max, what) => z.number().min(0).max(max).describe(what)
+const fail = (code, message) => Object.assign(new Error(message), { code })
+
+const pathOf = cfg => (isScoped(cfg.token) ? '/api/token/nutrition' : '/api/nutrition')
+
+async function read(range = {}) {
+  const cfg = apiConfig()
+  const q = new URLSearchParams(Object.entries(range).filter(([, v]) => v))
+  const r = await apiFetch(cfg, pathOf(cfg) + (q.size ? '?' + q : ''))
+  return r.body
+}
+async function write(ops) {
+  const cfg = apiConfig()
+  const r = await apiFetch(cfg, pathOf(cfg), { method: 'POST', body: { ops: Array.isArray(ops) ? ops : [ops] } })
+  if (r.status === 409) throw fail('ECONFLICT', r.body?.error || 'conflict')
+  return r.body
+}
+// What a write answers: what changed, and the day as it is now (totals, what is still due).
+const answer = out => ({ saved: true, results: out.results, days: out.view?.days || [], targets: out.view?.targets })
+
+export const NUTRITION_TOOLS = [
+  {
+    name: 'get_nutrition',
+    description: 'The user\'s diet log: daily targets (kcal, protein, carbs, fat, water ml), their supplement list (with ids), and each day from `from` to `to` (default the last 7 days, newest first) with every food, water entry and supplement taken, the day\'s totals, and the daily supplements still due. Dates are in the user\'s own time zone; `today` in the answer is their today. Read this before logging, to get entry and supplement ids.',
+    schema: {
+      from: date().optional().describe('first day, YYYY-MM-DD'),
+      to: date().optional().describe('last day, YYYY-MM-DD (default today)'),
+    },
+    handler: ({ from, to }) => read({ from, to }),
+  },
+  {
+    name: 'log_food',
+    description: 'Log one or more foods the user ate. Estimate kcal and macros (grams) from what they describe when they do not give them, and say that you estimated. `date` defaults to the user\'s today.',
+    schema: {
+      date: date().optional(),
+      foods: z.array(z.object({
+        name: z.string().min(1).max(120),
+        meal: z.enum(MEALS).optional().describe('default snack'),
+        amount: z.string().max(40).optional().describe('free text, e.g. "200 g" or "2 slices"'),
+        kcal: amount(20000, 'kilocalories').optional(),
+        protein: amount(2000, 'grams').optional(),
+        carbs: amount(2000, 'grams').optional(),
+        fat: amount(2000, 'grams').optional(),
+        note: z.string().max(500).optional(),
+      })).min(1).max(30),
+    },
+    handler: async ({ date, foods }) => answer(await write(foods.map(f => ({ op: 'addFood', ...(date ? { date } : {}), ...f })))),
+  },
+  {
+    name: 'update_food',
+    description: 'Change a logged food (its id and date from get_nutrition). Only the fields given change.',
+    schema: {
+      date: date(), id: z.string().min(1),
+      name: z.string().min(1).max(120).optional(), meal: z.enum(MEALS).optional(), amount: z.string().max(40).optional(),
+      kcal: amount(20000, 'kilocalories').nullable().optional(), protein: amount(2000, 'grams').nullable().optional(),
+      carbs: amount(2000, 'grams').nullable().optional(), fat: amount(2000, 'grams').nullable().optional(), note: z.string().max(500).optional(),
+    },
+    handler: async params => answer(await write({ op: 'updateFood', ...params })),
+  },
+  {
+    name: 'log_water',
+    description: 'Log water the user drank, in millilitres (a glass is about 250 ml, a bottle 500 to 750 ml). `date` defaults to today.',
+    schema: { ml: z.number().positive().max(5000), date: date().optional() },
+    handler: async ({ ml, date }) => answer(await write({ op: 'addWater', ml, ...(date ? { date } : {}) })),
+  },
+  {
+    name: 'log_supplement',
+    description: 'Mark supplements as taken (creatine and the rest of their list). `supplement` is an id or a name from the list; `dose` defaults to the supplement\'s usual dose. Use undo: true to take back the last one marked that day.',
+    schema: {
+      supplements: z.array(z.object({ supplement: z.string().min(1), dose: z.number().min(0).max(100000).optional() })).min(1).max(20),
+      date: date().optional(),
+      undo: z.boolean().optional(),
+    },
+    handler: async ({ supplements, date, undo }) => answer(await write(supplements.map(s => ({ op: undo ? 'untakeSupplement' : 'takeSupplement', ...(date ? { date } : {}), ...s })))),
+  },
+  {
+    name: 'delete_nutrition_entry',
+    description: 'Delete one logged food, water entry or taken supplement by its id and date (from get_nutrition). Ask the user first unless they asked for exactly this.',
+    schema: { date: date(), id: z.string().min(1) },
+    handler: async ({ date, id }) => answer(await write({ op: 'removeEntry', date, id })),
+  },
+  {
+    name: 'set_nutrition_targets',
+    description: 'Set the user\'s daily targets. Only the ones given change; null clears one.',
+    schema: {
+      kcal: amount(20000, 'kilocalories a day').nullable().optional(), protein: amount(2000, 'grams a day').nullable().optional(),
+      carbs: amount(2000, 'grams a day').nullable().optional(), fat: amount(2000, 'grams a day').nullable().optional(),
+      waterMl: amount(20000, 'millilitres a day').nullable().optional(),
+    },
+    handler: async params => answer(await write({ op: 'setTargets', ...params })),
+  },
+  {
+    name: 'save_supplement',
+    description: 'Add a supplement to the user\'s list, or change one (give its id). `daily: true` puts it on the daily checklist; `active: false` pauses it without deleting its history.',
+    schema: {
+      id: z.string().optional().describe('to change an existing one'),
+      name: z.string().min(1).max(60).optional(),
+      dose: z.number().min(0).max(100000).nullable().optional(),
+      unit: z.string().max(12).optional().describe('g, mg, mcg, ml, IU, capsule, tablet, scoop, serving'),
+      when: z.enum(WHEN).optional(),
+      daily: z.boolean().optional(), active: z.boolean().optional(),
+      note: z.string().max(500).optional(),
+    },
+    handler: async params => {
+      if (!params.id && !params.name) throw fail('EINPUT', 'a new supplement needs a name')
+      return answer(await write({ op: 'saveSupplement', ...params }))
+    },
+  },
+  {
+    name: 'remove_supplement',
+    description: 'Remove a supplement from the user\'s list (what was already taken stays in the log). Needs confirm: true, after the user said yes.',
+    schema: { id: z.string().min(1), confirm: z.literal(true) },
+    handler: async ({ id }) => answer(await write({ op: 'removeSupplement', id })),
+  },
+]
+
+export const NUTRITION_NEEDS = Object.fromEntries(NUTRITION_TOOLS.map(t => [t.name, ['nutrition', t.name === 'get_nutrition' ? 'view' : 'apply']]))
+export const NUTRITION_WRITES = NUTRITION_TOOLS.filter(t => t.name !== 'get_nutrition').map(t => t.name)
+export const NUTRITION_INSTRUCTIONS = 'It also keeps their diet: food with kcal and macros, water, and supplements such as creatine (get_nutrition first; log_food, log_water, log_supplement to log; save_supplement and remove_supplement to manage their supplement list; set_nutrition_targets for daily goals).'

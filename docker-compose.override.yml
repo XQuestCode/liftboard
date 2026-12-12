@@ -1,0 +1,13 @@
+# xquest: run images built from this branch (with the Diet section) instead of the prebuilt
+# upstream ones. Compose reads this file on its own next to docker-compose.yml.
+# Build and start:  docker compose build && docker compose up -d   (or scripts/xquest-update.sh)
+services:
+  api:
+    image: xquest/opengym-api:local
+    pull_policy: never
+  web:
+    image: xquest/opengym-web:local
+    pull_policy: never
+  mcp:
+    image: xquest/opengym-mcp:local
+    pull_policy: never

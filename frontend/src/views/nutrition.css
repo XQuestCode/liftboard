@@ -1,0 +1,58 @@
+/* xquest addition: the Diet tab (views/Nutrition.jsx) and its Home card. Built on the app's own
+   tokens (--surface, --label-2, the colour names) so it follows light, dark and the accent. */
+.nu .card h2{font-size:var(--fs-headline);font-weight:600;margin:0}
+.nu-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;width:100%}
+.nu-head>svg,.nu-head>.ic{color:var(--acc)}
+.nu-r{margin-inline-start:auto}
+.nu-toggle{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;margin-bottom:0}
+.nu-toggle>:last-child{margin-inline-start:auto;color:var(--label-2)}
+.nu-date{display:flex;align-items:center;justify-content:space-between;padding:8px}
+.nu-date-t{display:flex;flex-direction:column;align-items:center;background:none;border:0;font:inherit;color:inherit;cursor:pointer;gap:2px}
+.nu-kcal{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.nu-kcal .big{font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.nu-left{display:flex;flex-direction:column;align-items:flex-end}
+.nu-left b{font-size:var(--fs-title3);font-variant-numeric:tabular-nums}
+.nu-bar{margin-top:10px}
+.nu-water{margin-bottom:12px}
+.nu-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nu-chips .chip{border:0;cursor:pointer}
+.nu-inline{display:flex;gap:6px;align-items:center}
+.nu-inline .field{width:5.5em}
+.nu-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nu-tag{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;padding:4px 10px;background:var(--surface-2);color:var(--label-2);font:inherit;font-size:var(--fs-footnote);cursor:pointer}
+.nu-tag svg{width:.8em;height:.8em}
+.nu-supps{display:flex;flex-direction:column;gap:4px}
+.nu-supp{display:flex;align-items:center;gap:12px;padding:6px 0}
+.nu-supp-t{display:flex;flex-direction:column;flex:1;min-width:0;cursor:pointer}
+.nu-tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--label-dim,var(--label-2));background:none;display:grid;place-items:center;color:var(--on-acc,#fff);cursor:pointer;padding:0}
+.nu-supp.on .nu-tick{background:var(--green);border-color:var(--green)}
+.nu-supp.on .nu-supp-t b{color:var(--label-2)}
+.nu-meal{margin-top:10px}
+.nu-meal-h{text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.nu-food{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--sep,rgba(127,127,127,.15))}
+.nu-food:last-child{border-bottom:0}
+.nu-food-t{flex:1;min-width:0;cursor:pointer}
+.nu-form{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.nu-form .field{width:100%;box-sizing:border-box}
+.nu-grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nu-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nu-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.nu-check{display:flex;align-items:center;gap:8px;font-size:var(--fs-subhead)}
+.nu-target{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nu-target .field{max-width:9em;text-align:end}
+.nu-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.nu-wd{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;border-radius:10px;padding:6px 0;font:inherit;color:inherit;cursor:pointer}
+.nu-wd.on{background:var(--surface-2)}
+.nu-wd b{font-size:var(--fs-footnote);font-variant-numeric:tabular-nums}
+.nu-wbar{display:flex;align-items:flex-end;width:10px;height:40px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.nu-wbar i{display:block;width:100%;background:var(--blue);border-radius:inherit}
+.nu-legend{margin-top:8px;text-align:center}
+.nu-foot{text-align:center;margin:4px 12px 24px}
+.nu-err{color:var(--red);display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* The Home card */
+.nu-home .nu-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nu-home .nu-row .chip{border:0;cursor:pointer}
+.nu-home .nu-sum{display:flex;justify-content:space-between;gap:8px;color:var(--label-2)}
+/* Inside a card the app's chips and fields sit on the card's own colour: lift them one step. */
+.nu .chip,.nu-home .chip{background:var(--surface-2);text-transform:none;display:inline-flex;align-items:center;gap:4px}
+.nu .field{background:var(--surface-2)}

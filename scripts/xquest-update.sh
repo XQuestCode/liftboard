@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# xquest: bring in a new openGym release, check it, rebuild and restart.
+#
+#   scripts/xquest-update.sh            merge upstream main
+#   scripts/xquest-update.sh v1.4.7     merge a release tag
+#   scripts/xquest-update.sh --rebuild  only rebuild and restart this branch
+#
+# Stops before touching the running app if the merge has conflicts or a test fails. Data in
+# ./data (profiles, and ./data/nutrition) is never touched; a backup is taken first anyway.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+ref="${1:-upstream/main}"
+if [ "$ref" != "--rebuild" ]; then
+  [ "$(git rev-parse --abbrev-ref HEAD)" = "xquest" ] || { echo "not on the xquest branch"; exit 1; }
+  git diff --quiet && git diff --cached --quiet || { echo "uncommitted changes: commit or stash them first"; exit 1; }
+  git fetch upstream --tags
+  git branch -f main upstream/main
+  echo "== merging $ref into xquest"
+  if ! git merge --no-edit "$ref"; then
+    echo "!! merge conflicts: resolve them (the xquest parts are marked 'xquest'), commit, then run with --rebuild"
+    exit 2
+  fi
+  echo "== tests"
+  (cd api && npm ci --silent && npm test >/dev/null) || { echo "!! api tests fail"; exit 3; }
+  (cd mcp && npm ci --silent && npm test >/dev/null) || { echo "!! mcp tests fail"; exit 3; }
+  if ! (cd frontend && npm ci --silent --no-audit --no-fund && npx vitest run > ../.xq-fe-test.log 2>&1); then
+    grep -E "^ FAIL " .xq-fe-test.log | sort -u | head -20
+    # Upstream has date-bound tests (the December themes fail every December on main too), so a
+    # failure here is shown and can be passed on purpose: XQ_IGNORE_FE=1 scripts/xquest-update.sh
+    [ "${XQ_IGNORE_FE:-}" = 1 ] || { echo "!! frontend tests fail (see above; .xq-fe-test.log). Check them against upstream main, then rerun with XQ_IGNORE_FE=1 to go on"; exit 3; }
+    echo "== frontend failures passed on purpose (XQ_IGNORE_FE=1)"
+  fi
+fi
+
+echo "== backup of ./data"
+mkdir -p ../backups
+out="../backups/opengym-data-$(date +%Y%m%d-%H%M%S).tgz"
+sudo tar czf "$out" data && sudo chown "$(id -u):$(id -g)" "$out" && chmod 600 "$out"
+echo "== build"
+docker compose build
+echo "== restart"
+docker compose up -d
+sleep 8
+docker compose ps
+curl -fsS http://127.0.0.1:8080/api/health && echo
