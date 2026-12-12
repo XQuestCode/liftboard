@@ -52,7 +52,8 @@ that can run only `scripts/xquest-deploy.sh` (forced command in `~/.ssh/authoriz
 That script fast-forwards the VPS checkout to `origin/xquest`, backs up `data/`, rebuilds, restarts
 and checks `/api/health`. If the health check fails it goes back to the previous commit and
 rebuilds that. Secrets: `VPS_HOST`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`. Upstream's own workflows
-are disabled in that repo (they publish images and mirror releases).
+are disabled in that repo (they publish images and mirror releases), and
+`.github/dependabot.yml` is removed here: dependencies arrive with upstream merges.
 
 Upstream releases still come in with `scripts/xquest-update.sh` on the VPS. It pushes the merge to
 GitHub when it is done, and the deploy that push starts sees the commit is already live.
