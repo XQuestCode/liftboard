@@ -40,7 +40,7 @@ sudo tar czf "$out" data && sudo chown "$(id -u):$(id -g)" "$out" && chmod 600 "
 echo "== build"
 docker compose build
 echo "== restart"
-docker compose up -d
+docker compose up -d --force-recreate
 sleep 8
 docker compose ps
 curl -fsS http://127.0.0.1:8080/api/health && echo
