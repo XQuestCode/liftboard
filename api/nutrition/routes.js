@@ -1,0 +1,61 @@
+/* The nutrition routes (xquest addition, core.js):
+ *
+ *   GET  /api/nutrition?from&to          the signed-in profile (the app)
+ *   POST /api/nutrition  { ops | op... }  one op or { ops: [...] }; answers the change and the fresh view
+ *   GET  /api/token/nutrition?from&to    a scoped token with Nutrition at See (the MCP tools)
+ *   POST /api/token/nutrition            ... at Change directly
+ */
+import { NutritionError } from './core.js';
+import { allows } from '../tokens.js';
+
+export function nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite, store, audit = () => {} }) {
+  const rangeOf = req => {
+    const q = new URL(req.url, 'http://x').searchParams;
+    return { from: q.get('from') || undefined, to: q.get('to') || undefined };
+  };
+  const opsOf = body => (Array.isArray(body?.ops) ? body.ops : body?.op ? body : null);
+  const guard = fn => async (req, res) => {
+    try { await fn(req, res); }
+    catch (e) {
+      if (!(e instanceof NutritionError)) throw e;
+      json(res, e.status, { error: e.message, code: e.code });
+    }
+  };
+  const write = (req, res, uid, body) => {
+    const ops = opsOf(body);
+    if (!ops) return json(res, 400, { error: 'send { op: ... } or { ops: [...] }', code: 'invalid' });
+    const out = store.apply(uid, ops);
+    // The days the change touched, read back so the caller shows what is stored now.
+    const dates = out.results.map(r => r.date).filter(Boolean).sort();
+    const range = dates.length ? { from: dates[0], to: dates.at(-1) } : rangeOf(req);
+    json(res, 200, { ok: true, ...out, view: store.get(uid, range) });
+  };
+
+  return {
+    'GET /api/nutrition': guard(async (req, res) => {
+      const user = readSession(req);
+      if (!user) return json(res, 401, { error: 'not signed in' });
+      json(res, 200, store.get(user.id, rangeOf(req)));
+    }),
+    'POST /api/nutrition': guard(async (req, res) => {
+      const user = readSession(req);
+      if (!user) return json(res, 401, { error: 'not signed in' });
+      write(req, res, user.id, await readBody(req));
+    }),
+    'GET /api/token/nutrition': guard(async (req, res) => {
+      const t = tokenAuth(req, res); if (!t) return;
+      if (!allows(t.row.scopes, 'nutrition', 'view')) return json(res, 403, { error: 'this token may not see nutrition', code: 'scope' });
+      json(res, 200, store.get(t.user.id, rangeOf(req)));
+    }),
+    'POST /api/token/nutrition': guard(async (req, res) => {
+      const t = tokenAuth(req, res); if (!t) return;
+      if (!allows(t.row.scopes, 'nutrition', 'apply')) {
+        audit(req, 'token.denied', { ok: false, user: t.user, msg: t.row.name });
+        return json(res, 403, { error: 'this token may not change nutrition', code: 'scope' });
+      }
+      const wait = takeWrite(t.row.id);
+      if (wait) return json(res, 429, { error: 'too many writes, try again later' }, { 'Retry-After': String(wait) });
+      write(req, res, t.user.id, await readBody(req));
+    }),
+  };
+}

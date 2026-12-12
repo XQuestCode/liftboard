@@ -7,9 +7,10 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { TOOLS } from './tools.js'
 import { WRITE_TOOLS } from './write-tools.js'
 import { ROUTINE_TOOLS } from './routine-tools.js'
+import { NUTRITION_TOOLS, NUTRITION_NEEDS, NUTRITION_WRITES, NUTRITION_INSTRUCTIONS } from './nutrition-tools.js'   // xquest
 
 export const VERSION = '0.2.0'
-export const ALL_TOOLS = [...TOOLS, ...WRITE_TOOLS, ...ROUTINE_TOOLS]
+export const ALL_TOOLS = [...TOOLS, ...WRITE_TOOLS, ...ROUTINE_TOOLS, ...NUTRITION_TOOLS]
 
 // What each tool needs of a scoped token: [category, level] (api/tokens.js TOKEN_CATEGORIES).
 export const TOOL_NEEDS = {
@@ -22,9 +23,10 @@ export const TOOL_NEEDS = {
   search_exercises: [['workouts', 'view'], ['plans', 'view']],
   log_workout: ['workouts', 'apply'],
   create_routine: ['plans', 'apply'], update_routine: ['plans', 'apply'], delete_routine: ['plans', 'apply'],
+  ...NUTRITION_NEEDS,   // xquest
 }
 const RANK = { off: 0, view: 1, apply: 2 }
-const WRITES = new Set(['log_workout', 'create_routine', 'update_routine', 'delete_routine'])
+const WRITES = new Set(['log_workout', 'create_routine', 'update_routine', 'delete_routine', ...NUTRITION_WRITES])
 
 /** Whether a token holding `scopes` can use tool `name`. No scopes (the data folder, a paired
  *  session): every tool. A tool not in TOOL_NEEDS is never offered to a scoped token. */
@@ -45,6 +47,7 @@ export const INSTRUCTIONS = [
   'For cardio routine targets, put `minutes`, `speed`, and optional `incline` on the exercise object; use `speed_unit` for kmh or mph. A note does not set a numeric duration. Do not apply these fields to slots already in distance mode; change the mode in the app first.',
   'To log a session the user describes, use log_workout (dry_run first if you had to guess anything).',
   'Weights are in the profile\'s unit (kg or lb) unless you say otherwise. Deleting needs the user\'s explicit yes.',
+  NUTRITION_INSTRUCTIONS,   // xquest
   'A tool that is missing was not granted: the user picks what you may see and change when they connect openGym.',
 ].join(' ')
 
@@ -56,7 +59,7 @@ export function buildServer({ scopes = null, around = fn => fn() } = {}) {
   for (const t of ALL_TOOLS) {
     if (!toolAllowed(t.name, scopes)) continue
     const annotations = WRITES.has(t.name)
-      ? { readOnlyHint: false, destructiveHint: t.name === 'delete_routine', idempotentHint: t.name === 'log_workout', openWorldHint: false }
+      ? { readOnlyHint: false, destructiveHint: ['delete_routine', 'delete_nutrition_entry', 'remove_supplement'].includes(t.name), idempotentHint: t.name === 'log_workout', openWorldHint: false }
       : { readOnlyHint: true, openWorldHint: false }
     server.tool(t.name, t.description, t.schema, annotations, async params => {
       try {

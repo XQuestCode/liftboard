@@ -6023,6 +6023,52 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
 
+  # xquest addition: nutrition (api/nutrition/), food, water and supplements beside the profile.
+  /api/nutrition:
+    get:
+      tags: [data]
+      operationId: nutritionRead
+      summary: Targets, supplements and the days from `from` to `to` (the last 7 by default)
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: The nutrition view., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+    post:
+      tags: [data]
+      operationId: nutritionWrite
+      summary: One op or { ops }, all or nothing (addFood, updateFood, removeEntry, addWater, takeSupplement, untakeSupplement, setDayNote, setTargets, saveSupplement, removeSupplement, setTz)
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: The results and the fresh view of the days touched., content: { application/json: { schema: { type: object } } } }
+        '400': { description: An op that does not make sense. }
+        '401': { description: Not signed in. }
+        '404': { description: The entry or supplement named is not there. }
+  /api/token/nutrition:
+    get:
+      tags: [tokens]
+      operationId: tokenNutritionRead
+      summary: The nutrition view for a token with Nutrition at See
+      security: [{ tokenAuth: [] }]
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: The nutrition view., content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not see nutrition. }
+    post:
+      tags: [tokens]
+      operationId: tokenNutritionWrite
+      summary: A change by a token with Nutrition at Change directly
+      security: [{ tokenAuth: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: The results and the fresh view of the days touched., content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not change nutrition. }
+        '429': { description: Too many writes for this token. }
 components:
   securitySchemes:
     cookieAuth:

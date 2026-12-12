@@ -60,6 +60,8 @@ COPY oidc ./oidc
 COPY integrations ./integrations
 COPY trainers ./trainers
 COPY sources ./sources
+# xquest: diet, water, supplements
+COPY nutrition ./nutrition
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
