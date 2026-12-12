@@ -1,58 +1,130 @@
-/* xquest addition: the Diet tab (views/Nutrition.jsx) and its Home card. Built on the app's own
-   tokens (--surface, --label-2, the colour names) so it follows light, dark and the accent. */
-.nu .card h2{font-size:var(--fs-headline);font-weight:600;margin:0}
-.nu-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;width:100%}
-.nu-head>svg,.nu-head>.ic{color:var(--acc)}
-.nu-r{margin-inline-start:auto}
-.nu-toggle{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;margin-bottom:0}
-.nu-toggle>:last-child{margin-inline-start:auto;color:var(--label-2)}
-.nu-date{display:flex;align-items:center;justify-content:space-between;padding:8px}
-.nu-date-t{display:flex;flex-direction:column;align-items:center;background:none;border:0;font:inherit;color:inherit;cursor:pointer;gap:2px}
-.nu-kcal{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
-.nu-kcal .big{font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.nu-left{display:flex;flex-direction:column;align-items:flex-end}
-.nu-left b{font-size:var(--fs-title3);font-variant-numeric:tabular-nums}
-.nu-bar{margin-top:10px}
+/* xquest addition: the Diet tab (views/Nutrition.jsx) and its Home card. Only the app's own tokens
+   (--surface*, --label*, --acc, the colour names, --r, the type scale), so it follows light, dark,
+   the accent and the seasonal themes like every other screen. */
+.nu-num{font-variant-numeric:tabular-nums}
+.nu .card-head{margin-bottom:12px}
+.nu-of{color:var(--label-2);font-weight:500}
+.nu-tint-blue{background:var(--blue);color:#fff}
+.nu-empty{padding:2px 0 4px}
+
+/* The day's energy: a ring with the number inside, the macros beside it. */
+.nu-hero{display:flex;align-items:center;gap:18px}
+.nu-ring-wrap{position:relative;flex:none;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.nu-ring{display:block}
+.nu-ring-track{fill:none;stroke:var(--surface-2);stroke-width:12}
+:root[data-theme="light"] .nu-ring-track{stroke:var(--surface-3)}
+.nu-ring-fill{fill:none;stroke:var(--acc);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .7s cubic-bezier(.23,1,.32,1)}
+.nu-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.nu-ring-c b{font-size:1.75rem;line-height:1.05;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nu-ring-c span{font-size:var(--fs-caption1, .75rem);color:var(--label-2);max-width:88px}
+.nu-macros{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.nu-left{font-size:var(--fs-subhead);color:var(--label-2)}
+.nu-left b{color:var(--label);font-size:var(--fs-headline);font-variant-numeric:tabular-nums}
+.nu-macro-t{display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-footnote);margin-bottom:5px}
+.nu-macro .pbar{height:6px}
+
+/* Water */
 .nu-water{margin-bottom:12px}
-.nu-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.nu-chips .chip{border:0;cursor:pointer}
-.nu-inline{display:flex;gap:6px;align-items:center}
-.nu-inline .field{width:5.5em}
-.nu-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.nu-tag{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;padding:4px 10px;background:var(--surface-2);color:var(--label-2);font:inherit;font-size:var(--fs-footnote);cursor:pointer}
-.nu-tag svg{width:.8em;height:.8em}
-.nu-supps{display:flex;flex-direction:column;gap:4px}
-.nu-supp{display:flex;align-items:center;gap:12px;padding:6px 0}
-.nu-supp-t{display:flex;flex-direction:column;flex:1;min-width:0;cursor:pointer}
-.nu-tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--label-dim,var(--label-2));background:none;display:grid;place-items:center;color:var(--on-acc,#fff);cursor:pointer;padding:0}
-.nu-supp.on .nu-tick{background:var(--green);border-color:var(--green)}
-.nu-supp.on .nu-supp-t b{color:var(--label-2)}
-.nu-meal{margin-top:10px}
-.nu-meal-h{text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
-.nu-food{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--sep,rgba(127,127,127,.15))}
-.nu-food:last-child{border-bottom:0}
-.nu-food-t{flex:1;min-width:0;cursor:pointer}
-.nu-form{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
-.nu-form .field{width:100%;box-sizing:border-box}
-.nu-grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.nu-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.nu-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
-.nu-check{display:flex;align-items:center;gap:8px;font-size:var(--fs-subhead)}
-.nu-target{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.nu-target .field{max-width:9em;text-align:end}
+.nu-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nu-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;border-radius:var(--r);
+  background:color-mix(in srgb,var(--blue) 14%,var(--surface-2));color:var(--label);font:inherit;font-size:var(--fs-subhead);font-weight:500;cursor:pointer;
+  transition:transform var(--fast) var(--ease),background var(--fast)}
+.nu-chip svg{color:var(--blue)}
+.nu-chip:active{transform:scale(var(--press-scale,.97))}
+.nu-chip:disabled{opacity:.6}
+.nu-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nu-tag{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:4px 10px;background:var(--surface-2);color:var(--label-2);
+  font:inherit;font-size:var(--fs-footnote);cursor:pointer;font-variant-numeric:tabular-nums}
+.nu-tag-x{opacity:.6}
+
+/* Lists: supplements and foods, rows on the card with hairlines between them. */
+.nu-list{display:flex;flex-direction:column}
+.nu-li{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:start;width:100%}
+.nu-li+.nu-li{box-shadow:inset 0 .5px 0 var(--sep,rgba(127,127,127,.2))}
+.nu-li-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.nu-li-n{font-size:var(--fs-body);font-weight:500;overflow-wrap:anywhere}
+.nu-li-s{font-size:var(--fs-footnote);color:var(--label-2)}
+.nu-li-v{flex:none;font-weight:600;font-size:var(--fs-body)}
+.nu-li .chev{flex:none;color:var(--label-3);font-size:.8rem}
+.nu-li.done .nu-li-n{color:var(--label-2)}
+.nu-li .chk.on{background:var(--green);border-color:var(--green)}
+.nu-x{color:var(--label-2);font-weight:400}
+.nu-food{cursor:pointer}
+.nu-meal+.nu-meal{margin-top:8px}
+.nu-meal-h{display:flex;justify-content:space-between;font-size:var(--fs-footnote);color:var(--label-2);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 2px}
+
+/* The week: energy and water bars per day, a dot for the supplements. */
 .nu-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.nu-wd{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;border-radius:10px;padding:6px 0;font:inherit;color:inherit;cursor:pointer}
+.nu-wd{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}
 .nu-wd.on{background:var(--surface-2)}
-.nu-wd b{font-size:var(--fs-footnote);font-variant-numeric:tabular-nums}
-.nu-wbar{display:flex;align-items:flex-end;width:10px;height:40px;border-radius:99px;background:var(--surface-2);overflow:hidden}
-.nu-wbar i{display:block;width:100%;background:var(--blue);border-radius:inherit}
-.nu-legend{margin-top:8px;text-align:center}
-.nu-foot{text-align:center;margin:4px 12px 24px}
-.nu-err{color:var(--red);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nu-wbars{display:flex;align-items:flex-end;gap:3px;height:64px}
+.nu-wbar{display:flex;align-items:flex-end;width:8px;height:100%;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.nu-wd.on .nu-wbar{background:var(--surface-3,var(--surface))}
+.nu-wbar i{display:block;width:100%;border-radius:inherit;background:var(--acc);transition:height .5s ease}
+.nu-wbar.w i{background:var(--blue)}
+.nu-dot{width:6px;height:6px;border-radius:50%;background:var(--surface-2)}
+.nu-dot.part{background:color-mix(in srgb,var(--purple) 50%,transparent)}
+.nu-dot.full{background:var(--purple)}
+.nu-wd-d{font-size:var(--fs-footnote);color:var(--label-2)}
+.nu-wd.on .nu-wd-d{color:var(--label);font-weight:600}
+.nu-legend{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:var(--fs-footnote);color:var(--label-2)}
+.nu-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+.nu-legend i.k{background:var(--acc)} .nu-legend i.w{background:var(--blue)} .nu-legend i.s{background:var(--purple)}
+
+.nu-foot{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;margin:6px 16px 28px;font-size:var(--fs-footnote);color:var(--label-2)}
+.nu-foot svg{color:var(--acc);flex:none}
+.nu-err{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--red)}
+.nu-skel{height:164px;opacity:.6}
+
+/* Sheets */
+.nu-sheet-sub{margin:-4px 0 12px}
+.nu-sheet-fields{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.nu-sheet-fields .field{width:100%;box-sizing:border-box;background:var(--surface-2)}
+.nu-select{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--label);font:inherit;font-size:1.0625rem;font-weight:500;appearance:none;-webkit-appearance:none}
+.nu-when{display:block;margin-top:11px}
+.measure-form.nu-one{grid-template-columns:1fr}
+.nu-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.nu-sheet-row{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.nu-danger-btn{color:var(--red)}
+
 /* The Home card */
-.nu-home .nu-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.nu-home .nu-row .chip{border:0;cursor:pointer}
-.nu-home .nu-sum{display:flex;justify-content:space-between;gap:8px;color:var(--label-2)}
-/* Inside a card the app's chips and fields sit on the card's own colour: lift them one step. */
-.nu .chip,.nu-home .chip{background:var(--surface-2);text-transform:none;display:inline-flex;align-items:center;gap:4px}
-.nu .field{background:var(--surface-2)}
+.nu-home .nu-home-sum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 8px;font-size:var(--fs-footnote);color:var(--label-2)}
+.nu-home .nu-home-sum b{color:var(--label);font-size:var(--fs-body);font-variant-numeric:tabular-nums}
+.nu-home .pbar{height:6px;margin-bottom:12px}
+.nu-home .nu-home-row{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.nu-home .nu-chip{height:34px;padding:0 12px}
+.nu-home .nu-chip.supp{background:color-mix(in srgb,var(--purple) 14%,var(--surface-2))}
+.nu-home .nu-chip.supp svg{color:var(--purple)}
+@media (prefers-reduced-motion:reduce){.nu-ring-fill,.nu-wbar i{transition:none}}
+
+/* Motion: cards rise in one after another, the ring draws itself, the week grows from the
+   floor, a fresh number or tag pops. All of it eases with the app's own --ease and is off for
+   people who ask for less motion. */
+@media (prefers-reduced-motion:no-preference){
+  .nu > .card,.nu-home{animation:nu-rise .48s var(--ease) both}
+  .nu > .card:nth-of-type(2){animation-delay:.04s}
+  .nu > .card:nth-of-type(3){animation-delay:.08s}
+  .nu > .card:nth-of-type(4){animation-delay:.12s}
+  .nu > .card:nth-of-type(5){animation-delay:.16s}
+  .nu > .card:nth-of-type(6){animation-delay:.2s}
+  .nu-ring-fill{animation:nu-draw 1s .12s cubic-bezier(.23,1,.32,1) both}
+  .nu-count{display:inline-block;animation:countpop .32s var(--ease)}
+  .nu-wbar i{animation:nu-grow .7s var(--ease) both}
+  .nu-wd:nth-child(2) .nu-wbar i{animation-delay:.04s}
+  .nu-wd:nth-child(3) .nu-wbar i{animation-delay:.08s}
+  .nu-wd:nth-child(4) .nu-wbar i{animation-delay:.12s}
+  .nu-wd:nth-child(5) .nu-wbar i{animation-delay:.16s}
+  .nu-wd:nth-child(6) .nu-wbar i{animation-delay:.2s}
+  .nu-wd:nth-child(7) .nu-wbar i{animation-delay:.24s}
+  .nu-tag,.nu-li{animation:nu-pop .28s var(--ease) both}
+  .nu-li .chk.on{animation:nu-tick .3s var(--ease)}
+  .nu-wd{transition:background var(--med) var(--ease)}
+  .nu-tag{transition:transform var(--fast) var(--ease),background var(--fast)}
+  .nu-tag:active,.nu-ring-wrap:active{transform:scale(var(--press-scale,.97))}
+  .nu-ring-wrap{transition:transform var(--fast) var(--ease)}
+}
+@keyframes nu-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes nu-draw{from{stroke-dasharray:0 1000}}
+@keyframes nu-grow{from{height:0}}
+@keyframes nu-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes nu-tick{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}

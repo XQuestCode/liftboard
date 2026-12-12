@@ -1,13 +1,19 @@
 // xquest addition: the Diet tab. Food with kcal and macros, water, supplements (creatine and the
 // rest), daily targets, and the week at a glance. The data is api/nutrition (lib/nutrition.js);
 // Claude manages the same log through the MCP tools in mcp/src/nutrition-tools.js.
+//
+// Built from the app's own parts so it reads as openGym: CardHead on every card (tinted icon
+// square, one trailing action), bottom sheets for every form (as Body measurements logs), Check
+// for the checklist, the accent for the main ring.
 import { useMemo, useState } from 'react'
 import { t } from '../lib/i18n.js'
 import { todayISO, fmtDate } from '../lib/format.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import Icon from '../components/Icon.jsx'
-import { Button, Segmented, TextField } from '../components/ui.jsx'
+import CardHead from '../components/CardHead.jsx'
+import { Drop } from '../components/NutritionHomeCard.jsx'
+import { Button, Check, NumberField, Segmented, Switch, TextField } from '../components/ui.jsx'
 import { confirmSheet } from '../sheets.jsx'
 import {
   MEALS, WHEN, UNITS, WATER_STEPS, useNutrition, changeNutrition, readNutrition, addDays, round, ratio, fmtMl, doseText,
@@ -15,232 +21,302 @@ import {
 import './nutrition.css'
 
 const toast = m => useUI.getState().toast(m)
+const openSheet = render => useUI.getState().openSheet(render)
 const MEAL_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks' }
 const WHEN_LABEL = { any: 'Any time', morning: 'Morning', midday: 'Midday', evening: 'Evening', bedtime: 'Bedtime', 'pre-workout': 'Before training', 'post-workout': 'After training', 'with-meal': 'With a meal' }
-const numOrNull = v => (v === '' || v == null ? null : Number.isFinite(+v) ? +v : null)
+const MACROS = [
+  { key: 'protein', label: 'Protein', color: 'var(--red)' },
+  { key: 'carbs', label: 'Carbs', color: 'var(--orange)' },
+  { key: 'fat', label: 'Fat', color: 'var(--yellow)' },
+]
 
-function Bar({ label, have, goal, unit, color }) {
-  const p = ratio(have, goal)
-  return <div className="nu-bar">
-    <div className="pbar-t small"><span>{label}</span><span className="pbar-n">{round(have) || 0}{goal ? ` / ${round(goal)}` : ''} {unit}</span></div>
-    <div className="pbar" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={goal || 0} aria-valuenow={round(have) || 0}>
-      <i style={{ '--p': goal ? p : 0, background: color }} />
-    </div>
-  </div>
+/** Every change goes through here: saved, the page and Home read again, and a word if asked. */
+async function save(ops, { reload, done } = {}) {
+  try {
+    await changeNutrition(ops)
+    await Promise.all([reload?.(), readNutrition().catch(() => {})])
+    if (done) toast(done)
+    return true
+  } catch (e) { toast(e?.message || t('That did not save')); return false }
 }
 
-function FoodForm({ initial, onSave, onCancel }) {
-  const [f, setF] = useState(() => ({ meal: 'snack', name: '', amount: '', kcal: '', protein: '', carbs: '', fat: '', ...initial }))
-  const set = k => e => setF(x => ({ ...x, [k]: e.target.value }))
+function Ring({ value, goal, size = 132 }) {
+  const r = (size - 14) / 2, c = 2 * Math.PI * r
+  const p = goal ? Math.min(1, (value || 0) / goal) : 0
+  const over = goal && value > goal
+  return <svg className="nu-ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+    <circle cx={size / 2} cy={size / 2} r={r} className="nu-ring-track" />
+    <circle cx={size / 2} cy={size / 2} r={r} className="nu-ring-fill" style={{ stroke: over ? 'var(--orange)' : undefined }}
+      strokeDasharray={`${c * p} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+  </svg>
+}
+
+/* ------------------------------------------------------------------ sheets -- */
+
+function Field({ label, unit, value, onChange, decimal = true }) {
+  return <label className="measure-field">
+    <span>{label}</span>
+    <span className="measure-input"><NumberField nullable decimal={decimal} value={value} onChange={onChange} />{unit && <i>{unit}</i>}</span>
+  </label>
+}
+
+function FoodSheet({ close, date, food, reload }) {
+  const [f, setF] = useState(() => ({ meal: 'snack', name: '', amount: '', kcal: null, protein: null, carbs: null, fat: null, ...food }))
+  const set = k => v => setF(x => ({ ...x, [k]: v }))
   const ok = f.name.trim().length > 0
-  const submit = e => {
-    e.preventDefault()
+  const submit = async () => {
     if (!ok) return
-    onSave({ meal: f.meal, name: f.name.trim(), amount: f.amount.trim(), kcal: numOrNull(f.kcal), protein: numOrNull(f.protein), carbs: numOrNull(f.carbs), fat: numOrNull(f.fat) })
+    const body = { meal: f.meal, name: f.name.trim(), amount: (f.amount || '').trim(), kcal: f.kcal, protein: f.protein, carbs: f.carbs, fat: f.fat }
+    if (await save(food ? { op: 'updateFood', date, id: food.id, ...body } : { op: 'addFood', date, ...body }, { reload, done: food ? t('Saved') : t('Logged') })) close()
   }
-  return <form className="nu-form" onSubmit={submit}>
-    <Segmented value={f.meal} onChange={meal => setF(x => ({ ...x, meal }))} options={MEALS.map(m => ({ value: m, label: t(MEAL_LABEL[m]) }))} />
-    <TextField placeholder={t('Food, e.g. Chicken breast')} value={f.name} onChange={set('name')} autoFocus maxLength={120} />
-    <TextField placeholder={t('Amount, e.g. 200 g')} value={f.amount} onChange={set('amount')} maxLength={40} />
-    <div className="nu-grid4">
-      {[['kcal', t('kcal')], ['protein', t('Protein (g)')], ['carbs', t('Carbs (g)')], ['fat', t('Fat (g)')]].map(([k, ph]) =>
-        <TextField key={k} inputMode="decimal" placeholder={ph} aria-label={ph} value={f[k] ?? ''} onChange={set(k)} />)}
+  const remove = async () => { if (await save({ op: 'removeEntry', date, id: food.id }, { reload, done: t('Deleted') })) close() }
+  return <>
+    <h3>{food ? t('Edit food') : t('Log food')}</h3>
+    <div className="muted small nu-sheet-sub">{date === todayISO() ? t('Today') : fmtDate(date, true)}</div>
+    <Segmented value={f.meal} onChange={set('meal')} options={MEALS.map(m => ({ value: m, label: t(MEAL_LABEL[m]) }))} />
+    <div className="nu-sheet-fields">
+      <TextField placeholder={t('What did you eat?')} aria-label={t('Food')} value={f.name} onChange={e => set('name')(e.target.value)} maxLength={120} autoFocus={!food} />
+      <TextField placeholder={t('Amount, e.g. 200 g or 2 slices')} aria-label={t('Amount')} value={f.amount} onChange={e => set('amount')(e.target.value)} maxLength={40} />
     </div>
-    <div className="nu-actions">
-      {onCancel && <Button onClick={onCancel} type="button">{t('Cancel')}</Button>}
-      <Button variant="filled" type="submit" disabled={!ok}>{initial?.id ? t('Save') : t('Add')}</Button>
+    <div className="measure-form">
+      <Field label={t('Energy')} unit="kcal" value={f.kcal} onChange={set('kcal')} decimal={false} />
+      <Field label={t('Protein')} unit="g" value={f.protein} onChange={set('protein')} />
+      <Field label={t('Carbs')} unit="g" value={f.carbs} onChange={set('carbs')} />
+      <Field label={t('Fat')} unit="g" value={f.fat} onChange={set('fat')} />
     </div>
-  </form>
+    <div style={{ height: 16 }} />
+    <Button variant="primary" onClick={submit} disabled={!ok}>{food ? t('Save') : t('Log food')}</Button>
+    {food && <Button variant="ghost" className="nu-danger-btn" icon="trash" onClick={remove}>{t('Delete')}</Button>}
+  </>
 }
 
-function SupplementForm({ initial, onSave, onCancel }) {
-  const [s, setS] = useState(() => ({ name: '', dose: '', unit: 'g', when: 'any', daily: true, note: '', ...initial, dose: initial?.dose ?? '' }))
+function SupplementSheet({ close, supplement, reload }) {
+  const [s, setS] = useState(() => ({ name: '', dose: null, unit: 'g', when: 'any', daily: true, ...supplement }))
+  const set = k => v => setS(x => ({ ...x, [k]: v }))
   const ok = s.name.trim().length > 0
-  return <form className="nu-form" onSubmit={e => { e.preventDefault(); if (ok) onSave({ name: s.name.trim(), dose: numOrNull(s.dose), unit: s.unit, when: s.when, daily: !!s.daily, note: s.note }) }}>
-    <TextField placeholder={t('Supplement, e.g. Vitamin D3')} value={s.name} onChange={e => setS(x => ({ ...x, name: e.target.value }))} autoFocus maxLength={60} />
-    <div className="nu-grid2">
-      <TextField inputMode="decimal" placeholder={t('Dose')} aria-label={t('Dose')} value={s.dose} onChange={e => setS(x => ({ ...x, dose: e.target.value }))} />
-      <select className="field" value={s.unit} onChange={e => setS(x => ({ ...x, unit: e.target.value }))} aria-label={t('Unit')}>
-        {[...new Set([...UNITS, s.unit])].map(u => <option key={u} value={u}>{u}</option>)}
-      </select>
+  const submit = async () => {
+    if (!ok) return
+    const body = { name: s.name.trim(), dose: s.dose, unit: s.unit, when: s.when, daily: !!s.daily }
+    if (await save({ op: 'saveSupplement', ...(supplement ? { id: supplement.id } : {}), ...body }, { reload, done: supplement ? t('Saved') : t('Added') })) close()
+  }
+  const pause = async () => { if (await save({ op: 'saveSupplement', id: supplement.id, active: !supplement.active }, { reload, done: supplement.active ? t('Paused') : t('Resumed') })) close() }
+  const remove = () => confirmSheet({
+    title: t('Remove {0}?', supplement.name),
+    message: t('It leaves your list. The days you took it stay in your log.'),
+    confirmText: t('Remove'), danger: true,
+    onConfirm: async () => { if (await save({ op: 'removeSupplement', id: supplement.id }, { reload, done: t('Removed') })) close() },
+  })
+  return <>
+    <h3>{supplement ? t('Edit supplement') : t('Add supplement')}</h3>
+    <div className="nu-sheet-fields">
+      <TextField placeholder={t('Name, e.g. Vitamin D3')} aria-label={t('Name')} value={s.name} onChange={e => set('name')(e.target.value)} maxLength={60} autoFocus={!supplement} />
     </div>
-    <select className="field" value={s.when} onChange={e => setS(x => ({ ...x, when: e.target.value }))} aria-label={t('When')}>
-      {WHEN.map(w => <option key={w} value={w}>{t(WHEN_LABEL[w])}</option>)}
-    </select>
-    <label className="nu-check"><input type="checkbox" checked={!!s.daily} onChange={e => setS(x => ({ ...x, daily: e.target.checked }))} /> {t('On the daily checklist')}</label>
-    <div className="nu-actions">
-      <Button onClick={onCancel} type="button">{t('Cancel')}</Button>
-      <Button variant="filled" type="submit" disabled={!ok}>{initial?.id ? t('Save') : t('Add')}</Button>
+    <div className="measure-form">
+      <Field label={t('Dose')} value={s.dose} onChange={set('dose')} />
+      <label className="measure-field"><span>{t('Unit')}</span>
+        <span className="measure-input"><select className="nu-select" value={s.unit} onChange={e => set('unit')(e.target.value)}>
+          {[...new Set([...UNITS, s.unit])].map(u => <option key={u} value={u}>{u}</option>)}
+        </select></span>
+      </label>
     </div>
-  </form>
+    <label className="measure-field nu-when"><span>{t('When')}</span>
+      <span className="measure-input"><select className="nu-select" value={s.when} onChange={e => set('when')(e.target.value)}>
+        {WHEN.map(w => <option key={w} value={w}>{t(WHEN_LABEL[w])}</option>)}
+      </select></span>
+    </label>
+    <div className="nu-switch-row"><div><div>{t('Daily')}</div><div className="muted small">{t('On the checklist every day')}</div></div>
+      <Switch checked={!!s.daily} onChange={set('daily')} aria-label={t('Daily')} /></div>
+    <div style={{ height: 16 }} />
+    <Button variant="primary" onClick={submit} disabled={!ok}>{supplement ? t('Save') : t('Add supplement')}</Button>
+    {supplement && <div className="nu-sheet-row">
+      <Button variant="ghost" icon={supplement.active ? 'pause' : 'play'} onClick={pause}>{supplement.active ? t('Pause') : t('Resume')}</Button>
+      <Button variant="ghost" className="nu-danger-btn" icon="trash" onClick={remove}>{t('Remove')}</Button>
+    </div>}
+  </>
 }
+
+function TargetsSheet({ close, targets, reload }) {
+  const [v, setV] = useState(() => ({ ...targets }))
+  const set = k => x => setV(o => ({ ...o, [k]: x }))
+  const submit = async () => {
+    const pick = k => (v[k] == null ? null : v[k])
+    if (await save({ op: 'setTargets', kcal: pick('kcal'), protein: pick('protein'), carbs: pick('carbs'), fat: pick('fat'), waterMl: pick('waterMl') }, { reload, done: t('Targets saved') })) close()
+  }
+  return <>
+    <h3>{t('Daily targets')}</h3>
+    <div className="muted small nu-sheet-sub">{t('Leave one empty to not track it. Claude can set these for you too.')}</div>
+    <div className="measure-form">
+      <Field label={t('Energy')} unit="kcal" value={v.kcal} onChange={set('kcal')} decimal={false} />
+      <Field label={t('Water')} unit="ml" value={v.waterMl} onChange={set('waterMl')} decimal={false} />
+      <Field label={t('Protein')} unit="g" value={v.protein} onChange={set('protein')} />
+      <Field label={t('Carbs')} unit="g" value={v.carbs} onChange={set('carbs')} />
+      <Field label={t('Fat')} unit="g" value={v.fat} onChange={set('fat')} />
+    </div>
+    <div style={{ height: 16 }} />
+    <Button variant="primary" onClick={submit}>{t('Save targets')}</Button>
+  </>
+}
+
+function WaterSheet({ close, date, reload }) {
+  const [ml, setMl] = useState(null)
+  const submit = async () => { if (ml > 0 && await save({ op: 'addWater', date, ml }, { reload, done: t('{0} logged', fmtMl(ml)) })) close() }
+  return <>
+    <h3>{t('Log water')}</h3>
+    <div className="measure-form nu-one">
+      <Field label={t('Amount')} unit="ml" value={ml} onChange={setMl} decimal={false} />
+    </div>
+    <div style={{ height: 16 }} />
+    <Button variant="primary" onClick={submit} disabled={!(ml > 0)}>{t('Log water')}</Button>
+  </>
+}
+
+/* -------------------------------------------------------------------- page -- */
 
 export default function Nutrition() {
   const user = useStore(s => s.user)
   const [date, setDate] = useState(todayISO())
   const range = useMemo(() => ({ from: addDays(date, -6), to: date }), [date])
   const { data, error, loading, reload } = useNutrition(range)
-  const [adding, setAdding] = useState(false)
-  const [editing, setEditing] = useState(null)
-  const [suppForm, setSuppForm] = useState(null)   // null, 'new' or a supplement
-  const [targetsOpen, setTargetsOpen] = useState(false)
-  const [waterCustom, setWaterCustom] = useState('')
   const [busy, setBusy] = useState(false)
 
   if (!user) return <div className="narrow"><div className="hdr"><div><h1>{t('Diet')}</h1></div></div>
     <div className="card muted">{t('Sign in to your server to keep a diet log.')}</div></div>
 
+  const today = data?.today || todayISO()
   const day = data?.days?.find(d => d.date === date)
   const targets = data?.targets || {}
-  const today = data?.today || todayISO()
-
-  const run = async (ops, done) => {
-    if (busy) return
-    setBusy(true)
-    try { await changeNutrition(ops); await reload(); if (date === today) readNutrition().catch(() => {}); if (done) toast(done) }
-    catch (e) { toast(e?.message || t('That did not save')) }
-    finally { setBusy(false) }
-  }
-
-  const takenCount = sid => (day?.supplements || []).filter(e => e.sid === sid).length
-  const toggleSupp = s => takenCount(s.id)
-    ? run({ op: 'untakeSupplement', date, supplement: s.id })
-    : run({ op: 'takeSupplement', date, supplement: s.id }, t('{0} taken', s.name))
-
-  const removeSupplement = s => confirmSheet({
-    title: t('Remove {0}?', s.name),
-    message: t('It leaves your list. The days you took it stay in your log.'),
-    confirmText: t('Remove'), danger: true,
-    onConfirm: () => { setSuppForm(null); run({ op: 'removeSupplement', id: s.id }, t('Removed')) },
-  })
-
-  const byMeal = MEALS.map(m => ({ meal: m, items: (day?.food || []).filter(f => f.meal === m) })).filter(g => g.items.length)
+  const totals = day?.totals || { kcal: 0, protein: 0, carbs: 0, fat: 0, waterMl: 0, foods: 0 }
   const active = (data?.supplements || []).filter(s => s.active)
   const paused = (data?.supplements || []).filter(s => !s.active)
+  const daily = active.filter(s => s.daily)
+  const taken = sid => (day?.supplements || []).filter(e => e.sid === sid).length
+  const doneCount = daily.filter(s => taken(s.id)).length
+  const byMeal = MEALS.map(m => ({ meal: m, items: (day?.food || []).filter(f => f.meal === m) })).filter(g => g.items.length)
+
+  const quick = async (op, done) => {
+    if (busy) return
+    setBusy(true)
+    await save(op, { reload, done })
+    setBusy(false)
+  }
+  const toggle = s => taken(s.id)
+    ? quick({ op: 'untakeSupplement', date, supplement: s.id })
+    : quick({ op: 'takeSupplement', date, supplement: s.id }, t('{0} taken', s.name))
+  const sheet = (C, props = {}) => openSheet(close => <C close={close} reload={reload} date={date} {...props} />)
+  const kcalLeft = targets.kcal ? Math.round(targets.kcal - totals.kcal) : null
 
   return <div className="narrow nu">
     <div className="hdr">
-      <div><h1>{t('Diet')}</h1><div className="sub">{t('Food, water and supplements')}</div></div>
+      <div><h1>{t('Diet')}</h1><div className="sub">{date === today ? t('Today') : fmtDate(date, true)}</div></div>
+      <div className="hdr-actions">
+        <button className="iconbtn" onClick={() => setDate(addDays(date, -1))} aria-label={t('Previous day')}><Icon name="chevronLeft" /></button>
+        {date !== today
+          ? <Button size="sm" variant="tinted" onClick={() => setDate(today)}>{t('Today')}</Button>
+          : <button className="iconbtn" disabled aria-label={t('Next day')}><Icon name="chevronRight" /></button>}
+        {date !== today && <button className="iconbtn" onClick={() => setDate(addDays(date, 1))} aria-label={t('Next day')}><Icon name="chevronRight" /></button>}
+        <button className="iconbtn" onClick={() => data && sheet(TargetsSheet, { targets })} aria-label={t('Daily targets')}><Icon name="target" /></button>
+      </div>
     </div>
 
-    <div className="nu-date card">
-      <button className="iconbtn" onClick={() => setDate(addDays(date, -1))} aria-label={t('Previous day')}><Icon name="chevronLeft" /></button>
-      <button className="nu-date-t" onClick={() => setDate(today)}>
-        <b>{date === today ? t('Today') : fmtDate(date, true)}</b>
-        {date !== today && <span className="muted small">{t('Back to today')}</span>}
-      </button>
-      <button className="iconbtn" onClick={() => setDate(addDays(date, 1))} disabled={date >= today} aria-label={t('Next day')}><Icon name="chevronRight" /></button>
-    </div>
-
-    {error && <div className="card nu-err">{error} <Button size="sm" onClick={reload}>{t('Try again')}</Button></div>}
-    {loading && !data && <div className="card muted">{t('Loading…')}</div>}
+    {error && <div className="card nu-err"><span>{error}</span><Button size="sm" onClick={reload}>{t('Try again')}</Button></div>}
+    {loading && !data && <div className="card nu-skel" aria-busy="true" />}
 
     {data && <>
-      <div className="card">
-        <div className="nu-kcal">
-          <div><div className="big">{round(day?.totals.kcal) || 0}</div><div className="muted small">{targets.kcal ? t('of {0} kcal', round(targets.kcal)) : t('kcal')}</div></div>
-          {targets.kcal ? <div className="nu-left"><b>{Math.max(0, round(targets.kcal - (day?.totals.kcal || 0)))}</b><span className="muted small">{t('left')}</span></div> : null}
+      {/* Energy: the ring is the day's one number, the macros beside it. */}
+      <div className="card nu-hero">
+        <button className="nu-ring-wrap" onClick={() => sheet(TargetsSheet, { targets })} aria-label={t('Daily targets')}>
+          <Ring value={totals.kcal} goal={targets.kcal} />
+          <span className="nu-ring-c">
+            <b key={round(totals.kcal) || 0} className="nu-count">{round(totals.kcal) || 0}</b>
+            <span>{targets.kcal ? t('of {0} kcal', round(targets.kcal)) : 'kcal'}</span>
+          </span>
+        </button>
+        <div className="nu-macros">
+          {kcalLeft != null && <div className="nu-left"><b>{Math.abs(kcalLeft)}</b> {kcalLeft >= 0 ? t('kcal left') : t('kcal over')}</div>}
+          {MACROS.map(m => <div key={m.key} className="nu-macro">
+            <div className="nu-macro-t"><span>{t(m.label)}</span><span className="nu-num">{round(totals[m.key]) || 0}{targets[m.key] ? <span className="muted"> / {round(targets[m.key])}</span> : null} g</span></div>
+            <div className="pbar"><i style={{ '--p': targets[m.key] ? ratio(totals[m.key], targets[m.key]) : 0, background: m.color }} /></div>
+          </div>)}
         </div>
-        <Bar label={t('Protein')} have={day?.totals.protein} goal={targets.protein} unit="g" color="var(--red)" />
-        <Bar label={t('Carbs')} have={day?.totals.carbs} goal={targets.carbs} unit="g" color="var(--orange)" />
-        <Bar label={t('Fat')} have={day?.totals.fat} goal={targets.fat} unit="g" color="var(--yellow)" />
       </div>
 
       <div className="card">
-        <div className="nu-head"><Icon name="cloud" /><h2>{t('Water')}</h2><span className="muted small nu-r">{fmtMl(day?.totals.waterMl || 0)}{targets.waterMl ? ' / ' + fmtMl(targets.waterMl) : ''}</span></div>
-        <div className="pbar nu-water" role="progressbar" aria-label={t('Water')} aria-valuemin={0} aria-valuemax={targets.waterMl || 0} aria-valuenow={day?.totals.waterMl || 0}>
-          <i style={{ '--p': ratio(day?.totals.waterMl, targets.waterMl), background: 'var(--blue)' }} />
-        </div>
+        <CardHead glyph={<span className="lrow-i nu-tint-blue" style={{ background: 'var(--blue)' }}><Drop /></span>} eyebrow={t('Water')}
+          title={<>{fmtMl(totals.waterMl)}{targets.waterMl ? <span className="nu-of"> / {fmtMl(targets.waterMl)}</span> : null}</>}
+          action={<button className="iconbtn" onClick={() => sheet(WaterSheet)} aria-label={t('Log water')}><Icon name="plus" /></button>} />
+        <div className="pbar nu-water"><i style={{ '--p': ratio(totals.waterMl, targets.waterMl || 3000), background: 'var(--blue)' }} /></div>
         <div className="nu-chips">
-          {WATER_STEPS.map(ml => <button key={ml} className="chip" disabled={busy} onClick={() => run({ op: 'addWater', date, ml })}>+{ml} ml</button>)}
-          <form className="nu-inline" onSubmit={e => { e.preventDefault(); const ml = numOrNull(waterCustom); if (ml > 0) { run({ op: 'addWater', date, ml }); setWaterCustom('') } }}>
-            <TextField inputMode="numeric" placeholder="ml" aria-label={t('Water in ml')} value={waterCustom} onChange={e => setWaterCustom(e.target.value)} />
-            <Button size="sm" type="submit" disabled={!numOrNull(waterCustom)}>{t('Add')}</Button>
-          </form>
+          {WATER_STEPS.map(ml => <button key={ml} className="nu-chip" disabled={busy} onClick={() => quick({ op: 'addWater', date, ml })}><Drop /> {ml} ml</button>)}
         </div>
         {day?.water?.length > 0 && <div className="nu-tags">{day.water.map(w =>
-          <button key={w.id} className="nu-tag" onClick={() => run({ op: 'removeEntry', date, id: w.id })} aria-label={t('Remove {0}', fmtMl(w.ml))}>{fmtMl(w.ml)} <Icon name="xmark" /></button>)}</div>}
+          <button key={w.id} className="nu-tag" onClick={() => quick({ op: 'removeEntry', date, id: w.id })} aria-label={t('Remove {0}', fmtMl(w.ml))}>
+            {fmtMl(w.ml)} <span className="nu-tag-x" aria-hidden="true">×</span></button>)}</div>}
       </div>
 
       <div className="card">
-        <div className="nu-head"><Icon name="bolt" /><h2>{t('Supplements')}</h2>
-          <button className="iconbtn nu-r" onClick={() => setSuppForm('new')} aria-label={t('Add supplement')}><Icon name="plus" /></button></div>
-        {suppForm === 'new' && <SupplementForm onCancel={() => setSuppForm(null)} onSave={s => { setSuppForm(null); run({ op: 'saveSupplement', ...s }, t('Added')) }} />}
-        {!active.length && suppForm !== 'new' && <div className="muted small">{t('No supplements yet. Add one, or ask Claude to.')}</div>}
-        <div className="nu-supps">
+        <CardHead icon="sparkles" tint="var(--purple)" eyebrow={t('Supplements')}
+          title={daily.length ? (doneCount === daily.length ? t('All taken') : t('{0} of {1} taken', doneCount, daily.length)) : t('Your stack')}
+          action={<button className="iconbtn" onClick={() => sheet(SupplementSheet)} aria-label={t('Add supplement')}><Icon name="plus" /></button>} />
+        {!active.length && <div className="muted small nu-empty">{t('Nothing on your list. Add one, or ask Claude to.')}</div>}
+        <div className="nu-list">
           {active.map(s => {
-            const taken = takenCount(s.id)
-            return suppForm?.id === s.id
-              ? <div key={s.id}><SupplementForm initial={s} onCancel={() => setSuppForm(null)} onSave={v => { setSuppForm(null); run({ op: 'saveSupplement', id: s.id, ...v }, t('Saved')) }} />
-                <div className="nu-actions"><Button size="sm" onClick={() => { setSuppForm(null); run({ op: 'saveSupplement', id: s.id, active: false }, t('Paused')) }}>{t('Pause')}</Button>
-                  <Button size="sm" className="danger" onClick={() => removeSupplement(s)}>{t('Remove')}</Button></div></div>
-              : <div key={s.id} className={'nu-supp' + (taken ? ' on' : '')}>
-                <button className="nu-tick" onClick={() => toggleSupp(s)} disabled={busy} aria-pressed={!!taken} aria-label={taken ? t('Undo {0}', s.name) : t('Take {0}', s.name)}>{taken ? <Icon name="check" /> : null}</button>
-                <div className="nu-supp-t" onClick={() => toggleSupp(s)}>
-                  <b>{s.name}</b>
-                  <span className="muted small">{[doseText(s), t(WHEN_LABEL[s.when] || ''), !s.daily && t('as needed'), taken > 1 && '×' + taken].filter(Boolean).join(' · ')}</span>
-                </div>
-                <button className="iconbtn" onClick={() => setSuppForm(s)} aria-label={t('Edit {0}', s.name)}><Icon name="pencil" /></button>
-              </div>
+            const n = taken(s.id)
+            return <div key={s.id} className={'nu-li' + (n ? ' done' : '')}>
+              <Check checked={!!n} onChange={() => toggle(s)} label={n ? t('Undo {0}', s.name) : t('Take {0}', s.name)} />
+              <button className="nu-li-t" onClick={() => sheet(SupplementSheet, { supplement: s })}>
+                <span className="nu-li-n">{s.name}{n > 1 && <span className="nu-x"> ×{n}</span>}</span>
+                <span className="nu-li-s">{[doseText(s), t(WHEN_LABEL[s.when] || ''), !s.daily && t('as needed')].filter(Boolean).join(' · ')}</span>
+              </button>
+              <Icon name="chevronRight" className="chev" />
+            </div>
           })}
         </div>
         {paused.length > 0 && <div className="nu-tags">{paused.map(s =>
-          <button key={s.id} className="nu-tag" onClick={() => run({ op: 'saveSupplement', id: s.id, active: true }, t('Resumed'))}>{s.name} · {t('paused')}</button>)}</div>}
+          <button key={s.id} className="nu-tag" onClick={() => sheet(SupplementSheet, { supplement: s })}>{s.name} · {t('paused')}</button>)}</div>}
       </div>
 
       <div className="card">
-        <div className="nu-head"><Icon name="apple" /><h2>{t('Food')}</h2>
-          {!adding && <button className="iconbtn nu-r" onClick={() => { setAdding(true); setEditing(null) }} aria-label={t('Add food')}><Icon name="plus" /></button>}</div>
-        {adding && <FoodForm onCancel={() => setAdding(false)} onSave={f => { setAdding(false); run({ op: 'addFood', date, ...f }, t('Logged')) }} />}
-        {!byMeal.length && !adding && <div className="muted small">{t('Nothing logged. Tap + or tell Claude what you ate.')}</div>}
+        <CardHead icon="apple" tint="var(--green)" eyebrow={t('Food')}
+          title={totals.foods ? t('{0} kcal logged', round(totals.kcal)) : t('Nothing logged yet')}
+          action={<Button size="sm" icon="plus" onClick={() => sheet(FoodSheet)}>{t('Log')}</Button>} />
+        {!byMeal.length && <div className="muted small nu-empty">{t('Tap Log, or tell Claude what you ate.')}</div>}
         {byMeal.map(g => <div key={g.meal} className="nu-meal">
-          <div className="nu-meal-h small muted">{t(MEAL_LABEL[g.meal])} · {round(g.items.reduce((n, f) => n + (f.kcal || 0), 0))} kcal</div>
-          {g.items.map(f => editing === f.id
-            ? <FoodForm key={f.id} initial={f} onCancel={() => setEditing(null)} onSave={v => { setEditing(null); run({ op: 'updateFood', date, id: f.id, ...v }, t('Saved')) }} />
-            : <div key={f.id} className="nu-food">
-              <div className="nu-food-t" onClick={() => { setEditing(f.id); setAdding(false) }}>
-                <b>{f.name}</b>{f.amount && <span className="muted small"> {f.amount}</span>}
-                <div className="muted small">{[f.kcal != null && round(f.kcal) + ' kcal', f.protein != null && 'P ' + round(f.protein), f.carbs != null && 'C ' + round(f.carbs), f.fat != null && 'F ' + round(f.fat)].filter(Boolean).join(' · ')}</div>
-              </div>
-              <button className="iconbtn" onClick={() => run({ op: 'removeEntry', date, id: f.id }, t('Deleted'))} aria-label={t('Delete {0}', f.name)}><Icon name="trash" /></button>
-            </div>)}
+          <div className="nu-meal-h"><span>{t(MEAL_LABEL[g.meal])}</span><span className="nu-num">{round(g.items.reduce((n, f) => n + (f.kcal || 0), 0))} kcal</span></div>
+          <div className="nu-list">
+            {g.items.map(f => <button key={f.id} className="nu-li nu-food" onClick={() => sheet(FoodSheet, { food: f })}>
+              <span className="nu-li-t">
+                <span className="nu-li-n">{f.name}</span>
+                <span className="nu-li-s">{[f.amount, f.protein != null && 'P ' + round(f.protein), f.carbs != null && 'C ' + round(f.carbs), f.fat != null && 'F ' + round(f.fat)].filter(Boolean).join(' · ')}</span>
+              </span>
+              <span className="nu-li-v nu-num">{f.kcal != null ? round(f.kcal) : '–'}</span>
+            </button>)}
+          </div>
         </div>)}
       </div>
 
       <div className="card">
-        <div className="nu-head"><Icon name="chart" /><h2>{t('Last 7 days')}</h2></div>
+        <CardHead icon="chart" tint="var(--indigo)" eyebrow={t('Last 7 days')} title={t('Your week')} />
         <div className="nu-week">
           {[...data.days].reverse().map(d => {
-            const supps = active.filter(s => s.daily)
-            const done = supps.filter(s => d.supplements.some(e => e.sid === s.id)).length
-            return <button key={d.date} className={'nu-wd' + (d.date === date ? ' on' : '')} onClick={() => setDate(d.date)}>
-              <span className="small muted">{new Date(d.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' })}</span>
-              <b>{round(d.totals.kcal) || '–'}</b>
-              <span className="nu-wbar"><i style={{ height: Math.round(ratio(d.totals.waterMl, targets.waterMl || 3000) * 100) + '%' }} /></span>
-              <span className="small muted">{supps.length ? `${done}/${supps.length}` : ''}</span>
+            const k = ratio(d.totals.kcal, targets.kcal || Math.max(...data.days.map(x => x.totals.kcal), 1))
+            const sup = daily.length ? daily.filter(s => d.supplements.some(e => e.sid === s.id)).length / daily.length : null
+            return <button key={d.date} className={'nu-wd' + (d.date === date ? ' on' : '')} onClick={() => setDate(d.date)}
+              aria-label={fmtDate(d.date, true) + ': ' + round(d.totals.kcal) + ' kcal, ' + fmtMl(d.totals.waterMl)}>
+              <span className="nu-wbars">
+                <span className="nu-wbar"><i style={{ height: Math.round(k * 100) + '%' }} /></span>
+                <span className="nu-wbar w"><i style={{ height: Math.round(ratio(d.totals.waterMl, targets.waterMl || 3000) * 100) + '%' }} /></span>
+              </span>
+              <span className={'nu-dot' + (sup === 1 ? ' full' : sup ? ' part' : '')} />
+              <span className="nu-wd-d">{new Date(d.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'narrow' })}</span>
             </button>
           })}
         </div>
-        <div className="muted small nu-legend">{t('kcal on top, water in blue, daily supplements taken below')}</div>
+        <div className="nu-legend">
+          <span><i className="k" />{t('Energy')}</span><span><i className="w" />{t('Water')}</span><span><i className="s" />{t('Supplements')}</span>
+        </div>
       </div>
 
-      <div className="card">
-        <button className="nu-head nu-toggle" onClick={() => setTargetsOpen(o => !o)} aria-expanded={targetsOpen}>
-          <Icon name="target" /><h2>{t('Daily targets')}</h2><Icon name={targetsOpen ? 'chevronUp' : 'chevronDown'} />
-        </button>
-        {targetsOpen && <form className="nu-form" onSubmit={e => {
-          e.preventDefault()
-          const fd = new FormData(e.currentTarget)
-          const v = Object.fromEntries(['kcal', 'protein', 'carbs', 'fat', 'waterMl'].map(k => [k, numOrNull(fd.get(k))]))
-          run({ op: 'setTargets', ...v }, t('Targets saved'))
-        }}>
-          {[['kcal', t('Calories (kcal)')], ['protein', t('Protein (g)')], ['carbs', t('Carbs (g)')], ['fat', t('Fat (g)')], ['waterMl', t('Water (ml)')]].map(([k, label]) =>
-            <label key={k} className="nu-target"><span>{label}</span><TextField name={k} inputMode="decimal" defaultValue={targets[k] ?? ''} placeholder={t('none')} /></label>)}
-          <div className="nu-actions"><Button variant="filled" type="submit">{t('Save targets')}</Button></div>
-        </form>}
-      </div>
-
-      <div className="muted small nu-foot">{t('Claude can read and change all of this through the openGym connector: say what you ate, drank or took.')}</div>
+      <p className="nu-foot"><Icon name="sparkles" /> {t('Claude can log and change all of this for you through the openGym connector.')}</p>
     </>}
   </div>
 }

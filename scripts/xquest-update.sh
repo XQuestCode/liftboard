@@ -44,3 +44,9 @@ docker compose up -d --force-recreate
 sleep 8
 docker compose ps
 curl -fsS http://127.0.0.1:8080/api/health && echo
+git rev-parse HEAD > .xq-deployed
+# A merge done here goes to GitHub too, so GitHub stays the copy to work from. The deploy that
+# push starts sees this commit is already running and does nothing.
+if [ "$ref" != "--rebuild" ] && git remote get-url origin >/dev/null 2>&1; then
+  git push -q origin xquest && echo "== pushed to GitHub"
+fi
