@@ -35,7 +35,7 @@ fi
 
 echo "== backup of ./data"
 # xquest.db (friends, diet) copied consistently first, whatever the api is writing meanwhile.
-docker compose exec -T api node -e "const {DatabaseSync}=require('node:sqlite');const fs=require('node:fs');try{fs.unlinkSync('/data/xquest.backup.db')}catch{};if(fs.existsSync('/data/xquest.db'))new DatabaseSync('/data/xquest.db').exec(\"VACUUM INTO '/data/xquest.backup.db'\")" 2>/dev/null || echo "   (api not running: the database file is copied as it is)"
+docker compose exec -T api node -e "const {DatabaseSync}=require('node:sqlite');const fs=require('node:fs');try{fs.unlinkSync('/data/xquest.backup.db')}catch{};if(fs.existsSync('/data/xquest.db')){new DatabaseSync('/data/xquest.db').exec(\"VACUUM INTO '/data/xquest.backup.db'\");fs.chmodSync('/data/xquest.backup.db',0o600)}" 2>/dev/null || echo "   (api not running: the database file is copied as it is)"
 mkdir -p ../backups
 out="../backups/opengym-data-$(date +%Y%m%d-%H%M%S).tgz"
 sudo tar czf "$out" data && sudo chown "$(id -u):$(id -g)" "$out" && chmod 600 "$out"
