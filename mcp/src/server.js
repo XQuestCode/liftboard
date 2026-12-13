@@ -8,10 +8,11 @@ import { TOOLS } from './tools.js'
 import { WRITE_TOOLS } from './write-tools.js'
 import { ROUTINE_TOOLS } from './routine-tools.js'
 import { NUTRITION_TOOLS, NUTRITION_NEEDS, NUTRITION_WRITES, NUTRITION_INSTRUCTIONS } from './nutrition-tools.js'   // xquest
+import { BODY_TOOLS } from './body-tools.js'   // xquest
 import { FRIENDS_TOOLS, FRIENDS_NEEDS, FRIENDS_INSTRUCTIONS } from './friends-tools.js'   // xquest
 
 export const VERSION = '0.2.0'
-export const ALL_TOOLS = [...TOOLS, ...WRITE_TOOLS, ...ROUTINE_TOOLS, ...NUTRITION_TOOLS, ...FRIENDS_TOOLS]
+export const ALL_TOOLS = [...TOOLS, ...WRITE_TOOLS, ...ROUTINE_TOOLS, ...NUTRITION_TOOLS, ...FRIENDS_TOOLS, ...BODY_TOOLS]
 
 // What each tool needs of a scoped token: [category, level] (api/tokens.js TOKEN_CATEGORIES).
 export const TOOL_NEEDS = {
@@ -26,9 +27,10 @@ export const TOOL_NEEDS = {
   create_routine: ['plans', 'apply'], update_routine: ['plans', 'apply'], delete_routine: ['plans', 'apply'],
   ...NUTRITION_NEEDS,   // xquest
   ...FRIENDS_NEEDS,   // xquest
+  log_bodyweight: ['bodyweight', 'apply'],   // xquest
 }
 const RANK = { off: 0, view: 1, apply: 2 }
-const WRITES = new Set(['log_workout', 'create_routine', 'update_routine', 'delete_routine', ...NUTRITION_WRITES])
+const WRITES = new Set(['log_workout', 'create_routine', 'update_routine', 'delete_routine', 'log_bodyweight', ...NUTRITION_WRITES])
 
 /** Whether a token holding `scopes` can use tool `name`. No scopes (the data folder, a paired
  *  session): every tool. A tool not in TOOL_NEEDS is never offered to a scoped token. */
@@ -47,7 +49,7 @@ export const INSTRUCTIONS = [
   'Read before you advise: list_routines and get_week_plan for the plan, list_workouts and estimate_1rm for how training went, muscle_balance for what is under- or over-trained, get_bodyweight and get_measurements for the body.',
   'To build or change a plan, find each exercise with search_exercises and pass its id, then call create_routine or update_routine with dry_run: true, show the user the preview and save only after they agree.',
   'For cardio routine targets, put `minutes`, `speed`, and optional `incline` on the exercise object; use `speed_unit` for kmh or mph. A note does not set a numeric duration. Do not apply these fields to slots already in distance mode; change the mode in the app first.',
-  'To log a session the user describes, use log_workout (dry_run first if you had to guess anything).',
+  'To log a session the user describes, use log_workout (dry_run first if you had to guess anything). A weigh-in they tell you goes in with log_bodyweight.',
   'Weights are in the profile\'s unit (kg or lb) unless you say otherwise. Deleting needs the user\'s explicit yes.',
   NUTRITION_INSTRUCTIONS,   // xquest
   FRIENDS_INSTRUCTIONS,   // xquest

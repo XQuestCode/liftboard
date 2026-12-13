@@ -19,8 +19,8 @@ const DAY = 86400000;
 const SESSION_DAYS = 10;
 
 // Same construction as server.js makeSession(): payload `uid:exp:sv`, HMAC-SHA256 over SECRET.
-function mint(uid, { daysLeft, sv = 0 }) {
-  const payload = `${uid}:${Date.now() + daysLeft * DAY}:${sv}`;
+function mint(uid, { daysLeft, sv = 0, kind = null }) {
+  const payload = `${uid}:${Date.now() + daysLeft * DAY}:${sv}` + (kind ? ':' + kind : '');
   return payload + '.' + crypto.createHmac('sha256', SECRET).update(payload).digest('base64url');
 }
 const verifies = token => {
@@ -82,6 +82,32 @@ test('a bearer token past half its lifetime gets a fresh one from /api/me; a you
   const cookie = await me({ Cookie: `gymsid=${mint('u_phone', { daysLeft: 1 })}` });
   assert.equal(cookie.status, 200);
   assert.equal((await cookie.json()).token, undefined);
+});
+
+// xquest: a browser cookie (kind c) in use is slid forward past half its life, so someone who
+// opens the app now and then is never signed out; a young one is left alone.
+test('a browser cookie past half its lifetime is reissued by /api/me; a young one is not', async t => {
+  const h = await startServer(t);
+  const me = headers => fetch(`${h.api}/api/me`, { headers });
+  const old = await me({ Cookie: `gymsid=${mint('u_phone', { daysLeft: 3, kind: 'c' })}` });
+  assert.equal(old.status, 200);
+  assert.equal((await old.json()).token, undefined);
+  const set = old.headers.getSetCookie().find(c => c.startsWith('gymsid=') && !c.includes('Max-Age=0'));
+  assert.ok(set, 'a fresh cookie');
+  assert.match(set, new RegExp(`Max-Age=${SESSION_DAYS * 86400}`));
+  assert.match(set, /HttpOnly/);
+  const value = set.split(';')[0].slice('gymsid='.length);
+  assert.ok(verifies(value));
+  const [, exp, , kind] = value.split('.')[0].split(':');
+  assert.equal(kind, 'c');
+  assert.ok(Math.abs(+exp - (Date.now() + SESSION_DAYS * DAY)) < 60000);
+  const young = await me({ Cookie: `gymsid=${mint('u_phone', { daysLeft: 8, kind: 'c' })}` });
+  assert.equal(young.status, 200);
+  assert.deepEqual(young.headers.getSetCookie(), []);
+  // The same value replayed as a bearer gets neither a token nor a cookie.
+  const replay = await me(bearer(mint('u_phone', { daysLeft: 3, kind: 'c' })));
+  assert.equal((await replay.json()).token, undefined);
+  assert.deepEqual(replay.headers.getSetCookie(), []);
 });
 
 test('revocation still works: an old session version is refused, and "sign out everywhere" ends a renewed token', async t => {

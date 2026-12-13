@@ -129,3 +129,21 @@ GitHub when it is done, and the deploy that push starts sees the commit is alrea
 
 openGym is AGPL-3.0-or-later, and so are these changes. Anyone who uses this instance over the
 network is entitled to its source, this branch included.
+
+## Landing page, install as an app, staying signed in, AI connection
+
+- **Landing page** (`frontend/src/views/Landing.jsx`, `landing.css`): signed-out visitors at the
+  site root see it first; Get started / Sign in go to the usual sign-in screen. Skipped in the
+  installed app, on deep links (`#/connect/…` for an assistant's sign-in, invites), after it was
+  passed once in the tab, and in the mobile/demo builds and unit tests.
+- **Install as an app (PWA)**: `lib/install.js` keeps Chrome's `beforeinstallprompt`;
+  `components/InstallHomeCard.jsx` on Home offers Install (Chrome/Edge/Android) or the Safari
+  Share → Add to Home Screen steps (iPhone/iPad). Manifest has `id`, 192/512 icons, a maskable
+  icon and shortcuts (Start workout, Diet, Friends).
+- **Stays signed in**: `SESSION_DAYS=365` in `.env`, and `GET /api/me` (every app start) reissues
+  a browser cookie that is past half its life, so only a year without opening the app signs out.
+  "Sign out everywhere" still ends every session.
+- **AI**: `components/AiHomeCard.jsx` on Home shows the MCP address (`https://liftboard.xquest.dev/mcp`)
+  and leads to Coach → Use your subscription (Claude / ChatGPT / Gemini connector with OAuth; each
+  user approves what their assistant may see and change). It hides once an assistant has used
+  its connection. New MCP tool `log_bodyweight` (`mcp/src/body-tools.js`).

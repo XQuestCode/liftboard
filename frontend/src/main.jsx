@@ -17,6 +17,7 @@ import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
 import { _setBrand } from './lib/i18n-core.js'   // xquest
+import './lib/install.js'   // xquest: catch the browser's install prompt before React starts
 import { BRAND } from './lib/brand.js'   // xquest
 _setBrand(BRAND)   // xquest: "Liftboard" wherever the copy says openGym
 

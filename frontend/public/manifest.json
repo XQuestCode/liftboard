@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Liftboard",
   "short_name": "Liftboard",
   "description": "Lift, eat right, and see where you stand with friends",
@@ -8,6 +9,7 @@
   "orientation": "portrait",
   "background_color": "#0c0e12",
   "theme_color": "#0c0e12",
+  "categories": ["health", "fitness", "lifestyle"],
   "icons": [
     {
       "src": "icon-180.png",
@@ -16,10 +18,27 @@
       "purpose": "any"
     },
     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    { "name": "Start workout", "url": "./#/workout", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Diet", "url": "./#/nutrition", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Friends", "url": "./#/friends", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

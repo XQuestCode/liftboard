@@ -2651,7 +2651,12 @@ const routes = {
     if (!s) return json(res, 401, { error: 'not signed in' });
     const { user } = s;
     const renew = s.bearer && s.kind !== 'c' && s.exp - Date.now() < SESSION_DAYS * 86400000 / 2;
-    json(res, 200, { user: publicUser(user), ...(renew ? { token: makeSession(user) } : {}) });
+    // xquest: a browser that keeps using the app stays signed in. Its own cookie (never one
+    // replayed as a bearer, see above) past half its life is swapped for a fresh one on this
+    // call, which the app makes on every start; one that is not used for SESSION_DAYS still ends.
+    // The provider sign-in time is carried over as it was, so this never counts as a new sign-in.
+    const slide = !s.bearer && s.kind === 'c' && s.exp - Date.now() < SESSION_DAYS * 86400000 / 2;
+    json(res, 200, { user: publicUser(user), ...(renew ? { token: makeSession(user) } : {}) }, slide ? { 'Set-Cookie': sessionCookie(user, s.at) } : undefined);
   },
 
   'POST /api/register/options': async (req, res) => {

@@ -1,5 +1,7 @@
 import NutritionHomeCard from '../components/NutritionHomeCard.jsx'   // xquest
 import FriendsHomeCard from '../components/FriendsHomeCard.jsx'   // xquest
+import InstallHomeCard from '../components/InstallHomeCard.jsx'   // xquest
+import AiHomeCard from '../components/AiHomeCard.jsx'   // xquest
 import TrainerNotice from '../components/TrainerNotice.jsx'
 import { lookOnStart } from '../components/WhatsNew.jsx'
 import { useEffect, useMemo, useState } from 'react'
@@ -273,6 +275,8 @@ export default function Home() {
         (components/PageLayout.jsx). Each keeps its own rule for when it has something to say. */}
     <FriendsHomeCard />{/* xquest: the board first, then Diet, above the cards you arrange */}
     <NutritionHomeCard />
+    <AiHomeCard />
+    <InstallHomeCard />
     <Arranged page="home" S={S} items={[
       // Monday: Your week; the 1st: Your month (lib/recap.js). Off in Settings → Look & Home.
       { id: 'recap', node: <RecapHomeCard S={S} /> },

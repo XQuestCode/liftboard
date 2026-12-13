@@ -1,0 +1,11 @@
+/* xquest: the Install and Your AI cards on Home */
+.xq-actions{display:flex;gap:8px;margin-top:12px}
+.xq-actions .btn{flex:1}
+.xq-addr{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 6px 8px 12px;border-radius:12px;background:var(--surface-2);position:relative;z-index:1}
+.xq-addr code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-footnote);color:var(--label-2)}
+.xq-steps{margin:12px 0 0;padding-left:22px;display:grid;gap:10px;font-size:var(--fs-subhead);color:var(--label-2)}
+@media (prefers-reduced-motion:no-preference){.xq-steps{animation:nu-rise .3s var(--ease) both}}
+.xq-steps li::marker{color:var(--label-3);font-weight:600}
+.xq-key{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:8px;background:var(--surface-2);color:var(--label);font-weight:600;white-space:nowrap}
+.xq-key svg{width:15px;height:15px}
+.xq-ai .card-head,.xq-install .card-head{position:relative}
