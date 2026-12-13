@@ -10,9 +10,9 @@ so a merge conflict is easy to place.
 - **The Diet tab** (between Start and Stats) and a **Diet card on Home**: kcal and macros against
   daily targets, water with one-tap +250/+500/+750 ml, a supplement checklist (creatine to start
   with), the last 7 days, daily targets.
-- **Storage**: `data/nutrition/<profile id>.json`, one file per profile, beside the synced profile
-  (not inside it, so openGym's sync rules stay untouched). Backed up with the rest of `data/`.
-  Deleted with the profile.
+- **Storage**: the `nutrition` table of `data/xquest.db` (see Database), beside the synced profile
+  (not inside it, so openGym's sync rules stay untouched). Deleted with the profile. The old
+  `data/nutrition/*.json` files are imported once and the folder renamed `nutrition.imported`.
 - **API**: `GET/POST /api/nutrition` (the app) and `GET/POST /api/token/nutrition` (scoped tokens).
 - **Token category "Nutrition"** (See / Change directly) in API tokens and on the Claude sign-in screen.
 - **MCP tools** for Claude: `get_nutrition`, `log_food`, `update_food`, `log_water`,
@@ -25,6 +25,41 @@ so a merge conflict is easy to place.
 | app | `frontend/src/views/Nutrition.jsx`, `views/nutrition.css`, `components/NutritionHomeCard.jsx`, `lib/nutrition.js` |
 | mcp | `mcp/src/nutrition-tools.js` |
 | hooks in upstream files | `api/server.js`, `api/tokens.js`, `api/Dockerfile`, `api/openapi.yaml`, `frontend/src/App.jsx`, `components/TabBar.jsx`, `views/Home.jsx`, `lib/api-tokens.js`, `mcp/src/server.js`, and the tests that count tabs and token categories |
+
+## What it adds: Friends (see each other's lifts)
+
+- Anyone can make a profile on fit.xquest.dev (open sign-up; passkey or, with `PASSWORD_LOGIN=1`,
+  name and password). Each profile is private until its owner adds friends.
+- **Friend codes**: every profile has one (`FR-XXXX-XXXX`) and a link
+  (`https://fit.xquest.dev/#/friends?add=…`). Typing a code sends a request; the other person
+  accepts or declines. Asking back someone who asked is a yes. A new code can be made any time.
+  Wrong codes are throttled like trainer codes (per address and per account).
+- **What a friend sees** is decided by each side, per friend: key numbers and workouts to start
+  with; plans, body weight and measurements only when switched on. Notes, photos and the diet are
+  never shared. The friend page is openGym's own trainer view (`TrainerMember`) in read-only form,
+  on the server's trainer projection, so nothing outside the switched-on categories leaves.
+- **The Friends page** (`/friends`, the Friends card on Home): requests, this week's board
+  (sessions this week), friends with last workout, streak and PRs, your code.
+- **API**: `/api/friends` (+ `/add`, `/answer`, `/remove`, `/share`, `/code`, `/view`),
+  `/api/token/friends` and `/api/token/friends/view` (token category "Friends", See).
+- **MCP tools** for Claude (read only): `list_friends`, `get_friend`.
+
+| Where | Files |
+|---|---|
+| api | `api/friends/` (store.js, routes.js), `api/test/server-friends.test.js` |
+| app | `frontend/src/views/Friends.jsx`, `views/friends.css`, `components/FriendsHomeCard.jsx`, `lib/friends.js` |
+| mcp | `mcp/src/friends-tools.js` |
+| hooks in upstream files | the same as Diet, plus `components/TrainerMember.jsx` (a `sub` prop), `lib/sharing-api.js` (the "Friends" label), `views/ApiTokens.jsx` (two icons) |
+
+## Database
+
+`data/xquest.db`, SQLite through Node's built-in `node:sqlite` (no extra container or package),
+opened by `api/xquest/db.js` with numbered migrations on `PRAGMA user_version`. It holds only this
+fork's data (`nutrition`, `friend_codes`, `friendships`, `friend_shares`); upstream openGym keeps
+its own JSON files (`db.json`, `state-<id>.json`), so upstream merges stay clean. The backup in
+`scripts/xquest-update.sh` first writes a consistent copy (`VACUUM INTO data/xquest.backup.db`),
+then archives `data/`. To look inside: `sudo sqlite3 data/xquest.db` or
+`docker compose exec api node -e "…"`.
 
 ## Running it
 

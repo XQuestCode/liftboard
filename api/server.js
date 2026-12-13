@@ -67,6 +67,9 @@ import { createProvider } from './oidc/provider.js';
 import { oidcRoutes } from './oidc/routes.js';
 import { nutritionRoutes } from './nutrition/routes.js';   // xquest: diet, water, supplements
 import { createNutritionStore } from './nutrition/store.js';
+import { openXquestDb } from './xquest/db.js';                // xquest: SQLite for the fork's own data
+import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
+import { createFriendsStore } from './friends/store.js';
 
 const PORT = +(process.env.PORT || 3000);
 const DATA = process.env.DATA_DIR || '/data';
@@ -1321,7 +1324,9 @@ const MCP_ON = /^(1|true|yes|on)$/i.test(process.env.MCP || '');
 const TOKEN_READS = createWindow({ max: Math.max(1, +(process.env.TOKEN_READS_PER_MIN || 120) || 120), windowMs: 60000 });
 const TOKEN_WRITES = createWindow({ max: Math.max(1, +(process.env.TOKEN_WRITES_PER_HOUR || 60) || 60), windowMs: 3600000 });
 setInterval(() => { TOKEN_READS.sweep(); TOKEN_WRITES.sweep(); }, 60000).unref();
-const nutritionStore = createNutritionStore(DATA);   // xquest
+const xquestDb = openXquestDb(DATA);   // xquest: data/xquest.db
+const nutritionStore = createNutritionStore(xquestDb, { dataDir: DATA });   // xquest
+const friendsStore = createFriendsStore(xquestDb);   // xquest
 const tokenActor = row => ({ kind: 'token', id: row.id, name: row.name });
 function logToken(uid, ev, row) {
   try { shareLog.append(uid, { ev, actor: { kind: 'self', id: uid, name: '' }, peer: tokenActor(row), msg: Object.entries(row.scopes || {}).filter(([, v]) => v !== 'off').map(([k, v]) => k + ':' + v).join(' ') }); }
@@ -1620,6 +1625,7 @@ function removeAccount(u) {
   try { fs.unlinkSync(stateFile(u.id)); } catch { /* already gone */ }
   try { fs.unlinkSync(watchFile(u.id)); } catch { /* never had a watch */ }
   nutritionStore.remove(u.id);   // xquest
+  friendsStore.removeUser(u.id);   // xquest
   try { coachConfig.clearProfileAuth(u.id); } catch { /* nothing stored */ }
   // The Coach's own record of them: plans waiting for a yes, the job history, the cohort switch.
   try { coachJobs.removeUser(u.id); } catch (e) { console.error('coach: could not remove the record of', u.id, e.message); }
@@ -3652,6 +3658,9 @@ const routes = {
 
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
   ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit }),
+  /* ---------- friends (xquest addition, friends/routes.js) ---------- */
+  ...friendsRoutes({ json, readBody, readSession, tokenAuth, store: friendsStore, audit, origin: ORIGIN, codeGuard, addressOf: limitAddress,
+    userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid) }),
 
   /* ---------- trainers, gym leads, studios ---------- */
   // trainers/routes.js. Every decision about another profile is permissions.js; with TRAINERS

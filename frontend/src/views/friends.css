@@ -1,0 +1,74 @@
+/* xquest addition: Friends (views/Friends.jsx) and its Home card. Only the app's own tokens, so it
+   follows light, dark, the accent and the seasonal themes; the friend page itself is the trainer
+   view (index.css .tr-*). */
+.fr .card-head{margin-bottom:10px}
+.fr-sheet-sub{margin:-4px 0 12px}
+.fr-err{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--red)}
+.fr-skel{height:180px;opacity:.6}
+.fr-empty{margin:0 0 4px;font-size:var(--fs-subhead);line-height:1.45}
+
+/* Rows: requests, friends, waiting. */
+.fr-list{display:flex;flex-direction:column}
+.fr-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:start}
+.fr-row+.fr-row{box-shadow:inset 0 .5px 0 var(--sep,rgba(127,127,127,.2))}
+.fr-friend{cursor:pointer;border-radius:12px;transition:background var(--fast)}
+.fr-friend:active{background:var(--surface-2)}
+.fr-row-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fr-row-t b{font-weight:600;font-size:var(--fs-body);overflow-wrap:anywhere}
+.fr-row .chev{flex:none;color:var(--label-3);font-size:.8rem}
+.fr-pr{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:var(--fs-footnote);font-weight:600;
+  color:var(--yellow);background:var(--surface-2);background:color-mix(in srgb,var(--yellow) 16%,transparent)}
+
+/* The week's board. */
+.fr-board{display:flex;flex-direction:column;gap:8px}
+.fr-brow{display:grid;grid-template-columns:18px 28px minmax(0,7.5em) 1fr 22px;align-items:center;gap:10px;font-size:var(--fs-subhead)}
+.fr-rank{color:var(--label-2);font-variant-numeric:tabular-nums;text-align:center;font-weight:600}
+.fr-brow:first-child .fr-rank{color:var(--yellow)}
+.fr-bname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-brow.me .fr-bname{font-weight:700}
+.fr-bbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.fr-bbar i{display:block;height:100%;border-radius:inherit;background:var(--blue);width:calc(var(--p,0) * 100%);min-width:8px}
+.fr-brow.me .fr-bbar i{background:var(--acc)}
+.fr-bn{text-align:end;font-weight:700}
+
+/* Your code. */
+.fr-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;font-size:1.25rem}
+.fr-code-a{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-code-in input,.fr-code-in{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+
+/* Sharing switches. */
+.fr-share{display:flex;flex-direction:column}
+.fr-share-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer}
+.fr-share-row+.fr-share-row{box-shadow:inset 0 .5px 0 var(--sep,rgba(127,127,127,.2))}
+.fr-share-row>span{display:flex;flex-direction:column;gap:2px}
+
+/* One friend: the trainer view, then the two actions. */
+.fr-one .tr-detail{margin-top:4px}
+.fr-actions{display:flex;flex-direction:column;gap:8px;margin:14px 0 28px}
+.btn.fr-danger,.btn.fr-danger *{color:var(--red)}
+.fr-foot{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;margin:6px 16px 28px;font-size:var(--fs-footnote);color:var(--label-2)}
+
+/* Home */
+.fr-home-faces{display:flex;align-items:center;margin-top:10px;padding-inline-start:4px}
+.fr-face{position:relative;margin-inline-start:-6px;border-radius:50%;box-shadow:0 0 0 2.5px var(--surface)}
+.fr-face.live::after{content:'';position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--surface)}
+.fr-more{margin-inline-start:6px;font-size:var(--fs-footnote);color:var(--label-2)}
+
+/* Motion: the same as Diet. Cards rise in turn, rows follow, the board's bars grow. */
+@media (prefers-reduced-motion:no-preference){
+  .fr > .card,.fr-home{animation:nu-rise .48s var(--ease) both}
+  .fr > .card:nth-of-type(2){animation-delay:.04s}
+  .fr > .card:nth-of-type(3){animation-delay:.08s}
+  .fr > .card:nth-of-type(4){animation-delay:.12s}
+  .fr > .card:nth-of-type(5){animation-delay:.16s}
+  .fr-friend,.fr-brow{animation:nu-pop .32s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms + 120ms)}
+  .fr-bbar i{animation:fr-grow .8s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 200ms)}
+  .fr-face{animation:nu-pop .3s var(--ease) both}
+  .fr-face.live::after{animation:fr-ping 2.4s ease-out infinite}
+  .fr-one .tr-detail{animation:nu-rise .4s var(--ease) both}
+  .fr-actions{animation:nu-rise .4s .1s var(--ease) both}
+}
+@keyframes fr-grow{from{width:0;min-width:0}}
+@keyframes fr-ping{0%{box-shadow:0 0 0 2px var(--surface),0 0 0 2px rgba(52,199,89,.6)}70%,100%{box-shadow:0 0 0 2px var(--surface),0 0 0 9px transparent}}
+@keyframes nu-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes nu-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}

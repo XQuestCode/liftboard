@@ -9,6 +9,7 @@ export const TOKEN_CATEGORIES = [
   { id: 'workouts', max: 'apply' }, { id: 'plans', max: 'apply' }, { id: 'bodyweight', max: 'apply' },
   { id: 'measurements', max: 'apply' }, { id: 'notes', max: 'view' },
   { id: 'nutrition', max: 'apply' },   // xquest
+  { id: 'friends', max: 'view' },   // xquest
 ]
 export const TOKEN_DAYS = [7, 30, 90, 365, 0]
 

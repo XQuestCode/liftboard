@@ -62,6 +62,8 @@ COPY trainers ./trainers
 COPY sources ./sources
 # xquest: diet, water, supplements
 COPY nutrition ./nutrition
+COPY friends ./friends
+COPY xquest ./xquest
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000

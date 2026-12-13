@@ -8,9 +8,10 @@ import { TOOLS } from './tools.js'
 import { WRITE_TOOLS } from './write-tools.js'
 import { ROUTINE_TOOLS } from './routine-tools.js'
 import { NUTRITION_TOOLS, NUTRITION_NEEDS, NUTRITION_WRITES, NUTRITION_INSTRUCTIONS } from './nutrition-tools.js'   // xquest
+import { FRIENDS_TOOLS, FRIENDS_NEEDS, FRIENDS_INSTRUCTIONS } from './friends-tools.js'   // xquest
 
 export const VERSION = '0.2.0'
-export const ALL_TOOLS = [...TOOLS, ...WRITE_TOOLS, ...ROUTINE_TOOLS, ...NUTRITION_TOOLS]
+export const ALL_TOOLS = [...TOOLS, ...WRITE_TOOLS, ...ROUTINE_TOOLS, ...NUTRITION_TOOLS, ...FRIENDS_TOOLS]
 
 // What each tool needs of a scoped token: [category, level] (api/tokens.js TOKEN_CATEGORIES).
 export const TOOL_NEEDS = {
@@ -24,6 +25,7 @@ export const TOOL_NEEDS = {
   log_workout: ['workouts', 'apply'],
   create_routine: ['plans', 'apply'], update_routine: ['plans', 'apply'], delete_routine: ['plans', 'apply'],
   ...NUTRITION_NEEDS,   // xquest
+  ...FRIENDS_NEEDS,   // xquest
 }
 const RANK = { off: 0, view: 1, apply: 2 }
 const WRITES = new Set(['log_workout', 'create_routine', 'update_routine', 'delete_routine', ...NUTRITION_WRITES])
@@ -48,6 +50,7 @@ export const INSTRUCTIONS = [
   'To log a session the user describes, use log_workout (dry_run first if you had to guess anything).',
   'Weights are in the profile\'s unit (kg or lb) unless you say otherwise. Deleting needs the user\'s explicit yes.',
   NUTRITION_INSTRUCTIONS,   // xquest
+  FRIENDS_INSTRUCTIONS,   // xquest
   'A tool that is missing was not granted: the user picks what you may see and change when they connect openGym.',
 ].join(' ')
 

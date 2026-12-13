@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { boundPort } from './helpers.mjs';
 
@@ -92,9 +93,9 @@ test('a token reads with Nutrition at See and writes only at Change directly', a
   assert.equal((await h.call('GET', '/api/nutrition', { headers: bearer(change) })).status, 401);
   // The log goes with the account (the admin deletes the second profile).
   await h.call('POST', '/api/nutrition', { headers: page('u_n_2'), body: { op: 'addWater', ml: 300 } });
-  assert.ok(fs.existsSync(path.join(h.dataDir, 'nutrition', 'u_n_2.json')));
+  const rows = () => new DatabaseSync(path.join(h.dataDir, 'xquest.db')).prepare('SELECT uid FROM nutrition ORDER BY uid').all().map(r => r.uid);
+  assert.deepEqual(rows(), ['u_n_1', 'u_n_2']);
   const del = await h.call('POST', '/api/admin/user/delete', { headers: page('u_n_1'), body: { id: 'u_n_2' } });
   assert.equal(del.status, 200, JSON.stringify(del.body));
-  assert.ok(!fs.existsSync(path.join(h.dataDir, 'nutrition', 'u_n_2.json')));
-  assert.ok(fs.existsSync(path.join(h.dataDir, 'nutrition', 'u_n_1.json')), 'only that profile\'s log');
+  assert.deepEqual(rows(), ['u_n_1'], 'only that profile\'s log');
 });

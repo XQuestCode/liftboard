@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { normalize, applyOp, view, todayIn, NutritionError } from '../nutrition/core.js';
 import { createNutritionStore } from '../nutrition/store.js';
+import { openXquestDb } from '../xquest/db.js';
 
 const NOW = Date.parse('2026-12-12T10:00:00Z');
 const fresh = () => normalize(null);
@@ -69,15 +70,15 @@ test('today follows the profile time zone', () => {
   assert.equal(date, '2026-12-13');
 });
 
-test('the store writes atomically and applies ops all or nothing', () => {
+test('the store keeps the log in xquest.db and applies ops all or nothing', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nutri-'));
-  const store = createNutritionStore(dir);
+  const store = createNutritionStore(openXquestDb(dir), { dataDir: dir });
   const out = store.apply('u1', [{ op: 'addWater', date: '2026-12-12', ml: 400 }, { op: 'takeSupplement', date: '2026-12-12', supplement: 'Creatine' }], NOW);
   assert.equal(out.rev, 1);
   assert.throws(() => store.apply('u1', [{ op: 'addWater', date: '2026-12-12', ml: 100 }, { op: 'addFood', name: '' }], NOW));
   const day = store.get('u1', { from: '2026-12-12', to: '2026-12-12', now: NOW }).days[0];
   assert.equal(day.totals.waterMl, 400);
-  assert.equal(fs.statSync(path.join(dir, 'nutrition', 'u1.json')).mode & 0o777, 0o600);
+  assert.equal(fs.statSync(path.join(dir, 'xquest.db')).mode & 0o777, 0o600);
   assert.throws(() => store.get('../etc'), NutritionError);
   // A removed supplement keeps its name in the log after a write and a read back.
   const { results: [{ supplement }] } = store.apply('u1', { op: 'saveSupplement', name: 'Zinc', dose: 15, unit: 'mg' }, NOW);
@@ -87,4 +88,17 @@ test('the store writes atomically and applies ops all or nothing', () => {
   assert.deepEqual(store.get('u1', { from: '2026-12-12', to: '2026-12-12', now: NOW }).days[0].supplements.map(s => s.name), ['Creatine monohydrate', 'Zinc']);
   store.remove('u1');
   assert.equal(store.get('u1').rev, 0);
+});
+
+test('old per-profile JSON files are taken into the database once', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nutri-'));
+  fs.mkdirSync(path.join(dir, 'nutrition'));
+  const doc = normalize(null);
+  applyOp(doc, { op: 'addWater', date: '2026-12-12', ml: 700 }, NOW); doc.rev = 4;
+  fs.writeFileSync(path.join(dir, 'nutrition', 'u_old.json'), JSON.stringify(doc));
+  const store = createNutritionStore(openXquestDb(dir), { dataDir: dir });
+  assert.equal(store.get('u_old', { from: '2026-12-12', to: '2026-12-12', now: NOW }).days[0].totals.waterMl, 700);
+  assert.equal(store.get('u_old').rev, 4);
+  assert.ok(fs.existsSync(path.join(dir, 'nutrition.imported', 'u_old.json')));
+  assert.ok(!fs.existsSync(path.join(dir, 'nutrition')));
 });

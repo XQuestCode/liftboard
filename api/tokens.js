@@ -31,6 +31,7 @@ export const TOKEN_CATEGORIES = [
   { id: 'measurements', max: 'apply' },
   { id: 'notes', max: 'view' },
   { id: 'nutrition', max: 'apply' },   // xquest: api/nutrition (its own file, no document keys)
+  { id: 'friends', max: 'view' },      // xquest: api/friends, what friends share (read only)
 ];
 export const TOKEN_CATEGORY_IDS = TOKEN_CATEGORIES.map(c => c.id);
 export const TOKENS_MAX = 10;

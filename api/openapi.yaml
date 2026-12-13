@@ -6069,6 +6069,101 @@ paths:
         '401': { $ref: '#/components/responses/TokenRefused' }
         '403': { description: The token may not change nutrition. }
         '429': { description: Too many writes for this token. }
+  /api/friends:
+    get:
+      tags: [data]
+      operationId: friendsList
+      summary: My friend code and link, my friends (what each shares with me, a summary), open requests
+      parameters:
+        - { name: today, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: The friends overview., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+  /api/friends/view:
+    get:
+      tags: [data]
+      operationId: friendsView
+      summary: One friend as they share it with me (the trainer projection at their levels)
+      parameters:
+        - { name: uid, in: query, required: true, schema: { type: string } }
+        - { name: before, in: query, schema: { type: string, format: date } }
+        - { name: today, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: The friend., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+        '404': { description: Not a friend. }
+  /api/friends/add:
+    post:
+      tags: [data]
+      operationId: friendsAdd
+      summary: Ask the profile with this friend code (asking back someone who asked accepts)
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Done., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+        '404': { description: No profile has that code. }
+        '429': { description: Too many wrong codes. }
+  /api/friends/answer:
+    post:
+      tags: [data]
+      operationId: friendsAnswer
+      summary: Accept or decline a request: { id, accept }
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Done., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+        '404': { description: No such request. }
+  /api/friends/remove:
+    post:
+      tags: [data]
+      operationId: friendsRemove
+      summary: Unfriend, cancel or decline: { uid }
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Done., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+  /api/friends/share:
+    post:
+      tags: [data]
+      operationId: friendsShare
+      summary: What I let a friend see: { uid, levels: { metrics, workouts, plans, bodyweight, measurements: view | off } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Done., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+        '404': { description: Not friends. }
+  /api/friends/code:
+    post:
+      tags: [data]
+      operationId: friendsCode
+      summary: A new personal friend code; the old one stops working
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Done., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+  /api/token/friends:
+    get:
+      tags: [tokens]
+      operationId: tokenFriendsList
+      summary: The friends overview (without the code) for a token with Friends at See
+      security: [{ tokenAuth: [] }]
+      responses:
+        '200': { description: The friends overview., content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not see friends. }
+  /api/token/friends/view:
+    get:
+      tags: [tokens]
+      operationId: tokenFriendsView
+      summary: One friend as they share it, for a token with Friends at See
+      security: [{ tokenAuth: [] }]
+      parameters:
+        - { name: uid, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: The friend., content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not see friends. }
+        '404': { description: Not a friend. }
 components:
   securitySchemes:
     cookieAuth:

@@ -27,7 +27,7 @@
 .nu-water{margin-bottom:12px}
 .nu-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .nu-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;border-radius:var(--r);
-  background:color-mix(in srgb,var(--blue) 14%,var(--surface-2));color:var(--label);font:inherit;font-size:var(--fs-subhead);font-weight:500;cursor:pointer;
+  background:var(--surface-2);background:color-mix(in srgb,var(--blue) 14%,var(--surface-2));color:var(--label);font:inherit;font-size:var(--fs-subhead);font-weight:500;cursor:pointer;
   transition:transform var(--fast) var(--ease),background var(--fast)}
 .nu-chip svg{color:var(--blue)}
 .nu-chip:active{transform:scale(var(--press-scale,.97))}
@@ -63,7 +63,7 @@
 .nu-wbar i{display:block;width:100%;border-radius:inherit;background:var(--acc);transition:height .5s ease}
 .nu-wbar.w i{background:var(--blue)}
 .nu-dot{width:6px;height:6px;border-radius:50%;background:var(--surface-2)}
-.nu-dot.part{background:color-mix(in srgb,var(--purple) 50%,transparent)}
+.nu-dot.part{background:var(--purple);background:color-mix(in srgb,var(--purple) 50%,transparent)}
 .nu-dot.full{background:var(--purple)}
 .nu-wd-d{font-size:var(--fs-footnote);color:var(--label-2)}
 .nu-wd.on .nu-wd-d{color:var(--label);font-weight:600}
@@ -85,7 +85,7 @@
 .measure-form.nu-one{grid-template-columns:1fr}
 .nu-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
 .nu-sheet-row{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
-.nu-danger-btn{color:var(--red)}
+.btn.nu-danger-btn,.btn.nu-danger-btn *{color:var(--red)}
 
 /* The Home card */
 .nu-home .nu-home-sum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 8px;font-size:var(--fs-footnote);color:var(--label-2)}
@@ -93,7 +93,7 @@
 .nu-home .pbar{height:6px;margin-bottom:12px}
 .nu-home .nu-home-row{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
 .nu-home .nu-chip{height:34px;padding:0 12px}
-.nu-home .nu-chip.supp{background:color-mix(in srgb,var(--purple) 14%,var(--surface-2))}
+.nu-home .nu-chip.supp{background:var(--surface-2);background:color-mix(in srgb,var(--purple) 14%,var(--surface-2))}
 .nu-home .nu-chip.supp svg{color:var(--purple)}
 @media (prefers-reduced-motion:reduce){.nu-ring-fill,.nu-wbar i{transition:none}}
 
