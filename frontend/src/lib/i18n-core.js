@@ -82,7 +82,15 @@ export const dateLocale = () => DATE_LOCALES[lang] || 'en-GB'
 export const getVersion = () => version
 
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
+// xquest: the fork's name in place of "openGym" in every translated string (lib/brand.js). Off
+// until main.jsx calls _setBrand, so tests and Node readers keep upstream's words.
+let brandName = null
+export function _setBrand(name) { brandName = name || null }
 export function t(s, ...args) {
+  const v = tUpstream(s, ...args)
+  return brandName && typeof v === 'string' && v.includes('openGym') ? v.replaceAll('openGym', brandName) : v
+}
+function tUpstream(s, ...args) {
   let v = dict[s] || s
   // A plural key (an object of forms, read by tn()) reached through plain t() — a call site
   // that was not moved to tn(). Pick a form rather than crash on replaceAll.

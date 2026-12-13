@@ -157,7 +157,7 @@ export default function Home() {
   return <div className="narrow">
     <div className="hdr">
       <SeasonDeco spot="header-bats" />
-      <div><h1>{user ? t('Hi {0}', user.name) : 'openGym'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+      <div><h1>{user ? t('Hi {0}', user.name) : 'Liftboard'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
     </div>
     <TrainerNotice />
@@ -271,8 +271,8 @@ export default function Home() {
         party banner are buttons of their own beside it, not inside a card that is a button. */}
     {/* The cards below the plan are yours to arrange: Customize at the end of the page
         (components/PageLayout.jsx). Each keeps its own rule for when it has something to say. */}
-    <NutritionHomeCard />{/* xquest: Diet, above the cards you arrange */}
-    <FriendsHomeCard />{/* xquest */}
+    <FriendsHomeCard />{/* xquest: the board first, then Diet, above the cards you arrange */}
+    <NutritionHomeCard />
     <Arranged page="home" S={S} items={[
       // Monday: Your week; the 1st: Your month (lib/recap.js). Off in Settings → Look & Home.
       { id: 'recap', node: <RecapHomeCard S={S} /> },

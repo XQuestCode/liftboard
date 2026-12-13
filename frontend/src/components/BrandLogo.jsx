@@ -1,30 +1,30 @@
-// The openGym logo, as in assets/logo: the mark (five plain rectangles on a 352×174 grid, square
-// corners, brand green) and the lockup (mark, then "open" plus "Gym" in brand green). Brand colours,
-// not the accent: the accent is the user's, the logo is not. Never mirrored in RTL.
+// xquest: the Liftboard logo (this fork's brand; upstream's openGym logo is in git history and
+// assets/logo). The mark is a barbell over a three-step podium: lifting, and the board your
+// friends are on. Brand lime, not the accent: the accent is the user's, the logo is not.
+// Never mirrored in RTL. The PNG icons in public/ are drawn from the same shapes.
 
-const RECTS = [[80, 242, 352, 28], [80, 199, 36, 114], [131, 169, 47, 174], [334, 169, 47, 174], [396, 199, 36, 114]]
+const RECTS = [
+  [2, 19, 116, 9, 4.5], [8, 4, 13, 39, 4], [23, 10, 9, 27, 3], [99, 4, 13, 39, 4], [88, 10, 9, 27, 3],
+  [35, 58, 16, 40, 4], [52, 44, 16, 54, 4], [69, 68, 16, 30, 4],
+]
+import { BRAND } from '../lib/brand.js'
+export { BRAND }
+const shapes = RECTS.map(([x, y, w, h, r]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} rx={r} />)
 
-/** The mark alone, `height` px high (width follows, 352:174). `color` only for a one-colour use. */
+/** The mark alone, `height` px high (width follows, 120:100). `color` only for a one-colour use. */
 export function BrandMark({ height = 24, color = '#a3e635', className, style }) {
   return (
-    <svg className={className} viewBox="80 169 352 174" width={height * 352 / 174} height={height}
-      fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>
-      {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
-    </svg>
+    <svg className={className} viewBox="0 0 120 100" width={height * 1.2} height={height}
+      fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>{shapes}</svg>
   )
 }
 
-/**
- * The lockup at `size` px type: mark 1.07× the type high, a gap of 0.2×, the mark's middle at
- * 0.36× above the baseline (opengym-logo-dark.svg). "open" follows the theme (index.css .brand-lockup).
- */
+/** The lockup at `size` px type: the mark, then "Lift" (follows the theme) and "board" in lime. */
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
   return (
-    <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
-      <svg className="brand-lockup-mark" viewBox="80 169 352 174" aria-hidden="true" focusable="false">
-        {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
-      </svg>
-      <span className="brand-lockup-open">open</span><span className="brand-lockup-gym">Gym</span>
+    <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }} aria-label={BRAND}>
+      <svg className="brand-lockup-mark xq-mark" viewBox="0 0 120 100" aria-hidden="true" focusable="false">{shapes}</svg>
+      <span className="brand-lockup-open" aria-hidden="true">Lift</span><span className="brand-lockup-gym" aria-hidden="true">board</span>
     </Tag>
   )
 }

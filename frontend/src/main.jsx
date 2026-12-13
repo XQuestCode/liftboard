@@ -16,6 +16,9 @@ import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
+import { _setBrand } from './lib/i18n-core.js'   // xquest
+import { BRAND } from './lib/brand.js'   // xquest
+_setBrand(BRAND)   // xquest: "Liftboard" wherever the copy says openGym
 
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.

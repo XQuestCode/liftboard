@@ -10,7 +10,7 @@ import { inkIn } from './accent.js'
 export const FORMATS = { story: { width: 1080, height: 1920 }, square: { width: 1080, height: 1080 } }
 export const FORMAT_IDS = Object.keys(FORMATS)
 export const STYLE_IDS = ['dark', 'light']
-export const SITE = 'opengym.ch'
+export const SITE = 'liftboard.xquest.dev'   // xquest
 
 /**
  * The colours of a card, the app's own (index.css) in a fixed light or dark look, whatever the
@@ -65,18 +65,22 @@ export function cardPalette(style, acc = BRAND.green) {
 
 // The brand mark (assets/logo/opengym-mark.svg) on its own 352×174 grid, centred on 0,0. Square
 // corners and these exact proportions: the logo is not ours to restyle per card.
-const MARK = [[-176, -14, 352, 28], [-176, -57, 36, 114], [-125, -87, 47, 174], [78, -87, 47, 174], [140, -57, 36, 114]]
-export const MARK_ASPECT = 352 / 174
+// xquest: the Liftboard mark (components/BrandLogo.jsx) on its 120×100 grid, with rounded corners.
+const MARK = [[2, 19, 116, 9, 4.5], [8, 4, 13, 39, 4], [23, 10, 9, 27, 3], [99, 4, 13, 39, 4], [88, 10, 9, 27, 3],
+  [35, 58, 16, 40, 4], [52, 44, 16, 54, 4], [69, 68, 16, 30, 4]]
+export const MARK_ASPECT = 120 / 100
 export const BRAND = { green: '#a3e635', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
 
 /** The logo mark, `h` high, its left edge at x, centred on y. */
 export function drawMark(ctx, x, y, h, color = BRAND.green) {
-  const s = h / 174
+  const s = h / 100
   ctx.save()
-  ctx.translate(x + 176 * s, y)
+  ctx.translate(x, y - h / 2)
   ctx.scale(s, s)
   ctx.fillStyle = color
-  for (const [rx, ry, rw, rh] of MARK) ctx.fillRect(rx, ry, rw, rh)
+  for (const [rx, ry, rw, rh, r] of MARK) {
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, r); ctx.fill() } else ctx.fillRect(rx, ry, rw, rh)
+  }
   ctx.restore()
 }
 
@@ -122,7 +126,7 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
   ctx.textAlign = 'left'
   ctx.font = `700 ${size}px ${family}`
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${(-size * 0.036).toFixed(2)}px`
-  const textW = ctx.measureText('openGym').width
+  const textW = ctx.measureText('Liftboard').width   // xquest
   const lockW = markH * MARK_ASPECT + gap + textW
   let lx = x
   if (badge) {
@@ -135,10 +139,10 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
   drawMark(ctx, lx, y - size * 0.36, markH, BRAND.green)
   let tx = lx + markH * MARK_ASPECT + gap
   ctx.fillStyle = onDark ? BRAND.light : BRAND.dark
-  ctx.fillText('open', tx, y)
-  tx += ctx.measureText('open').width
+  ctx.fillText('Lift', tx, y)
+  tx += ctx.measureText('Lift').width
   ctx.fillStyle = BRAND.green
-  ctx.fillText('Gym', tx, y)
+  ctx.fillText('board', tx, y)
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'
   ctx.font = `600 ${Math.round(size * 0.72)}px ${family}`
   ctx.fillStyle = colors.label2

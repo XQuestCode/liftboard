@@ -49,6 +49,7 @@
 .fr-foot{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;margin:6px 16px 28px;font-size:var(--fs-footnote);color:var(--label-2)}
 
 /* Home */
+.fr-home-board{margin-top:6px;position:relative;z-index:1;pointer-events:none}
 .fr-home-faces{display:flex;align-items:center;margin-top:10px;padding-inline-start:4px}
 .fr-face{position:relative;margin-inline-start:-6px;border-radius:50%;box-shadow:0 0 0 2.5px var(--surface)}
 .fr-face.live::after{content:'';position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--surface)}

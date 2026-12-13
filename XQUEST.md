@@ -1,9 +1,27 @@
-# xquest: this copy of openGym
+# Liftboard (xquest): this copy of openGym
 
 This is the `xquest` branch of [openGym](https://github.com/DuarteSantos8/openGym) as run at
-**https://fit.xquest.dev**. `main` stays exactly upstream; everything added is on `xquest`, kept
+**https://liftboard.xquest.dev** under the name **Liftboard** (fit.xquest.dev and gym.xquest.dev
+forward there). `main` stays exactly upstream; everything added is on `xquest`, kept
 in new files where possible, and every line changed in an upstream file carries an `xquest` comment
 so a merge conflict is easy to place.
+
+## The Liftboard brand
+
+- **Name**: `lib/brand.js`. Upstream's copy says "openGym" in hundreds of strings and 18 languages;
+  `t()` (lib/i18n-core.js) swaps the word at run time once `main.jsx` calls `_setBrand`, so the
+  strings stay upstream's and merges stay clean. Tests run without the swap. The service worker
+  does the same for push notifications; `RP_NAME=Liftboard` (.env) names the passkeys and the
+  OAuth resource, `APP_TITLE` (compose override) the Claude connector.
+- **Logo**: a barbell over a three-step podium (`components/BrandLogo.jsx`, the same shapes in
+  `lib/card-draw.js` for share pictures and in the `index.html` loading animation). Icons in
+  `frontend/public/` (icon-180, icon-512, badge-96). The native app-icon variants
+  (`public/app-icons/`) are upstream's generated set and stay as they are.
+- **The board first**: Home opens with this week's board (you and your friends), then Diet.
+- **Kept on purpose**: "built on openGym" and the AGPL line in Settings → About, the exercise media
+  notice word for word (the media is licensed for non-commercial forks of openGym only; a paid
+  Liftboard would need its own licence from gymvisual.com), and openGym's data formats (backups,
+  CSV, FIT files) so they still import elsewhere.
 
 ## What it adds: Diet (food, water, supplements)
 

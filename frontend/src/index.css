@@ -4828,6 +4828,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:#a3e635}
 .brand-lockup-open{color:#eef1f6}
 .brand-lockup-gym{color:#a3e635}
+.brand-lockup-mark.xq-mark{width:calc(1.07em * 1.2);height:1.07em;vertical-align:-.16em;margin-inline-end:.24em}   /* xquest: the Liftboard mark is 120:100 */
 :root[data-theme="light"] .brand-lockup-open{color:#12151b}
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */

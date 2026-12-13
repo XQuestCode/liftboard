@@ -11,3 +11,5 @@ services:
   mcp:
     image: xquest/opengym-mcp:local
     pull_policy: never
+    environment:
+      - APP_TITLE=Liftboard   # the connector's name in Claude

@@ -24,7 +24,7 @@ echo "== ${prev:0:8} -> ${want:0:8}"
 git log --oneline "$prev..$want" | head -20
 
 if scripts/xquest-update.sh --rebuild; then
-  echo "$want" > .xq-deployed; echo "== live: https://fit.xquest.dev"; exit 0
+  echo "$want" > .xq-deployed; echo "== live: https://liftboard.xquest.dev"; exit 0
 fi
 echo "!! deploy failed: going back to ${prev:0:8}"
 git reset -q --hard "$prev"

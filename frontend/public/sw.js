@@ -210,8 +210,11 @@ self.addEventListener('push', e => {
     // up in the tray (issue #172). `tag` alone should do that, but iOS keeps every one, so
     // the previous notification with the same tag is closed by hand first.
     const tag = data.tag || 'opengym'
+    // xquest: the server's copy says openGym; this fork is Liftboard.
+    const brand = v => (typeof v === 'string' ? v.replaceAll('openGym', 'Liftboard') : v)
+    data.title = brand(data.title); data.body = brand(data.body)
     try { for (const n of await self.registration.getNotifications({ tag })) n.close() } catch {}
-    await self.registration.showNotification(data.title || 'openGym', {
+    await self.registration.showNotification(data.title || 'Liftboard', {
       body: data.body || '',
       icon: 'icon-512.png',
       // The status bar draws the badge as a mask: the mark in white on clear, not the square icon.

@@ -1,11 +1,12 @@
-// xquest addition: Friends on Home. Who trained lately, open requests, and the way in.
+// xquest addition: the board on Home (Liftboard's namesake). This week's sessions, you and your
+// friends ranked, the top three shown; requests waiting; one tap to the Friends page.
 import { useNavigate } from 'react-router-dom'
 import { t } from '../lib/i18n.js'
 import { useStore } from '../store/useStore.js'
 import Icon from './Icon.jsx'
 import CardHead from './CardHead.jsx'
 import { Avatar } from './TrainerMember.jsx'
-import { useFriends } from '../lib/friends.js'
+import { useFriends, weekDone } from '../lib/friends.js'
 import '../views/friends.css'
 
 export default function FriendsHomeCard() {
@@ -14,19 +15,30 @@ export default function FriendsHomeCard() {
   const { data } = useFriends()
   if (!user || !data) return null
   const asks = data.incoming.length
-  // Most recent trainers first: the ones worth a look.
-  const recent = data.friends.filter(f => f.summary?.lastWorkout).sort((a, b) => (a.summary.lastWorkout < b.summary.lastWorkout ? 1 : -1))
-  const title = asks ? (asks === 1 ? t('{0} wants to be friends', data.incoming[0].user.name) : t('{0} friend requests', asks))
-    : recent.length ? t('{0} trained {1}', recent[0].user.name, recent[0].summary.lastWorkout === data.today ? t('today') : t('lately'))
-      : data.friends.length ? (data.friends.length === 1 ? t('1 friend') : t('{0} friends', data.friends.length)) : t('Train with friends')
+  const rows = [{ ...data.me, me: true }, ...data.friends.filter(f => f.theirs.includes('metrics'))]
+    .filter(r => r.summary)
+    .sort((a, b) => weekDone(b.summary) - weekDone(a.summary) || (b.summary.streak || 0) - (a.summary.streak || 0))
+  const meAt = rows.findIndex(r => r.me)
+  const top = Math.max(1, weekDone(rows[0]?.summary))
+  const shown = rows.slice(0, 3)
+  if (meAt > 2) shown.push(rows[meAt])
+  const solo = !data.friends.length
+  const title = solo ? t('Start your board')
+    : meAt === 0 && weekDone(rows[0].summary) > 0 ? t('You lead this week')
+      : t('You are #{0} this week', meAt + 1)
   return <div className="card tap-host fr-home">
-    <CardHead icon={asks ? 'bell' : 'personCircle'} tint={asks ? 'var(--orange)' : 'var(--blue)'} eyebrow={t('Friends')} title={title}
-      sub={!data.friends.length && !asks ? t('Add each other with a code and see each other\'s lifts.') : null}
+    <CardHead icon="trophy" tint="var(--yellow)" eyebrow={t('The board')} title={title}
+      sub={asks ? (asks === 1 ? t('{0} wants to be friends', data.incoming[0].user.name) : t('{0} friend requests', asks))
+        : solo ? t('Add friends with a code and see who lifts the most each week.') : null}
       open={{ onClick: () => nav('/friends') }} action={<Icon name="chevronRight" className="chev" />} />
-    {data.friends.length > 0 && <div className="fr-home-faces">
-      {data.friends.slice(0, 6).map(f => <span key={f.id} className={'fr-face' + (f.summary?.lastWorkout === data.today ? ' live' : '')}>
-        <Avatar id={f.user.id} name={f.user.name} size={34} /></span>)}
-      {data.friends.length > 6 && <span className="fr-more">+{data.friends.length - 6}</span>}
+    {!solo && <div className="fr-board fr-home-board">
+      {shown.map(r => { const i = rows.indexOf(r); return <div key={r.user.id} className={'fr-brow' + (r.me ? ' me' : '')} style={{ '--i': i }}>
+        <span className="fr-rank">{i + 1}</span>
+        <Avatar id={r.user.id} name={r.user.name} size={26} />
+        <span className="fr-bname">{r.me ? t('You') : r.user.name}</span>
+        <span className="fr-bbar"><i style={{ '--p': weekDone(r.summary) / top }} /></span>
+        <span className="fr-bn nu-num">{weekDone(r.summary)}</span>
+      </div> })}
     </div>}
   </div>
 }
