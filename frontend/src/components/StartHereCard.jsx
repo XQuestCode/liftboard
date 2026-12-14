@@ -19,6 +19,7 @@ import Icon from './Icon.jsx'
 import CardHead from './CardHead.jsx'
 import { Button } from './ui.jsx'
 import './welcome.css'
+import './xquest-cards.css'
 
 const key = uid => 'xq-start-' + uid
 function readRec(uid) {
@@ -71,6 +72,9 @@ export function useStartHere() {
   const ai = useAiConnected(aiOn && !rec.closed)
   useEffect(() => { if (inst.installed && !rec.installed && user) save({ ...rec, installed: true }) }, [inst.installed, rec.installed, user])
   const steps = [
+    // First: once it's on the home screen it opens like an app and stays signed in.
+    !MOBILE && (inst.platform !== 'desktop' || inst.canPrompt || rec.installed) && { id: 'install', icon: 'phoneScreen', done: !!(inst.installed || rec.installed),
+      title: t('Put it on your home screen'), sub: t('Opens like an app and stays signed in.') },
     { id: 'plan', icon: 'calendar', done: !!S?.routines?.length,
       title: t('Choose a plan'), sub: t('A starter plan, or your own week.') },
     { id: 'workout', icon: 'dumbbell', done: !!S?.workouts?.length,
@@ -79,8 +83,6 @@ export function useStartHere() {
       title: t('Add a friend'), sub: t('Share your code and race up the weekly board.') },
     aiOn && { id: 'ai', icon: 'sparkles', done: ai === true,
       title: t('Connect your AI'), sub: t('Claude, ChatGPT or Gemini can log meals and lifts for you.') },
-    !MOBILE && (inst.platform !== 'desktop' || inst.canPrompt || rec.installed) && { id: 'install', icon: 'phoneScreen', done: !!(inst.installed || rec.installed),
-      title: t('Put it on your home screen'), sub: t('Opens like an app and stays signed in.') },
   ].filter(Boolean).map(s => ({ ...s, skipped: !s.done && rec.skip.includes(s.id) }))
   const open = steps.filter(s => !s.done && !s.skipped)
   const show = !!S && !S.active && !rec.closed && open.length > 0
@@ -116,9 +118,15 @@ export default function StartHereCard({ sh }) {
           <span className="sh-m">
             <span className="sh-t">{s.title}</span>
             {isNext && <span className="sh-s">{s.sub}</span>}
-            {isNext && s.id === 'install' && hint && <span className="sh-s">{sh.platform === 'ios'
-              ? t('In Safari: Share, then Add to Home Screen.')
-              : t('In Chrome: the ⋮ menu, then Install app or Add to Home screen.')}</span>}
+            {isNext && s.id === 'install' && hint && (sh.platform === 'ios' ? <ol className="xq-steps">
+              <li><span>{t('Tap')}</span> <span className="xq-key"><Icon name="share" /> {t('Share')}</span> <span>{t('at the bottom of Safari (or the top right in Chrome)')}</span></li>
+              <li><span>{t('Scroll down and tap')}</span> <span className="xq-key"><Icon name="plusCircle" /> {t('Add to Home Screen')}</span></li>
+              <li>{t('Tap Add. From now on, open Liftboard from the new icon.')}</li>
+            </ol> : <ol className="xq-steps">
+              <li><span>{t('Tap')}</span> <span className="xq-key"><Icon name="more" /> {t('the menu')}</span> <span>{t('at the top right of Chrome')}</span></li>
+              <li><span>{t('Tap')}</span> <span className="xq-key"><Icon name="download" /> {t('Install app')}</span> <span>{t('or Add to Home screen')}</span></li>
+              <li>{t('From now on, open Liftboard from the new icon.')}</li>
+            </ol>)}
             {s.skipped && <span className="sh-s">{t('Skipped')}</span>}
           </span>
           {isNext && <Button size="sm" variant="primary" className="sh-go" onClick={() => go(s.id)}>{label[s.id]}</Button>}

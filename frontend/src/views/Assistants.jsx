@@ -18,6 +18,8 @@ import { ASSISTANTS, assistantById, connectorsOf, connectionOf, reachability, SE
 import { confirmSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
 import { Section, Row, Button } from '../components/ui.jsx'
+import { helpPrompt, startPrompt } from '../lib/ai-prompts.js'   // xquest
+import '../components/xquest-cards.css'   // xquest
 
 const open = url => window.open(url, '_blank', 'noopener')
 const POLL_MS = 5000
@@ -55,6 +57,8 @@ export default function Assistants() {
   }, [waiting, load])
 
   const copy = async () => { if (await copyText(address)) toast(t('Copied')) }
+  // xquest: ready-made messages for people who would rather not read steps.
+  const copyPrompt = async text => { if (await copyText(text)) toast(t('Copied. Paste it into a new chat.')) }
   const check = async () => {
     setChecking(true)
     const list = await load()
@@ -75,9 +79,9 @@ export default function Assistants() {
   return <div className="narrow as-page">
     <div className="hdr">
       <button className="iconbtn" data-back="/settings" onClick={() => nav(-1)} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
-      <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Use your subscription')}</h1></div>
+      <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Connect your AI')}</h1></div>
     </div>
-    <p className="as-lead">{t('Already paying for Claude, ChatGPT or Gemini? Add openGym to that app as a connector. It reads your training and writes routines, on the plan you already have. No API key, no second bill.')}</p>
+    <p className="as-lead">{t('Connect Claude, ChatGPT or Gemini once. Then just tell it what you ate or lifted, and it fills in Liftboard for you. Works with the plan you already have, and takes about a minute.')}</p>
 
     {!mcp ? <Unavailable user={user} config={config} nav={nav} /> : <>
       <Section title={t('Your server address')} footer={reach === 'public'
@@ -117,6 +121,12 @@ export default function Assistants() {
           <Button variant="primary" icon="link" onClick={() => open(picked.settingsUrl)}>{t('Open {0}', picked.name)}</Button>
           <Button variant="tinted" icon="copy" onClick={copy}>{t('Copy server address')}</Button>
         </div>
+        {/* xquest: the same steps, told by the assistant itself, one at a time. */}
+        {!conn && <div className="as-prompt">
+          <b>{t('Stuck? Let {0} walk you through it', picked.name)}</b>
+          <span>{t('Copy this message, open {0} and send it in a new chat. It will guide you one small step at a time.', picked.name)}</span>
+          <Button size="sm" variant="tinted" icon="copy" onClick={() => copyPrompt(helpPrompt(picked.name, address))}>{t('Copy message')}</Button>
+        </div>}
         <div className={'as-status' + (conn?.used ? ' ok' : '')} role="status" aria-live="polite">
           {conn?.used
             ? <><Icon name="checkCircle" /><span><b>{t('Connected via {0}', picked.name)}</b>{t('Last used {0}', fmtAgo(conn.used))}</span></>
@@ -124,6 +134,11 @@ export default function Assistants() {
               ? <><Icon name="hourglass" /><span><b>{t('Signed in')}</b>{t('Waiting for {0} to call. Ask it something about your training.', picked.name)}</span></>
               : <><Icon name="hourglass" /><span><b>{t('Not connected yet')}</b>{t('This turns green by itself once {0} has signed in and used openGym.', picked.name)}</span></>}
         </div>
+        {conn && <div className="as-prompt ok">
+          <b>{t('Your first message')}</b>
+          <span>{t('Send this to {0} to get going. After that, just talk to it normally.', picked.name)}</span>
+          <Button size="sm" variant="primary" icon="copy" onClick={() => copyPrompt(startPrompt())}>{t('Copy first message')}</Button>
+        </div>}
         {conn?.used ? <p className="as-try">{picked.tryIt()}</p>
           : <Button size="sm" icon="reset" disabled={checking} onClick={check}>{checking ? t('Checking…') : t('Test the connection')}</Button>}
       </div>}
