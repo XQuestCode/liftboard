@@ -72,7 +72,7 @@ export function buildServer({ scopes = null, around = fn => fn() } = {}) {
   // xquest: the assistant reads the app's own name (APP_TITLE) and site (ORIGIN) everywhere it would read openGym.
   const brandName = process.env.APP_TITLE || ''
   const brand = s => (brandName && typeof s === 'string' ? s.replaceAll('openGym', brandName) : s)
-  const server = new McpServer({ name: 'opengym', title: brandName || 'openGym', version: VERSION, websiteUrl: (brandName && process.env.ORIGIN) || 'https://opengym.ch' }, { instructions: brand(INSTRUCTIONS) })
+  const server = new McpServer({ name: 'opengym', title: brandName || 'openGym', version: VERSION, websiteUrl: (brandName && process.env.ORIGIN) || 'https://opengym.ch', ...(brandName && process.env.ORIGIN ? { icons: [{ src: process.env.ORIGIN + '/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }, { src: process.env.ORIGIN + '/favicon.ico', mimeType: 'image/x-icon', sizes: ['16x16', '32x32', '48x48', '64x64'] }] } : {}) }, { instructions: brand(INSTRUCTIONS) })
   for (const t of ALL_TOOLS) {
     if (!toolAllowed(t.name, scopes)) continue
     const annotations = WRITES.has(t.name)
