@@ -45,6 +45,7 @@ test('every route the server registers is in openapi.yaml, and nothing else is',
     ...routeKeys(read(path.join(API, 'integrations', 'routes.js'))),
     ...routeKeys(read(path.join(API, 'nutrition', 'routes.js'))),   // xquest
     ...routeKeys(read(path.join(API, 'friends', 'routes.js'))),   // xquest
+    ...routeKeys(read(path.join(API, 'analytics', 'routes.js'))),   // xquest
     ...routeKeys(read(path.join(API, 'oidc', 'routes.js'))),
     ...routeKeys(read(path.join(API, 'trainers', 'routes.js'))),
     ...routeKeys(read(path.join(API, 'trainers', 'dashboard-routes.js')))

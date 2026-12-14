@@ -1,0 +1,37 @@
+/* xquest: Admin → Analytics (views/Analytics.jsx). Single-series marks in the accent, on the
+   app's own surfaces and text tokens, so light and dark both come from the theme. */
+.an .card h2{margin:0 0 2px;font-size:var(--fs-headline)}
+.an-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.an-range{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:2px}
+.an-range button{border:0;background:none;color:var(--label-2);font:inherit;font-size:var(--fs-footnote);font-weight:600;padding:7px 12px;border-radius:8px;min-height:36px;cursor:pointer}
+.an-range button.on{background:var(--surface);color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.an-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+@media (max-width:560px){.an-hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.an-stat{background:var(--surface);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.an-stat span{font-size:var(--fs-footnote);color:var(--label-2)}
+.an-stat b{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.an-stat b.acc{color:var(--acc-ink)}
+.an-stat small{font-size:var(--fs-caption);color:var(--label-2)}
+.an-chart{margin-top:6px}
+.an-read{font-size:var(--fs-footnote);color:var(--label-2);min-height:1.5em;margin-bottom:8px}
+.an-read b{color:var(--label);font-variant-numeric:tabular-nums}
+.an-cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--sep)}
+.an-col{flex:1;height:100%;display:flex;align-items:flex-end;border:0;padding:0;background:none;cursor:pointer;min-width:0}
+.an-col i{display:block;width:100%;min-height:0;border-radius:4px 4px 0 0;background:var(--acc);opacity:.85;transition:opacity .15s}
+.an-col:hover i,.an-col.on i,.an-col:focus-visible i{opacity:1;box-shadow:0 0 0 2px var(--surface)}
+.an-col.on{background:var(--surface-2)}
+.an-col:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.an-axis{display:flex;justify-content:space-between;font-size:var(--fs-caption);color:var(--label-3);margin-top:4px}
+.an-bars{display:grid;gap:8px;margin-top:10px}
+.an-bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;align-items:center;gap:10px;font-size:var(--fs-footnote)}
+.an-bar-l{color:var(--label)}
+.an-bar-t{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.an-bar-t i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--acc)}
+.an-bar-v{color:var(--label-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.an-scroll{overflow-x:auto}
+.an-ret{width:100%;border-collapse:separate;border-spacing:2px;font-size:var(--fs-footnote);font-variant-numeric:tabular-nums}
+.an-ret th{font-weight:600;color:var(--label-2);text-align:start;padding:4px 6px}
+.an-ret td{padding:6px;border-radius:6px}
+.an-cell{text-align:center;background:var(--surface-2);background:rgba(48,209,88,calc(var(--p,0) * .85 + .06));background:color-mix(in srgb,var(--acc) calc(var(--p,0) * 85% + 6%),var(--surface-2))}
+.an-foot{margin:4px 2px 24px;line-height:1.45}
+.xq-an-link{width:100%;border:0;font:inherit;color:inherit;cursor:pointer;margin-bottom:12px}

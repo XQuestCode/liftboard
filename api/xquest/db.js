@@ -26,6 +26,12 @@ const MIGRATIONS = [
    CREATE TABLE friend_shares (                     -- what owner lets viewer see, per category
      owner TEXT NOT NULL, viewer TEXT NOT NULL, levels TEXT NOT NULL,
      PRIMARY KEY (owner, viewer));`,
+  // 2: usage counts for the admin's Analytics page (analytics/): per UTC day, profile and kind
+  // ('open', 'pwa', 'plat:ios', 'ai', 'ai:claude', …), how many times. Counts only, no content.
+  `CREATE TABLE activity (
+     day TEXT NOT NULL, uid TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1,
+     PRIMARY KEY (day, uid, kind));
+   CREATE INDEX activity_uid ON activity (uid);`,
 ];
 
 export function openXquestDb(dataDir, { file = path.join(dataDir, 'xquest.db') } = {}) {

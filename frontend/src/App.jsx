@@ -72,6 +72,7 @@ import { useAnimPacksBoot, useAnimOffer } from './components/Animations.jsx'
 import { useNfcTagLinks } from './components/Nfc.jsx'
 import { useRoutineLinks } from './components/RoutineShare.jsx'
 import Login from './views/Login.jsx'
+import { reportOpen } from './lib/analytics.js'   // xquest
 import Landing, { wantsLanding, landingAvailable, forgetLandingPassed } from './views/Landing.jsx'   // xquest
 import MobileOnboarding from './views/MobileOnboarding.jsx'
 import PermissionSteps from './views/PermissionSteps.jsx'
@@ -102,6 +103,7 @@ const Measurements = lazyView(() => import('./views/Measurements.jsx'))
 const CoachIntake = lazyView(() => import('./views/CoachIntake.jsx'))
 const CoachSetup = lazyView(() => import('./views/CoachSetup.jsx'))
 const Assistants = lazyView(() => import('./views/Assistants.jsx'))
+const Analytics = lazyView(() => import('./views/Analytics.jsx'))   // xquest
 const StructuralBalance = lazyView(() => import('./views/StructuralBalance.jsx'))
 const Tools = lazyView(() => import('./views/Tools.jsx'))
 const Journal = lazyView(() => import('./views/Journal.jsx'))
@@ -384,6 +386,7 @@ function Shell() {
   const noTabs = inWorkout || loc.pathname === '/coach' || needsMobileOnboarding || permSteps
 
   const authed = user || isGuest
+  useEffect(() => { if (user?.id) reportOpen() }, [user?.id])   // xquest: Analytics counts app starts
   const [landing, setLanding] = useState(wantsLanding)   // xquest: signed-out visitors meet the landing page first
   // xquest: sign-in can go back to the landing page, by its Back button or the browser's back.
   const showLanding = useCallback(() => { forgetLandingPassed(); setLanding(true) }, [])
@@ -458,6 +461,7 @@ function Shell() {
       {/* Until boot has asked /api/me, the cached user may be from before an admin grant (or there is
           none yet): a reload on /admin waits for the answer instead of bouncing to Home. */}
       <Route path="/admin" element={user?.admin ? <Admin /> : ready ? <Navigate to="/home" replace /> : null} />
+      <Route path="/admin/analytics" element={user?.admin ? <Analytics /> : ready ? <Navigate to="/home" replace /> : null} />{/* xquest */}
       {/* The dashboard decides for itself once the config is in, so a deep link survives the boot. */}
       {user && <Route path="/trainer" element={<Trainer />} />}
       {user && <Route path="/trainer/m/:id" element={<Trainer />} />}

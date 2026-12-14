@@ -16,6 +16,7 @@ import AdminCoach from './AdminCoach.jsx'
 import AdminCommunity from './AdminCommunity.jsx'
 import AdminOidc from '../components/AdminOidc.jsx'
 import '../admin.css'
+import './analytics.css'   // xquest: the Analytics link
 
 // Admin-only operator dashboard (owner passkey + admin flag; guarded again server-side).
 //
@@ -485,6 +486,12 @@ export default function Admin() {
       </div>
     </div>}
 
+    {/* xquest: the whole app's usage, for running it and pitching it */}
+    <button type="button" className="card row between xq-an-link" onClick={() => nav('/admin/analytics')}>
+      <span className="row" style={{ gap: 12 }}><span className="lrow-i" style={{ background: 'var(--acc)' }}><Icon name="chartLine" /></span>
+        <span style={{ textAlign: 'start' }}><b>Analytics</b><br /><span className="dim small">Growth, active users, retention, AI use, installs</span></span></span>
+      <Icon name="chevronRight" className="chev" />
+    </button>
     <div className="tiles" style={{ marginBottom: 12 }}>
       <div className="tile"><div className="l">{adminT('Users')}</div><div className="v">{users ? users.length : '–'}</div></div>
       <div className="tile"><div className="l">{adminT('Training now')}</div><div className="v" style={{ color: liveUsers.length ? "var(--acc-ink)" : undefined }}>{users ? liveUsers.length : '–'}</div></div>

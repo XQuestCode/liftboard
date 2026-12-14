@@ -6132,6 +6132,27 @@ paths:
         '200': { description: Done., content: { application/json: { schema: { type: object } } } }
         '401': { description: Not signed in. }
         '404': { description: Not friends. }
+  /api/analytics/open:
+    post:
+      tags: [data]
+      operationId: analyticsOpen
+      summary: The app started (counted per day for the admin's Analytics; whether as the installed app, and the device type)
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { standalone: { type: boolean }, platform: { type: string, enum: [ios, android, desktop] } } } } } }
+      responses:
+        '200': { description: Counted., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+  /api/admin/analytics:
+    get:
+      tags: [admin]
+      operationId: adminAnalytics
+      summary: Usage analytics, aggregates only (growth, activity, retention, feature adoption, AI use); format=csv for the daily series
+      parameters:
+        - { name: days, in: query, schema: { type: integer, minimum: 7, maximum: 365 } }
+        - { name: format, in: query, schema: { type: string, enum: [json, csv] } }
+      responses:
+        '200': { description: The report., content: { application/json: { schema: { type: object } }, text/csv: { schema: { type: string } } } }
+        '401': { description: Not signed in. }
+        '403': { description: Not an admin. }
   /api/friends/code:
     post:
       tags: [data]

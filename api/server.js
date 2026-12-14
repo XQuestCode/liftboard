@@ -69,6 +69,8 @@ import { nutritionRoutes } from './nutrition/routes.js';   // xquest: diet, wate
 import { createNutritionStore } from './nutrition/store.js';
 import { openXquestDb } from './xquest/db.js';                // xquest: SQLite for the fork's own data
 import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
+import { createActivityStore } from './analytics/store.js';   // xquest
+import { analyticsRoutes } from './analytics/routes.js';   // xquest
 import { createFriendsStore } from './friends/store.js';
 
 const PORT = +(process.env.PORT || 3000);
@@ -1327,6 +1329,7 @@ setInterval(() => { TOKEN_READS.sweep(); TOKEN_WRITES.sweep(); }, 60000).unref()
 const xquestDb = openXquestDb(DATA);   // xquest: data/xquest.db
 const nutritionStore = createNutritionStore(xquestDb, { dataDir: DATA });   // xquest
 const friendsStore = createFriendsStore(xquestDb);   // xquest
+const activityStore = createActivityStore(xquestDb);   // xquest: usage counts for Analytics
 const tokenActor = row => ({ kind: 'token', id: row.id, name: row.name });
 function logToken(uid, ev, row) {
   try { shareLog.append(uid, { ev, actor: { kind: 'self', id: uid, name: '' }, peer: tokenActor(row), msg: Object.entries(row.scopes || {}).filter(([, v]) => v !== 'off').map(([k, v]) => k + ':' + v).join(' ') }); }
@@ -1364,6 +1367,9 @@ function tokenAuth(req, res) {
   const wait = TOKEN_READS.take(row.id);
   if (wait) { tooMany(res, wait); return null; }
   if (touchToken(row)) saveDb();
+  // xquest: Analytics counts what assistants (and other tokens) do, per day; never what.
+  activityStore.record(user.id, 'ai');
+  if (row.connector) activityStore.record(user.id, 'ai:' + (['claude', 'chatgpt', 'gemini'].includes(row.connector.assistant) ? row.connector.assistant : 'other'));
   return { row, user };
 }
 
@@ -1626,6 +1632,7 @@ function removeAccount(u) {
   try { fs.unlinkSync(watchFile(u.id)); } catch { /* never had a watch */ }
   nutritionStore.remove(u.id);   // xquest
   friendsStore.removeUser(u.id);   // xquest
+  activityStore.removeUser(u.id);   // xquest
   try { coachConfig.clearProfileAuth(u.id); } catch { /* nothing stored */ }
   // The Coach's own record of them: plans waiting for a yes, the job history, the cohort switch.
   try { coachJobs.removeUser(u.id); } catch (e) { console.error('coach: could not remove the record of', u.id, e.message); }
@@ -3664,6 +3671,8 @@ const routes = {
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
   ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit }),
   /* ---------- friends (xquest addition, friends/routes.js) ---------- */
+  ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest
+    users: () => db.users, stateOf: uid => readState(uid), tokens: () => db.apiTokens || [], subs: () => db.subs || [] }),
   ...friendsRoutes({ json, readBody, readSession, tokenAuth, store: friendsStore, audit, origin: ORIGIN, codeGuard, addressOf: limitAddress,
     userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid) }),
 
