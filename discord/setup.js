@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import { Client, GatewayIntentBits, ChannelType, PermissionFlagsBits as P, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js'
 import { CFG, ROLES, CATEGORIES, loadState, saveState } from './lib.js'
+import { guidesMessage } from './guides.js'
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] })
 await client.login(CFG.token)
@@ -106,6 +107,7 @@ if (g2.features.includes('COMMUNITY')) {
       { channel_id: state.channels.welcome, description: 'Start here: what Liftboard is', emoji_name: '👋' },
       { channel_id: state.channels.roles, description: 'Pick your roles', emoji_name: '🎛️' },
       { channel_id: state.channels.general, description: 'Say hi', emoji_name: '💬' },
+      { channel_id: state.channels.guides, description: 'How do I…? Step-by-step guides', emoji_name: '📖' },
       { channel_id: state.channels.help, description: 'Get help with the app', emoji_name: '🆘' },
     ],
   } }).catch(e => log('welcome screen:', e.message))
@@ -171,7 +173,7 @@ const opt = (title, description, emoji, roleKeys = [], channelKeys = []) => ({ i
   role_ids: roleKeys.map(k => state.roles[k]).filter(Boolean), channel_ids: channelKeys.map(k => state.channels[k]).filter(Boolean) })
 await client.rest.put(`/guilds/${guild.id}/onboarding`, { body: {
   enabled: true, mode: 0,
-  default_channel_ids: ['welcome', 'rules', 'announcements', 'changelog', 'roles', 'general', 'wins', 'help', 'ideas', 'offtopic'].map(k => state.channels[k]),
+  default_channel_ids: ['welcome', 'rules', 'announcements', 'changelog', 'roles', 'guides', 'general', 'wins', 'help', 'ideas', 'offtopic'].map(k => state.channels[k]),
   prompts: [
     { id: sid(), type: 0, title: 'What brings you to Liftboard?', single_select: false, required: false, in_onboarding: true, options: [
       opt('I lift', 'Training, PRs and streaks', '🏋️', [], ['wins']),
@@ -208,6 +210,7 @@ await standing('welcome', 'welcome', { embeds: [
     ].join('\n')),
   new EmbedBuilder().setColor(CFG.ink).setTitle('Find your way around').setDescription([
     `${c('announcements')} news, ${c('changelog')} every release`,
+    `${c('guides')} how do I…? step-by-step answers`,
     `${c('roles')} pick roles (pings, beta tester, developer)`,
     `${c('general')} chat, ${c('wins')} show off a PR`,
     `${c('diet')} food and supplements, ${c('ai')} AI tips and prompts`,
@@ -236,6 +239,8 @@ await standing('roles', 'roles', {
   components: [new ActionRowBuilder().addComponents(selfRoles.map(r =>
     new ButtonBuilder().setCustomId('role:' + r.key).setLabel(r.name).setEmoji(r.emoji).setStyle(ButtonStyle.Secondary)))],
 })
+
+await standing('guides', 'guides', guidesMessage(c))
 
 log('done')
 await client.destroy()

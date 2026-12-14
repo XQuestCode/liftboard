@@ -52,6 +52,7 @@ export const CATEGORIES = [
     { key: 'announcements', name: 'announcements', kind: 'readonly', news: true, topic: 'News about Liftboard. Pick "Announcement pings" in #get-roles to be notified.' },
     { key: 'changelog', name: 'changelog', kind: 'readonly', topic: 'Every Liftboard release, posted by the bot.' },
     { key: 'roles', name: 'get-roles', kind: 'readonly', topic: 'Tap a button to add or remove a role.' },
+    { key: 'guides', name: 'guides', kind: 'readonly', topic: 'How do I…? Pick a question from the menu; the answer shows only to you.' },
   ] },
   { key: 'community', name: '💬 COMMUNITY', channels: [
     { key: 'general', name: 'general', kind: 'text', slowmode: 3, topic: 'Say hi and talk training.', adopt: 'general' },

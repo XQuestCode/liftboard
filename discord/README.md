@@ -9,6 +9,9 @@ Runs on the VPS as the `liftboard-discord` systemd service (user `deploy`). Secr
 - `node bot.js` is the bot: `/status`, `/app`, `/changelog`, and for the Team `/stats`, `/announce`,
   `/backup`; role buttons in #get-roles; uptime checks every minute, disk/backup checks, deploys,
   commits and releases from GitHub, and daily insights in #insights (`INSIGHTS_HOUR_UTC`, default 13).
+- `guides.js` holds the **#guides** "How do I…" menus: setup.js posts (and on a rerun updates) the
+  message; picking a question answers with an embed only that person sees. Add a guide there, then
+  rerun setup.js and restart the bot.
 - `node notify.js "text" [channel] [--ping]` posts one line (used by the backup's failure hook).
 
 Stats come from the app's own analytics through `docker compose exec api node xquest/stats.js`.
