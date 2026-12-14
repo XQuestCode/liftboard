@@ -73,6 +73,7 @@ import { useNfcTagLinks } from './components/Nfc.jsx'
 import { useRoutineLinks } from './components/RoutineShare.jsx'
 import Login from './views/Login.jsx'
 import { reportOpen } from './lib/analytics.js'   // xquest
+import { setSignedInHint } from './lib/signed-in-hint.js'   // xquest
 import Landing, { wantsLanding, landingAvailable, forgetLandingPassed } from './views/Landing.jsx'   // xquest
 import MobileOnboarding from './views/MobileOnboarding.jsx'
 import PermissionSteps from './views/PermissionSteps.jsx'
@@ -387,6 +388,8 @@ function Shell() {
 
   const authed = user || isGuest
   useEffect(() => { if (user?.id) reportOpen() }, [user?.id])   // xquest: Analytics counts app starts
+  // xquest: tells the next start (main.jsx) to skip the landing page's quick path.
+  useEffect(() => { if (ready) setSignedInHint(!!authed) }, [ready, !!authed])
   const [landing, setLanding] = useState(wantsLanding)   // xquest: signed-out visitors meet the landing page first
   // xquest: sign-in can go back to the landing page, by its Back button or the browser's back.
   const showLanding = useCallback(() => { forgetLandingPassed(); setLanding(true) }, [])

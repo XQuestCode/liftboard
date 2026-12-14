@@ -6,29 +6,12 @@
 // someone pressed through it this session.
 import { useEffect, useRef, useState } from 'react'
 import { BrandMark } from '../components/BrandLogo.jsx'
-import { isStandalone } from '../lib/install.js'
 import { SOURCE_URL, UPSTREAM_URL } from '../lib/brand.js'
-import { MOBILE } from '../lib/mobile.js'
-import { DEMO } from '../lib/demo.js'
 import './landing.css'
 
-const KEY = 'xq-landing-passed'
-/** Whether this visit can have the landing page at all (the sign-in screen then offers a way back). */
-export function landingAvailable() {
-  try {
-    // Not in the phone build, the demo, or the unit tests (they start at the sign-in screen).
-    if (MOBILE || DEMO || import.meta.env.MODE === 'test') return false
-    if (isStandalone()) return false
-    const h = location.hash
-    return (!h || h === '#' || h === '#/' || h === '#/home') && !location.search
-  } catch { return false }
-}
-/** Whether the root of the site should show the landing page instead of sign-in. */
-export function wantsLanding() {
-  try { return landingAvailable() && !sessionStorage.getItem(KEY) } catch { return false }
-}
-/** Back to the landing page from sign-in: forget that it was passed. */
-export function forgetLandingPassed() { try { sessionStorage.removeItem(KEY) } catch {} }
+// When the landing page shows lives in lib/landing-gate.js, so the startup file can ask without loading this page.
+import { landingAvailable, wantsLanding, forgetLandingPassed, LANDING_KEY as KEY } from '../lib/landing-gate.js'
+export { landingAvailable, wantsLanding, forgetLandingPassed }
 
 // Competition bumper colours. h/w in the barbell drawing's units.
 export const PLATES = [

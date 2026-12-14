@@ -1,65 +1,45 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import { MOBILE } from './lib/mobile.js'
-import { useStore } from './store/useStore.js'
-import { startMediaSync } from './lib/media-sync.js'
-import { startNativeKeyboard } from './lib/native-keyboard.js'
-import { registerDailyFormSource } from './lib/daily-form.js'
-// The Coach's and the admin dashboard's styles stay in the main stylesheet, in the place they
-// always had (before index.css), although their screens are now loaded on demand (App.jsx).
-import './admin.css'
-import './coach.css'
-import './index.css'
-import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
-import { guardFocusZoom } from './lib/viewport-zoom.js'
-import { initBuildCaps } from './lib/channel.js'
-import { startNetLog } from './lib/net-log.js'
-import { applyDisplay } from './lib/display-prefs.js'
-import { _setBrand } from './lib/i18n-core.js'   // xquest
-import './lib/install.js'   // xquest: catch the browser's install prompt before React starts
-import { BRAND } from './lib/brand.js'   // xquest
-_setBrand(BRAND)   // xquest: "Liftboard" wherever the copy says openGym
+// xquest: the startup file. Small on purpose: it decides what this visit needs and loads only that.
+// Someone signed in on this device (lib/signed-in-hint.js), the phone build, or any link into the
+// app: the app (app-main.jsx, which was main.jsx) at once. A signed-out visitor at the site's root:
+// the landing page alone, drawn in a fraction of the app's download, with the app fetched quietly
+// behind it and started when they press through (or at once, if it turns out they are signed in).
+import './lib/install.js'   // catches the browser's install prompt, which fires only once per load
+import { signedInHint, setSignedInHint } from './lib/signed-in-hint.js'
+import { wantsLanding } from './lib/landing-gate.js'
 
-// App.jsx restores per-route scroll itself; the browser's own attempt races it.
-// A script that dies before the app draws would otherwise leave the boot logo lifting forever.
-window.addEventListener('error', hideBoot, { once: true })
-handOverFromLaunchScreen()
+const loadApp = (() => { let p = null; return () => p || (p = import('./app-main.jsx')) })()
 
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-
-// The web build lets people pinch to zoom; on iOS a focused small field must not zoom the page.
-if (!MOBILE) guardFocusZoom()
-
-// Settings → Look & Home → Motion and Text size, before anything draws.
-applyDisplay()
-
-// Settings → About → Network log (lib/net-log.js): from the very first request on.
-if (MOBILE) startNetLog()
-
-const render = () => createRoot(document.getElementById('root')).render(
-  <StrictMode><App /></StrictMode>
-)
-// The phone app first asks which build it is (lib/build-caps.js): openGym Offline must never show
-// a sync button, not even for a frame. The answer is a few milliseconds; a shell that never
-// answers still gets its app after a moment.
-if (MOBILE) Promise.race([initBuildCaps().catch(() => {}), new Promise(r => setTimeout(r, 700))]).then(render)
-else render()
-
-// The photos and videos of custom exercises, in every build (the phone and the demo included):
-// uploads of what the server lacks, the local clean-up, and the plan's files kept offline.
-startMediaSync(useStore)
-
-// Android 15 does not resize the page for the soft keyboard; the app says how much it covers and
-// this keeps the focused field above it. Idle everywhere else.
-startNativeKeyboard()
-// The daily-form check-in feeds the automatic deload suggestion (lib/deload-cycle.js).
-registerDailyFormSource()
-
-// Not in the mobile build: the native shell already serves everything from disk.
-if (!MOBILE && 'serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {})
-  // The plan's exercise media, kept by the worker for a workout opened without a network (#281).
-  // It only fetches ahead while the page runs as the installed app; a tab keeps what it has shown.
-  import('./lib/media-prefetch.js').then(m => m.startMediaPrefetch(useStore)).catch(() => {})
+// The boot screen (index.html) without lib/boot.js, which brings the phone plugins along.
+function hideBootNow() {
+  const b = document.getElementById('boot')
+  if (!b || b.dataset.leaving) return
+  b.dataset.leaving = '1'
+  b.className = 'out'
+  setTimeout(() => b.remove(), 260)
 }
+
+function landingFirst() {
+  Promise.all([import('react'), import('react-dom/client'), import('./views/Landing.jsx')]).then(([{ createElement }, { createRoot }, L]) => {
+    const el = document.getElementById('root')
+    const root = createRoot(el)
+    let gone = false
+    const toApp = () => {
+      if (gone) return
+      gone = true
+      loadApp().then(m => { root.unmount(); m.startApp() })
+    }
+    root.render(createElement(L.default, { onEnter: toApp }))
+    requestAnimationFrame(() => requestAnimationFrame(hideBootNow))
+    // The app, quietly, once the page is up: Create your profile then opens without a wait.
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 1200))
+    idle(() => { loadApp().catch(() => {}) }, { timeout: 3000 })
+    // Signed in, but this device had no hint yet (cleared storage, an older version): straight in.
+    fetch('api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(r => r.ok ? r.json() : null)
+      .then(me => { if (me && (me.user || me.id)) { setSignedInHint(true); toApp() } })
+      .catch(() => {})
+  }).catch(() => loadApp().then(m => m.startApp()))
+}
+
+if (signedInHint() || !wantsLanding()) loadApp().then(m => m.startApp())
+else landingFirst()
