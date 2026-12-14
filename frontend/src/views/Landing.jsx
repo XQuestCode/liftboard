@@ -253,6 +253,7 @@ export default function Landing({ onEnter }) {
           <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M3 6h13v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6Zm13 1.5h1.5a3 3 0 0 1 0 6H16v-2h1.5a1 1 0 0 0 0-2H16v-2Z"/><path fill="#0d0f0a" d="M9.5 9.2c.7-.8 2.2-.5 2.2.8 0 1.2-1.6 2.3-2.2 2.7-.6-.4-2.2-1.5-2.2-2.7 0-1.3 1.5-1.6 2.2-.8Z"/></svg>
           Support me on Ko-fi
         </a>
+        <a className="lp-kofi lp-bmc" href="https://buymeacoffee.com/xquestcodes" target="_blank" rel="noopener">Buy me a coffee</a>
       </div>
     </footer>
   </div>

@@ -18,6 +18,7 @@ and lets your AI assistant do the typing.
 </p>
 
 <a href="https://ko-fi.com/W0F72CE6HB"><img src="https://img.shields.io/badge/Support%20me%20on-Ko--fi-0d0f0a?style=for-the-badge&logo=kofi&logoColor=c8f031&labelColor=0d0f0a&color=0d0f0a" alt="Support me on Ko-fi"></a>
+<a href="https://buymeacoffee.com/xquestcodes"><img src="https://img.shields.io/badge/Buy%20me%20a-coffee-0d0f0a?style=for-the-badge&logo=buymeacoffee&logoColor=c8f031&labelColor=0d0f0a&color=0d0f0a" alt="Buy me a coffee"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c8f031?style=for-the-badge&labelColor=0d0f0a" alt="AGPL-3.0"></a>
 
 <br><br>
@@ -121,7 +122,8 @@ cd mcp && npm test          # MCP tool tests
 ## Support
 
 Liftboard is free, with no ads and no tracking. If it helps you lift, you can
-[support me on Ko-fi](https://ko-fi.com/W0F72CE6HB).
+[support me on Ko-fi](https://ko-fi.com/W0F72CE6HB) or
+[buy me a coffee](https://buymeacoffee.com/xquestcodes).
 
 Built by [Aditya | XQuest](https://xquest.dev).
 
