@@ -4,8 +4,9 @@
 
 **Lift more when your friends can see it.**
 
-Liftboard logs your sets and meals, ranks you against your friends every week,
-and lets your AI assistant do the typing.
+Liftboard is a free, open-source workout tracker and food diary. It logs your sets and meals,
+ranks you against your friends every week, and lets your AI assistant (Claude, ChatGPT or Gemini)
+do the typing.
 
 <p>
 <a href="https://liftboard.xquest.dev"><b>Open Liftboard →</b></a>

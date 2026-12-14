@@ -122,6 +122,16 @@ conflict that sits only in them. Tests that check a web part against a native fi
 skip themselves when `frontend/android` is missing (`NO_NATIVE`). The Capacitor code in
 `frontend/src` stays: upstream's files import it, and a web build never runs it.
 
+## Community, feedback, search
+
+- **Send feedback** (components/Feedback.jsx, api/xquest/feedback.js): signed-in members send an
+  idea, problem or other note; it is stored in `xquest.db` (table `feedback`) and posted to the Team's
+  private `#feedback` Discord channel through the webhook in `.env` `FEEDBACK_WEBHOOK_URL`. Settings
+  has a Community section, Home a dismissible card (components/CommunityHomeCard.jsx).
+- **Search and previews:** the head of `frontend/index.html` (title, description, canonical, Open
+  Graph, JSON-LD), `public/og-image.png`, `public/robots.txt`, `public/sitemap.xml`. Add new public
+  pages to the sitemap. The JSON-LD block is data, so the CSP and boot tests skip `type=` scripts.
+
 ## Backlog
 
 1. **Steps from Apple Health** (first): an iOS Shortcut automation posts today's steps (and

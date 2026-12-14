@@ -6373,5 +6373,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Fotoğraflar ve GIF'ler hesabınla senkronize edilir; videolar onları çektiğin telefonda kalır.",
   "Any other AI app with MCP works too: pick Other apps below.": "MCP destekleyen başka herhangi bir yapay zekâ uygulaması da olur: aşağıdan Diğer uygulamalar’ı seç.",
   "Other apps": "Diğer uygulamalar",
-  "your app": "uygulaman"
+  "your app": "uygulaman",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Geri bildirim gönder",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Buradan geri bildirim göndermek için giriş yap ya da Discord’da #ideas-and-feedback kanalında bize yaz.",
+  "Thanks! The Liftboard team reads every message.": "Teşekkürler! Liftboard ekibi her mesajı okur.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Bir saat için epey geri bildirim, teşekkürler! Biraz sonra tekrar dene.",
+  "Could not send it. Try again.": "Gönderilemedi. Tekrar dene.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Bir fikir, seni rahatsız eden bir şey ya da sadece merhaba. Doğrudan Liftboard ekibine gider.",
+  "Idea": "Fikir",
+  "Problem": "Sorun",
+  "Your message": "Mesajın",
+  "What did you do, what happened, and what did you expect?": "Ne yaptın, ne oldu ve ne bekliyordun?",
+  "Tell us what you think…": "Ne düşündüğünü söyle…",
+  "How can we reply? Discord name or e-mail (optional)": "Sana nasıl dönelim? Discord adı veya e-posta (isteğe bağlı)",
+  "How can we reply?": "Sana nasıl dönelim?",
+  "Sending…": "Gönderiliyor…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Yalnızca adın ve uygulama sürümüyle gönderilir, başka bir şey yok. Konuşmayı mı tercih edersin? Discord’da bize katıl.",
+  "Chat, get help, compare lifts with friends": "Sohbet et, yardım al, kaldırışlarını arkadaşlarınla karşılaştır",
+  "Ideas and problems go straight to the team": "Fikirler ve sorunlar doğrudan ekibe gider",
+  "Lift with the Liftboard crowd": "Liftboard ekibiyle birlikte kaldır",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Yardım al, kaldırışlarını arkadaşlarınla karşılaştır ve sırada ne yapmamız gerektiğini söyle."
 }

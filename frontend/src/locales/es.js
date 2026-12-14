@@ -6373,5 +6373,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Las fotos y los GIF se sincronizan con tu cuenta; los vídeos se quedan en el móvil con el que los grabaste.",
   "Any other AI app with MCP works too: pick Other apps below.": "También funciona cualquier otra app de IA con MCP: elige «Otras apps» abajo.",
   "Other apps": "Otras apps",
-  "your app": "tu app"
+  "your app": "tu app",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Enviar comentarios",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Inicia sesión para enviar comentarios desde aquí, o cuéntanos en Discord en #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "¡Gracias! El equipo de Liftboard lee cada mensaje.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "¡Son muchos comentarios para una hora, gracias! Vuelve a intentarlo un poco más tarde.",
+  "Could not send it. Try again.": "No se pudo enviar. Inténtalo de nuevo.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Una idea, algo que te molesta o simplemente un hola. Llega directo al equipo de Liftboard.",
+  "Idea": "Idea",
+  "Problem": "Problema",
+  "Your message": "Tu mensaje",
+  "What did you do, what happened, and what did you expect?": "¿Qué hiciste, qué pasó y qué esperabas?",
+  "Tell us what you think…": "Cuéntanos qué piensas…",
+  "How can we reply? Discord name or e-mail (optional)": "¿Cómo te respondemos? Nombre de Discord o e-mail (opcional)",
+  "How can we reply?": "¿Cómo te respondemos?",
+  "Sending…": "Enviando…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Se envía con tu nombre y la versión de la app, nada más. ¿Prefieres hablar? Únete a nosotros en Discord.",
+  "Chat, get help, compare lifts with friends": "Chatea, pide ayuda, compara levantamientos con amigos",
+  "Ideas and problems go straight to the team": "Las ideas y los problemas llegan directo al equipo",
+  "Lift with the Liftboard crowd": "Entrena con la comunidad de Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Pide ayuda, compara levantamientos con amigos y dinos qué construir después."
 }

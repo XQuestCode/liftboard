@@ -1,0 +1,8 @@
+# xquest: Liftboard. The app itself is one page; its API and sign-in routes are not for crawlers.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /mcp
+Disallow: /discord/
+
+Sitemap: https://liftboard.xquest.dev/sitemap.xml

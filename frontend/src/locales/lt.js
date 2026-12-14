@@ -6369,5 +6369,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Nuotraukos ir GIF sinchronizuojami su paskyra; vaizdo įrašai lieka telefone, kuriuo juos filmavai.",
   "Any other AI app with MCP works too: pick Other apps below.": "Tinka ir bet kuri kita DI programėlė su MCP: žemiau pasirink „Kitos programėlės“.",
   "Other apps": "Kitos programėlės",
-  "your app": "tavo programėlė"
+  "your app": "tavo programėlė",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Siųsti atsiliepimą",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Prisijunk, kad galėtum siųsti atsiliepimą iš čia, arba parašyk mums Discord kanale #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Ačiū! Liftboard komanda skaito kiekvieną žinutę.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Tai daug atsiliepimų per valandą, ačiū! Bandyk šiek tiek vėliau.",
+  "Could not send it. Try again.": "Nepavyko išsiųsti. Bandyk dar kartą.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Idėja, kažkas, kas erzina, ar tiesiog labas. Tai keliauja tiesiai Liftboard komandai.",
+  "Idea": "Idėja",
+  "Problem": "Problema",
+  "Your message": "Tavo žinutė",
+  "What did you do, what happened, and what did you expect?": "Ką darei, kas nutiko ir ko tikėjaisi?",
+  "Tell us what you think…": "Pasakyk, ką manai…",
+  "How can we reply? Discord name or e-mail (optional)": "Kaip galime atsakyti? Discord vardas arba el. paštas (neprivaloma)",
+  "How can we reply?": "Kaip galime atsakyti?",
+  "Sending…": "Siunčiama…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Siunčiama su tavo vardu ir programėlės versija, nieko daugiau. Mieliau pasikalbėtum? Prisijunk prie mūsų Discord.",
+  "Chat, get help, compare lifts with friends": "Bendrauk, gauk pagalbos, lygink kėlimus su draugais",
+  "Ideas and problems go straight to the team": "Idėjos ir problemos keliauja tiesiai komandai",
+  "Lift with the Liftboard crowd": "Kelk su Liftboard bendruomene",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Gauk pagalbos, lygink kėlimus su draugais ir pasakyk, ką kurti toliau."
 }

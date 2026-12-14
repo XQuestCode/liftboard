@@ -6366,5 +6366,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "照片和 GIF 會同步到你的帳號；影片只會保留在拍攝它們的手機上。",
   "Any other AI app with MCP works too: pick Other apps below.": "任何其他支援 MCP 的 AI 應用程式也可以：在下方選擇「其他應用程式」。",
   "Other apps": "其他應用程式",
-  "your app": "你的應用程式"
+  "your app": "你的應用程式",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "傳送意見回饋",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "登入後即可在這裡傳送意見回饋，或在 Discord 的 #ideas-and-feedback 告訴我們。",
+  "Thanks! The Liftboard team reads every message.": "謝謝！Liftboard 團隊會閱讀每一則訊息。",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "一小時內收到好多回饋，謝謝你！請稍後再試。",
+  "Could not send it. Try again.": "無法送出，請再試一次。",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "一個點子、讓你困擾的地方，或只是打聲招呼。都會直接送到 Liftboard 團隊。",
+  "Idea": "點子",
+  "Problem": "問題",
+  "Your message": "你的訊息",
+  "What did you do, what happened, and what did you expect?": "你做了什麼、發生了什麼，你原本預期怎樣？",
+  "Tell us what you think…": "說說你的想法…",
+  "How can we reply? Discord name or e-mail (optional)": "我們要怎麼回覆你？Discord 名稱或電子郵件（選填）",
+  "How can we reply?": "我們要怎麼回覆你？",
+  "Sending…": "傳送中…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "只會附上你的名字和 App 版本，其他都不會送出。想聊聊嗎？來 Discord 找我們。",
+  "Chat, get help, compare lifts with friends": "聊天、求助、和好友比較重量",
+  "Ideas and problems go straight to the team": "點子和問題直接送到團隊",
+  "Lift with the Liftboard crowd": "和 Liftboard 夥伴們一起練",
+  "Get help, compare lifts with friends, and tell us what to build next.": "取得協助、和好友比較重量，並告訴我們下一步該做什麼。"
 }

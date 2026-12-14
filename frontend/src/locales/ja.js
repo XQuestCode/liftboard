@@ -6305,5 +6305,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "写真とGIFはアカウントに同期されます。動画は撮影したスマートフォンにのみ保存されます。",
   "Any other AI app with MCP works too: pick Other apps below.": "MCPに対応した他のAIアプリでも使えます。下の「その他のアプリ」を選んでください。",
   "Other apps": "その他のアプリ",
-  "your app": "お使いのアプリ"
+  "your app": "お使いのアプリ",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "フィードバックを送る",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "ここからフィードバックを送るにはログインしてね。または Discord の #ideas-and-feedback で教えてね。",
+  "Thanks! The Liftboard team reads every message.": "ありがとう！Liftboard チームはすべてのメッセージを読んでいます。",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "1時間でたくさんのフィードバックをありがとう！少し時間をおいてもう一度試してね。",
+  "Could not send it. Try again.": "送信できませんでした。もう一度試してね。",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "アイデア、気になること、ただのあいさつでも。Liftboard チームに直接届きます。",
+  "Idea": "アイデア",
+  "Problem": "問題",
+  "Your message": "メッセージ",
+  "What did you do, what happened, and what did you expect?": "何をして、何が起きて、どうなると思っていた？",
+  "Tell us what you think…": "思ったことを教えてね…",
+  "How can we reply? Discord name or e-mail (optional)": "返信先は？Discord の名前またはメール（任意）",
+  "How can we reply?": "返信先は？",
+  "Sending…": "送信中…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "送信されるのは名前とアプリのバージョンだけです。話したい？Discord に参加してね。",
+  "Chat, get help, compare lifts with friends": "チャット、サポート、フレンドと記録を比較",
+  "Ideas and problems go straight to the team": "アイデアや問題はチームに直接届きます",
+  "Lift with the Liftboard crowd": "Liftboard の仲間とトレーニング",
+  "Get help, compare lifts with friends, and tell us what to build next.": "サポートを受けたり、フレンドと記録を比べたり、次に作ってほしいものを教えてね。"
 }

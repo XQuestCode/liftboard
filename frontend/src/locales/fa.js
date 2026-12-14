@@ -6339,5 +6339,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "عکس‌ها و GIFها با حسابت همگام می‌شوند؛ ویدیوها روی گوشی‌ای که با آن فیلم گرفتی می‌مانند.",
   "Any other AI app with MCP works too: pick Other apps below.": "هر برنامهٔ هوش مصنوعی دیگری که از MCP پشتیبانی کند هم کار می‌کند: پایین «برنامه‌های دیگر» را انتخاب کن.",
   "Other apps": "برنامه‌های دیگر",
-  "your app": "برنامه‌ات"
+  "your app": "برنامه‌ات",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "ارسال بازخورد",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "برای ارسال بازخورد از اینجا وارد شوید، یا در Discord در #ideas-and-feedback به ما بگویید.",
+  "Thanks! The Liftboard team reads every message.": "ممنون! تیم Liftboard همه پیام‌ها را می‌خواند.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "این همه بازخورد در یک ساعت، ممنون! کمی بعد دوباره امتحان کنید.",
+  "Could not send it. Try again.": "ارسال نشد. دوباره امتحان کنید.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "یک ایده، چیزی که اذیتتان می‌کند، یا فقط یک سلام. مستقیم به تیم Liftboard می‌رسد.",
+  "Idea": "ایده",
+  "Problem": "مشکل",
+  "Your message": "پیام شما",
+  "What did you do, what happened, and what did you expect?": "چه کاری کردید، چه اتفاقی افتاد و انتظار چه چیزی داشتید؟",
+  "Tell us what you think…": "نظرتان را به ما بگویید…",
+  "How can we reply? Discord name or e-mail (optional)": "چطور جواب بدهیم؟ نام Discord یا ایمیل (اختیاری)",
+  "How can we reply?": "چطور جواب بدهیم؟",
+  "Sending…": "در حال ارسال…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "فقط با نام شما و نسخهٔ برنامه ارسال می‌شود، نه چیز دیگری. ترجیح می‌دهید گپ بزنید؟ در Discord به ما بپیوندید.",
+  "Chat, get help, compare lifts with friends": "گپ بزنید، کمک بگیرید، رکوردهایتان را با دوستان مقایسه کنید",
+  "Ideas and problems go straight to the team": "ایده‌ها و مشکلات مستقیم به تیم می‌رسند",
+  "Lift with the Liftboard crowd": "با جمع Liftboard تمرین کنید",
+  "Get help, compare lifts with friends, and tell us what to build next.": "کمک بگیرید، رکوردهایتان را با دوستان مقایسه کنید و بگویید بعدش چه بسازیم."
 }

@@ -72,6 +72,7 @@ import { openXquestDb } from './xquest/db.js';                // xquest: SQLite 
 import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
 import { createActivityStore } from './analytics/store.js';   // xquest
 import { analyticsRoutes, analyticsNow } from './analytics/routes.js';   // xquest
+import { createFeedbackStore, feedbackRoutes } from './xquest/feedback.js';   // xquest: Send feedback
 import { createFriendsStore } from './friends/store.js';
 
 const PORT = +(process.env.PORT || 3000);
@@ -1337,6 +1338,7 @@ const xquestDb = openXquestDb(DATA);   // xquest: data/xquest.db
 const nutritionStore = createNutritionStore(xquestDb, { dataDir: DATA });   // xquest
 const friendsStore = createFriendsStore(xquestDb);   // xquest
 const activityStore = createActivityStore(xquestDb);   // xquest: usage counts for Analytics
+const feedbackStore = createFeedbackStore(xquestDb);   // xquest: Send feedback
 const tokenActor = row => ({ kind: 'token', id: row.id, name: row.name });
 function logToken(uid, ev, row) {
   try { shareLog.append(uid, { ev, actor: { kind: 'self', id: uid, name: '' }, peer: tokenActor(row), msg: Object.entries(row.scopes || {}).filter(([, v]) => v !== 'off').map(([k, v]) => k + ':' + v).join(' ') }); }
@@ -1642,6 +1644,7 @@ function removeAccount(u) {
   nutritionStore.remove(u.id);   // xquest
   friendsStore.removeUser(u.id);   // xquest
   activityStore.removeUser(u.id);   // xquest
+  feedbackStore.removeUser(u.id);   // xquest
   try { coachConfig.clearProfileAuth(u.id); } catch { /* nothing stored */ }
   // The Coach's own record of them: plans waiting for a yes, the job history, the cohort switch.
   try { coachJobs.removeUser(u.id); } catch (e) { console.error('coach: could not remove the record of', u.id, e.message); }
@@ -3684,6 +3687,7 @@ const routes = {
 
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
   ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit }),
+  ...feedbackRoutes({ json, readBody, readSession, store: feedbackStore }),   // xquest: Send feedback
   /* ---------- friends (xquest addition, friends/routes.js) ---------- */
   ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest
     users: () => db.users, stateOf: uid => readState(uid), tokens: () => db.apiTokens || [], subs: () => db.subs || [] }),

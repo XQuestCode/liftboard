@@ -6339,5 +6339,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Fotky a GIFy se synchronizují s tvým účtem; videa zůstávají v telefonu, kterým jsi je natočil.",
   "Any other AI app with MCP works too: pick Other apps below.": "Funguje i jakákoli jiná AI aplikace s MCP: níže vyber „Jiné aplikace“.",
   "Other apps": "Jiné aplikace",
-  "your app": "tvoje aplikace"
+  "your app": "tvoje aplikace",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Poslat zpětnou vazbu",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Přihlas se, abys mohl poslat zpětnou vazbu odsud, nebo nám napiš na Discordu v #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Díky! Tým Liftboardu čte každou zprávu.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "To je na jednu hodinu hodně zpětné vazby, díky! Zkus to o něco později.",
+  "Could not send it. Try again.": "Nepodařilo se odeslat. Zkus to znovu.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Nápad, něco, co tě štve, nebo jen ahoj. Jde to rovnou týmu Liftboardu.",
+  "Idea": "Nápad",
+  "Problem": "Problém",
+  "Your message": "Tvoje zpráva",
+  "What did you do, what happened, and what did you expect?": "Co jsi dělal, co se stalo a co jsi čekal?",
+  "Tell us what you think…": "Napiš nám, co si myslíš…",
+  "How can we reply? Discord name or e-mail (optional)": "Jak ti můžeme odpovědět? Jméno na Discordu nebo e-mail (nepovinné)",
+  "How can we reply?": "Jak ti můžeme odpovědět?",
+  "Sending…": "Odesílání…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Odesílá se s tvým jménem a verzí aplikace, nic jiného. Radši si popovídáš? Přidej se k nám na Discordu.",
+  "Chat, get help, compare lifts with friends": "Chatuj, získej pomoc, porovnávej zvedy s přáteli",
+  "Ideas and problems go straight to the team": "Nápady a problémy jdou rovnou týmu",
+  "Lift with the Liftboard crowd": "Cvič s partou Liftboardu",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Získej pomoc, porovnávej zvedy s přáteli a řekni nám, co máme postavit dál."
 }

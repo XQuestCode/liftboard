@@ -9,6 +9,10 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.4.0': () => [
+    { icon: 'chat', text: t('Send feedback') + ': ' + t('Ideas and problems go straight to the team') },
+    { icon: 'brandDiscord', text: t('Join the Liftboard Discord') + ': ' + t('Get help, compare lifts with friends, and tell us what to build next.') },
+  ],
   '1.3.0': () => [
     { icon: 'timer', text: t('Workouts your AI logs now keep the time of every set and the rest between them (2 minutes unless you say otherwise).') },
     { icon: 'list', text: t('Your AI can plan different reps, rest and weight for each set of a routine, like 12, 10, 8.') },

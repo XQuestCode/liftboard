@@ -6313,5 +6313,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Billeder og GIF'er synkroniseres til din konto; videoer bliver på den telefon, du filmede dem med.",
   "Any other AI app with MCP works too: pick Other apps below.": "Alle andre AI-apps med MCP virker også: vælg Andre apps nedenfor.",
   "Other apps": "Andre apps",
-  "your app": "din app"
+  "your app": "din app",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Send feedback",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Log ind for at sende feedback herfra, eller fortæl os det på Discord i #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Tak! Liftboard-teamet læser hver besked.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Det er meget feedback på en time, tak! Prøv igen lidt senere.",
+  "Could not send it. Try again.": "Kunne ikke sende. Prøv igen.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "En idé, noget der irriterer dig, eller bare et hej. Det går direkte til Liftboard-teamet.",
+  "Idea": "Idé",
+  "Problem": "Problem",
+  "Your message": "Din besked",
+  "What did you do, what happened, and what did you expect?": "Hvad gjorde du, hvad skete der, og hvad forventede du?",
+  "Tell us what you think…": "Fortæl os, hvad du synes…",
+  "How can we reply? Discord name or e-mail (optional)": "Hvordan kan vi svare? Discord-navn eller e-mail (valgfrit)",
+  "How can we reply?": "Hvordan kan vi svare?",
+  "Sending…": "Sender…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Sendes med dit navn og app-version, intet andet. Vil du hellere snakke? Kom med på Discord.",
+  "Chat, get help, compare lifts with friends": "Chat, få hjælp, sammenlign løft med venner",
+  "Ideas and problems go straight to the team": "Idéer og problemer går direkte til teamet",
+  "Lift with the Liftboard crowd": "Løft med Liftboard-holdet",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Få hjælp, sammenlign løft med venner, og fortæl os, hvad vi skal bygge næste gang."
 }

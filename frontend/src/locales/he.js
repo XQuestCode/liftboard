@@ -6280,5 +6280,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "תמונות ו-GIF מסתנכרנים לחשבון; סרטונים נשארים בטלפון שבו צולמו.",
   "Any other AI app with MCP works too: pick Other apps below.": "גם כל אפליקציית AI אחרת שתומכת ב-MCP עובדת: בחר „אפליקציות אחרות” למטה.",
   "Other apps": "אפליקציות אחרות",
-  "your app": "האפליקציה שלך"
+  "your app": "האפליקציה שלך",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "שליחת משוב",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "התחברו כדי לשלוח משוב מכאן, או ספרו לנו ב-Discord בערוץ #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "תודה! הצוות של Liftboard קורא כל הודעה.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "זה הרבה משוב לשעה אחת, תודה! נסו שוב קצת מאוחר יותר.",
+  "Could not send it. Try again.": "השליחה נכשלה. נסו שוב.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "רעיון, משהו שמציק לכם, או סתם היי. זה מגיע ישר לצוות של Liftboard.",
+  "Idea": "רעיון",
+  "Problem": "בעיה",
+  "Your message": "ההודעה שלכם",
+  "What did you do, what happened, and what did you expect?": "מה עשיתם, מה קרה ומה ציפיתם שיקרה?",
+  "Tell us what you think…": "ספרו לנו מה אתם חושבים…",
+  "How can we reply? Discord name or e-mail (optional)": "איך נוכל לענות? שם ב-Discord או אימייל (לא חובה)",
+  "How can we reply?": "איך נוכל לענות?",
+  "Sending…": "שולח…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "נשלח עם השם שלכם וגרסת האפליקציה, ותו לא. מעדיפים לדבר? הצטרפו אלינו ב-Discord.",
+  "Chat, get help, compare lifts with friends": "צ׳אט, עזרה והשוואת הרמות עם חברים",
+  "Ideas and problems go straight to the team": "רעיונות ובעיות מגיעים ישר לצוות",
+  "Lift with the Liftboard crowd": "מתאמנים עם קהילת Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "קבלו עזרה, השוו הרמות עם חברים וספרו לנו מה לבנות הלאה."
 }

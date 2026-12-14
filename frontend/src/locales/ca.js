@@ -6402,5 +6402,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Les fotos i els GIF se sincronitzen amb el teu compte; els vídeos es queden al mòbil amb què els vas gravar.",
   "Any other AI app with MCP works too: pick Other apps below.": "També funciona qualsevol altra app d’IA amb MCP: tria «Altres apps» a sota.",
   "Other apps": "Altres apps",
-  "your app": "la teva app"
+  "your app": "la teva app",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Envia comentaris",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Inicia la sessió per enviar comentaris des d’aquí, o explica-ho a Discord a #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Gràcies! L’equip de Liftboard llegeix cada missatge.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Són molts comentaris per a una hora, gràcies! Torna-ho a provar una mica més tard.",
+  "Could not send it. Try again.": "No s’ha pogut enviar. Torna-ho a provar.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Una idea, alguna cosa que et molesta o només un hola. Va directament a l’equip de Liftboard.",
+  "Idea": "Idea",
+  "Problem": "Problema",
+  "Your message": "El teu missatge",
+  "What did you do, what happened, and what did you expect?": "Què has fet, què ha passat i què esperaves?",
+  "Tell us what you think…": "Explica’ns què en penses…",
+  "How can we reply? Discord name or e-mail (optional)": "Com et podem respondre? Nom de Discord o correu (opcional)",
+  "How can we reply?": "Com et podem respondre?",
+  "Sending…": "Enviant…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "S’envia amb el teu nom i la versió de l’app, res més. Prefereixes parlar? Uneix-te a nosaltres a Discord.",
+  "Chat, get help, compare lifts with friends": "Xateja, demana ajuda, compara aixecaments amb amics",
+  "Ideas and problems go straight to the team": "Les idees i els problemes van directament a l’equip",
+  "Lift with the Liftboard crowd": "Entrena amb la colla de Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Demana ajuda, compara aixecaments amb amics i digues-nos què hem de fer ara."
 }

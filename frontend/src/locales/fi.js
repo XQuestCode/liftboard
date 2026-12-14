@@ -6280,5 +6280,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Kuvat ja GIFit synkronoituvat tiliisi; videot jäävät puhelimeen, jolla ne kuvattiin.",
   "Any other AI app with MCP works too: pick Other apps below.": "Myös mikä tahansa muu MCP:tä tukeva tekoälysovellus toimii: valitse alta Muut sovellukset.",
   "Other apps": "Muut sovellukset",
-  "your app": "sovelluksesi"
+  "your app": "sovelluksesi",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Lähetä palautetta",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Kirjaudu sisään lähettääksesi palautetta täältä, tai kerro meille Discordissa kanavalla #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Kiitos! Liftboard-tiimi lukee jokaisen viestin.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Paljon palautetta yhdessä tunnissa, kiitos! Yritä vähän myöhemmin uudelleen.",
+  "Could not send it. Try again.": "Lähetys epäonnistui. Yritä uudelleen.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Idea, jokin mikä ärsyttää, tai ihan vain moi. Se menee suoraan Liftboard-tiimille.",
+  "Idea": "Idea",
+  "Problem": "Ongelma",
+  "Your message": "Viestisi",
+  "What did you do, what happened, and what did you expect?": "Mitä teit, mitä tapahtui ja mitä odotit?",
+  "Tell us what you think…": "Kerro, mitä mieltä olet…",
+  "How can we reply? Discord name or e-mail (optional)": "Miten voimme vastata? Discord-nimi tai sähköposti (valinnainen)",
+  "How can we reply?": "Miten voimme vastata?",
+  "Sending…": "Lähetetään…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Lähetetään nimesi ja sovelluksen version kanssa, ei muuta. Mieluummin juttelet? Liity meihin Discordissa.",
+  "Chat, get help, compare lifts with friends": "Juttele, saa apua, vertaa nostoja kavereiden kanssa",
+  "Ideas and problems go straight to the team": "Ideat ja ongelmat menevät suoraan tiimille",
+  "Lift with the Liftboard crowd": "Treenaa Liftboard-porukan kanssa",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Saa apua, vertaa nostoja kavereiden kanssa ja kerro, mitä rakennamme seuraavaksi."
 }

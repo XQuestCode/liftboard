@@ -2,6 +2,7 @@ import NutritionHomeCard from '../components/NutritionHomeCard.jsx'   // xquest
 import FriendsHomeCard from '../components/FriendsHomeCard.jsx'   // xquest
 import InstallHomeCard from '../components/InstallHomeCard.jsx'   // xquest
 import AiHomeCard from '../components/AiHomeCard.jsx'   // xquest
+import CommunityHomeCard from '../components/CommunityHomeCard.jsx'   // xquest
 import StartHereCard, { useStartHere } from '../components/StartHereCard.jsx'   // xquest
 import TrainerNotice from '../components/TrainerNotice.jsx'
 import { lookOnStart } from '../components/WhatsNew.jsx'
@@ -296,6 +297,7 @@ export default function Home() {
     {!sh.show && <FriendsHomeCard />}{/* xquest: the board first, then Diet, above the cards you arrange */}
     <NutritionHomeCard />
     {!sh.show && <AiHomeCard />}
+    {!sh.show && <CommunityHomeCard />}{/* xquest */}
     {!sh.show && <InstallHomeCard />}
     <Arranged page="home" S={S} items={[
       // Monday: Your week; the 1st: Your month (lib/recap.js). Off in Settings → Look & Home.

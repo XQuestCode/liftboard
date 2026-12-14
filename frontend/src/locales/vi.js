@@ -6339,5 +6339,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Ảnh và GIF được đồng bộ với tài khoản; video ở lại trên điện thoại bạn đã quay.",
   "Any other AI app with MCP works too: pick Other apps below.": "Mọi ứng dụng AI khác hỗ trợ MCP cũng dùng được: chọn Ứng dụng khác bên dưới.",
   "Other apps": "Ứng dụng khác",
-  "your app": "ứng dụng của bạn"
+  "your app": "ứng dụng của bạn",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Gửi góp ý",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Đăng nhập để gửi góp ý từ đây, hoặc nói với chúng mình trên Discord ở #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Cảm ơn bạn! Đội Liftboard đọc mọi tin nhắn.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Nhiều góp ý quá trong một giờ, cảm ơn bạn! Thử lại sau một chút nhé.",
+  "Could not send it. Try again.": "Không gửi được. Thử lại nhé.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Một ý tưởng, điều gì đó làm bạn khó chịu, hay chỉ là lời chào. Gửi thẳng đến đội Liftboard.",
+  "Idea": "Ý tưởng",
+  "Problem": "Sự cố",
+  "Your message": "Tin nhắn của bạn",
+  "What did you do, what happened, and what did you expect?": "Bạn đã làm gì, chuyện gì xảy ra và bạn mong đợi điều gì?",
+  "Tell us what you think…": "Cho chúng mình biết bạn nghĩ gì…",
+  "How can we reply? Discord name or e-mail (optional)": "Chúng mình trả lời bạn thế nào? Tên Discord hoặc e-mail (không bắt buộc)",
+  "How can we reply?": "Chúng mình trả lời bạn thế nào?",
+  "Sending…": "Đang gửi…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Chỉ gửi kèm tên bạn và phiên bản ứng dụng, không gì khác. Muốn trò chuyện hơn? Tham gia cùng chúng mình trên Discord.",
+  "Chat, get help, compare lifts with friends": "Trò chuyện, nhận trợ giúp, so mức tạ với bạn bè",
+  "Ideas and problems go straight to the team": "Ý tưởng và sự cố đến thẳng đội ngũ",
+  "Lift with the Liftboard crowd": "Tập cùng hội Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Nhận trợ giúp, so mức tạ với bạn bè và cho chúng mình biết nên làm gì tiếp theo."
 };

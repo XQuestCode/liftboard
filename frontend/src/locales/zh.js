@@ -6373,5 +6373,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "照片和 GIF 会同步到你的账号；视频只保留在拍摄它们的手机上。",
   "Any other AI app with MCP works too: pick Other apps below.": "任何其他支持 MCP 的 AI 应用也可以：在下方选择“其他应用”。",
   "Other apps": "其他应用",
-  "your app": "你的应用"
+  "your app": "你的应用",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "发送反馈",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "登录后即可在这里发送反馈，或者在 Discord 的 #ideas-and-feedback 告诉我们。",
+  "Thanks! The Liftboard team reads every message.": "谢谢！Liftboard 团队会阅读每一条消息。",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "一小时内收到好多反馈，谢谢你！请稍后再试。",
+  "Could not send it. Try again.": "发送失败，请重试。",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "一个想法、让你不爽的问题，或者只是打个招呼。都会直接送到 Liftboard 团队。",
+  "Idea": "想法",
+  "Problem": "问题",
+  "Your message": "你的消息",
+  "What did you do, what happened, and what did you expect?": "你做了什么、发生了什么，你原本期望怎样？",
+  "Tell us what you think…": "说说你的想法…",
+  "How can we reply? Discord name or e-mail (optional)": "我们怎么回复你？Discord 名称或邮箱（可选）",
+  "How can we reply?": "我们怎么回复你？",
+  "Sending…": "发送中…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "只附带你的名字和应用版本，别的都不发。想聊聊？来 Discord 找我们。",
+  "Chat, get help, compare lifts with friends": "聊天、求助、和好友比拼力量",
+  "Ideas and problems go straight to the team": "想法和问题直接送达团队",
+  "Lift with the Liftboard crowd": "和 Liftboard 伙伴们一起练",
+  "Get help, compare lifts with friends, and tell us what to build next.": "获取帮助、和好友比拼力量，并告诉我们接下来做什么。"
 }

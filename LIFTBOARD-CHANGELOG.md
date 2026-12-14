@@ -11,6 +11,18 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.4.0 (2026-12-14), built on openGym 1.4.7
+
+- **Community and feedback, easy to find:** a **Community** section on the Settings home (Join the
+  Liftboard Discord, Send feedback), a Home card with both, and Send feedback in About too.
+- **Send feedback:** idea, problem or other, with an optional way to reply. It goes to the team's
+  private #feedback channel on Discord (`FEEDBACK_WEBHOOK_URL`) and is kept with the account, which
+  removes it on delete. Five an hour per person. The privacy policy says so.
+- **Search and link previews:** a real page title and description, canonical address, Open Graph
+  and Twitter cards with a preview image (`og-image.png`), schema.org data (WebSite and
+  WebApplication), `robots.txt`, `sitemap.xml`, and a short text for readers without JavaScript.
+- **Discord:** a **#guides** channel with "How do I…" menus answered privately by the bot.
+
 ## v1.3.2 (2026-12-14), built on openGym 1.4.7
 
 - **Assistants page:** says that any AI app with MCP works, and points to **Other apps**;

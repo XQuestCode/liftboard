@@ -6376,5 +6376,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "A fotók és GIF-ek szinkronizálódnak a fiókoddal; a videók azon a telefonon maradnak, amellyel felvetted őket.",
   "Any other AI app with MCP works too: pick Other apps below.": "Bármely más, MCP-t támogató MI-alkalmazás is működik: lent válaszd az Egyéb alkalmazások lehetőséget.",
   "Other apps": "Egyéb alkalmazások",
-  "your app": "az alkalmazásod"
+  "your app": "az alkalmazásod",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Visszajelzés küldése",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Jelentkezz be, hogy innen küldhess visszajelzést, vagy írj nekünk Discordon a #ideas-and-feedback csatornán.",
+  "Thanks! The Liftboard team reads every message.": "Köszi! A Liftboard csapata minden üzenetet elolvas.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Ez rengeteg visszajelzés egy órára, köszönjük! Próbáld újra kicsit később.",
+  "Could not send it. Try again.": "Nem sikerült elküldeni. Próbáld újra.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Egy ötlet, valami, ami zavar, vagy csak egy szia. Egyenesen a Liftboard csapatához kerül.",
+  "Idea": "Ötlet",
+  "Problem": "Probléma",
+  "Your message": "Az üzeneted",
+  "What did you do, what happened, and what did you expect?": "Mit csináltál, mi történt, és mire számítottál?",
+  "Tell us what you think…": "Mondd el, mit gondolsz…",
+  "How can we reply? Discord name or e-mail (optional)": "Hogyan válaszolhatunk? Discord-név vagy e-mail (nem kötelező)",
+  "How can we reply?": "Hogyan válaszolhatunk?",
+  "Sending…": "Küldés…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "A neveddel és az app verziójával küldjük, mással nem. Inkább beszélgetnél? Csatlakozz hozzánk Discordon.",
+  "Chat, get help, compare lifts with friends": "Csevegj, kérj segítséget, hasonlítsd össze az emeléseid a barátaiddal",
+  "Ideas and problems go straight to the team": "Az ötletek és problémák egyenesen a csapathoz kerülnek",
+  "Lift with the Liftboard crowd": "Edz a Liftboard közösséggel",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Kérj segítséget, hasonlítsd össze az emeléseid a barátaiddal, és mondd el, mit építsünk legközelebb."
 }

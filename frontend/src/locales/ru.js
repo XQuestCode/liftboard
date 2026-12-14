@@ -6377,5 +6377,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Фото и GIF синхронизируются с аккаунтом; видео остаются на телефоне, на который их сняли.",
   "Any other AI app with MCP works too: pick Other apps below.": "Подойдёт и любое другое ИИ-приложение с MCP: выбери «Другие приложения» ниже.",
   "Other apps": "Другие приложения",
-  "your app": "твоё приложение"
+  "your app": "твоё приложение",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Отправить отзыв",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Войди, чтобы отправить отзыв отсюда, или напиши нам в Discord в #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Спасибо! Команда Liftboard читает каждое сообщение.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Многовато отзывов за час, спасибо! Попробуй чуть позже.",
+  "Could not send it. Try again.": "Не удалось отправить. Попробуй ещё раз.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Идея, что-то раздражающее или просто привет. Всё идёт прямо команде Liftboard.",
+  "Idea": "Идея",
+  "Problem": "Проблема",
+  "Your message": "Твоё сообщение",
+  "What did you do, what happened, and what did you expect?": "Что ты делал, что произошло и чего ты ожидал?",
+  "Tell us what you think…": "Расскажи, что думаешь…",
+  "How can we reply? Discord name or e-mail (optional)": "Как нам ответить? Ник в Discord или e-mail (необязательно)",
+  "How can we reply?": "Как нам ответить?",
+  "Sending…": "Отправка…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Отправляется с твоим именем и версией приложения, больше ничего. Хочешь поговорить? Присоединяйся к нам в Discord.",
+  "Chat, get help, compare lifts with friends": "Общайся, получай помощь, сравнивай результаты с друзьями",
+  "Ideas and problems go straight to the team": "Идеи и проблемы идут прямо команде",
+  "Lift with the Liftboard crowd": "Тренируйся вместе с сообществом Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Получай помощь, сравнивай результаты с друзьями и подскажи, что нам сделать дальше."
 }

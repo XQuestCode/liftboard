@@ -1,8 +1,9 @@
 import { showsDashboard } from '../lib/trainer-api.js'
 import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL, PRIVACY_URL, TERMS_URL } from '../lib/brand.js'   // xquest
+import { CommunityRows, openFeedback } from '../components/Feedback.jsx'   // xquest
 import { recordHintsOn } from '../lib/set-records.js'
 import { setRecoveryHint } from '../lib/recovery-hint.js'
-import { useEffect, useRef, useState, forwardRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, forwardRef, useSyncExternalStore, Fragment } from 'react'   // xquest: Fragment
 import { useNavigate, useParams, useLocation, Navigate } from 'react-router-dom'
 import { useStore, DEF, hasData } from '../store/useStore.js'
 import { readWatchPrefs, writeWatchPrefs } from '../lib/watch-settings.js'
@@ -1343,6 +1344,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section footer={t('Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.')}>
         <Row icon="brandDiscord" iconTint="#5865F2" title={t('Join the Liftboard Discord')} accessory="chevron"
           onClick={() => window.open(DISCORD_URL, '_blank', 'noopener')} />
+        <Row icon="chat" iconTint="var(--acc)" title={t('Send feedback')} accessory="chevron" onClick={openFeedback} />
       </Section>
       {/* xquest: Liftboard's own privacy policy and terms (public/legal). */}
       <Section>
@@ -1570,8 +1572,10 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
           <Icon name="chevronRight" className="lrow-c" />
         </button>
       </Section>
-      {ROOT_GROUPS.map(g => ({ ...g, ids: g.ids.filter(id => onRoot(id, ctx)) })).filter(g => g.ids.length).map(g => (
-        <Section key={g.ids[0]} title={g.title && t(g.title)}>
+      {ROOT_GROUPS.map(g => ({ ...g, ids: g.ids.filter(id => onRoot(id, ctx)) })).filter(g => g.ids.length).map(g => (<Fragment key={g.ids[0]}>
+        {/* xquest: the community and feedback, on the root so nobody has to dig for them. */}
+        {g.ids.includes('data') && !DEMO && <Section title={t('Community')}><CommunityRows /></Section>}
+        <Section title={g.title && t(g.title)}>
           {g.ids.map(id => <Row key={id} icon={PAGES[id].icon} iconTint={PAGES[id].tint} title={t(PAGES[id].title)}
             value={preview[id]?.() || null} accessory="chevron" onClick={() => open(id)} className="sp-root-row" tour={'settings-' + id} />)}
           {/* The phone app sets up its own Coach on the Coach page in Connections; in a hosted app the
@@ -1584,7 +1588,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
           {g.title === 'Connections' && !DEMO && !ctx.offline && <Row icon="chat" iconTint="var(--acc)" title={t('Use your subscription')}
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
-      ))}
+      </Fragment>))}
       <div className="dim small sp-version">Liftboard v{__LIFTBOARD_VERSION__}</div>{/* xquest */}
     </>}
   </div>

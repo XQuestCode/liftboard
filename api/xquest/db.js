@@ -32,6 +32,11 @@ const MIGRATIONS = [
      day TEXT NOT NULL, uid TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1,
      PRIMARY KEY (day, uid, kind));
    CREATE INDEX activity_uid ON activity (uid);`,
+  // 3: feedback sent from the app (xquest/feedback.js); also posted to the Team's Discord channel.
+  `CREATE TABLE feedback (
+     id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, at INTEGER NOT NULL,
+     kind TEXT NOT NULL, text TEXT NOT NULL, reply TEXT, version TEXT, device TEXT);
+   CREATE INDEX feedback_uid ON feedback (uid, at);`,
 ];
 
 export function openXquestDb(dataDir, { file = path.join(dataDir, 'xquest.db') } = {}) {

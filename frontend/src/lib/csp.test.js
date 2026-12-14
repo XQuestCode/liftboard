@@ -15,7 +15,8 @@ const directive = name => policy.split(';').map(d => d.trim().split(/\s+/)).find
 describe('web Content-Security-Policy', () => {
   it('allows every inline script in index.html by its hash, and nothing inline beyond that', () => {
     const html = read('frontend/index.html')
-    const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1])
+    // xquest: the JSON-LD block (type="application/ld+json") is data; CSP does not apply to it.
+    const inline = [...html.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1])
     expect(inline.length).toBeGreaterThan(0)
     const scripts = directive('script-src')
     for (const body of inline) expect(scripts).toContain(`'sha256-${createHash('sha256').update(body).digest('base64')}'`)

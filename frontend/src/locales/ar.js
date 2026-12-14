@@ -6428,5 +6428,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "تتم مزامنة الصور وملفات GIF مع حسابك؛ وتبقى مقاطع الفيديو على الهاتف الذي صوّرتها به.",
   "Any other AI app with MCP works too: pick Other apps below.": "يعمل أيضًا أي تطبيق ذكاء اصطناعي آخر يدعم MCP: اختر «تطبيقات أخرى» أدناه.",
   "Other apps": "تطبيقات أخرى",
-  "your app": "تطبيقك"
+  "your app": "تطبيقك",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "إرسال ملاحظات",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "سجّل الدخول لإرسال ملاحظاتك من هنا، أو أخبرنا على Discord في #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "شكرًا! فريق Liftboard يقرأ كل رسالة.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "هذه ملاحظات كثيرة في ساعة واحدة، شكرًا لك! حاول مرة أخرى بعد قليل.",
+  "Could not send it. Try again.": "تعذّر الإرسال. حاول مرة أخرى.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "فكرة، أو شيء يزعجك، أو مجرد تحية. تصل مباشرة إلى فريق Liftboard.",
+  "Idea": "فكرة",
+  "Problem": "مشكلة",
+  "Your message": "رسالتك",
+  "What did you do, what happened, and what did you expect?": "ماذا فعلت، وماذا حدث، وماذا كنت تتوقع؟",
+  "Tell us what you think…": "أخبرنا برأيك…",
+  "How can we reply? Discord name or e-mail (optional)": "كيف نرد عليك؟ اسم Discord أو البريد الإلكتروني (اختياري)",
+  "How can we reply?": "كيف نرد عليك؟",
+  "Sending…": "جارٍ الإرسال…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "تُرسَل مع اسمك وإصدار التطبيق فقط، لا شيء آخر. تفضّل الحديث؟ انضم إلينا على Discord.",
+  "Chat, get help, compare lifts with friends": "دردش، واحصل على المساعدة، وقارن رفعاتك مع أصدقائك",
+  "Ideas and problems go straight to the team": "الأفكار والمشكلات تصل مباشرة إلى الفريق",
+  "Lift with the Liftboard crowd": "تمرّن مع مجتمع Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "احصل على المساعدة، وقارن رفعاتك مع أصدقائك، وأخبرنا بما نبنيه بعد ذلك."
 }

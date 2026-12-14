@@ -6373,5 +6373,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "사진과 GIF는 계정에 동기화되고, 동영상은 촬영한 휴대폰에만 남아요.",
   "Any other AI app with MCP works too: pick Other apps below.": "MCP를 지원하는 다른 AI 앱도 쓸 수 있어요. 아래에서 기타 앱을 고르세요.",
   "Other apps": "기타 앱",
-  "your app": "사용 중인 앱"
+  "your app": "사용 중인 앱",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "피드백 보내기",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "여기서 피드백을 보내려면 로그인하거나, Discord의 #ideas-and-feedback에서 알려 주세요.",
+  "Thanks! The Liftboard team reads every message.": "고마워요! Liftboard 팀은 모든 메시지를 읽어요.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "한 시간에 피드백이 정말 많네요, 고마워요! 잠시 후에 다시 시도해 주세요.",
+  "Could not send it. Try again.": "보내지 못했어요. 다시 시도해 주세요.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "아이디어, 불편한 점, 아니면 그냥 인사도 좋아요. Liftboard 팀에게 바로 전달돼요.",
+  "Idea": "아이디어",
+  "Problem": "문제",
+  "Your message": "메시지",
+  "What did you do, what happened, and what did you expect?": "무엇을 했고, 무슨 일이 있었고, 어떻게 될 거라 예상했나요?",
+  "Tell us what you think…": "생각을 들려주세요…",
+  "How can we reply? Discord name or e-mail (optional)": "어떻게 답장할까요? Discord 이름 또는 이메일 (선택)",
+  "How can we reply?": "어떻게 답장할까요?",
+  "Sending…": "보내는 중…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "이름과 앱 버전만 함께 전송돼요. 대화가 더 좋다면? Discord에서 함께해요.",
+  "Chat, get help, compare lifts with friends": "채팅하고, 도움받고, 친구와 기록 비교하기",
+  "Ideas and problems go straight to the team": "아이디어와 문제는 팀에게 바로 전달돼요",
+  "Lift with the Liftboard crowd": "Liftboard 크루와 함께 운동하기",
+  "Get help, compare lifts with friends, and tell us what to build next.": "도움을 받고, 친구와 기록을 비교하고, 다음에 만들 기능을 알려 주세요."
 }

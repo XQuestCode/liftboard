@@ -6452,5 +6452,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "ছবি আর GIF আপনার অ্যাকাউন্টে সিঙ্ক হয়; ভিডিও যে ফোনে তুলেছেন সেখানেই থাকে।",
   "Any other AI app with MCP works too: pick Other apps below.": "MCP সমর্থন করে এমন অন্য যেকোনো AI অ্যাপও চলবে: নিচে \"অন্যান্য অ্যাপ\" বেছে নিন।",
   "Other apps": "অন্যান্য অ্যাপ",
-  "your app": "আপনার অ্যাপ"
+  "your app": "আপনার অ্যাপ",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "মতামত পাঠান",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "এখান থেকে মতামত পাঠাতে সাইন ইন করুন, অথবা Discord-এ #ideas-and-feedback-এ আমাদের জানান।",
+  "Thanks! The Liftboard team reads every message.": "ধন্যবাদ! Liftboard টিম প্রতিটি বার্তা পড়ে।",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "এক ঘণ্টায় অনেক মতামত, ধন্যবাদ! একটু পরে আবার চেষ্টা করুন।",
+  "Could not send it. Try again.": "পাঠানো যায়নি। আবার চেষ্টা করুন।",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "একটা আইডিয়া, কিছু যা আপনাকে বিরক্ত করে, বা শুধু একটা হাই। এটা সরাসরি Liftboard টিমের কাছে যায়।",
+  "Idea": "আইডিয়া",
+  "Problem": "সমস্যা",
+  "Your message": "আপনার বার্তা",
+  "What did you do, what happened, and what did you expect?": "আপনি কী করেছিলেন, কী হলো, আর আপনি কী আশা করেছিলেন?",
+  "Tell us what you think…": "আপনার ভাবনা আমাদের জানান…",
+  "How can we reply? Discord name or e-mail (optional)": "আমরা কীভাবে উত্তর দেব? Discord নাম বা ই-মেইল (ঐচ্ছিক)",
+  "How can we reply?": "আমরা কীভাবে উত্তর দেব?",
+  "Sending…": "পাঠানো হচ্ছে…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "শুধু আপনার নাম আর অ্যাপ সংস্করণ সহ পাঠানো হয়, আর কিছু না। কথা বলতে চান? Discord-এ আমাদের সাথে যোগ দিন।",
+  "Chat, get help, compare lifts with friends": "চ্যাট করুন, সাহায্য নিন, বন্ধুদের সাথে লিফট তুলনা করুন",
+  "Ideas and problems go straight to the team": "আইডিয়া আর সমস্যা সরাসরি টিমের কাছে যায়",
+  "Lift with the Liftboard crowd": "Liftboard দলের সাথে লিফট করুন",
+  "Get help, compare lifts with friends, and tell us what to build next.": "সাহায্য নিন, বন্ধুদের সাথে লিফট তুলনা করুন, আর বলুন এরপর আমরা কী বানাব।"
 }

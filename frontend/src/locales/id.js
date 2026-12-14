@@ -6338,5 +6338,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Foto dan GIF disinkronkan ke akunmu; video tetap di ponsel tempat kamu merekamnya.",
   "Any other AI app with MCP works too: pick Other apps below.": "Aplikasi AI lain yang mendukung MCP juga bisa: pilih Aplikasi lain di bawah.",
   "Other apps": "Aplikasi lain",
-  "your app": "aplikasimu"
+  "your app": "aplikasimu",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "Kirim masukan",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "Masuk untuk mengirim masukan dari sini, atau kasih tahu kami di Discord di #ideas-and-feedback.",
+  "Thanks! The Liftboard team reads every message.": "Makasih! Tim Liftboard membaca setiap pesan.",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "Banyak sekali masukan dalam satu jam, makasih! Coba lagi sebentar lagi.",
+  "Could not send it. Try again.": "Gagal mengirim. Coba lagi.",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "Ide, sesuatu yang mengganggumu, atau sekadar halo. Langsung sampai ke tim Liftboard.",
+  "Idea": "Ide",
+  "Problem": "Masalah",
+  "Your message": "Pesanmu",
+  "What did you do, what happened, and what did you expect?": "Apa yang kamu lakukan, apa yang terjadi, dan apa yang kamu harapkan?",
+  "Tell us what you think…": "Ceritakan pendapatmu…",
+  "How can we reply? Discord name or e-mail (optional)": "Bagaimana kami bisa membalas? Nama Discord atau e-mail (opsional)",
+  "How can we reply?": "Bagaimana kami bisa membalas?",
+  "Sending…": "Mengirim…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "Dikirim dengan nama dan versi aplikasimu, tidak lebih. Lebih suka ngobrol? Gabung bersama kami di Discord.",
+  "Chat, get help, compare lifts with friends": "Ngobrol, dapat bantuan, bandingkan angkatan dengan teman",
+  "Ideas and problems go straight to the team": "Ide dan masalah langsung sampai ke tim",
+  "Lift with the Liftboard crowd": "Angkat beban bareng komunitas Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "Dapatkan bantuan, bandingkan angkatan dengan teman, dan kasih tahu kami apa yang harus dibuat berikutnya."
 };

@@ -6384,5 +6384,25 @@ export default {
   "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "รูปภาพและ GIF ซิงค์ไปยังบัญชีของคุณ ส่วนวิดีโออยู่ในโทรศัพท์ที่ใช้ถ่าย",
   "Any other AI app with MCP works too: pick Other apps below.": "แอป AI อื่นที่รองรับ MCP ก็ใช้ได้ เลือก \"แอปอื่นๆ\" ด้านล่าง",
   "Other apps": "แอปอื่นๆ",
-  "your app": "แอปของคุณ"
+  "your app": "แอปของคุณ",
+  // --- xquest: Liftboard strings (community and feedback), 2026-12-14 ---
+  "Send feedback": "ส่งความคิดเห็น",
+  "Sign in to send feedback from here, or tell us on Discord in #ideas-and-feedback.": "ลงชื่อเข้าใช้เพื่อส่งความคิดเห็นจากตรงนี้ หรือบอกเราบน Discord ที่ #ideas-and-feedback",
+  "Thanks! The Liftboard team reads every message.": "ขอบคุณ! ทีม Liftboard อ่านทุกข้อความ",
+  "That is a lot of feedback for one hour, thank you! Try again a bit later.": "ความคิดเห็นเยอะมากในหนึ่งชั่วโมง ขอบคุณนะ! ลองใหม่อีกสักพัก",
+  "Could not send it. Try again.": "ส่งไม่สำเร็จ ลองอีกครั้ง",
+  "An idea, something that bugs you, or just hi. It goes straight to the Liftboard team.": "ไอเดีย สิ่งที่กวนใจคุณ หรือแค่ทักทาย ส่งตรงถึงทีม Liftboard",
+  "Idea": "ไอเดีย",
+  "Problem": "ปัญหา",
+  "Your message": "ข้อความของคุณ",
+  "What did you do, what happened, and what did you expect?": "คุณทำอะไร เกิดอะไรขึ้น และคุณคาดหวังอะไร?",
+  "Tell us what you think…": "บอกเราว่าคุณคิดอย่างไร…",
+  "How can we reply? Discord name or e-mail (optional)": "เราจะตอบกลับคุณทางไหน? ชื่อ Discord หรืออีเมล (ไม่บังคับ)",
+  "How can we reply?": "เราจะตอบกลับคุณทางไหน?",
+  "Sending…": "กำลังส่ง…",
+  "Sent with your name and app version, nothing else. Prefer to talk? Join us on Discord.": "ส่งพร้อมชื่อของคุณและเวอร์ชันแอปเท่านั้น ไม่มีอย่างอื่น อยากคุยมากกว่า? มาร่วมกับเราบน Discord",
+  "Chat, get help, compare lifts with friends": "แชต ขอความช่วยเหลือ เทียบท่ายกกับเพื่อน",
+  "Ideas and problems go straight to the team": "ไอเดียและปัญหาส่งตรงถึงทีม",
+  "Lift with the Liftboard crowd": "ยกเวทไปกับชาว Liftboard",
+  "Get help, compare lifts with friends, and tell us what to build next.": "ขอความช่วยเหลือ เทียบท่ายกกับเพื่อน และบอกเราว่าควรสร้างอะไรต่อ"
 }

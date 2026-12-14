@@ -72,6 +72,7 @@ export const CATEGORIES = [
   { key: 'team', name: '🔒 TEAM', channels: [
     { key: 'status', name: 'server-status', kind: 'private', topic: 'Uptime, deploys, backups and alerts.' },
     { key: 'insights', name: 'insights', kind: 'private', topic: 'Daily numbers: sign-ups, active users, AI use.' },
+    { key: 'feedback', name: 'feedback', kind: 'private', topic: 'Feedback sent from the app (Settings → Send feedback). Reply on Discord or by the contact they left.' },
     { key: 'modlog', name: 'mod-log', kind: 'private', topic: 'Team notes and Discord\'s community updates.' },
   ] },
   { key: 'voice', name: '🔊 VOICE', channels: [
