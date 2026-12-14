@@ -153,10 +153,15 @@ for (const rule of AUTOMOD) {
   } catch (e) { log('automod', rule.name + ':', e.message) }
 }
 
-// The bot wears the app's icon and says what it does on its profile.
+// The bot wears the app's icon and banner and says what it does on its profile.
 const iconData = 'data:image/png;base64,' + fs.readFileSync(new URL('../frontend/public/icon-512.png', import.meta.url)).toString('base64')
-await client.rest.patch('/users/@me', { body: { avatar: iconData } }).catch(e => log('bot avatar:', e.message))
-await client.rest.patch('/applications/@me', { body: { description: 'Liftboard\'s own bot. /link your account, then log food, water, weight and lifts, see your day with /today and the weekly board with /friends. liftboard.xquest.dev' } }).catch(e => log('bot description:', e.message))
+const bannerData = 'data:image/png;base64,' + fs.readFileSync(new URL('./assets/banner.png', import.meta.url)).toString('base64')
+await client.rest.patch('/users/@me', { body: { avatar: iconData, banner: bannerData } }).catch(e => log('bot profile:', e.message))
+await client.rest.patch('/applications/@me', { body: {
+  icon: iconData, tags: ['fitness', 'gym', 'nutrition', 'leaderboard', 'tracker'],
+  description: 'Liftboard\'s own bot. /link your account, then log food, water, weight and lifts, see your day with /today, and compete with friends: /compare (you vs a friend) and /board (a leaderboard for one lift). liftboard.xquest.dev',
+} }).catch(e => log('bot description:', e.message))
+// Not settable by a bot: the privacy policy (discord/PRIVACY.md) and terms links go in the Developer Portal.
 
 /* ---------- onboarding: new members pick what they are here for ---------- */
 // New prompts and options need ids of their own: snowflakes made from the clock and a counter.
