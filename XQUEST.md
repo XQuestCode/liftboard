@@ -168,3 +168,11 @@ streak question until the first workout.
 ## Boot screen
 index.html's boot mark is HTML boxes plus one SVG, animated as whole elements, so it keeps moving
 on phones while the app's scripts start (SVG child shapes animated on the main thread and froze).
+
+## Versioning
+
+Liftboard has its own version in `frontend/liftboard.json` (`__LIFTBOARD_VERSION__` in the app),
+shown in Settings → About with the openGym base under it (`__APP_VERSION__`, from
+`frontend/package.json`, which stays upstream's so merges do not conflict). Notes go in
+`LIFTBOARD-CHANGELOG.md`; releases are tagged `liftboard-vX.Y.Z`. Bump the version with every
+deploy people would notice. `frontend/.env.production` points bug reports at XQuestCode/liftboard.

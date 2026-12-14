@@ -517,7 +517,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     coach: () => (coachLocal?.mode === 'server' ? t('Your server') : coachLocal?.mode === 'byok' ? t('Your API key') : t('Off')),
     data: () => '',
     integrations: () => '',
-    about: () => 'v' + __APP_VERSION__,
+    about: () => 'v' + __LIFTBOARD_VERSION__,   // xquest
     watch: () => '',
     wear: () => '',
     garmin: () => '',
@@ -1322,8 +1322,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section footer={MOBILE ? (selfUpdate ? t('Releases are checked on GitHub. The download is verified against its checksum before the installer opens.') : offline ? t('openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.') : fdroid ? t('F-Droid installs the updates for this build.') : null) : t('The web app updates together with your server. The Android app installs its own updates from here.')}>
         {/* The sideloaded APK comes in three kinds that differ only in the animations built in
             (lib/apk-variant.js): which one this is, so nobody has to guess from the file size. */}
-        <Row icon="info" iconTint="var(--grey)" title={t('Version')} value={'v' + __APP_VERSION__}
-          subtitle={MOBILE && selfUpdate ? t('{0} APK, animations at {1} px', VARIANT_NAMES[APK_VARIANT], BUILTIN_PX) : offline ? t('openGym Offline, no internet permission') : undefined} />
+        <Row icon="info" iconTint="var(--grey)" title={t('Version')} value={'v' + __LIFTBOARD_VERSION__}
+          subtitle={MOBILE && selfUpdate ? t('{0} APK, animations at {1} px', VARIANT_NAMES[APK_VARIANT], BUILTIN_PX) : offline ? t('openGym Offline, no internet permission') : 'Built on openGym v' + __APP_VERSION__} />{/* xquest: Liftboard's own version first */}
         {MOBILE
           ? selfUpdate && <Row icon="download" iconTint="var(--green)"
               title={updateInfo?.hasUpdate ? t('Update to openGym v{0}', updateInfo.latestVersion) : t('Check for updates')}
@@ -1344,7 +1344,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section footer={t('Opens the bug form on GitHub with your app version and device filled in. The app sends nothing itself.')}>
         <Row icon="flag" iconTint="var(--red)" title={t('Report a problem')} accessory="chevron"
           onClick={() => window.open(bugReportUrl({
-            version: __APP_VERSION__ + (MOBILE ? (ios ? ' (iPhone app)' : play ? ' (Google Play)' : fdroid ? ' (F-Droid)' : selfUpdate ? ' (APK)' : ' (Android app)') : ' (web app)'),
+            version: 'Liftboard ' + __LIFTBOARD_VERSION__ + ' / openGym ' + __APP_VERSION__ + (MOBILE ? (ios ? ' (iPhone app)' : play ? ' (Google Play)' : fdroid ? ' (F-Droid)' : selfUpdate ? ' (APK)' : ' (Android app)') : ' (web app)'),
             environment: environmentOf(typeof navigator !== 'undefined' ? navigator.userAgent : '', { app: MOBILE }),
           }), '_blank', 'noopener')} />
       </Section>
@@ -1401,7 +1401,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           build there is no address bar and no about box, so without this there is no way to tell
           which build you are running, or whether an update actually installed. */}
       <div className="dim small sp-version">
-        Liftboard · built on openGym v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />{/* xquest */}
+        Liftboard v{__LIFTBOARD_VERSION__} · built on openGym v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />{/* xquest */}
         <a href={SOURCE_URL} target="_blank" rel="noopener"><span>{t('Source code')}</span></a>{' · '}{/* xquest: this fork's own source (AGPL §13) */}
         <a href={UPSTREAM_URL} target="_blank" rel="noopener"><span>openGym</span></a><br />
         {/* Attribution the media licence asks for word for word (agreement §8c), so it is not translated.
@@ -1573,7 +1573,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
       ))}
-      <div className="dim small sp-version">openGym v{__APP_VERSION__}</div>
+      <div className="dim small sp-version">Liftboard v{__LIFTBOARD_VERSION__}</div>{/* xquest */}
     </>}
   </div>
 }

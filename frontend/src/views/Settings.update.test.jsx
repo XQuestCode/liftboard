@@ -239,7 +239,7 @@ describe('Settings — Report a problem', () => {
       const u = new URL(open.mock.calls.at(-1)[0])
       expect(u.pathname).toMatch(/\/issues\/new$/)
       expect(u.searchParams.get('template')).toBe('bug_report.yml')
-      expect(u.searchParams.get('version')).toBe(__APP_VERSION__ + ' (Google Play)')
+      expect(u.searchParams.get('version')).toBe('Liftboard ' + __LIFTBOARD_VERSION__ + ' / openGym ' + __APP_VERSION__ + ' (Google Play)')
       expect(u.searchParams.get('environment')).toMatch(/^openGym app/)
       expect([...u.searchParams.keys()].sort()).toEqual(['environment', 'template', 'version'])
     } finally { open.mockRestore() }
