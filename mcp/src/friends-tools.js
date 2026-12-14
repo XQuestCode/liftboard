@@ -4,7 +4,7 @@
    /api/token/friends (Friends at See), a paired session the app's own /api/friends. */
 import { z } from 'zod'
 import { apiConfig, apiFetch, isScoped } from './api-client.js'
-import { exOr } from '../../frontend/src/lib/exercises.js'
+import { exOr } from '../../frontend/src/lib/exercises.ts'
 
 const base = cfg => (isScoped(cfg.token) ? '/api/token/friends' : '/api/friends')
 const today = () => new Date().toISOString().slice(0, 10)

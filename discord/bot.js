@@ -3,6 +3,8 @@
 // the server's layout comes from setup.js (channel ids in the state file).
 import { Client, GatewayIntentBits, EmbedBuilder, SlashCommandBuilder, PermissionFlagsBits as P, ActivityType, ChannelType, MessageFlags } from 'discord.js'
 import { CFG, ROLES, loadState, saveState, health, appStats, backupInfo, hostInfo, github, ago } from './lib.js'
+import { MEMBER_COMMANDS, MEMBER_NAMES, onMemberCommand, onMemberAutocomplete, onShareButton } from './member.js'
+import { startCallbackServer, linkedCount } from './link.js'
 
 const state = loadState()
 state.seen ||= {}
@@ -51,6 +53,7 @@ async function statusEmbed() {
       { name: 'Disk', value: `${host.diskUsedPct}% used, ${host.diskFreeGb} GB free`, inline: true },
       { name: 'Memory', value: `${host.memUsedPct}% used`, inline: true },
       { name: 'Last backup', value: b.at ? `${b.ok ? '✅' : '❌'} ${ago(b.at)}` : 'none yet', inline: true },
+      { name: 'Discord members linked', value: String(linkedCount()), inline: true },
     )
 }
 
@@ -128,13 +131,17 @@ async function onButton(i) {
   return i.reply({ flags: MessageFlags.Ephemeral, content: `You now have **${def.name}**. Tap again to remove it.` })
 }
 
+const memberCtx = { postWin: payload => post('wins', payload) }
 client.on('interactionCreate', async i => {
   try {
-    if (i.isChatInputCommand()) await onCommand(i)
+    if (i.isAutocomplete()) return await onMemberAutocomplete(i).catch(() => i.respond([]).catch(() => {}))
+    if (i.isChatInputCommand() && MEMBER_NAMES.has(i.commandName)) await onMemberCommand(i, memberCtx)
+    else if (i.isChatInputCommand()) await onCommand(i)
     else if (i.isButton() && i.customId.startsWith('role:')) await onButton(i)
+    else if (i.isButton() && i.customId === 'share:last') await onShareButton(i, memberCtx)
   } catch (e) {
-    console.error('interaction', e)
-    const msg = { flags: MessageFlags.Ephemeral, content: 'Something went wrong: ' + e.message.slice(0, 300) }
+    if (e.code !== 'TOOL' && e.code !== 'NOT_LINKED') console.error('interaction', i.commandName || i.customId, e.message)
+    const msg = { flags: MessageFlags.Ephemeral, components: [], content: e.code === 'NOT_LINKED' ? 'Your Liftboard link has ended. Run `/link` to connect again.' : e.code === 'TOOL' ? '⚠️ ' + e.message.slice(0, 400) : 'Something went wrong: ' + e.message.slice(0, 300) }
     if (i.deferred || i.replied) i.editReply(msg).catch(() => {}); else i.reply(msg).catch(() => {})
   }
 })
@@ -223,7 +230,8 @@ const every = (ms, fn, name) => {
 client.once('clientReady', async () => {
   console.log('logged in as', client.user.tag)
   client.user.setActivity('liftboard.xquest.dev', { type: ActivityType.Watching })
-  await client.rest.put(`/applications/${CFG.clientId}/guilds/${CFG.guildId}/commands`, { body: COMMANDS })
+  await client.rest.put(`/applications/${CFG.clientId}/guilds/${CFG.guildId}/commands`, { body: [...COMMANDS, ...MEMBER_COMMANDS] })
+  startCallbackServer()
   if (!state.channels) console.error('no channel ids: run `node setup.js` first')
   every(60 * 1000, watchHealth, 'health')
   every(10 * 60 * 1000, watchHost, 'host')
