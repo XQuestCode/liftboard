@@ -176,3 +176,12 @@ shown in Settings → About with the openGym base under it (`__APP_VERSION__`, f
 `frontend/package.json`, which stays upstream's so merges do not conflict). Notes go in
 `LIFTBOARD-CHANGELOG.md`; releases are tagged `liftboard-vX.Y.Z`. Bump the version with every
 deploy people would notice. `frontend/.env.production` points bug reports at XQuestCode/liftboard.
+
+## Discord bot
+
+`discord/` is Liftboard's Discord bot (see its README): it lays out the community server
+(`setup.js`), and `bot.js` runs as the `liftboard-discord` systemd service with `/status`, `/app`,
+`/changelog`, Team-only `/stats`, `/announce`, `/backup`, role buttons, uptime/disk/backup alerts,
+deploy, commit and release feeds, and daily insights. Stats come from the admin analytics through
+the api's admin socket (`api/xquest/stats.js`). Server alerts also reach admins' phones as a push
+(`api/xquest/notify-admins.js`).

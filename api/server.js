@@ -71,7 +71,7 @@ import { createNutritionStore } from './nutrition/store.js';
 import { openXquestDb } from './xquest/db.js';                // xquest: SQLite for the fork's own data
 import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
 import { createActivityStore } from './analytics/store.js';   // xquest
-import { analyticsRoutes } from './analytics/routes.js';   // xquest
+import { analyticsRoutes, analyticsNow } from './analytics/routes.js';   // xquest
 import { createFriendsStore } from './friends/store.js';
 
 const PORT = +(process.env.PORT || 3000);
@@ -3880,6 +3880,12 @@ const adminSocket = startAdminSocket({
       const admins = db.users.filter(u => isAdmin(u) && !u.disabled);
       await Promise.all(admins.map(u => sendPush(u.id, { title: (process.env.RP_NAME || 'openGym') + ' server', body, tag: 'server-' + (msg.tag || 'alert') }).catch(() => {})));
       return { sent: admins.length, devices: db.subs.filter(sb => admins.some(u => u.id === sb.userId)).length };
+    }
+    // xquest: the admin's analytics report, totals only, for the Discord bot (xquest/stats.js).
+    if (msg && msg.cmd === 'analytics') {
+      if (!analyticsNow.report) return { error: 'analytics not ready' };
+      const r = analyticsNow.report(Math.min(365, Math.max(7, Number(msg.days) || 30)));
+      return { today: r.today, totals: r.totals, adoption: r.adoption, aiBy: r.aiBy, platforms: r.platforms, daily: r.daily.slice(-14) };
     }
     if (!msg || msg.cmd !== 'recover') return { error: 'unknown command' };
     const id = typeof msg.id === 'string' ? msg.id : null;

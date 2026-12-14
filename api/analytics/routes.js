@@ -3,6 +3,8 @@ import { analyticsReport, dailyCsv } from './report.js';
 import { dayUTC } from './store.js';
 
 const PLATFORMS = new Set(['ios', 'android', 'desktop']);
+// The same report for the server's own tools (admin socket `analytics`: the Discord bot's /stats).
+export const analyticsNow = { report: null };
 
 export function analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity, xdb, users, stateOf, tokens, subs }) {
   const nutritionDoc = xdb.prepare('SELECT doc FROM nutrition WHERE uid = ?');
@@ -14,6 +16,7 @@ export function analyticsRoutes({ json, readBody, readSession, requireAdmin, aud
     const from = dayUTC(now - Math.max(days, 7 * 17) * 86400000);
     return analyticsReport({ users: users(), stateOf, nutritionOf, friendships: friendRows.all(), tokens: tokens(), subs: subs(), activity: activity.rows(from), now, days });
   };
+  analyticsNow.report = (days = 30) => report(new URL('http://x/?days=' + days));
   return {
     'POST /api/analytics/open': async (req, res) => {
       const user = readSession(req);

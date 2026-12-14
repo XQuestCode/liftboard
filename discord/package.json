@@ -1,0 +1,13 @@
+{
+  "name": "liftboard-discord",
+  "private": true,
+  "type": "module",
+  "description": "Liftboard's Discord bot: server layout, monitoring, insights, announcements, GitHub feed.",
+  "scripts": {
+    "start": "node bot.js",
+    "setup": "node setup.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
