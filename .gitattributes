@@ -5,3 +5,7 @@
 Dockerfile text eol=lf
 **/Dockerfile text eol=lf
 frontend/android/gradlew text eol=lf
+
+# xquest: Liftboard keeps its own README when upstream openGym is merged in (needs, once per
+# clone: git config merge.ours.driver true).
+README.md merge=ours
