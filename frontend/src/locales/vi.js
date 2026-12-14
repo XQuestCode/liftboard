@@ -6359,5 +6359,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Trò chuyện, nhận trợ giúp, so mức tạ với bạn bè",
   "Ideas and problems go straight to the team": "Ý tưởng và sự cố đến thẳng đội ngũ",
   "Lift with the Liftboard crowd": "Tập cùng hội Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Nhận trợ giúp, so mức tạ với bạn bè và cho chúng mình biết nên làm gì tiếp theo."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Nhận trợ giúp, so mức tạ với bạn bè và cho chúng mình biết nên làm gì tiếp theo.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Bạn dẫn đầu với {0}"
 };

@@ -6448,5 +6448,7 @@ export default {
   "Chat, get help, compare lifts with friends": "دردش، واحصل على المساعدة، وقارن رفعاتك مع أصدقائك",
   "Ideas and problems go straight to the team": "الأفكار والمشكلات تصل مباشرة إلى الفريق",
   "Lift with the Liftboard crowd": "تمرّن مع مجتمع Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "احصل على المساعدة، وقارن رفعاتك مع أصدقائك، وأخبرنا بما نبنيه بعد ذلك."
+  "Get help, compare lifts with friends, and tell us what to build next.": "احصل على المساعدة، وقارن رفعاتك مع أصدقائك، وأخبرنا بما نبنيه بعد ذلك.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "أنت في الصدارة بـ {0}"
 }

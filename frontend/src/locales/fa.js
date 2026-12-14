@@ -6359,5 +6359,7 @@ export default {
   "Chat, get help, compare lifts with friends": "گپ بزنید، کمک بگیرید، رکوردهایتان را با دوستان مقایسه کنید",
   "Ideas and problems go straight to the team": "ایده‌ها و مشکلات مستقیم به تیم می‌رسند",
   "Lift with the Liftboard crowd": "با جمع Liftboard تمرین کنید",
-  "Get help, compare lifts with friends, and tell us what to build next.": "کمک بگیرید، رکوردهایتان را با دوستان مقایسه کنید و بگویید بعدش چه بسازیم."
+  "Get help, compare lifts with friends, and tell us what to build next.": "کمک بگیرید، رکوردهایتان را با دوستان مقایسه کنید و بگویید بعدش چه بسازیم.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "شما با {0} پیشتاز هستید"
 }

@@ -193,7 +193,7 @@ export default function Friends() {
       </div>}
 
       {board.length > 1 && <div className="card">
-        <CardHead icon="trophy" tint="var(--yellow)" eyebrow={t('This week')} title={top ? t('{0} leads with {1}', board[0].me ? t('You') : board[0].user.name, top) : t('Nobody has trained yet')} />
+        <CardHead icon="trophy" tint="var(--yellow)" eyebrow={t('This week')} /* xquest: "You lead", not "You leads" */ title={top ? (board[0].me ? t('You lead with {0}', top) : t('{0} leads with {1}', board[0].user.name, top)) : t('Nobody has trained yet')} />
         <div className="fr-board">
           {board.map((r, i) => <div key={r.user.id} className={'fr-brow' + (r.me ? ' me' : '')} style={{ '--i': i }}>
             <span className="fr-rank">{i + 1}</span>

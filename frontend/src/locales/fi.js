@@ -6300,5 +6300,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Juttele, saa apua, vertaa nostoja kavereiden kanssa",
   "Ideas and problems go straight to the team": "Ideat ja ongelmat menevät suoraan tiimille",
   "Lift with the Liftboard crowd": "Treenaa Liftboard-porukan kanssa",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Saa apua, vertaa nostoja kavereiden kanssa ja kerro, mitä rakennamme seuraavaksi."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Saa apua, vertaa nostoja kavereiden kanssa ja kerro, mitä rakennamme seuraavaksi.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Johdat luvulla {0}"
 }

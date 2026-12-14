@@ -6413,5 +6413,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Chatten, Hilfe bekommen, Lifts mit Freunden vergleichen",
   "Ideas and problems go straight to the team": "Ideen und Probleme gehen direkt ans Team",
   "Lift with the Liftboard crowd": "Trainiere mit der Liftboard-Crew",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Hol dir Hilfe, vergleiche Lifts mit Freunden und sag uns, was wir als Nächstes bauen sollen."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Hol dir Hilfe, vergleiche Lifts mit Freunden und sag uns, was wir als Nächstes bauen sollen.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Du führst mit {0}"
 }

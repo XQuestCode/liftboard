@@ -6404,5 +6404,7 @@ export default {
   "Chat, get help, compare lifts with friends": "แชต ขอความช่วยเหลือ เทียบท่ายกกับเพื่อน",
   "Ideas and problems go straight to the team": "ไอเดียและปัญหาส่งตรงถึงทีม",
   "Lift with the Liftboard crowd": "ยกเวทไปกับชาว Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "ขอความช่วยเหลือ เทียบท่ายกกับเพื่อน และบอกเราว่าควรสร้างอะไรต่อ"
+  "Get help, compare lifts with friends, and tell us what to build next.": "ขอความช่วยเหลือ เทียบท่ายกกับเพื่อน และบอกเราว่าควรสร้างอะไรต่อ",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "คุณนำด้วย {0}"
 }

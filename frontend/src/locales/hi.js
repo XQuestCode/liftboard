@@ -6393,5 +6393,7 @@ export default {
   "Chat, get help, compare lifts with friends": "चैट करें, मदद पाएँ, दोस्तों से लिफ़्ट्स की तुलना करें",
   "Ideas and problems go straight to the team": "आइडिया और समस्याएँ सीधे टीम तक जाती हैं",
   "Lift with the Liftboard crowd": "Liftboard की टोली के साथ लिफ़्ट करें",
-  "Get help, compare lifts with friends, and tell us what to build next.": "मदद पाएँ, दोस्तों से लिफ़्ट्स की तुलना करें, और बताएँ कि हम आगे क्या बनाएँ।"
+  "Get help, compare lifts with friends, and tell us what to build next.": "मदद पाएँ, दोस्तों से लिफ़्ट्स की तुलना करें, और बताएँ कि हम आगे क्या बनाएँ।",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "आप {0} के साथ आगे हैं"
 }

@@ -6325,5 +6325,7 @@ export default {
   "Chat, get help, compare lifts with friends": "チャット、サポート、フレンドと記録を比較",
   "Ideas and problems go straight to the team": "アイデアや問題はチームに直接届きます",
   "Lift with the Liftboard crowd": "Liftboard の仲間とトレーニング",
-  "Get help, compare lifts with friends, and tell us what to build next.": "サポートを受けたり、フレンドと記録を比べたり、次に作ってほしいものを教えてね。"
+  "Get help, compare lifts with friends, and tell us what to build next.": "サポートを受けたり、フレンドと記録を比べたり、次に作ってほしいものを教えてね。",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "あなたが {0} でトップ"
 }

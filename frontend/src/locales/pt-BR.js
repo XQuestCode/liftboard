@@ -4795,7 +4795,9 @@ export const PT_BR_OVERRIDES = {
   "Chat, get help, compare lifts with friends": "Converse, peça ajuda, compare levantamentos com amigos",
   "Ideas and problems go straight to the team": "Ideias e problemas vão direto para a equipe",
   "Lift with the Liftboard crowd": "Treine com a galera do Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Peça ajuda, compare levantamentos com amigos e diga o que devemos criar em seguida."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Peça ajuda, compare levantamentos com amigos e diga o que devemos criar em seguida.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Você lidera com {0}"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

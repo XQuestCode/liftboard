@@ -6393,5 +6393,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Chatea, pide ayuda, compara levantamientos con amigos",
   "Ideas and problems go straight to the team": "Las ideas y los problemas llegan directo al equipo",
   "Lift with the Liftboard crowd": "Entrena con la comunidad de Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Pide ayuda, compara levantamientos con amigos y dinos qué construir después."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Pide ayuda, compara levantamientos con amigos y dinos qué construir después.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Vas en cabeza con {0}"
 }

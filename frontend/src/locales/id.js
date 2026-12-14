@@ -6358,5 +6358,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Ngobrol, dapat bantuan, bandingkan angkatan dengan teman",
   "Ideas and problems go straight to the team": "Ide dan masalah langsung sampai ke tim",
   "Lift with the Liftboard crowd": "Angkat beban bareng komunitas Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Dapatkan bantuan, bandingkan angkatan dengan teman, dan kasih tahu kami apa yang harus dibuat berikutnya."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Dapatkan bantuan, bandingkan angkatan dengan teman, dan kasih tahu kami apa yang harus dibuat berikutnya.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Kamu memimpin dengan {0}"
 };

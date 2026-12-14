@@ -11,6 +11,10 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.4.1 (2026-12-14), built on openGym 1.4.7
+
+- **Friends:** the weekly board says "You lead with 3" instead of "You leads with 3" (all 30 languages).
+
 ## v1.4.0 (2026-12-14), built on openGym 1.4.7
 
 - **Community and feedback, easy to find:** a **Community** section on the Settings home (Join the

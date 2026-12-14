@@ -6390,5 +6390,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Спілкуйся, отримуй допомогу, порівнюй результати з друзями",
   "Ideas and problems go straight to the team": "Ідеї та проблеми йдуть прямо команді",
   "Lift with the Liftboard crowd": "Тренуйся разом зі спільнотою Liftboard",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Отримуй допомогу, порівнюй результати з друзями та підкажи, що нам зробити далі."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Отримуй допомогу, порівнюй результати з друзями та підкажи, що нам зробити далі.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Ти лідируєш з {0}"
 }

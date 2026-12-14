@@ -6386,5 +6386,7 @@ export default {
   "Chat, get help, compare lifts with friends": "聊天、求助、和好友比較重量",
   "Ideas and problems go straight to the team": "點子和問題直接送到團隊",
   "Lift with the Liftboard crowd": "和 Liftboard 夥伴們一起練",
-  "Get help, compare lifts with friends, and tell us what to build next.": "取得協助、和好友比較重量，並告訴我們下一步該做什麼。"
+  "Get help, compare lifts with friends, and tell us what to build next.": "取得協助、和好友比較重量，並告訴我們下一步該做什麼。",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "你以 {0} 領先"
 }

@@ -6393,5 +6393,7 @@ export default {
   "Chat, get help, compare lifts with friends": "聊天、求助、和好友比拼力量",
   "Ideas and problems go straight to the team": "想法和问题直接送达团队",
   "Lift with the Liftboard crowd": "和 Liftboard 伙伴们一起练",
-  "Get help, compare lifts with friends, and tell us what to build next.": "获取帮助、和好友比拼力量，并告诉我们接下来做什么。"
+  "Get help, compare lifts with friends, and tell us what to build next.": "获取帮助、和好友比拼力量，并告诉我们接下来做什么。",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "你以 {0} 领先"
 }

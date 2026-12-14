@@ -6389,5 +6389,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Bendrauk, gauk pagalbos, lygink kėlimus su draugais",
   "Ideas and problems go straight to the team": "Idėjos ir problemos keliauja tiesiai komandai",
   "Lift with the Liftboard crowd": "Kelk su Liftboard bendruomene",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Gauk pagalbos, lygink kėlimus su draugais ir pasakyk, ką kurti toliau."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Gauk pagalbos, lygink kėlimus su draugais ir pasakyk, ką kurti toliau.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "Pirmauji su {0}"
 }

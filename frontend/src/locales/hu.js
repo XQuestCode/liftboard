@@ -6396,5 +6396,7 @@ export default {
   "Chat, get help, compare lifts with friends": "Csevegj, kérj segítséget, hasonlítsd össze az emeléseid a barátaiddal",
   "Ideas and problems go straight to the team": "Az ötletek és problémák egyenesen a csapathoz kerülnek",
   "Lift with the Liftboard crowd": "Edz a Liftboard közösséggel",
-  "Get help, compare lifts with friends, and tell us what to build next.": "Kérj segítséget, hasonlítsd össze az emeléseid a barátaiddal, és mondd el, mit építsünk legközelebb."
+  "Get help, compare lifts with friends, and tell us what to build next.": "Kérj segítséget, hasonlítsd össze az emeléseid a barátaiddal, és mondd el, mit építsünk legközelebb.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "{0} eredménnyel vezetsz"
 }

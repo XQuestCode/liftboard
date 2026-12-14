@@ -6393,5 +6393,7 @@ export default {
   "Chat, get help, compare lifts with friends": "채팅하고, 도움받고, 친구와 기록 비교하기",
   "Ideas and problems go straight to the team": "아이디어와 문제는 팀에게 바로 전달돼요",
   "Lift with the Liftboard crowd": "Liftboard 크루와 함께 운동하기",
-  "Get help, compare lifts with friends, and tell us what to build next.": "도움을 받고, 친구와 기록을 비교하고, 다음에 만들 기능을 알려 주세요."
+  "Get help, compare lifts with friends, and tell us what to build next.": "도움을 받고, 친구와 기록을 비교하고, 다음에 만들 기능을 알려 주세요.",
+  // --- xquest: Liftboard strings (friends board), 2026-12-14 ---
+  "You lead with {0}": "{0}(으)로 1위예요"
 }
