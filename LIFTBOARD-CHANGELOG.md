@@ -11,6 +11,17 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.3.1 (2026-12-14), built on openGym 1.4.7
+
+- **Privacy policy and terms of use** (`/legal/privacy.html`, `/legal/terms.html`), linked from
+  the landing page and Settings → About.
+- **iPhone notifications:** in Safari, Settings says to add Liftboard to the Home Screen first
+  (instead of "not supported"); the home-screen card says it is what makes notifications work.
+- **Videos:** picking one says it stays on this phone and doesn't sync.
+- **Translations:** the 196 Liftboard-only strings (diet, friends, onboarding, AI assistants,
+  legal) in all 29 languages.
+- **Fixed:** on a phone, the sign-in page's logo sat under the Back button and language picker.
+
 ## v1.3.0 (2026-12-14), built on openGym 1.4.7
 
 - **Set times and rests from the AI:** `log_workout` takes `rest_sec` on the session, an exercise

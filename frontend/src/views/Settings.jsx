@@ -1,5 +1,5 @@
 import { showsDashboard } from '../lib/trainer-api.js'
-import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL } from '../lib/brand.js'   // xquest
+import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL, PRIVACY_URL, TERMS_URL } from '../lib/brand.js'   // xquest
 import { recordHintsOn } from '../lib/set-records.js'
 import { setRecoveryHint } from '../lib/recovery-hint.js'
 import { useEffect, useRef, useState, forwardRef, useSyncExternalStore } from 'react'
@@ -51,6 +51,7 @@ import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { aboutYouSheet } from '../components/StrengthLevel.jsx'
 import { api, webauthnOK, passkeyRegister, passkeyError, IS_ANDROID } from '../lib/api.js'
 import { pushSupported, enablePush, disablePush, sendTestPush, syncPushSubscription } from '../lib/push.js'
+import { platform, isStandalone } from '../lib/install.js'   // xquest
 import { wakeLockSupported } from '../lib/wakelock.js'
 import { t, tn, LANGS, EXERCISE_NAME_LANGS, baseLang, dateLocale } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
@@ -1343,6 +1344,13 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         <Row icon="brandDiscord" iconTint="#5865F2" title={t('Join the Liftboard Discord')} accessory="chevron"
           onClick={() => window.open(DISCORD_URL, '_blank', 'noopener')} />
       </Section>
+      {/* xquest: Liftboard's own privacy policy and terms (public/legal). */}
+      <Section>
+        <Row icon="shield" iconTint="var(--green)" title={t('Privacy policy')} accessory="chevron"
+          onClick={() => window.open(PRIVACY_URL, '_blank', 'noopener')} />
+        <Row icon="note" iconTint="var(--grey)" title={t('Terms of use')} accessory="chevron"
+          onClick={() => window.open(TERMS_URL, '_blank', 'noopener')} />
+      </Section>
       {/* Report a problem (#1482): GitHub's bug form with the version and the device filled in
           (lib/bug-report.js). Only a link: the app sends nothing, and nothing from the profile. */}
       <Section footer={t('Opens the bug form on GitHub with your app version and device filled in. The app sends nothing itself.')}>
@@ -1859,6 +1867,12 @@ function PushCard({ S, update, toast }) {
     catch (e) { toast(e.message || t('Test failed')) }
   }
 
+  // xquest: Safari on iPhone and iPad sends notifications only to an app opened from the Home Screen.
+  if (!supported && platform() === 'ios' && !isStandalone()) return (
+    <Section title={t('Notifications')} footer={t('Tap Share in Safari, choose Add to Home Screen, then open Liftboard from the new icon and turn notifications on here.')}>
+      <Row icon="bellSlash" iconTint="var(--orange)" title={t('On iPhone, add Liftboard to your Home Screen first')} />
+    </Section>
+  )
   if (!supported) return (
     <Section title={t('Notifications')}>
       <Row icon="bellSlash" iconTint="var(--grey)" title={t('Not supported in this browser.')} />

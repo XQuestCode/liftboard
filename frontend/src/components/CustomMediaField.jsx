@@ -93,6 +93,7 @@ export function useMediaPicker() {
   // says nothing about it).
   const serverLacks = (!!user || !MOBILE) && !!config && !config.media
 
+  const videosLocal = !!user && config?.media?.videos === false   // xquest
   const pick = async picked => {
     let file = picked
     if (!file) return null
@@ -121,6 +122,8 @@ export function useMediaPicker() {
       // storage pressure. Best effort, and absent on plain http.
       if (!user) { try { globalThis.navigator?.storage?.persist?.()?.catch?.(() => {}) } catch { /* not offered */ } }
       if (out.warnings.includes('codec')) setWarning(t('This video may not play on every device. MP4 (H.264) plays everywhere.'))
+      // xquest: videos are not uploaded on this server (MEDIA_VIDEOS=off): say where it lives.
+      else if (out.media?.kind === 'video' && videosLocal) setWarning(t('Videos stay on this phone. They don’t sync to your account or your other devices.'))
       return out.media
     } catch (e) {
       toast(mediaErrorText(e))
@@ -136,7 +139,7 @@ export function useMediaPicker() {
     : serverLacks ? t('Your server does not store photos and videos yet.')
       : !user ? t('Kept on this device only. Export with photos & videos keeps a copy.')
         : null
-  return { pick, busy, busyLabel, shrinking, warning, setWarning, note, storable, showAdd: !serverLacks, canAdd: !busy && storable && !serverLacks }
+  return { pick, busy, busyLabel, shrinking, warning, setWarning, note, videosLocal, storable, showAdd: !serverLacks, canAdd: !busy && storable && !serverLacks }
 }
 
 export default function CustomMediaField({ media, url, onChange }) {

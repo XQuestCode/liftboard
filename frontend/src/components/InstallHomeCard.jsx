@@ -25,7 +25,9 @@ export default function InstallHomeCard() {
   return <div className="card xq-install">
     <CardHead icon="phoneScreen" tint="var(--acc)" eyebrow={t('Get the app')}
       title={t('Put Liftboard on your home screen')}
-      sub={t('Opens full screen like an app, and stays signed in.')}
+      sub={platform === 'ios'
+        ? t('Opens full screen like an app, stays signed in, and on iPhone it is the only way to get notifications.')
+        : t('Opens full screen like an app, and stays signed in.')}
       action={<button type="button" className="iconbtn" onClick={close} aria-label={t('Not now')}><Icon name="xmark" /></button>} />
     {steps && platform === 'ios' && <ol className="xq-steps">
       <li><span>{t('Tap')}</span> <span className="xq-key"><Icon name="share" /> {t('Share')}</span> <span>{t('in Safari’s toolbar')}</span></li>

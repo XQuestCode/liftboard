@@ -10,3 +10,5 @@ export const UPSTREAM_URL = 'https://github.com/DuarteSantos8/openGym'
 
 // The Liftboard community on Discord (a permanent invite to #welcome). Landing footer, Settings → About.
 export const DISCORD_URL = 'https://discord.gg/5zGUgKpjDf'
+export const PRIVACY_URL = '/legal/privacy.html'
+export const TERMS_URL = '/legal/terms.html'

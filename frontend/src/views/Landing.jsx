@@ -249,7 +249,7 @@ export default function Landing({ onEnter }) {
       </a>
     </section>
 
-    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={DISCORD_URL} target="_blank" rel="noopener">Discord</a> · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
+    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={DISCORD_URL} target="_blank" rel="noopener">Discord</a> · <a href="/legal/privacy.html">Privacy</a> · <a href="/legal/terms.html">Terms</a> · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
       {/* The credit, and Ko-fi's "Support me" button drawn here as a plain link: their widget script
           is an outside script, which this page's Content-Security-Policy does not run. */}
       <div className="lp-credit">

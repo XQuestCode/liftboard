@@ -104,7 +104,7 @@ export default function Login({ onBack }) {   // xquest: onBack returns to the l
     <LanguageChip />
     {onBack && <button type="button" className="btn ghost xq-login-back" onClick={onBack} aria-label={t('Back')}><Icon name="chevronLeft" /><span>{t('Back')}</span></button>}{/* xquest */}
     {/* The official lockup (assets/logo), not an icon from the app's set. */}
-    <h1 style={{ margin: '0 0 10px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
+    <h1 style={{ margin: '0 0 10px', paddingTop: 'calc(var(--sat, 0px) + 52px)', display: 'flex', justifyContent: 'center' }}>{/* xquest: room under the pinned Back and language chip */}<BrandLogo size={36} /></h1>
   </>
   const wrap = { display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '78vh', textAlign: 'center' }
 
