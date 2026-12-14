@@ -99,7 +99,7 @@ To go back to plain openGym: remove `docker-compose.override.yml`, `git checkout
 
 ## Deploying: one push
 
-GitHub (private): `XQuestCode/xquest-fit`, branch `xquest`. A push there runs
+GitHub (public): `XQuestCode/liftboard`, branch `xquest`. A push there runs
 `.github/workflows/xquest-deploy.yml`: API and MCP tests, then an SSH login to the VPS with a key
 that can run only `scripts/xquest-deploy.sh` (forced command in `~/.ssh/authorized_keys`).
 That script fast-forwards the VPS checkout to `origin/xquest`, backs up `data/`, rebuilds, restarts
