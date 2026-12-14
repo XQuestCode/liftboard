@@ -6370,5 +6370,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Discord पर दोस्तों से मुकाबला करें: /compare आपकी लिफ़्ट्स को साथ-साथ दिखाता है, /board एक लिफ़्ट की रैंकिंग बनाता है।",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "ठीक किया गया: Claude, ChatGPT या Gemini को जोड़ना फिर से काम करता है।",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "आपका AI अब वज़न दर्ज कर सकता है, आपके अपने व्यायाम बना सकता है और आपके पसंदीदा और वर्कआउट नोट्स देख सकता है।",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "फ़ोटो और GIF आपके अकाउंट से सिंक होते हैं; वीडियो उसी फ़ोन पर रहते हैं जिस पर आपने उन्हें फ़िल्माया।"
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "फ़ोटो और GIF आपके अकाउंट से सिंक होते हैं; वीडियो उसी फ़ोन पर रहते हैं जिस पर आपने उन्हें फ़िल्माया।",
+  "Any other AI app with MCP works too: pick Other apps below.": "MCP वाला कोई भी दूसरा AI ऐप भी चलेगा: नीचे \"अन्य ऐप्स\" चुनें।",
+  "Other apps": "अन्य ऐप्स",
+  "your app": "आपका ऐप"
 }

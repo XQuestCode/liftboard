@@ -6399,5 +6399,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Competeix amb amics a Discord: /compare posa els vostres exercicis un al costat de l'altre, /board classifica un exercici.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Corregit: connectar Claude, ChatGPT o Gemini torna a funcionar.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "La teva IA ara pot registrar pesatges, crear els teus propis exercicis i veure els teus preferits i les notes d'entrenament.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Les fotos i els GIF se sincronitzen amb el teu compte; els vídeos es queden al mòbil amb què els vas gravar."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Les fotos i els GIF se sincronitzen amb el teu compte; els vídeos es queden al mòbil amb què els vas gravar.",
+  "Any other AI app with MCP works too: pick Other apps below.": "També funciona qualsevol altra app d’IA amb MCP: tria «Altres apps» a sota.",
+  "Other apps": "Altres apps",
+  "your app": "la teva app"
 }

@@ -6277,5 +6277,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Kilpaile kavereiden kanssa Discordissa: /compare näyttää nostonne rinnakkain, /board rankkaa yhden noston.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Korjattu: Clauden, ChatGPT:n tai Geminin yhdistäminen toimii taas.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Tekoälysi voi nyt kirjata punnitukset, luoda omia liikkeitä ja nähdä suosikkisi ja treenimuistiinpanosi.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Kuvat ja GIFit synkronoituvat tiliisi; videot jäävät puhelimeen, jolla ne kuvattiin."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Kuvat ja GIFit synkronoituvat tiliisi; videot jäävät puhelimeen, jolla ne kuvattiin.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Myös mikä tahansa muu MCP:tä tukeva tekoälysovellus toimii: valitse alta Muut sovellukset.",
+  "Other apps": "Muut sovellukset",
+  "your app": "sovelluksesi"
 }

@@ -6370,5 +6370,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Discord에서 친구와 경쟁하세요: /compare 로 기록을 나란히 비교하고, /board 로 한 종목의 순위를 매겨요.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "수정됨: Claude, ChatGPT 또는 Gemini 연결이 다시 작동해요.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "이제 AI가 체중을 기록하고, 나만의 운동을 만들고, 즐겨찾기와 운동 메모를 볼 수 있어요.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "사진과 GIF는 계정에 동기화되고, 동영상은 촬영한 휴대폰에만 남아요."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "사진과 GIF는 계정에 동기화되고, 동영상은 촬영한 휴대폰에만 남아요.",
+  "Any other AI app with MCP works too: pick Other apps below.": "MCP를 지원하는 다른 AI 앱도 쓸 수 있어요. 아래에서 기타 앱을 고르세요.",
+  "Other apps": "기타 앱",
+  "your app": "사용 중인 앱"
 }

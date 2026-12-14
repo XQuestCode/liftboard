@@ -6336,5 +6336,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Soupeř s přáteli na Discordu: /compare dá vaše cviky vedle sebe, /board seřadí jeden cvik.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Opraveno: připojení Claude, ChatGPT nebo Gemini zase funguje.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Tvoje AI teď umí zapisovat vážení, vytvářet vlastní cviky a vidět tvoje oblíbené a poznámky k tréninkům.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Fotky a GIFy se synchronizují s tvým účtem; videa zůstávají v telefonu, kterým jsi je natočil."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Fotky a GIFy se synchronizují s tvým účtem; videa zůstávají v telefonu, kterým jsi je natočil.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Funguje i jakákoli jiná AI aplikace s MCP: níže vyber „Jiné aplikace“.",
+  "Other apps": "Jiné aplikace",
+  "your app": "tvoje aplikace"
 }

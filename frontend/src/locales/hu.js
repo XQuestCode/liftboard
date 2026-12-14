@@ -6373,5 +6373,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Versenyezz a barátaiddal a Discordon: a /compare egymás mellé teszi az emeléseiteket, a /board rangsorol egy gyakorlatot.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Javítva: a Claude, a ChatGPT vagy a Gemini csatlakoztatása újra működik.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Az MI-d mostantól naplózhatja a méréseidet, saját gyakorlatokat hozhat létre, és látja a kedvenceidet és az edzésjegyzeteidet.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "A fotók és GIF-ek szinkronizálódnak a fiókoddal; a videók azon a telefonon maradnak, amellyel felvetted őket."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "A fotók és GIF-ek szinkronizálódnak a fiókoddal; a videók azon a telefonon maradnak, amellyel felvetted őket.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Bármely más, MCP-t támogató MI-alkalmazás is működik: lent válaszd az Egyéb alkalmazások lehetőséget.",
+  "Other apps": "Egyéb alkalmazások",
+  "your app": "az alkalmazásod"
 }

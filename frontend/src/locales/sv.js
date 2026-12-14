@@ -6417,5 +6417,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Tävla mot vänner på Discord: /compare ställer era lyft sida vid sida, /board rankar ett lyft.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Fixat: det går att ansluta Claude, ChatGPT eller Gemini igen.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Din AI kan nu logga vägningar, skapa egna övningar och se dina favoriter och passanteckningar.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Foton och GIF:ar synkas till ditt konto; videor stannar på telefonen du filmade dem med."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Foton och GIF:ar synkas till ditt konto; videor stannar på telefonen du filmade dem med.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Alla andra AI-appar med MCP fungerar också: välj Andra appar nedan.",
+  "Other apps": "Andra appar",
+  "your app": "din app"
 }

@@ -6336,5 +6336,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "در Discord با دوستانت رقابت کن: /compare وزنه‌هایتان را کنار هم می‌گذارد، /board یک حرکت را رتبه‌بندی می‌کند.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "رفع شد: وصل کردن Claude، ChatGPT یا Gemini دوباره کار می‌کند.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "هوش مصنوعی‌ات حالا می‌تواند وزن‌کشی‌ها را ثبت کند، حرکات خودت را بسازد و موارد دلخواه و یادداشت‌های تمرینت را ببیند.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "عکس‌ها و GIFها با حسابت همگام می‌شوند؛ ویدیوها روی گوشی‌ای که با آن فیلم گرفتی می‌مانند."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "عکس‌ها و GIFها با حسابت همگام می‌شوند؛ ویدیوها روی گوشی‌ای که با آن فیلم گرفتی می‌مانند.",
+  "Any other AI app with MCP works too: pick Other apps below.": "هر برنامهٔ هوش مصنوعی دیگری که از MCP پشتیبانی کند هم کار می‌کند: پایین «برنامه‌های دیگر» را انتخاب کن.",
+  "Other apps": "برنامه‌های دیگر",
+  "your app": "برنامه‌ات"
 }

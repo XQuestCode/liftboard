@@ -6366,5 +6366,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Varžykis su draugais Discord: /compare palygina jūsų rezultatus greta, /board sudaro vieno pratimo reitingą.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Ištaisyta: Claude, ChatGPT ar Gemini prijungimas vėl veikia.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Tavo DI dabar gali įrašyti svėrimus, kurti tavo pratimus ir matyti mėgstamiausius bei treniruočių pastabas.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Nuotraukos ir GIF sinchronizuojami su paskyra; vaizdo įrašai lieka telefone, kuriuo juos filmavai."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Nuotraukos ir GIF sinchronizuojami su paskyra; vaizdo įrašai lieka telefone, kuriuo juos filmavai.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Tinka ir bet kuri kita DI programėlė su MCP: žemiau pasirink „Kitos programėlės“.",
+  "Other apps": "Kitos programėlės",
+  "your app": "tavo programėlė"
 }

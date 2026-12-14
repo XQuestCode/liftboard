@@ -6363,5 +6363,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "在 Discord 上和好友較勁：/compare 把你們的訓練並排比較，/board 為單一動作排名。",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "已修正：連結 Claude、ChatGPT 或 Gemini 又能正常使用了。",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "你的 AI 現在可以記錄體重、建立自訂動作，並查看你的最愛和訓練筆記。",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "照片和 GIF 會同步到你的帳號；影片只會保留在拍攝它們的手機上。"
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "照片和 GIF 會同步到你的帳號；影片只會保留在拍攝它們的手機上。",
+  "Any other AI app with MCP works too: pick Other apps below.": "任何其他支援 MCP 的 AI 應用程式也可以：在下方選擇「其他應用程式」。",
+  "Other apps": "其他應用程式",
+  "your app": "你的應用程式"
 }

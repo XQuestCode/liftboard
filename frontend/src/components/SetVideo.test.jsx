@@ -4,7 +4,7 @@
 // private), the player, and an exercise's "Your form videos" with two dates side by side. The
 // ingest is mocked (lib/media-ingest.js has its own tests); the rest is the real store.
 import React, { act } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 
 const h = vi.hoisted(() => ({ ingest: null }))
@@ -49,6 +49,9 @@ async function choose(host, which = 'capture') {
 const active = () => ({ id: 'live', d: '2026-10-28', start: 1, name: 'Legs', entries: [{ id: '0043', target: { sets: 2, reps: 5 }, sets: [{ w: 100, r: 5, done: true }, { w: 100, r: 5, done: false }] }] })
 
 let media
+// xquest: the picker loads the ingest and the video shrinker on first use (dynamic imports). Run
+// alone, that first load outlasts settle(), so a pick finished in the NEXT test, against its mocks.
+beforeAll(async () => { await import('../lib/media-ingest.js'); await import('../lib/video-shrink.js') })
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   useUI.setState({ sheets: [], toastMsg: '' })

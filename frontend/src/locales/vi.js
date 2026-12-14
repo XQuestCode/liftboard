@@ -6336,5 +6336,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Thi đấu với bạn bè trên Discord: /compare đặt thành tích của các bạn cạnh nhau, /board xếp hạng một bài.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Đã sửa: kết nối Claude, ChatGPT hoặc Gemini hoạt động trở lại.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "AI của bạn giờ có thể ghi cân nặng, tạo bài tập riêng và xem mục yêu thích cùng ghi chú buổi tập của bạn.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Ảnh và GIF được đồng bộ với tài khoản; video ở lại trên điện thoại bạn đã quay."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Ảnh và GIF được đồng bộ với tài khoản; video ở lại trên điện thoại bạn đã quay.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Mọi ứng dụng AI khác hỗ trợ MCP cũng dùng được: chọn Ứng dụng khác bên dưới.",
+  "Other apps": "Ứng dụng khác",
+  "your app": "ứng dụng của bạn"
 };

@@ -6367,5 +6367,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Змагайся з друзями в Discord: /compare ставить ваші результати поруч, /board складає рейтинг за однією вправою.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Виправлено: підключення Claude, ChatGPT або Gemini знову працює.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Тепер твій ШІ може записувати зважування, створювати власні вправи й бачити обране та нотатки до тренувань.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Фото й GIF синхронізуються з акаунтом; відео залишаються на телефоні, яким їх зняли."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Фото й GIF синхронізуються з акаунтом; відео залишаються на телефоні, яким їх зняли.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Підійде й будь-який інший ШІ-застосунок із MCP: обери «Інші застосунки» нижче.",
+  "Other apps": "Інші застосунки",
+  "your app": "твій застосунок"
 }

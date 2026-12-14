@@ -6381,5 +6381,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "แข่งกับเพื่อนใน Discord: /compare วางการยกของคุณเทียบกัน /board จัดอันดับท่าเดียว",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "แก้ไขแล้ว: เชื่อมต่อ Claude, ChatGPT หรือ Gemini ได้อีกครั้ง",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "ตอนนี้ AI ของคุณบันทึกน้ำหนักตัว สร้างท่าของคุณเอง และดูรายการโปรดกับโน้ตการฝึกได้",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "รูปภาพและ GIF ซิงค์ไปยังบัญชีของคุณ ส่วนวิดีโออยู่ในโทรศัพท์ที่ใช้ถ่าย"
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "รูปภาพและ GIF ซิงค์ไปยังบัญชีของคุณ ส่วนวิดีโออยู่ในโทรศัพท์ที่ใช้ถ่าย",
+  "Any other AI app with MCP works too: pick Other apps below.": "แอป AI อื่นที่รองรับ MCP ก็ใช้ได้ เลือก \"แอปอื่นๆ\" ด้านล่าง",
+  "Other apps": "แอปอื่นๆ",
+  "your app": "แอปของคุณ"
 }

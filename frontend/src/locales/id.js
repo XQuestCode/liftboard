@@ -6335,5 +6335,8 @@ export default {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Bersaing dengan teman di Discord: /compare menyandingkan angkatan kalian, /board memeringkat satu gerakan.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Diperbaiki: menghubungkan Claude, ChatGPT, atau Gemini berfungsi lagi.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "AI-mu kini bisa mencatat timbang badan, membuat gerakanmu sendiri, dan melihat favorit serta catatan latihanmu.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Foto dan GIF disinkronkan ke akunmu; video tetap di ponsel tempat kamu merekamnya."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Foto dan GIF disinkronkan ke akunmu; video tetap di ponsel tempat kamu merekamnya.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Aplikasi AI lain yang mendukung MCP juga bisa: pilih Aplikasi lain di bawah.",
+  "Other apps": "Aplikasi lain",
+  "your app": "aplikasimu"
 };

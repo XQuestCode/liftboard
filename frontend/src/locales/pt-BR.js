@@ -4772,7 +4772,10 @@ export const PT_BR_OVERRIDES = {
   "Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.": "Dispute com amigos no Discord: /compare coloca seus levantamentos lado a lado, /board faz o ranking de um exercício.",
   "Fixed: connecting Claude, ChatGPT or Gemini works again.": "Corrigido: conectar o Claude, o ChatGPT ou o Gemini voltou a funcionar.",
   "Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.": "Agora sua IA pode registrar pesagens, criar exercícios personalizados e ver seus favoritos e anotações de treino.",
-  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Fotos e GIFs sincronizam com sua conta; os vídeos ficam no celular em que você gravou."
+  "Photos and GIFs sync to your account; videos stay on the phone you filmed them on.": "Fotos e GIFs sincronizam com sua conta; os vídeos ficam no celular em que você gravou.",
+  "Any other AI app with MCP works too: pick Other apps below.": "Qualquer outro app de IA com MCP também funciona: escolha \"Outros apps\" abaixo.",
+  "Other apps": "Outros apps",
+  "your app": "seu app"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

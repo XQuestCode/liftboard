@@ -85,6 +85,7 @@ export default function Assistants() {
       <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Connect your AI')}</h1></div>
     </div>
     <p className="as-lead">{t('Connect Claude, ChatGPT or Gemini once. Then just tell it what you ate or lifted, and it fills in Liftboard for you. Works with the plan you already have, and takes about a minute.')}</p>
+    <p className="as-lead">{t('Any other AI app with MCP works too: pick Other apps below.')}</p>{/* xquest */}
 
     {!mcp ? <Unavailable user={user} config={config} nav={nav} /> : <>
       <Section title={t('Your server address')} footer={reach === 'public'
