@@ -28,6 +28,7 @@ import type { FailureSelection } from './failure-selection.ts'
 import { cleanRoutineNote, ROUTINE_NOTE_MAX } from './routine-note.ts'
 import { convertStep } from './units.js'
 import { cleanRepHold, REP_HOLD_MAX } from './rep-hold.ts'
+import { normalizePyramid, normalizePyramidRest, normalizePyramidWeight, flatFromPyramid, PYRAMID_MAX, MAX_PYRAMID_SETS } from './pyramid.js'
 import type { LogProfile, CustomExercise } from './log-workout.ts'
 import type { Routine, RoutineSlot } from '../types/model.ts'
 
@@ -57,6 +58,8 @@ export interface PlanSlot extends RoutineSlot {
   warmupSets?: number
   intensifier?: { type?: string } | null
   pyramid?: unknown
+  pyramidRest?: number[]
+  pyramidWeight?: number[]
   /** Training-max rules (lib/training-max.ts) and % back-off (lib/backoff.js), as the editor stores them. */
   tm?: number
   tmU?: 'kg' | 'lb'
@@ -98,6 +101,12 @@ export interface RoutineExerciseInput {
   bands?: unknown
   weight?: unknown
   rest_sec?: unknown
+  /** xquest: a rep target per set (pyramid sets), 'max' for as many as possible; [] goes back to sets × reps. */
+  reps_per_set?: unknown
+  /** xquest: rest after each set, seconds, beside reps_per_set; 0 is the exercise's rest. */
+  rest_per_set_sec?: unknown
+  /** xquest: planned weight of each set, beside reps_per_set; 0 starts from last time. */
+  weight_per_set?: unknown
   hold_sec?: unknown
   minutes?: unknown
   speed?: unknown
@@ -344,10 +353,54 @@ function slotOf(S: RoutineProfile, ex: RoutineExerciseInput | null | undefined, 
       slot.weight = unit === profileUnit ? w : Math.round((unit === 'lb' ? w * LB_TO_KG : w / LB_TO_KG) * 10) / 10
     }
   }
+  applyPerSet(S, ex, slot, mode, unit, at, problems)
   applyRuleFields(S, ex, slot, routine, unit, at, problems)
   if (ex?.note != null) { const n = clean(ex.note, ROUTINE_LIMITS.maxNote); if (n) slot.note = n; else delete slot.note }
   if (ex?.warmups != null) applyWarmups(S, slot, ex.warmups, unit, `${at}.warmups`, problems, num(ex?.weight))
   return slot
+}
+
+// xquest: each set its own reps, rest and weight, as the editor's pyramid sets store them
+// (lib/pyramid.js): `pyramid` the targets, `pyramidRest` and `pyramidWeight` beside them. A
+// pyramid is planned set by set, so the app does not progress it.
+function applyPerSet(S: RoutineProfile, ex: RoutineExerciseInput | null | undefined, slot: PlanSlot, mode: string, unit: string, at: string, problems: RoutineProblem[]): void {
+  const reps = ex?.reps_per_set, rests = ex?.rest_per_set_sec, weights = ex?.weight_per_set
+  if (reps == null && rests == null && weights == null) return
+  if (mode !== 'reps') { problems.push({ field: `${at}.reps_per_set`, problem: 'reps, rest and weight per set are for an exercise done in reps' }); return }
+  if (reps != null) {
+    if (!Array.isArray(reps)) { problems.push({ field: `${at}.reps_per_set`, problem: 'a list of reps, one per set' }); return }
+    if (!reps.length) {
+      // Back to "sets × reps" from the first target, as the editor's toggle does.
+      if (Array.isArray(slot.pyramid) && slot.pyramid.length) Object.assign(slot, flatFromPyramid(slot.pyramid))
+      delete slot.pyramid; delete slot.pyramidRest; delete slot.pyramidWeight
+      if (rests != null || weights != null) problems.push({ field: `${at}.rest_per_set_sec`, problem: 'rest and weight per set need reps_per_set' })
+      return
+    }
+    const bad = reps.findIndex(v => v !== PYRAMID_MAX && !(Number.isInteger(v) && (v as number) >= 1 && (v as number) <= ROUTINE_LIMITS.maxReps))
+    if (bad >= 0) { problems.push({ field: `${at}.reps_per_set[${bad}]`, problem: `whole reps 1–${ROUTINE_LIMITS.maxReps}, or "max"` }); return }
+    if (reps.length > MAX_PYRAMID_SETS) { problems.push({ field: `${at}.reps_per_set`, problem: `at most ${MAX_PYRAMID_SETS} sets` }); return }
+    slot.pyramid = normalizePyramid(reps, slot.side ? 2 : 1)
+    Object.assign(slot, flatFromPyramid(slot.pyramid as unknown[]))
+    // New targets: rests and weights planned for the old ones no longer line up.
+    if (rests == null && Array.isArray(slot.pyramidRest) && slot.pyramidRest.length !== reps.length) delete slot.pyramidRest
+    if (weights == null && Array.isArray(slot.pyramidWeight) && slot.pyramidWeight.length !== reps.length) delete slot.pyramidWeight
+  }
+  const n = Array.isArray(slot.pyramid) ? slot.pyramid.length : 0
+  if (!n) { problems.push({ field: `${at}.rest_per_set_sec`, problem: 'rest and weight per set need reps_per_set (one target per set)' }); return }
+  if (rests != null) {
+    const ok = Array.isArray(rests) && rests.length === n && rests.every(v => typeof v === 'number' && v >= 0 && v <= ROUTINE_LIMITS.maxRestSec)
+    if (!ok) problems.push({ field: `${at}.rest_per_set_sec`, problem: `one rest per set (${n}), each 0–${ROUTINE_LIMITS.maxRestSec} seconds` })
+    else { const r = normalizePyramidRest(rests, n); if (r.length) slot.pyramidRest = r; else delete slot.pyramidRest }
+  }
+  if (weights != null) {
+    const profileUnit = S.unit === 'lb' ? 'lb' : 'kg'
+    const ok = Array.isArray(weights) && weights.length === n && weights.every(v => typeof v === 'number' && v >= 0 && (unit === 'lb' ? v * LB_TO_KG : v) <= ROUTINE_LIMITS.maxKg)
+    if (!ok) problems.push({ field: `${at}.weight_per_set`, problem: `one weight per set (${n}), each 0 to ${ROUTINE_LIMITS.maxKg} kg` })
+    else {
+      const conv = (weights as number[]).map(w => unit === profileUnit ? w : Math.round((unit === 'lb' ? w * LB_TO_KG : w / LB_TO_KG) * 10) / 10)
+      const w = normalizePyramidWeight(conv, n); if (w.length) slot.pyramidWeight = w; else delete slot.pyramidWeight
+    }
+  }
 }
 
 // The training-max rules' numbers, % back-off and sets to failure (giulioleuci's engine v2,

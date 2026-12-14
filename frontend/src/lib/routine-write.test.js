@@ -505,3 +505,34 @@ describe('the routine note (#1742)', () => {
     expect(r.problems.map(p => p.field)).toEqual(['note'])
   })
 })
+
+describe('xquest: reps, rest and weight per set', () => {
+  test('a pyramid with its own rests and weights, as the editor stores it', () => {
+    const r = createRoutine(base(), { name: 'Bench', exercises: [{ exercise: 'bench press', reps_per_set: [12, 10, 8, 'max'], rest_per_set_sec: [90, 120, 180, 0], weight_per_set: [60, 70, 80, 0] }] }, { id: 'p1' })
+    expect(r.problems).toBeUndefined()
+    expect(r.routine.ex[0]).toMatchObject({ sets: 4, reps: 12, pyramid: [12, 10, 8, 'max'], pyramidRest: [90, 120, 180, 0], pyramidWeight: [60, 70, 80, 0] })
+  })
+  test('weights in lb are stored in the profile unit', () => {
+    const r = createRoutine(base(), { name: 'B', unit: 'lb', exercises: [{ exercise: 'bench press', reps_per_set: [10, 8], weight_per_set: [135, 155] }] })
+    expect(r.routine.ex[0].pyramidWeight).toEqual([61.2, 70.3])
+  })
+  test('rests that do not line up, or come without targets, are problems', () => {
+    const r = createRoutine(base(), { name: 'B', exercises: [
+      { exercise: 'bench press', reps_per_set: [10, 8], rest_per_set_sec: [60] },
+      { exercise: 'squat', rest_per_set_sec: [60, 60] },
+      { exercise: 'plank', seconds: 30, reps_per_set: [10] },
+      { exercise: 'squat', reps_per_set: [10, 0] },
+    ] })
+    expect(r.problems.map(p => p.field)).toEqual(['exercises[0].rest_per_set_sec', 'exercises[1].rest_per_set_sec', 'exercises[2].reps_per_set', 'exercises[3].reps_per_set[1]'])
+  })
+  test('update: rests on an existing pyramid, then [] goes back to sets × reps', () => {
+    const S = base()
+    expect(updateRoutine(S, 'r1', { exercises: [{ exercise: '0025', reps_per_set: [8, 6, 4] }, { exercise: '0025' }] }).problems).toBeUndefined()
+    expect(updateRoutine(S, 'r1', { exercises: [{ exercise: '0025', rest_per_set_sec: [120, 150, 180] }, { exercise: '0025' }] }).problems).toBeUndefined()
+    expect(S.routines[0].ex[0]).toMatchObject({ pyramid: [8, 6, 4], pyramidRest: [120, 150, 180], sets: 3 })
+    updateRoutine(S, 'r1', { exercises: [{ exercise: '0025', reps_per_set: [] }, { exercise: '0025' }] })
+    expect(S.routines[0].ex[0]).toMatchObject({ sets: 3, reps: 8 })
+    expect(S.routines[0].ex[0].pyramid).toBeUndefined()
+    expect(S.routines[0].ex[0].pyramidRest).toBeUndefined()
+  })
+})

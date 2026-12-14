@@ -46,7 +46,9 @@ export default function Assistants() {
 
   // While a card is open and that assistant has not called yet, look again every few seconds: the
   // consent screen opens in another tab or app, and coming back should already say "Connected".
-  const picked = assistantById(pick)
+  const found = assistantById(pick)
+  // xquest: 'your app' is words, the brand names are not.
+  const picked = found && found.any ? { ...found, name: t(found.name) } : found
   const conn = picked && tokens ? connectionOf(tokens, picked.id) : null
   const waiting = !!(mcp && picked && !conn?.used)
   useEffect(() => {
@@ -105,9 +107,9 @@ export default function Assistants() {
           {ASSISTANTS.map(a => {
             const c = tokens ? connectionOf(tokens, a.id) : null
             return <button key={a.id} type="button" role="listitem" className={'as-card' + (pick === a.id ? ' on' : '')} aria-pressed={pick === a.id} onClick={() => setPick(p => (p === a.id ? null : a.id))}>
-              <span className="as-card-i" style={{ color: a.tint }} aria-hidden="true"><Icon name="chat" /></span>
-              <span className="as-card-t">{a.name}</span>
-              <span className="as-card-s">{c?.used ? <span className="as-ok"><Icon name="checkCircle" /> {t('Connected')}</span> : a.limited ? t('Where available') : t('Connector')}</span>
+              <span className="as-card-i" style={{ color: a.tint }} aria-hidden="true"><Icon name={a.icon || 'chat'} /></span>
+              <span className="as-card-t">{a.title ? t(a.title) : a.name}</span>
+              <span className="as-card-s">{c?.used ? <span className="as-ok"><Icon name="checkCircle" /> {t('Connected')}</span> : a.limited ? t('Where available') : a.any ? t('Any MCP app') : t('Connector')}</span>
             </button>
           })}
         </div>
@@ -119,7 +121,9 @@ export default function Assistants() {
           {picked.steps().map((s, i) => <li key={i}><span className="as-n" aria-hidden="true">{i + 1}</span><span>{s}</span></li>)}
         </ol>
         <div className="as-btns">
-          <Button variant="primary" icon="link" onClick={() => open(picked.settingsUrl)}>{t('Open {0}', picked.name)}</Button>
+          {picked.settingsUrl
+            ? <Button variant="primary" icon={picked.icon || 'link'} onClick={() => open(picked.settingsUrl)}>{t('Open {0}', picked.name)}</Button>
+            : <Button variant="primary" icon="info" onClick={() => open(MCP_REMOTE_DOCS)}>{t('How to add it')}</Button>}
           <Button variant="tinted" icon="copy" onClick={copy}>{t('Copy server address')}</Button>
         </div>
         {/* xquest: the same steps, told by the assistant itself, one at a time. */}
@@ -147,7 +151,7 @@ export default function Assistants() {
       <Section title={t('Connected assistants')} footer={connected.length ? t('Each one sees and changes only what you allowed when it signed in.') : t('None yet. The steps above take about a minute.')}>
         {connected.map(tok => {
           const a = assistantById(tok.connector.assistant)
-          return <Row key={tok.id} icon="chat" iconTint={a?.tint || 'var(--grey)'} title={a?.name || tok.connector.client || tok.name}
+          return <Row key={tok.id} icon={a?.icon || 'chat'} iconTint={a?.tint || 'var(--grey)'} title={(a && !a.any ? a.name : tok.connector.name || a?.name) || tok.connector.client || tok.name}
             subtitle={[tokenLine(tok.scopes), tok.used ? t('Used {0}', fmtAgo(tok.used)) : t('Never used')].join(' · ')}
             value={t('Disconnect')} accessory="none" onClick={() => revoke(tok)} />
         })}

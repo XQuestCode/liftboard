@@ -11,6 +11,19 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.3.0 (2026-12-14), built on openGym 1.4.7
+
+- **Set times and rests from the AI:** `log_workout` takes `rest_sec` on the session, an exercise
+  or a set, and a set's own `time`. Every logged set gets its time (`at`), placed from the start
+  with the set's length plus its rest (2 minutes by default). A session without a duration now
+  lasts as long as its sets and rests instead of a flat hour.
+- **Per-set routines from the AI:** `create_routine` / `update_routine` take `reps_per_set`,
+  `rest_per_set_sec` and `weight_per_set` (the app's pyramid sets).
+- **Any MCP app:** an "Other apps" card in Settings → AI assistants for Le Chat, Perplexity,
+  Cursor, VS Code, Claude Desktop, LM Studio and the like.
+- Claude, Gemini and Discord logos in the app; the connector shows the Liftboard logo
+  (favicons); the "Copy first message" button is readable again.
+
 ## v1.2.0 (2026-12-14), built on openGym 1.4.7
 
 - **Discord community** (discord.gg/5zGUgKpjDf), linked from the landing page and Settings → About.

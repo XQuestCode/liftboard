@@ -84,7 +84,7 @@ describe('typing a past workout', () => {
     expect(w.start).toBe(new Date(2026, 10, 20, 7, 30).getTime())
     expect(w.end - w.start).toBe(45 * 60000)
     expect(w.entries.map(e => e.id)).toEqual(['0025', '0652'])
-    expect(w.entries[0].sets).toEqual([{ w: 60, r: 8, done: true }, { w: 62.5, r: 6, done: true }])
+    expect(w.entries[0].sets.map(({ at, ...r }) => r)).toEqual([{ w: 60, r: 8, done: true }, { w: 62.5, r: 6, done: true }])
     expect(w.entries[1].note).toBe('felt strong')
     expect(toast).toHaveBeenCalledWith('Workout saved')
     expect(useUI.getState().sheets).toHaveLength(0)

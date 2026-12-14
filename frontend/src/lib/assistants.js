@@ -9,8 +9,9 @@
 // profile's tokens are connectors, and whether this server can be reached from the internet at all.
 import { t } from './i18n.js'
 
-export const SELF_HOSTING_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/SELF_HOSTING.md'
-export const MCP_REMOTE_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/MCP_REMOTE.md'
+// xquest: our own copies of the docs.
+export const SELF_HOSTING_DOCS = 'https://github.com/XQuestCode/liftboard/blob/xquest/docs/SELF_HOSTING.md'
+export const MCP_REMOTE_DOCS = 'https://github.com/XQuestCode/liftboard/blob/xquest/docs/MCP_REMOTE.md'
 
 // Where each app adds a connector, as its makers document it (checked 2026-11-08):
 //   Claude   claude.com/docs/connectors/custom/add-unlisted: Customize > Connectors, Free (one
@@ -21,7 +22,7 @@ export const MCP_REMOTE_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/ma
 //            Google accounts on some Google AI plans only, so "where available"
 export const ASSISTANTS = [
   {
-    id: 'claude', name: 'Claude', tint: 'var(--orange)',
+    id: 'claude', name: 'Claude', tint: '#D97757', icon: 'brandClaude',
     settingsUrl: 'https://claude.ai/customize/connectors',
     plan: () => t('Any Claude plan. Free has room for one custom connector; on Team and Enterprise an Owner adds it first.'),
     steps: () => [
@@ -32,7 +33,7 @@ export const ASSISTANTS = [
     tryIt: () => t('Ask Claude: “Look at my last month in openGym and plan my next week.”'),
   },
   {
-    id: 'chatgpt', name: 'ChatGPT', tint: 'var(--green)',
+    id: 'chatgpt', name: 'ChatGPT', tint: 'var(--green)', icon: 'chat',
     settingsUrl: 'https://chatgpt.com/plugins',
     plan: () => t('A paid ChatGPT plan, on the web. Business and Enterprise workspaces decide whether members may add their own.'),
     steps: () => [
@@ -43,7 +44,7 @@ export const ASSISTANTS = [
     tryIt: () => t('Ask ChatGPT: “Using openGym, how did my bench press go this month?”'),
   },
   {
-    id: 'gemini', name: 'Gemini', tint: 'var(--blue)', limited: true,
+    id: 'gemini', name: 'Gemini', tint: '#8E75FF', icon: 'brandGemini', limited: true,
     settingsUrl: 'https://gemini.google.com/',
     plan: () => t('Only some Google AI plans, personal accounts and countries so far. If you can’t find custom apps, it hasn’t reached you yet.'),
     steps: () => [
@@ -52,6 +53,20 @@ export const ASSISTANTS = [
       t('Sign in to openGym when Gemini asks, pick what it may use and Allow.'),
     ],
     tryIt: () => t('Ask Gemini: “Make me a 3-day routine in openGym with what I already train.”'),
+  },
+  // xquest: Liftboard is a standard remote MCP server, so any app that takes one can use it
+  // (Le Chat, Cursor, VS Code, Claude Desktop and Claude Code, LM Studio…). api/oauth.js files
+  // their sign-ins under 'other'.
+  {
+    id: 'other', title: 'Other apps', name: 'your app', tint: 'var(--teal)', icon: 'plug', any: true,
+    settingsUrl: null,
+    plan: () => t('Any AI app that can add a remote MCP server or custom connector, for example Le Chat by Mistral, Perplexity, Cursor, VS Code, Claude Desktop or LM Studio.'),
+    steps: () => [
+      t('In your app, find Connectors, Integrations or MCP servers and add a new remote server.'),
+      t('Name it Liftboard and paste the server address. If it asks how to sign in, pick OAuth and leave client ID and secret empty.'),
+      t('Sign in to Liftboard when it opens, choose what the app may use and press Allow.'),
+    ],
+    tryIt: () => t('Ask it: “Look at my last month in Liftboard and plan my next week.”'),
   },
 ]
 export const assistantById = id => ASSISTANTS.find(a => a.id === id) || null

@@ -86,8 +86,16 @@ describe('log_workout writes through the server', () => {
     expect(r.exercises[0].sets[0]).toMatchObject({ minutes: 20, speed: 3.5, speed_unit: 'mph', distance_mi: 1.17, incline: 7 })
     expect(r.exercises[0].sets[0].label).toMatch(/3\.5 mph/)
     const saved = api.puts[0].state.workouts.at(-1)
-    expect(saved.entries[0].sets[0]).toEqual({ min: 20, speed: 5.63, incline: 7, done: true })
+    expect(saved.entries[0].sets[0]).toEqual({ min: 20, speed: 5.63, incline: 7, done: true, at: expect.any(Number) })
+    expect(r.exercises[0].sets[0].time).toMatch(/^\d\d:\d\d:\d\d$/)
     expect(saved.prs).toEqual([])
+  })
+
+  test('xquest: set times and rests come through as each set\'s time', async () => {
+    const r = await call({ date: '2026-01-05', start: '18:00', rest_sec: 90, exercises: [{ exercise: 'dumbbell curl', rest_sec: 60, sets: [{ reps: 10, weight: 12, rest_sec: 30 }, { reps: 10, weight: 12 }, { reps: 10, weight: 12, time: '18:10' }] }] })
+    expect(r.logged).toBe(true)
+    expect(r.exercises[0].sets.map(x => x.time)).toEqual(['18:00:30', '18:01:30', '18:10:00'])
+    expect(r.duration).toBeTruthy()
   })
 
   test('dry_run builds the preview and writes nothing', async () => {

@@ -9,6 +9,11 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.3.0': () => [
+    { icon: 'timer', text: t('Workouts your AI logs now keep the time of every set and the rest between them (2 minutes unless you say otherwise).') },
+    { icon: 'list', text: t('Your AI can plan different reps, rest and weight for each set of a routine, like 12, 10, 8.') },
+    { icon: 'plug', text: t('Connect any AI app that supports MCP, not just Claude, ChatGPT and Gemini.') },
+  ],
   '1.2.0': () => [
     { icon: 'chat', text: t('Liftboard has a Discord: chat, get help, and link your account to log from there.') },
     { icon: 'target', text: t('Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.') },

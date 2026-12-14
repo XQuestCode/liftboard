@@ -76,7 +76,7 @@ describe('Use your subscription', () => {
   it('shows the address, three assistants and the steps of the one picked', async () => {
     await render(<Assistants />)
     expect(host.querySelector('.as-addr code').textContent).toBe(location.origin + '/mcp')
-    expect([...host.querySelectorAll('.as-card-t')].map(e => e.textContent)).toEqual(['Claude', 'ChatGPT', 'Gemini'])
+    expect([...host.querySelectorAll('.as-card-t')].map(e => e.textContent)).toEqual(['Claude', 'ChatGPT', 'Gemini', 'Other apps'])
     expect(host.textContent).toContain('Where available')
     await click(byText(host, 'Claude'))
     expect(host.querySelectorAll('.as-steps li')).toHaveLength(3)

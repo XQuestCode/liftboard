@@ -7,6 +7,8 @@ import { mergeStates, stampChange } from './sync-merge.ts'
 // Pinned to an evening, local time, so "today" and "now" mean the same thing on every machine.
 const NOW = new Date('2026-10-20T19:30:00').getTime()
 const TODAY = '2026-10-20'
+// xquest: rows without the tick time every logged set now carries (its own tests below).
+const timeless = rows => Array.isArray(rows) ? rows.map(r => { const { at, ...o } = r; return o }) : (({ at, ...o }) => o)(rows)
 const clone = v => JSON.parse(JSON.stringify(v))
 const profile = (over = {}) => ({ unit: 'kg', workouts: [], routines: [], customEx: [], exWeights: {}, deleted: {}, edited: {}, ...over })
 const curls = (over = {}) => ({
@@ -32,7 +34,7 @@ describe('what the user said becomes the workout Finish would have saved', () =>
     expect(w.routineIds).toEqual([])
     expect(w.entries).toHaveLength(1)
     expect(w.entries[0].id).toBe('0294')
-    expect(w.entries[0].sets).toEqual([{ w: 12, r: 12, done: true }, { w: 12, r: 12, done: true }, { w: 12, r: 10, done: true }])
+    expect(timeless(w.entries[0].sets)).toEqual([{ w: 12, r: 12, done: true }, { w: 12, r: 12, done: true }, { w: 12, r: 10, done: true }])
     expect(w.entries[0].topW).toBe(12)
     expect(w.vol).toBe(workoutVolume(w))
     expect(w.vol).toBe(12 * 34)
@@ -100,7 +102,7 @@ describe('the numbers', () => {
   it('a timed hold keeps its mode on the entry, so it reads back as 1:00 and not as 0 reps', () => {
     const w = build(profile(), { date: TODAY, exercises: [{ exercise: '0463', sets: [{ seconds: 60 }] }] }).workout
     const e = w.entries[0]
-    expect(e.sets[0]).toEqual({ sec: 60, w: 0, done: true })
+    expect(timeless(e.sets[0])).toEqual({ sec: 60, w: 0, done: true })
     expect(e.target.mode).toBe('time')
     // the MCP's get_workout reads every set through a config built from the target
     expect(setLabel(e.id, e.sets[0], { ...e.target, id: e.id })).toBe('1:00')
@@ -119,7 +121,7 @@ describe('the numbers', () => {
 
   it('failure, RIR and RPE ride on the row; both scales at once, or effort on a hold, are refused', () => {
     const w = build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, weight: 100, rir: 2 }, { reps: 4, weight: 100, failure: true, rpe: 10 }] }] }).workout
-    expect(w.entries[0].sets).toEqual([{ w: 100, r: 5, done: true, rir: 2 }, { w: 100, r: 4, done: true, failure: true, rpe: 10 }])
+    expect(timeless(w.entries[0].sets)).toEqual([{ w: 100, r: 5, done: true, rir: 2 }, { w: 100, r: 4, done: true, failure: true, rpe: 10 }])
     expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, rir: 2, rpe: 8 }] }] }).problems).toBeDefined()
     expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0463', sets: [{ seconds: 30, rpe: 8 }] }] }).problems).toBeDefined()
     expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, rpe: 3 }] }] }).problems).toBeDefined()
@@ -150,16 +152,16 @@ describe('the numbers', () => {
   it('times: today ends now; a given start and length are kept; the past gets the backfill 18:00 and hour', () => {
     const today = build(profile(), curls({ durationMin: 45 })).workout
     expect([today.start, today.end]).toEqual([NOW - 45 * 60000, NOW])
-    // no length given: the backfill's hour, not a zero-minute session
+    // no length given: the sets and their rests, not a zero-minute session
     const untimed = build(profile(), curls()).workout
-    expect(untimed.end - untimed.start).toBe(60 * 60000)
+    expect(untimed.end - untimed.start).toBe(6 * 60000 /* xquest: 3 sets, 2-minute rests (36 + 120 + 36 + 120 + 30 s, to the minute) */)
     const given = build(profile(), curls({ start: '17:10', durationMin: 50 })).workout
     expect(given.start).toBe(new Date('2026-10-20T17:10:00').getTime())
     expect(given.end - given.start).toBe(50 * 60000)
     const past = build(profile(), curls({ date: '2026-10-18' }))
     expect(past.past).toBe(true)
     expect(past.workout.start).toBe(new Date('2026-10-18T18:00:00').getTime())
-    expect(past.workout.end - past.workout.start).toBe(60 * 60000)
+    expect(past.workout.end - past.workout.start).toBe(6 * 60000 /* xquest: 3 sets, 2-minute rests (36 + 120 + 36 + 120 + 30 s, to the minute) */)
   })
 })
 
@@ -290,11 +292,11 @@ describe('found in review', () => {
 })
 
 describe('found in review, round 2', () => {
-  it("today with a start and no length is the backfill's hour, not start-until-now", () => {
+  it("today with a start and no length is the sets and rests, not start-until-now", () => {
     const w = build(profile(), curls({ start: '09:00' })).workout
-    expect(w.end - w.start).toBe(60 * 60000)
-    // and an hour that would run past now ends now
-    const late = build(profile(), curls({ start: '19:00' })).workout
+    expect(w.end - w.start).toBe(6 * 60000 /* xquest: 3 sets, 2-minute rests (36 + 120 + 36 + 120 + 30 s, to the minute) */)
+    // and sets that would run past now end now
+    const late = build(profile(), curls({ start: '19:27' })).workout
     expect(late.end).toBe(NOW)
   })
 
@@ -312,8 +314,11 @@ describe('found in review, round 2', () => {
   it('just after midnight, the default hour does not start yesterday', () => {
     const at = new Date(`${TODAY}T00:30:00`).getTime()
     const w = buildLoggedWorkout(profile(), curls(), { now: at }).workout
-    expect(w.start).toBe(new Date(`${TODAY}T00:00:00`).getTime())
+    expect(w.start).toBeGreaterThanOrEqual(new Date(`${TODAY}T00:00:00`).getTime())
     expect(w.d).toBe(TODAY)
+    // xquest: a long session nobody timed is held at midnight too
+    const many = { date: TODAY, exercises: [{ exercise: '0294', sets: Array.from({ length: 20 }, () => ({ reps: 10, weight: 12 })) }] }
+    expect(buildLoggedWorkout(profile(), many, { now: at }).workout.start).toBe(new Date(`${TODAY}T00:00:00`).getTime())
   })
 
   it('a key every object has is no exercise', () => {
@@ -387,7 +392,7 @@ describe('cardio (#942): minutes at a speed, as a cardio set finished on the pho
     const e = r.workout.entries[0]
     expect(e.id).toBe('3666')
     expect(e.target).toEqual({ id: '3666', mode: 'cardio' })
-    expect(e.sets).toEqual([{ min: 20, speed: 5.63, incline: 7, rpe: 7, done: true }])
+    expect(timeless(e.sets)).toEqual([{ min: 20, speed: 5.63, incline: 7, rpe: 7, done: true }])
     expect(r.workout.vol).toBe(0)
     expect(setLabel(e.id, e.sets[0], e.target, 'mph')).toMatch(/^20 min @ 3\.5 mph/)
     const added = appendLoggedWorkout(S, r, { now: NOW })
@@ -396,7 +401,7 @@ describe('cardio (#942): minutes at a speed, as a cardio set finished on the pho
   })
   it('a distance stands in for the speed; km/h is the default for a kg profile; no speed reads as 0', () => {
     const r = build(profile(), { date: TODAY, exercises: [{ exercise: 'treadmill', sets: [{ minutes: 30, distance: 5 }, { minutes: 10 }] }] })
-    expect(r.workout.entries[0].sets).toEqual([{ min: 30, speed: 10, km: 5, done: true }, { min: 10, speed: 0, done: true }])
+    expect(timeless(r.workout.entries[0].sets)).toEqual([{ min: 30, speed: 10, km: 5, done: true }, { min: 10, speed: 0, done: true }])
   })
   it('refuses what a cardio set is not, and minutes on a lift', () => {
     const p = (sets, ex = 'treadmill') => build(profile(), { date: TODAY, exercises: [{ exercise: ex, sets }] }).problems?.[0]?.problem || ''
@@ -476,5 +481,53 @@ describe('the user\'s own exercises (#1595, #1596)', () => {
     const S = profile({ customEx: [{ ...custom, n: 'Frob row' }] })
     const r = createCustomExercise(S, { name: 'Frobnicator', body_part: 'back' })
     expect(r.problems[0].candidates[0]).toEqual({ id: custom.id, name: 'Frob row' })
+  })
+})
+
+describe('xquest: set times and rests', () => {
+  const at = t => new Date(`${TODAY}T${t}`).getTime()
+  const sets = w => w.entries.flatMap(e => e.sets.map(r => r.at))
+
+  it('without times, each set follows the one before after two minutes of rest', () => {
+    const w = build(profile(), curls({ start: '18:00' })).workout
+    // 12 reps ≈ 36 s, then 120 s rest
+    expect(sets(w)).toEqual([at('18:00:36'), at('18:03:12'), at('18:05:42')])
+    expect(w.end).toBe(w.start + 6 * 60000)
+  })
+
+  it('rest per set, per exercise and per session, the nearest one winning', () => {
+    const one = (over, setOver = {}) => build(profile(), { date: TODAY, start: '18:00', ...over, exercises: [{ exercise: '0294', ...setOver, sets: [{ reps: 10, weight: 12 }, { reps: 10, weight: 12, restSec: 30 }, { reps: 10, weight: 12 }] }] }).workout
+    expect(sets(one({ restSec: 90 }))).toEqual([at('18:00:30'), at('18:02:30'), at('18:03:30')])
+    expect(sets(one({ restSec: 90 }, { restSec: 60 }))).toEqual([at('18:00:30'), at('18:02:00'), at('18:03:00')])
+  })
+
+  it('a "just did" ends with its last set now', () => {
+    const w = build(profile(), curls()).workout
+    expect(sets(w).at(-1)).toBe(NOW)
+  })
+
+  it('given set times pin those sets, the rest are placed around them, and the session holds them', () => {
+    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '0294', sets: [{ reps: 10, weight: 12 }, { reps: 10, weight: 12, time: '18:10' }, { reps: 10, weight: 12 }] }] }).workout
+    expect(sets(w)).toEqual([at('18:07:30'), at('18:10:00'), at('18:12:30')])
+    expect([w.start, w.end]).toEqual([at('18:07:00'), at('18:12:30')])
+  })
+
+  it('a session shorter than its sets and rests squeezes them in', () => {
+    const w = build(profile(), curls({ start: '18:00', durationMin: 3 })).workout
+    expect(sets(w).at(-1)).toBeLessThanOrEqual(w.end)
+    expect(sets(w)[0]).toBeGreaterThan(w.start)
+  })
+
+  it('bad rests and times are problems; times going backwards or later than now too', () => {
+    const r = build(profile(), { date: TODAY, restSec: -1, exercises: [{ exercise: '0294', sets: [{ reps: 10, time: '7pm' }, { reps: 10, restSec: 99999 }] }] })
+    expect(r.problems.map(p => p.field)).toEqual(['restSec', 'exercises[0].sets[0].time', 'exercises[0].sets[1].restSec'])
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0294', sets: [{ reps: 10, time: '18:10' }, { reps: 10, time: '18:05' }] }] }).problems[0].problem).toMatch(/forward/)
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0294', sets: [{ reps: 10, time: '21:00' }] }] }).problems[0].problem).toMatch(/later than now/)
+  })
+
+  it('calls without times or rests keep the id they always had; with them it is another request', () => {
+    const plain = build(profile(), curls()).workout.id
+    expect(build(profile(), curls({ restSec: 120 })).workout.id).not.toBe(plain)
+    expect(build(profile(), curls()).workout.id).toBe(plain)
   })
 })

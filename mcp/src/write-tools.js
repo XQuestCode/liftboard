@@ -17,6 +17,7 @@ import { friendlyDuration } from './labels.js'
 import { toSpeed, speedUnitOf, KMH_PER_MPH } from '../../frontend/src/lib/speed.js'
 
 const localIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+const hhmmss = t => { const d = new Date(t); return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':') }
 const hhmm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') }
 // Two writers racing the same profile resolve in a round or two; past that something keeps
 // writing, and the user is better told than retried at.
@@ -51,12 +52,14 @@ const inputOf = p => ({
   note: p.note,
   unit: p.unit,
   speedUnit: p.speed_unit,
+  restSec: p.rest_sec,
   exercises: (p.exercises || []).map(ex => ({
     exercise: ex.exercise,
     createCustom: ex.create_custom,
     bodyPart: ex.body_part,
     note: ex.note,
-    sets: (ex.sets || []).map(s => ({ reps: s.reps, seconds: s.seconds, weight: s.weight, warmup: s.warmup, failure: s.failure, rir: s.rir, rpe: s.rpe, minutes: s.minutes, speed: s.speed, distance: s.distance, incline: s.incline })),
+    restSec: ex.rest_sec,
+    sets: (ex.sets || []).map(s => ({ time: s.time, restSec: s.rest_sec, reps: s.reps, seconds: s.seconds, weight: s.weight, warmup: s.warmup, failure: s.failure, rir: s.rir, rpe: s.rpe, minutes: s.minutes, speed: s.speed, distance: s.distance, incline: s.incline })),
   })),
 })
 
@@ -89,6 +92,7 @@ function viewOf(w, S, resolved, speedUnit = speedUnitOf(S)) {
           // A cardio set: its minutes, the speed in the unit the call used (or the profile's), the
           // distance that follows, and the grade.
           label: v.sets[i].label,
+          ...(row.at ? { time: hhmmss(row.at) } : {}),
           minutes: row.min,
           speed: Math.round(toSpeed(row.speed || 0, speedUnit) * 100) / 100, speed_unit: speedUnit,
           ...(speedUnit === 'mph' ? { distance_mi: Math.round((row.km ?? row.speed * row.min / 60) / KMH_PER_MPH * 100) / 100 } : { distance_km: Math.round((row.km ?? row.speed * row.min / 60) * 100) / 100 }),
@@ -96,6 +100,7 @@ function viewOf(w, S, resolved, speedUnit = speedUnitOf(S)) {
           ...(row.rpe != null ? { rpe: row.rpe } : {}),
         } : ({
           label: v.sets[i].label,
+          ...(row.at ? { time: hhmmss(row.at) } : {}),
           weight: Number(row.w) || 0,
           ...(row.sec != null ? { seconds: row.sec } : { reps: row.r }),
           ...(row.phase === 'warmup' ? { warmup: true } : {}),
@@ -121,6 +126,8 @@ const setSchema = z.looseObject({
   speed: z.number().min(0).optional().describe('Cardio: average speed in speed_unit. Omit when nobody said it.'),
   distance: z.number().positive().optional().describe('Cardio: distance covered, km (or miles with speed_unit mph), instead of the speed. Not with speed.'),
   incline: z.number().min(0).max(LOG_LIMITS.maxIncline).optional().describe('Cardio on foot (treadmill, stairs): grade in percent. Refused on a bike or rower.'),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/, 'HH:MM or HH:MM:SS, 24 h').optional().describe('When this set was finished, HH:MM or HH:MM:SS on the session date, if the user said it. Sets without one are placed from the ones around them by their rests.'),
+  rest_sec: z.number().int().min(0).max(LOG_LIMITS.maxRestSec).optional().describe('Rest after this set, seconds, when it differs from the exercise\'s or session\'s rest_sec.'),
 })
 
 export const logWorkout = {
@@ -133,6 +140,7 @@ export const logWorkout = {
     'Only set create_custom for an exercise the user confirms is not in the library.',
     'Call with dry_run: true first when you had to interpret anything, show the user the preview, and log it once they agree.',
     'Cardio is minutes per set plus speed or distance and an optional incline: "20 min treadmill walk at 3.5 mph, incline 7" is {exercise: "treadmill", sets: [{minutes: 20, speed: 3.5, incline: 7}]} with speed_unit "mph".',
+    'Every set gets the time it was finished, shown as `time` in the reply: give a set\'s `time` when the user said it ("last set at 18:42"), and rests as `rest_sec` on the session, an exercise or a single set (the nearest wins). Without any, each set follows the one before after 2 minutes of rest, and a session with no duration_min lasts as long as its sets and rests.',
     'Calling again with the same description does not log it twice. Supersets are not supported here.',
   ].join(' '),
   schema: {
@@ -143,11 +151,13 @@ export const logWorkout = {
     note: z.string().max(500).optional().describe('A note on the whole session.'),
     unit: z.enum(['kg', 'lb']).optional().describe('The unit the user gave weights in; defaults to the profile\'s. Converted when it differs.'),
     speed_unit: z.enum(['kmh', 'mph']).optional().describe('The unit cardio speeds (and distances: km or mi) are given in; defaults to the profile\'s.'),
+    rest_sec: z.number().int().min(0).max(LOG_LIMITS.maxRestSec).optional().describe('Rest between sets for the whole session, seconds. Defaults to 120.'),
     exercises: z.array(z.looseObject({
       exercise: z.string().min(1).max(120).describe('Exercise name as the user said it ("dumbbell curl"), or an exercise id from search_exercises or an earlier answer.'),
       create_custom: z.boolean().optional().describe('Create this as the user\'s own exercise when the library has nothing matching. Only after the user confirms.'),
       body_part: z.enum(BODY_PARTS).optional().describe('Body part of a new custom exercise, when its name does not say.'),
       note: z.string().max(280).optional().describe('A note on this exercise today.'),
+      rest_sec: z.number().int().min(0).max(LOG_LIMITS.maxRestSec).optional().describe('Rest after each set of this exercise, seconds, over the session\'s rest_sec.'),
       sets: z.array(setSchema).min(1).max(LOG_LIMITS.maxSets),
     })).min(1).max(LOG_LIMITS.maxExercises),
     dry_run: z.boolean().optional().describe('Build and return the preview without saving anything.'),

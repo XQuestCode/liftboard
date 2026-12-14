@@ -12,6 +12,6 @@
 /* xquest: the copyable messages on Connect your AI (views/Assistants.jsx) */
 .as-prompt{display:grid;gap:6px;margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--surface-2)}
 .as-prompt b{font-size:var(--fs-subhead)}
-.as-prompt span{font-size:var(--fs-footnote);line-height:1.4;color:var(--label-2,var(--label))}
+.as-prompt > span{font-size:var(--fs-footnote);line-height:1.4;color:var(--label-2,var(--label))}
 .as-prompt .btn{justify-self:start;margin-top:4px}
 .as-prompt.ok{box-shadow:inset 0 0 0 1.5px var(--acc)}

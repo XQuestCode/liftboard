@@ -1340,7 +1340,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       </Section>
       {/* xquest: the Liftboard community on Discord. */}
       <Section footer={t('Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.')}>
-        <Row icon="chat" iconTint="var(--blue)" title={t('Join the Liftboard Discord')} accessory="chevron"
+        <Row icon="brandDiscord" iconTint="#5865F2" title={t('Join the Liftboard Discord')} accessory="chevron"
           onClick={() => window.open(DISCORD_URL, '_blank', 'noopener')} />
       </Section>
       {/* Report a problem (#1482): GitHub's bug form with the version and the device filled in

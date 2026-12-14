@@ -57,6 +57,10 @@ export interface LoggedSetInput {
   rir?: number | null
   rpe?: number | null
   minutes?: number | null
+  /** When the set was finished, 'HH:MM' or 'HH:MM:SS' on the session's date (xquest). */
+  time?: string | null
+  /** Rest after this set, seconds (xquest). */
+  restSec?: number | null
   speed?: number | null
   distance?: number | null
   incline?: number | null
@@ -68,6 +72,8 @@ export interface LoggedExerciseInput {
   createCustom?: boolean
   bodyPart?: string | null
   note?: string | null
+  /** Rest after each of its sets, seconds (xquest). */
+  restSec?: number | null
   sets: LoggedSetInput[]
 }
 
@@ -80,6 +86,8 @@ export interface LoggedWorkoutInput {
   note?: string | null
   unit?: string | null
   speedUnit?: string | null
+  /** Rest after every set, seconds, unless an exercise or set says otherwise (xquest). */
+  restSec?: number | null
   exercises?: LoggedExerciseInput[]
 }
 
@@ -119,7 +127,7 @@ interface ProfileUnit {
 
 const LB_TO_KG = 0.45359237
 // The importer's bounds (import-csv.js MAX_KG / MAX_REPS): nobody lifts 2 t or does 1,000 reps.
-export const LOG_LIMITS = { maxKg: 2000, maxReps: 1000, maxSec: 6 * 3600, maxSets: 50, maxExercises: 40, maxDurationMin: 24 * 60, maxCardioMin: 360, maxKmh: 60, maxIncline: 40 }
+export const LOG_LIMITS = { maxRestSec: 60 * 60, maxKg: 2000, maxReps: 1000, maxSec: 6 * 3600, maxSets: 50, maxExercises: 40, maxDurationMin: 24 * 60, maxCardioMin: 360, maxKmh: 60, maxIncline: 40 }
 export const BODY_PARTS = ['back', 'cardio', 'chest', 'lower arms', 'lower legs', 'neck', 'shoulders', 'upper arms', 'upper legs', 'waist']
 /** The longest name a user's own exercise is made with, here and in the routine tools. */
 export const CUSTOM_NAME_MAX = 80
@@ -128,6 +136,18 @@ export const CUSTOM_NAME_MAX = 80
 const MIN_ROOM_MS = 5 * 60000
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 const HHMM = /^([01]\d|2[0-3]):([0-5]\d)$/
+const HHMMSS = /^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/
+/** xquest: the rest between sets when nobody said one, seconds. */
+export const DEFAULT_REST_SEC = 120
+// xquest: how long a set itself took, for placing it in time: a hold its seconds, cardio its
+// minutes, a rep set about three seconds a rep (15 s to 90 s).
+const setLengthMs = (row: SetRow): number => {
+  const n = (v: unknown) => (Number(v) > 0 ? Number(v) : 0)
+  if (n(row.min)) return n(row.min) * 60000
+  if (n(row.sec)) return n(row.sec) * 1000
+  return Math.min(90, Math.max(15, n(row.r) * 3)) * 1000
+}
+const restOk = (v: unknown) => v == null || (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= LOG_LIMITS.maxRestSec)
 const localIso = (t: number | Date): ISODate => {
   const d = new Date(t)
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
@@ -353,6 +373,15 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
     convert: w => (unit === profileUnit ? w : Math.round((unit === 'lb' ? w * LB_TO_KG : w / LB_TO_KG) * 10) / 10),
   }
   const exercises = Array.isArray(input?.exercises) ? input.exercises : []
+  // xquest: rests and set times, checked up front with everything else.
+  if (!restOk(input?.restSec)) problems.push({ field: 'restSec', problem: `rest must be 0–${LOG_LIMITS.maxRestSec} seconds` })
+  exercises.forEach((ex, i) => {
+    if (!restOk(ex?.restSec)) problems.push({ field: `exercises[${i}].restSec`, problem: `rest must be 0–${LOG_LIMITS.maxRestSec} seconds` })
+    ;(Array.isArray(ex?.sets) ? ex.sets : []).forEach((st, j) => {
+      if (!restOk(st?.restSec)) problems.push({ field: `exercises[${i}].sets[${j}].restSec`, problem: `rest must be 0–${LOG_LIMITS.maxRestSec} seconds` })
+      if (st?.time != null && !HHMMSS.test(String(st.time))) problems.push({ field: `exercises[${i}].sets[${j}].time`, problem: 'must be HH:MM or HH:MM:SS (24 h)' })
+    })
+  })
   if (!exercises.length) problems.push({ field: 'exercises', problem: 'at least one exercise' })
   if (exercises.length > LOG_LIMITS.maxExercises) problems.push({ field: 'exercises', problem: `at most ${LOG_LIMITS.maxExercises}` })
 
@@ -433,7 +462,19 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
   // length or start someone gave has to hold them.
   const timedMin = entries.reduce((m, e) => m + e.sets.reduce((a, r) => a + (Number(r.min) || 0) + (Number(r.sec) || 0) / 60, 0), 0)
   if (dur != null && dur < timedMin) return { problems: [{ field: 'durationMin', problem: `the timed work alone is ${Math.ceil(timedMin)} minutes, longer than the session` }] }
-  const fallMin = Math.max(60, Math.ceil(timedMin))
+  // xquest: each set placed in time. Without a set's own time it follows the one before after
+  // that set's rest (the set's, else its exercise's, else the session's, else two minutes); its
+  // tick (`at`) is when it ended, as when it is ticked on the phone.
+  const plan: { len: number; rest: number; time: string | null }[] = []
+  entries.forEach((e, i) => e.sets.forEach((row, j) => {
+    const si = exercises[i]!.sets[j]!
+    const rest = si.restSec ?? exercises[i]!.restSec ?? input!.restSec ?? DEFAULT_REST_SEC
+    plan.push({ len: setLengthMs(row), rest: Number(rest) * 1000, time: si.time != null ? String(si.time) : null })
+  }))
+  const rel: number[] = []
+  plan.forEach((p, k) => { rel.push(k === 0 ? p.len : rel[k - 1]! + plan[k - 1]!.rest + p.len) })
+  const spanMs = rel.length ? rel[rel.length - 1]! : 0
+  const fallMin = Math.max(1, Math.ceil(timedMin), Math.ceil(spanMs / 60000))
   // A length nobody gave is the backfill's hour (backfill.js), as when a session is logged in the
   // app. Into the past without a start: the backfill's 18:00. Today without one it is "just did":
   // it ended now. A length the caller gave is kept as given; the hour that stands in for a missing
@@ -464,6 +505,37 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
       if (end - start < MIN_ROOM_MS) start = Math.max(end - MIN_ROOM_MS, midnight)
     }
   }
+  // xquest: set times the caller gave pin those sets; the others follow and precede them by
+  // their lengths and rests, and the session stretches to hold them all.
+  const ats: number[] = []
+  const pinned = plan.map(p => {
+    if (p.time == null) return null
+    const m = HHMMSS.exec(p.time)!
+    return new Date(`${date}T${m[1]}:${m[2]}:${m[3] ?? '00'}`).getTime()
+  })
+  if (pinned.some(t => t != null)) {
+    const first = pinned.findIndex(t => t != null)
+    pinned.forEach((t, k) => { if (t != null) ats[k] = t })
+    // With a start, the sets before the first given time run on from it; without one, back from it.
+    if (input!.start != null) for (let k = 0; k < first; k++) ats[k] = (k === 0 ? start : ats[k - 1]! + plan[k - 1]!.rest) + plan[k]!.len
+    else for (let k = first - 1; k >= 0; k--) ats[k] = ats[k + 1]! - plan[k + 1]!.len - plan[k]!.rest
+    for (let k = first + 1; k < plan.length; k++) if (ats[k] == null) ats[k] = ats[k - 1]! + plan[k - 1]!.rest + plan[k]!.len
+    for (let k = 1; k < plan.length; k++) if (ats[k]! < ats[k - 1]!) return { problems: [{ field: 'exercises', problem: 'set times must go forward, in the order the sets are listed' }] }
+    const firstStart = ats[0]! - plan[0]!.len
+    if (input!.start != null && firstStart < start) return { problems: [{ field: 'start', problem: 'is later than the first set' }] }
+    if (input!.start == null) start = Math.max(firstStart, new Date(date + 'T00:00:00').getTime())
+    const lastAt = ats[ats.length - 1]!
+    end = dur != null ? Math.max(start + dur * 60000, lastAt) : lastAt
+    if (lastAt > now) return { problems: [{ field: 'exercises', problem: 'a set time is later than now' }] }
+  } else if (spanMs > 0) {
+    // Squeezed evenly into the session when it is shorter than the sets and rests need.
+    const room = end - start, k = room > 0 && room < spanMs ? room / spanMs : 1
+    // "Just did" ends now: the last set is the one that just ended.
+    const base = input!.start == null && !past && dur == null ? end - spanMs * k : start
+    rel.forEach((r, i) => { ats[i] = Math.round(Math.max(start, base + r * k)) })
+  }
+  let n = 0
+  entries.forEach(e => e.sets.forEach(row => { const t = ats[n++]; if (t != null) row.at = t }))
   if (start > now) return { problems: [{ field: 'start', problem: 'is later than now' }] }
   // As the app's own backfill refuses one (sheets.jsx endsInFuture): a finished session that has
   // not finished yet would count its whole length into the stats now.
@@ -482,8 +554,11 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
         // Cardio's fields join only when there are any: every lifting description keeps the id it
         // always had, so a retry across versions still finds its workout.
         const cardio = [s.minutes, s.speed, s.distance, s.incline]
-        return cardio.some(v => v != null) ? [...row, ...cardio.map(v => v ?? null), input!.speedUnit ?? null] : row
-      })]),
+        const base = cardio.some(v => v != null) ? [...row, ...cardio.map(v => v ?? null), input!.speedUnit ?? null] : row
+        // xquest: a set's time and rest join only when given, so older calls keep their ids.
+        return s.time != null || s.restSec != null ? [...base, s.time ?? null, s.restSec ?? null] : base
+      }), ...(ex.restSec != null ? [ex.restSec] : [])]),
+    ...(input!.restSec != null ? [input!.restSec] : []),
   ]))
   // A custom exercise's muscles go with the entry, as Finish writes them: a device that deletes
   // the exercise without ever having seen this workout would otherwise leave its sets crediting
@@ -500,8 +575,10 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
   return { workout, past, customEx, resolved }
 }
 
+// xquest: the sets without their tick times, which only say when they were done.
+const timeless = (sets: SetRow[] | undefined) => (sets || []).map(r => { if (!r || r.at == null) return r; const { at: _at, ...o } = r; return o })
 const sameEntries = (a: Entry[] | null | undefined, b: Entry[] | null | undefined): boolean =>
-  JSON.stringify((a || []).map(e => [e.id, e.sets])) === JSON.stringify((b || []).map(e => [e.id, e.sets]))
+  JSON.stringify((a || []).map(e => [e.id, timeless(e.sets)])) === JSON.stringify((b || []).map(e => [e.id, timeless(e.sets)]))
 
 /**
  * The workout already in `S` this one repeats: the same request (its id) first, else the same day
