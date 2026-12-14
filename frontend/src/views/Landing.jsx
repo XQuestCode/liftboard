@@ -90,26 +90,45 @@ function Barbell({ plates, last }) {
   </svg>
 }
 
+// The reply comes as a real assistant's does: a moment of "thinking" dots, then the words
+// streaming in, with a caret at the end until it is done. Instant under reduced motion.
+const THINK_MS = 1300, WORD_MS = 55
 function Chat({ onDone }) {
   const [log, setLog] = useState([])
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState(null)   // null | 'think' | 'write'
+  const timers = useRef([])
   const box = useRef(null)
   const used = new Set(log.map(m => m.q).filter(Boolean))
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
   const ask = p => {
     if (busy) return
-    setLog(l => [...l, { q: p.q }]); setBusy(true)
-    setTimeout(() => { setLog(l => [...l, { a: p.a }]); setBusy(false); onDone(p) }, 900)
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    setLog(l => [...l, { q: p.q }]); setBusy('think')
+    later(() => {
+      const words = p.a.split(' ')
+      if (still) { setLog(l => [...l, { a: p.a, n: words.length }]); setBusy(null); onDone(p); return }
+      setLog(l => [...l, { a: p.a, n: 0 }]); setBusy('write')
+      words.forEach((_, i) => later(() => {
+        setLog(l => l.map((m, j) => (j === l.length - 1 ? { ...m, n: i + 1 } : m)))
+        if (i === words.length - 1) { setBusy(null); onDone(p) }
+      }, (i + 1) * WORD_MS))
+    }, still ? 300 : THINK_MS)
   }
   useEffect(() => { const el = box.current; if (el) el.scrollTop = el.scrollHeight }, [log, busy])
   return <div className="lp-chat">
-    <div className="lp-chat-head"><span className="lp-dot" /> Your assistant <small>connected to Liftboard</small></div>
-    <div className="lp-chat-log" ref={box} aria-live="polite">
+    <div className="lp-chat-head"><span className={'lp-dot' + (busy ? ' on' : '')} /> Your assistant <small>{busy === 'think' ? 'thinking…' : busy === 'write' ? 'writing…' : 'connected to Liftboard'}</small></div>
+    <div className="lp-chat-log" ref={box}>
       {!log.length && <p className="lp-chat-empty">Tap a message below. This is what it looks like once Claude, ChatGPT or Gemini is connected.</p>}
-      {log.map((m, i) => m.q ? <p key={i} className="lp-q">{m.q}</p> : <p key={i} className="lp-a">{m.a}</p>)}
-      {busy && <p className="lp-a lp-typing" aria-label="Typing"><i /><i /><i /></p>}
+      {log.map((m, i) => m.q ? <p key={i} className="lp-q">{m.q}</p>
+        : <p key={i} className="lp-a" aria-label={m.a}>
+          <span aria-hidden="true">{m.a.split(' ').slice(0, m.n).map((w, k) => <span key={k} className="lp-w">{w} </span>)}</span>
+          {m.n < m.a.split(' ').length && <b className="lp-caret" aria-hidden="true" />}
+        </p>)}
+      {busy === 'think' && <p className="lp-a lp-typing" role="status" aria-label="Thinking"><i /><i /><i /></p>}
     </div>
     <div className="lp-chips">
-      {PROMPTS.filter(p => !used.has(p.q)).map(p => <button key={p.q} type="button" onClick={() => ask(p)} disabled={busy}>{p.q}</button>)}
+      {PROMPTS.filter(p => !used.has(p.q)).map(p => <button key={p.q} type="button" onClick={() => ask(p)} disabled={!!busy}>{p.q}</button>)}
       {used.size === PROMPTS.length && !busy && <button type="button" onClick={() => { setLog([]); onDone(null) }}>Start over</button>}
     </div>
   </div>
