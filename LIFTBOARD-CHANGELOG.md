@@ -11,6 +11,21 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.1.0 (2026-12-14), built on openGym 1.4.7
+
+- **openGym 1.4.7 merged in**: 5/3/1 and other training-max plans, back-off sets as a % of your top
+  set, sets to failure, a rest timer that keeps counting after the rest, hold-each-rep, a short rest
+  between superset exercises, a preview with pictures before you start, "Different from your
+  routine" at the end, several routines on one date, a long share image, a measurements card on
+  Home, pinned key lifts, and many sync fixes.
+- **Your AI** can now log weigh-ins, create your own exercises, list your favourites and read
+  workout notes. It calls the app Liftboard everywhere (it used to read "openGym").
+- **What's new** shows Liftboard's own notes, numbered by Liftboard's version.
+- **Alerts for the server owner**: a push to the admin's phone if the nightly backup fails or the
+  site goes down (and when it is back).
+- Settings no longer offers openGym's Android app; test notifications say Liftboard.
+- Fixed the tests that had been failing (calendar near a month end, admin wording, back arrows).
+
 ## v1.0.0 (2026-12-14), built on openGym 1.4.6
 
 The first numbered Liftboard release: everything added on top of openGym so far.

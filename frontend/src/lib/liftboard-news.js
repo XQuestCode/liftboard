@@ -1,0 +1,39 @@
+// xquest: Liftboard's own "What's new" (components/WhatsNew.jsx), keyed by Liftboard's version
+// (__LIFTBOARD_VERSION__, frontend/liftboard.json) instead of openGym's. A release that brings in
+// a new openGym can list openGym's own rows (lib/whats-new.js NOTES) beside ours.
+// Kept apart from whats-new.js so upstream's notes merge in without conflicts.
+import { t } from './i18n.js'
+import { compareSemver } from './update.js'
+import { NOTES as OPENGYM_NOTES } from './whats-new.js'
+
+const SEEN_KEY = 'lb_seen_version'
+
+export const LIFTBOARD_NOTES = {
+  '1.1.0': () => [
+    { icon: 'chat', text: t('Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.') },
+    ...(OPENGYM_NOTES['1.4.7'] ? OPENGYM_NOTES['1.4.7']() : []),
+    { icon: 'image', text: t('Photos and GIFs sync to your account; videos stay on the phone you filmed them on.') },
+  ],
+}
+
+const base = v => String(v || '').replace(/^v/, '').split('+')[0].split('-')[0]
+export const notesFor = version => (LIFTBOARD_NOTES[base(version)] ? LIFTBOARD_NOTES[base(version)]() : null)
+export function latestNoted(version) {
+  const all = Object.keys(LIFTBOARD_NOTES).sort((a, b) => compareSemver(b, a))
+  const v = base(version)
+  if (LIFTBOARD_NOTES[v]) return v
+  return all.find(k => /^\d/.test(v) && compareSemver(k, v) <= 0) || all[0]
+}
+const storage = () => (typeof localStorage !== 'undefined' ? localStorage : null)
+/** Whether this start shows What's new for `version` (noted either way); as whats-new.js takeWhatsNew. */
+export function takeWhatsNew(S, version, store = storage()) {
+  const v = base(version)
+  if (!v || v === 'test') return false
+  let seen = null
+  try { seen = store?.getItem(SEEN_KEY) ?? null } catch { /* none */ }
+  if (seen && compareSemver(v, seen) <= 0) return false
+  try { store?.setItem(SEEN_KEY, v) } catch { /* shown again next time, at worst */ }
+  if (!LIFTBOARD_NOTES[v]) return false
+  if (seen) return true
+  return (S?.workouts?.length || 0) > 0
+}

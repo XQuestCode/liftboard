@@ -69,7 +69,10 @@ export const INSTRUCTIONS = [
  *  the request's profile around it). */
 export function buildServer({ scopes = null, around = fn => fn() } = {}) {
   // `name` is the id clients key tools by (mcp__opengym__…); `title` is what a client shows.
-  const server = new McpServer({ name: 'opengym', title: process.env.APP_TITLE || 'openGym',   /* xquest: Liftboard */ version: VERSION, websiteUrl: 'https://opengym.ch' }, { instructions: INSTRUCTIONS })
+  // xquest: the assistant reads the app's own name (APP_TITLE) and site (ORIGIN) everywhere it would read openGym.
+  const brandName = process.env.APP_TITLE || ''
+  const brand = s => (brandName && typeof s === 'string' ? s.replaceAll('openGym', brandName) : s)
+  const server = new McpServer({ name: 'opengym', title: brandName || 'openGym', version: VERSION, websiteUrl: (brandName && process.env.ORIGIN) || 'https://opengym.ch' }, { instructions: brand(INSTRUCTIONS) })
   for (const t of ALL_TOOLS) {
     if (!toolAllowed(t.name, scopes)) continue
     const annotations = WRITES.has(t.name)
@@ -85,8 +88,8 @@ export function buildServer({ scopes = null, around = fn => fn() } = {}) {
         return { isError: true, content: [{ type: 'text', text: `${err.code || 'ERROR'}: ${err.message}` }] }
       }
     }
-    if (WRITES.has(t.name)) server.registerTool(t.name, { description: t.description, inputSchema: z.looseObject(t.schema), annotations }, run)
-    else server.tool(t.name, t.description, t.schema, annotations, run)
+    if (WRITES.has(t.name)) server.registerTool(t.name, { description: brand(t.description), inputSchema: z.looseObject(t.schema), annotations }, run)
+    else server.tool(t.name, brand(t.description), t.schema, annotations, run)
   }
   return server
 }

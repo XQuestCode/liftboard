@@ -3873,6 +3873,14 @@ server.listen(PORT, () => console.log(`gym-api on :${server.address().port} (rpI
 const CLI_REQ = { headers: {}, socket: {} };
 const adminSocket = startAdminSocket({
   handle: async msg => {
+    // xquest: `node xquest/notify-admins.js "<text>"` (backups, uptime): a push to every admin's devices.
+    if (msg && msg.cmd === 'notify-admins') {
+      const body = typeof msg.body === 'string' ? msg.body.replace(/[\u0000-\u001f]/g, ' ').slice(0, 200) : '';
+      if (!body) return { error: 'empty message' };
+      const admins = db.users.filter(u => isAdmin(u) && !u.disabled);
+      await Promise.all(admins.map(u => sendPush(u.id, { title: (process.env.RP_NAME || 'openGym') + ' server', body, tag: 'server-' + (msg.tag || 'alert') }).catch(() => {})));
+      return { sent: admins.length, devices: db.subs.filter(sb => admins.some(u => u.id === sb.userId)).length };
+    }
     if (!msg || msg.cmd !== 'recover') return { error: 'unknown command' };
     const id = typeof msg.id === 'string' ? msg.id : null;
     const k = nameKey(typeof msg.name === 'string' ? msg.name : '');

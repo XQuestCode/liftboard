@@ -2,7 +2,8 @@
 // time from Settings → About.
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
-import { notesFor, latestNoted, takeWhatsNew, takeUpdateNudge } from '../lib/whats-new.js'
+import { takeUpdateNudge } from '../lib/whats-new.js'
+import { notesFor, latestNoted, takeWhatsNew } from '../lib/liftboard-news.js'   // xquest: Liftboard's own notes and version
 import { MOBILE } from '../lib/mobile.js'
 import { DEMO } from '../lib/demo.js'
 import Icon from './Icon.jsx'
@@ -24,7 +25,7 @@ function WhatsNewSheet({ version, rows, close }) {
 }
 
 /** Opens the sheet for `version` (by default this one, or the last that had notes). */
-export function openWhatsNew(version = latestNoted(__APP_VERSION__)) {
+export function openWhatsNew(version = latestNoted(__LIFTBOARD_VERSION__)) {
   const rows = notesFor(version)
   if (!rows) return false
   const v = String(version).replace(/^v/, '').split('+')[0]
@@ -41,7 +42,7 @@ export async function lookOnStart(S, goAbout) {
   if (looked || DEMO) return
   looked = true
   if (S?.active) return
-  if (takeWhatsNew(S, __APP_VERSION__)) { openWhatsNew(); return }
+  if (takeWhatsNew(S, __LIFTBOARD_VERSION__)) { openWhatsNew(); return }
   if (!MOBILE) return
   try {
     const { getChannel } = await import('../lib/channel.js')

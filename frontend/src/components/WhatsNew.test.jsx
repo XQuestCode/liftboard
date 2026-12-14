@@ -17,6 +17,7 @@ const seen = { workouts: [] }
 beforeEach(() => {
   localStorage.clear()
   localStorage.setItem('gym_seen_version', '1.4.6')
+  localStorage.setItem('lb_seen_version', __LIFTBOARD_VERSION__)   // xquest: Liftboard's own notes
   _resetLookForTests()
   mocks.toast = vi.fn()
   mocks.openSheet = vi.fn()
@@ -41,7 +42,7 @@ describe('the look on start', () => {
   })
 
   it('after an update the sheet comes first, and no nudge on top of it', async () => {
-    localStorage.setItem('gym_seen_version', '1.4.5')
+    localStorage.setItem('lb_seen_version', '1.0.0')   // xquest
     await lookOnStart(seen, () => {})
     expect(mocks.openSheet).toHaveBeenCalledTimes(1)
     expect(mocks.toast).not.toHaveBeenCalled()
