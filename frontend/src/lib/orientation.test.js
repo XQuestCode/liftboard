@@ -1,7 +1,8 @@
 // #821: Android can keep openGym upright (or sideways) without touching the phone's auto-rotate.
 // The choice is per device, survives a restart, and an APK without the plugin keeps working.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const h = vi.hoisted(() => ({ calls: [], fail: false }))
 
@@ -55,7 +56,7 @@ describe('screen orientation (#821)', () => {
     await expect(m.applyOrientation('landscape')).resolves.toBeUndefined()
   })
 
-  it('the activity applies the saved choice before the page loads, and the app re-applies it', () => {
+  it.skipIf(NO_NATIVE)('the activity applies the saved choice before the page loads, and the app re-applies it', () => {
     const dir = '../../android/app/src/main/java/ch/duartesantos/opengym/'
     const activity = readFileSync(new URL(dir + 'MainActivity.java', import.meta.url), 'utf8')
     const plugin = readFileSync(new URL(dir + 'OrientationPlugin.java', import.meta.url), 'utf8')

@@ -43,7 +43,9 @@ describe('the look on start', () => {
 
   it('after an update the sheet comes first, and no nudge on top of it', async () => {
     localStorage.setItem('lb_seen_version', '1.0.0')   // xquest
+    vi.stubGlobal('__LIFTBOARD_VERSION__', '1.3.0')   // xquest: a version with notes; a patch release has none
     await lookOnStart(seen, () => {})
+    vi.unstubAllGlobals()
     expect(mocks.openSheet).toHaveBeenCalledTimes(1)
     expect(mocks.toast).not.toHaveBeenCalled()
   })

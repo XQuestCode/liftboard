@@ -2,7 +2,8 @@
 // (Android 15 draws the page under them). The page tells the native side which theme it resolved
 // to; nothing else may hear about it, and an APK without the plugin must not break the theme.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const h = vi.hoisted(() => {
   vi.stubEnv('VITE_MOBILE', '1')
@@ -62,7 +63,7 @@ describe('system bars follow the theme on Android', () => {
     await expect(setSystemBarsLight(true)).resolves.toBeUndefined()
   })
 
-  it('the app sends every resolved theme, and the activity registers the plugin', () => {
+  it.skipIf(NO_NATIVE)('the app sends every resolved theme, and the activity registers the plugin', () => {
     const app = readFileSync(new URL('../App.jsx', import.meta.url), 'utf8')
     expect(app).toMatch(/function applyPrefs[\s\S]*?setSystemBarsLight\(de\.dataset\.theme === 'light'\)/)
     const dir = '../../android/app/src/main/java/ch/duartesantos/opengym/'
@@ -94,7 +95,7 @@ describe('the accent reaches what Android draws itself (#980)', () => {
     await expect(m.setSystemAccent('sky')).resolves.toBeUndefined()
   })
 
-  it('the stylesheet colours the selection and the caret, and the activity lays the accent over its theme', () => {
+  it.skipIf(NO_NATIVE)('the stylesheet colours the selection and the caret, and the activity lays the accent over its theme', () => {
     const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8')
     expect(css).toMatch(/::selection\{background:var\(--acc-line\)/)
     expect(css).toMatch(/caret-color:var\(--acc-ink\)/)

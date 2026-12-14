@@ -11,6 +11,16 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.3.2 (2026-12-14), built on openGym 1.4.7
+
+- **Assistants page:** says that any AI app with MCP works, and points to **Other apps**;
+  "Other apps" and "your app" are translated.
+- **Repository:** upstream's native apps, website, Kubernetes/Helm/Cloudflare files and release
+  workflows are taken out (about 1,200 files); see "What it leaves out" in XQUEST.md.
+- **Security:** private vulnerability reports go to the Liftboard repository (SECURITY.md).
+- **Tests:** a video test that failed when run on its own now passes; the What's new test no
+  longer depends on the current version.
+
 ## v1.3.1 (2026-12-14), built on openGym 1.4.7
 
 - **Privacy policy and terms of use** (`/legal/privacy.html`, `/legal/terms.html`), linked from

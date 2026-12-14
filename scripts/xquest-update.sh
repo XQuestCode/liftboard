@@ -17,9 +17,25 @@ if [ "$ref" != "--rebuild" ]; then
   git fetch upstream --tags
   git branch -f main upstream/main
   echo "== merging $ref into xquest"
+  # xquest: upstream paths Liftboard does not ship (scripts/xquest-removed.txt) are taken out again
+  # after the merge; a conflict that sits only in them settles itself.
+  removed() {
+    grep -v '^#' scripts/xquest-removed.txt | grep . | while read -r p; do
+      git ls-files -- "$p"
+    done
+    git ls-files -- .github/workflows | grep -vx .github/workflows/xquest-deploy.yml
+  }
   if ! git merge --no-edit "$ref"; then
-    echo "!! merge conflicts: resolve them (the xquest parts are marked 'xquest'), commit, then run with --rebuild"
-    exit 2
+    removed | sort -u | xargs -r git rm -q -f --ignore-unmatch --
+    if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+      echo "!! merge conflicts: resolve them (the xquest parts are marked 'xquest'), commit, then run with --rebuild"
+      exit 2
+    fi
+    git commit --no-edit -q
+  fi
+  if [ -n "$(removed)" ]; then
+    removed | sort -u | xargs -r git rm -q --
+    git commit -q -m "Take out upstream paths Liftboard does not ship (scripts/xquest-removed.txt)"
   fi
   echo "== tests"
   (cd api && npm ci --silent && npm test >/dev/null) || { echo "!! api tests fail"; exit 3; }

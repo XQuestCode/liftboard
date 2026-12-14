@@ -3,10 +3,11 @@
 // (WebP too) as animations, so the build went out. Both stop now.
 import { describe, expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+const NO_NATIVE = !existsSync(new URL('../../../scripts/ios', import.meta.url)) // xquest: the native projects are not in this fork
 
 const script = fileURLToPath(new URL('../../../scripts/catalogue/stage-media.mjs', import.meta.url))
 
@@ -22,7 +23,7 @@ describe('staging the app\'s animations (#962)', () => {
       expect(run.stderr).toMatch(/VITE_CLIP_EXT=webp/)
     } finally { rmSync(dir, { recursive: true, force: true }) }
   })
-  it('the IPA check counts animations, not stills', () => {
+  it.skipIf(NO_NATIVE)('the IPA check counts animations, not stills', () => {
     const sh = readFileSync(new URL('../../../scripts/ios/finish-ipa.sh', import.meta.url), 'utf8')
     expect(sh).toMatch(/find "\$PUBLIC\/exercise-media\/clip" -name '\*\.webp'/)
     expect(sh).not.toMatch(/find "\$PUBLIC\/exercise-media" -name/)

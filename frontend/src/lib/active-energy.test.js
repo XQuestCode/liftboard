@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { activeKcal, bodyKgFor, FALLBACK_KG, MAX_HOURS, MET, workoutKcal } from './active-energy.js'
 import { kcalSoFar } from './live-tiles.js'
 import { healthRecords } from './health-connect.js'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 // #724, D#917: a workout logged on the phone reached Apple Health and Health Connect with no
 // active energy at all. It now carries an estimate: (MET - 1) × kg × hours.
@@ -147,7 +148,7 @@ describe('in the health records', () => {
   })
 })
 
-describe('the native sides', () => {
+if (!NO_NATIVE) describe('the native sides', () => {
   const swift = readFileSync(new URL('../../ios/App/App/AppleHealthPlugin.swift', import.meta.url), 'utf8')
   const java = readFileSync(new URL('../../android/app/src/main/java/ch/duartesantos/opengym/HealthWrite.java', import.meta.url), 'utf8')
   const manifest = readFileSync(new URL('../../android/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8')

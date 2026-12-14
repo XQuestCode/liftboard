@@ -1,0 +1,52 @@
+# xquest: upstream paths Liftboard does not ship (web app only, deployed by its own workflow).
+# scripts/xquest-update.sh removes them again after every upstream merge, and settles a merge
+# conflict that sits only in them. One path per line; a folder takes everything under it.
+website
+fastlane
+helm
+kubernetes
+watch-zepp
+contrib
+cloudflare
+frontend/android
+frontend/ios
+frontend/garmin
+frontend/resources
+.gitlab
+.gitlab-ci.yml
+.coderabbit.yaml
+renovate.json
+CLA.md
+ROADMAP.md
+scripts/android
+scripts/ios
+scripts/store
+scripts/brand
+scripts/site
+scripts/check-website-i18n.mjs
+scripts/check-website-i18n.test.mjs
+frontend/scripts/app-icons.mjs
+frontend/scripts/app-icons.test.mjs
+frontend/scripts/check-mobile-bundle.mjs
+frontend/scripts/check-mobile-bundle.test.mjs
+frontend/scripts/check-native-localizations.mjs
+api/test/k8s-web-port.test.js
+frontend/src/lib/android-asset-packs.test.js
+frontend/src/lib/android-backup.test.js
+frontend/src/lib/android-system-bars.test.js
+frontend/src/lib/android-widget-layouts.test.js
+frontend/src/lib/app-links.test.js
+frontend/src/lib/garmin-contract.test.js
+frontend/src/lib/garmin-link.e2e.test.js
+frontend/src/lib/garmin-snapshot.test.js
+frontend/src/lib/ios-shake-undo.test.js
+frontend/src/lib/live-native-source.test.js
+frontend/src/lib/rest-alert-early.test.js
+frontend/src/lib/rest-sounds.test.js
+frontend/src/lib/voice-strings.test.js
+frontend/src/lib/watch-buttons.native.test.js
+frontend/src/lib/watch-catalog.test.js
+frontend/src/lib/watch-fixes-146.native.test.js
+frontend/src/lib/watch-next-weight.test.js
+frontend/src/lib/watch-sync.offline.test.js
+# every upstream workflow; only .github/workflows/xquest-deploy.yml is kept (handled in the script)

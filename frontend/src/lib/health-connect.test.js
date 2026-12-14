@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { EXIDX } from './exercises.ts'
 import { bodyKgFor } from './active-energy.js'
 import { exerciseType, goneIds, healthRecords, planSync, plannedType, recordKey, sessionRecord, sessionType, SESSION_TYPES, TEXT_MAX, weightRecord, writtenIds } from './health-connect.js'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 // #200: what the Android app writes to Health Connect, worked out from the state alone.
 const nameOf = e => ({ '0025': 'barbell bench press', '3666': 'walking on incline treadmill', '2138': 'stationary bike run v. 3' })[e.id] || e.id
@@ -77,7 +78,7 @@ describe('sessionType', () => {
 })
 
 // Each name has its own type on the native side; a name it does not know is filed as "other".
-describe('the native tables', () => {
+if (!NO_NATIVE) describe('the native tables', () => {
   const src = f => readFileSync(new URL(f, import.meta.url), 'utf8')
   it.each([['../../ios/App/App/AppleHealthPlugin.swift'], ['../../ios/App/Watch/WorkoutManager.swift']])('%s knows every type', f => {
     const s = src(f)

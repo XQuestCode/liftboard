@@ -5,7 +5,8 @@
 // it must never become the value of a promise (the Coach hang, #42): here that would hang every
 // rest alert call.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const h = vi.hoisted(() => {
   vi.stubEnv('VITE_MOBILE', '1')   // lib/mobile.js: MOBILE = import.meta.env.VITE_MOBILE === '1'
@@ -218,7 +219,7 @@ describe('the alarm buzz in the Android app', () => {
 })
 
 // The native half cannot run here; what it must do with the flag is read off its source.
-describe('the Android side of Vibrate off', () => {
+if (!NO_NATIVE) describe('the Android side of Vibrate off', () => {
   const src = name => readFileSync(new URL(`../../android/app/src/main/java/ch/duartesantos/opengym/${name}.java`, import.meta.url), 'utf8')
   const alert = src('RestAlert')
 
@@ -242,7 +243,7 @@ describe('the Android side of Vibrate off', () => {
   })
 })
 
-describe('the Android side of the alarm buzz (#375)', () => {
+if (!NO_NATIVE) describe('the Android side of the alarm buzz (#375)', () => {
   const src = name => readFileSync(new URL(`../../android/app/src/main/java/ch/duartesantos/opengym/${name}.java`, import.meta.url), 'utf8')
   const alert = src('RestAlert')
   const plugin = src('RestAlertPlugin')
@@ -377,7 +378,7 @@ describe('the notification permission never holds the rest alarm back', () => {
 // Discord (baodor): the iPhone app paused the music when the rest sound played. The app's session
 // must always be a mixing one: .ambient at rest, and .playback (for "Play even on silent") only
 // with .mixWithOthers and .duckOthers, back to .ambient after the tone.
-describe('iPhone: the rest tone never stops the music', () => {
+if (!NO_NATIVE) describe('iPhone: the rest tone never stops the music', () => {
   const swift = readFileSync(new URL('../../ios/App/App/RestAlertPlugin.swift', import.meta.url), 'utf8')
 
   it('sets the mixing .ambient session at load and whenever it lets go', () => {
@@ -423,7 +424,7 @@ describe('iPhone: the rest tone never stops the music', () => {
 // A set logged on the Lock Screen during a timed hold books the next rest's alarm under "opengym.rest"
 // (tick), then RestAlertPlugin's queued autoStopped block runs. It may only take the chain's own alerts
 // back: removing the rest's id wiped that fresh alarm, and post() then rang the old hold's end or nothing.
-describe('iPhone: Stop auto and a set logged in a hold keep the rest alarm the Lock Screen booked', () => {
+if (!NO_NATIVE) describe('iPhone: Stop auto and a set logged in a hold keep the rest alarm the Lock Screen booked', () => {
   const swift = readFileSync(new URL('../../ios/App/App/RestAlertPlugin.swift', import.meta.url), 'utf8')
   const body = swift.slice(swift.indexOf('@objc private func autoStopped()'), swift.indexOf('@objc private func watchRest'))
 
@@ -448,7 +449,7 @@ describe('spoken cues through the phone', () => {
     expect(unhandled).toEqual([])
   })
 
-  it('Android ducks for a line and lets go when nothing is left to say', () => {
+  it.skipIf(NO_NATIVE)('Android ducks for a line and lets go when nothing is left to say', () => {
     const java = readFileSync(new URL('../../android/app/src/main/java/ch/duartesantos/opengym/SpeechCue.java', import.meta.url), 'utf8')
     expect(java).toMatch(/AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK|RestAlert\.duck\(/)
     expect(java).toMatch(/RestAlert\.unduck\(/)
@@ -457,7 +458,7 @@ describe('spoken cues through the phone', () => {
     expect(manifest).toMatch(/android\.intent\.action\.TTS_SERVICE/)
   })
 
-  it('the iPhone speaks in the mixing, ducking session and offers speak and hush', () => {
+  it.skipIf(NO_NATIVE)('the iPhone speaks in the mixing, ducking session and offers speak and hush', () => {
     const swift = readFileSync(new URL('../../ios/App/App/RestAlertPlugin.swift', import.meta.url), 'utf8')
     expect(swift).toMatch(/CAPPluginMethod\(name: "speak"/)
     expect(swift).toMatch(/CAPPluginMethod\(name: "hush"/)
@@ -468,7 +469,7 @@ describe('spoken cues through the phone', () => {
 // A process started by the countdown or a notification button never got the page's settings:
 // its defaults rang the chime with Sound off (#1709). Both paths read the saved ones first.
 describe('the Android rest end in a process the page never reached', () => {
-  it('reads the saved sound, tone and buzz before ringing from the countdown or a moved end', () => {
+  it.skipIf(NO_NATIVE)('reads the saved sound, tone and buzz before ringing from the countdown or a moved end', () => {
     const java = readFileSync(new URL('../../android/app/src/main/java/ch/duartesantos/opengym/RestAlert.java', import.meta.url), 'utf8')
     const body = name => java.slice(java.indexOf(`static void ${name}(`), java.indexOf('\n    }\n', java.indexOf(`static void ${name}(`)))
     for (const name of ['fireFromCountdown', 'updateAlarm']) {

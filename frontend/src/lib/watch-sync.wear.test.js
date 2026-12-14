@@ -7,9 +7,10 @@
 //                  applied here through the page's own applyEvents.
 // And Android counts as a phone with a watch link, the iPhone still does, the web does not.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'android', 'wear', 'src', 'test', 'resources')
 
@@ -38,7 +39,7 @@ beforeEach(() => { localStorage.clear(); _resetWatchSync(); mobile.platform = 'a
 afterEach(() => _resetWatchSync())
 
 describe('the snapshot the Wear OS watch parses', () => {
-  it('is the fixture its Kotlin test reads', () => {
+  it.skipIf(NO_NATIVE)('is the fixture its Kotlin test reads', () => {
     const snap = buildSnapshot(state(), { timer: { endsAt: 1761743000000 }, activeAt: 1761742950000 })
     snap.settings = { health: false, restHaptics: true, crown: 'reps', birthYear: 1988, show: { hr: true, last: true, next: true }, lang: 'de', weighIn: false }
     snap.streak = streakFor(state(), '2026-10-29')
@@ -57,7 +58,7 @@ describe('the snapshot the Wear OS watch parses', () => {
 describe('the events the Wear OS watch sends', () => {
   const events = () => JSON.parse(readFileSync(join(fixtures, 'events.json'), 'utf8'))
 
-  it('are applied through the page\'s own actions, like the Apple Watch\'s', () => {
+  it.skipIf(NO_NATIVE)('are applied through the page\'s own actions, like the Apple Watch\'s', () => {
     const S = state()
     const setDone = vi.fn(), finish = vi.fn()
     bindWatchActions({ setDone, finish })
@@ -70,7 +71,7 @@ describe('the events the Wear OS watch sends', () => {
     expect(finish).toHaveBeenCalledTimes(1)
   })
 
-  it('start a routine on the phone with the watch\'s id', () => {
+  it.skipIf(NO_NATIVE)('start a routine on the phone with the watch\'s id', () => {
     const start = vi.fn()
     bindWatchAppActions({ start })
     const ev = events().find(e => e.type === 'start')

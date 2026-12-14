@@ -6,9 +6,10 @@
 // side: the sheets lift by it, the focused field is scrolled above it, and with no variable (older
 // Android, iOS, a browser) nothing changes.
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { nativeKeyboardHeight, visibleBottom, revealAboveKeyboard, startNativeKeyboard, NATIVE_KEYBOARD_EVENT } from './native-keyboard.js'
 import { sheetKeyboardInsets } from './use-sheet-keyboard.js'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const read = rel => readFileSync(new URL(rel, import.meta.url), 'utf8')
 const root = () => document.documentElement
@@ -109,7 +110,7 @@ describe('keeping the focused field above the keyboard', () => {
   })
 })
 
-describe('the two halves agree', () => {
+if (!NO_NATIVE) describe('the two halves agree', () => {
   const css = read('../index.css')
   const activity = read('../../android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java')
 

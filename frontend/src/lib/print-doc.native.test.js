@@ -1,7 +1,8 @@
 // #991: on a ROM without a print service, Create PDF killed the whole Android app. The plugin now
 // fails the printout instead, and the page says what is missing.
 import { describe, expect, it, vi } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const h = vi.hoisted(() => ({ fail: null, toasts: [] }))
 vi.mock('./mobile.js', () => ({
@@ -26,7 +27,7 @@ describe('printing on the phone (#991)', () => {
     await settle()
     expect(h.toasts).toEqual([])
   })
-  it('the plugin catches what used to crash the app', () => {
+  it.skipIf(NO_NATIVE)('the plugin catches what used to crash the app', () => {
     const java = readFileSync(new URL('../../android/app/src/main/java/ch/duartesantos/opengym/PrintPlugin.java', import.meta.url), 'utf8')
     expect(java).toMatch(/catch \(ActivityNotFoundException e\)[\s\S]*?"no-service"/)
     expect(java).toMatch(/runOnUiThread\(\(\) -> \{[\s\S]*?try \{[\s\S]*?new WebView\(ctx\)[\s\S]*?catch \(Throwable e\)/)

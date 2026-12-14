@@ -1,6 +1,8 @@
+import { existsSync } from 'node:fs'
 // Who installs the updates: the sideloaded APK updates itself, Google Play and the App Store do it
 // for their builds. The updater must never show in a store build (Play does not allow it).
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const h = vi.hoisted(() => {
   vi.stubEnv('VITE_MOBILE', '1')
@@ -95,7 +97,7 @@ describe('install channel', () => {
     expect(await m.gymReminderBuilt()).toBe(true)
   })
 
-  it('the Play flavour says "play" and leaves the updater out', async () => {
+  it.skipIf(NO_NATIVE)('the Play flavour says "play" and leaves the updater out', async () => {
     const { readFileSync, existsSync } = await import('node:fs')
     const app = new URL('../../android/app/', import.meta.url)
     const gradle = readFileSync(new URL('build.gradle', app), 'utf8')
@@ -106,7 +108,7 @@ describe('install channel', () => {
     const play = readFileSync(new URL('src/play/java/ch/duartesantos/opengym/FlavorPlugins.java', app), 'utf8')
     expect(play).not.toContain('InstallPlugin')
   })
-  it('the F-Droid flavour carries nothing from Google Play services', async () => {
+  it.skipIf(NO_NATIVE)('the F-Droid flavour carries nothing from Google Play services', async () => {
     const { readFileSync, existsSync } = await import('node:fs')
     const app = new URL('../../android/app/', import.meta.url)
     const gradle = readFileSync(new URL('build.gradle', app), 'utf8')

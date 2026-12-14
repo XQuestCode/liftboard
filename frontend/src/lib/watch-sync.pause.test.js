@@ -2,9 +2,10 @@
 // #976: a workout paused on the phone tells the watch when, so its clock stands still; a running
 // one sends nothing new, so an older watch reads the snapshot exactly as before.
 import { beforeEach, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildSnapshot, _resetWatchSync } from './watch-sync.ts'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const S = pausedAt => ({
   unit: 'kg', restSec: 90, routines: [], workouts: [],
@@ -13,7 +14,7 @@ const S = pausedAt => ({
 })
 beforeEach(() => { localStorage.clear(); _resetWatchSync() })
 
-it('sends pausedAt only while paused, and the watch stands its clock on it', () => {
+it.skipIf(NO_NATIVE)('sends pausedAt only while paused, and the watch stands its clock on it', () => {
   expect(buildSnapshot(S(5000)).active.pausedAt).toBe(5000)
   expect('pausedAt' in buildSnapshot(S()).active).toBe(false)
   const model = readFileSync(resolve('ios/App/WatchCore/Sources/WatchCore/Model.swift'), 'utf8')

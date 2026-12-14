@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 // @vitest-environment happy-dom
 // The watch link must never lose a set or leave the two sides apart (1.4.5, #882): every event is
 // applied once whatever the transport does to it (copies, a different order, a long time offline),
@@ -6,6 +7,7 @@
 // over a state, finishing as the real Finish does (an exercise without a set done is not saved).
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applyEvents, bindWatchActions, bindWatchAppActions, drainWatchEvents, patchSetIn, inWatchOrder, ackedIds, startWatchSync, markDiscarded, _setWatchPluginForTest, _resetWatchSync, DEFER_MAX_MS } from './watch-sync.ts'
+const NO_NATIVE = !existsSync(new URL('../../android', import.meta.url)) // xquest: the native projects are not in this fork
 
 const NOW = 1_800_000_000_000
 
@@ -262,7 +264,7 @@ describe('telling the watch what the phone has', () => {
 // lag far behind, and the page that sends again sleeps in the background: the phone's link sends
 // the last snapshot the moment the watch app comes into reach, and tells the page.
 describe('a watch that comes into reach mid-workout gets the running workout at once', () => {
-  it('the phone resends the last snapshot when the watch becomes reachable', async () => {
+  it.skipIf(NO_NATIVE)('the phone resends the last snapshot when the watch becomes reachable', async () => {
     const { readFileSync } = await import('node:fs')
     const { resolve } = await import('node:path')
     const bridge = readFileSync(resolve('ios/App/App/WatchBridgePlugin.swift'), 'utf8')
@@ -274,7 +276,7 @@ describe('a watch that comes into reach mid-workout gets the running workout at 
 })
 
 describe('the Apple Watch never applies an older snapshot over a newer one', () => {
-  it('every snapshot the watch gets goes through receive(), which checks the phone stamp', async () => {
+  it.skipIf(NO_NATIVE)('every snapshot the watch gets goes through receive(), which checks the phone stamp', async () => {
     const { readFileSync } = await import('node:fs')
     const { resolve } = await import('node:path')
     const store = readFileSync(resolve('ios/App/Watch/SessionStore.swift'), 'utf8')
@@ -296,7 +298,7 @@ describe('the Apple Watch never applies an older snapshot over a newer one', () 
 // `left`), while every other time in the snapshot is ms. The Apple Watch read it as ms and stood
 // a 47 s pause at 0:01 (47 / 1000 s).
 describe('the Apple Watch reads a paused rest in the phone\'s unit', () => {
-  it('the phone sends seconds and the watch takes them as seconds', async () => {
+  it.skipIf(NO_NATIVE)('the phone sends seconds and the watch takes them as seconds', async () => {
     const { buildSnapshot } = await import('./watch-sync.ts')
     const S = { unit: 'kg', restSec: 90, active: { id: 'w1', name: 'A', entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: false }] }] } }
     const snap = buildSnapshot(S, { timer: { paused: true, left: 47, total: 90, endsAt: 0 }, restAt: 5 })
@@ -315,7 +317,7 @@ describe('the Apple Watch reads a paused rest in the phone\'s unit', () => {
 // "only Skip"; the phone's Skip handling takes a paused timer), only −15 and +15 stand greyed out,
 // and the complication shows no countdown that is not running.
 describe('a rest paused on the phone, on the Apple Watch', () => {
-  it('keeps Skip, greys out ±15 and runs no countdown in the complication', async () => {
+  it.skipIf(NO_NATIVE)('keeps Skip, greys out ±15 and runs no countdown in the complication', async () => {
     const { readFileSync } = await import('node:fs')
     const { resolve } = await import('node:path')
     const rest = readFileSync(resolve('ios/App/Watch/RestHold.swift'), 'utf8')

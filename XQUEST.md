@@ -111,6 +111,17 @@ are disabled in that repo (they publish images and mirror releases), and
 Upstream releases still come in with `scripts/xquest-update.sh` on the VPS. It pushes the merge to
 GitHub when it is done, and the deploy that push starts sees the commit is already live.
 
+## What it leaves out
+
+Liftboard is the web app and its server, deployed by its own workflow. Upstream's native apps
+(`frontend/android`, `frontend/ios`, `frontend/garmin`, the Zepp watch app), its website, Helm,
+Kubernetes, Cloudflare and fastlane files, its GitLab and GitHub release workflows, and the tests
+and scripts that read those are taken out. The list is `scripts/xquest-removed.txt`;
+`scripts/xquest-update.sh` removes them again after every upstream merge and settles a merge
+conflict that sits only in them. Tests that check a web part against a native file
+skip themselves when `frontend/android` is missing (`NO_NATIVE`). The Capacitor code in
+`frontend/src` stays: upstream's files import it, and a web build never runs it.
+
 ## Backlog
 
 1. **Steps from Apple Health** (first): an iOS Shortcut automation posts today's steps (and
