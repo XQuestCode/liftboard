@@ -6165,4 +6165,6 @@ export default {
   "Hold each rep (s)": "每下維持（秒）",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "每一下：到位，維持 {0} 秒，回到放鬆。訓練中會有引導幫你計數。",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "適合復健和控制訓練：每一下都在該姿勢停住。0 為關閉。",
+  "Join the Liftboard Discord": "加入 Liftboard 的 Discord",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "和其他訓練者聊天、用 /compare 比較重量，並取得協助。在那裡用 /link 連結帳號。"
 }

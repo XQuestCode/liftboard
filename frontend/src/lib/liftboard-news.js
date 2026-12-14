@@ -9,6 +9,11 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.2.0': () => [
+    { icon: 'chat', text: t('Liftboard has a Discord: chat, get help, and link your account to log from there.') },
+    { icon: 'target', text: t('Compete with friends on Discord: /compare puts your lifts side by side, /board ranks one lift.') },
+    { icon: 'sparkles', text: t('Fixed: connecting Claude, ChatGPT or Gemini works again.') },
+  ],
   '1.1.0': () => [
     { icon: 'chat', text: t('Your AI can now log weigh-ins, make your own exercises and see your favourites and workout notes.') },
     ...(OPENGYM_NOTES['1.4.7'] ? OPENGYM_NOTES['1.4.7']() : []),

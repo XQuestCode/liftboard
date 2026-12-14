@@ -6251,4 +6251,6 @@ export default {
   "Hold each rep (s)": "প্রতি রেপে ধরে রাখা (সেকেন্ড)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "প্রতি রেপ: পজিশনে যান, {0} সেকেন্ড ধরে রাখুন, তারপর বিশ্রামে ফিরুন। ওয়ার্কআউটে গাইড আপনার হয়ে গুনে দেয়।",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "রিহ্যাব ও নিয়ন্ত্রিত ব্যায়ামের জন্য: প্রতি রেপে পজিশনে থামুন। 0 মানে বন্ধ।",
+  "Join the Liftboard Discord": "Liftboard-এর Discord-এ যোগ দিন",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "অন্য লিফটারদের সাথে চ্যাট করুন, /compare দিয়ে লিফট তুলনা করুন, আর সাহায্য নিন। সেখানে /link দিয়ে অ্যাকাউন্ট যুক্ত করুন।"
 }

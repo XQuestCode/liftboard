@@ -6183,4 +6183,6 @@ export default {
   "Hold each rep (s)": "ค้างทุกครั้ง (วิ)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "ทุกครั้ง: เข้าท่า ค้าง {0} วิ แล้วกลับไปพัก ระหว่างเวิร์กเอาต์มีตัวช่วยนับให้",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "สำหรับกายภาพบำบัดและการฝึกแบบควบคุม: ค้างในท่าทุกครั้ง 0 คือปิด",
+  "Join the Liftboard Discord": "เข้าร่วม Discord ของ Liftboard",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "คุยกับคนเล่นเวทคนอื่น เทียบสถิติด้วย /compare และขอความช่วยเหลือ เชื่อมบัญชีที่นั่นด้วย /link"
 }

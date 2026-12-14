@@ -1,5 +1,5 @@
 import { showsDashboard } from '../lib/trainer-api.js'
-import { SOURCE_URL, UPSTREAM_URL } from '../lib/brand.js'   // xquest
+import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL } from '../lib/brand.js'   // xquest
 import { recordHintsOn } from '../lib/set-records.js'
 import { setRecoveryHint } from '../lib/recovery-hint.js'
 import { useEffect, useRef, useState, forwardRef, useSyncExternalStore } from 'react'
@@ -1337,6 +1337,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section>
         <Row icon="sparkles" iconTint="var(--orange)" title={t('What’s new in this version')} accessory="chevron"
           onClick={() => openWhatsNew()} />
+      </Section>
+      {/* xquest: the Liftboard community on Discord. */}
+      <Section footer={t('Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.')}>
+        <Row icon="chat" iconTint="var(--blue)" title={t('Join the Liftboard Discord')} accessory="chevron"
+          onClick={() => window.open(DISCORD_URL, '_blank', 'noopener')} />
       </Section>
       {/* Report a problem (#1482): GitHub's bug form with the version and the device filled in
           (lib/bug-report.js). Only a link: the app sends nothing, and nothing from the profile. */}

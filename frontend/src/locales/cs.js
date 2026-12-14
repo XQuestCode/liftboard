@@ -6138,4 +6138,6 @@ export default {
   "Hold each rep (s)": "Výdrž v každém opakování (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Každé opakování: do pozice, výdrž {0} s, zpět do klidu. Při tréninku za tebe počítá průvodce.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Pro rehabilitaci a kontrolovaný pohyb: v každém opakování zůstaň v pozici. 0 je vypnuto.",
+  "Join the Liftboard Discord": "Přidej se na Discord Liftboardu",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "Povídej si s ostatními, porovnávej zvedy přes /compare a získej pomoc. Účet tam propojíš příkazem /link."
 }

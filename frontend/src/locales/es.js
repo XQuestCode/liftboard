@@ -6172,4 +6172,6 @@ export default {
   "Hold each rep (s)": "Mantener cada repetición (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Cada repetición: a la posición, mantén {0} s, vuelve al reposo. En el entrenamiento, una guía lo cuenta por ti.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Para rehabilitación y trabajo controlado: quédate en la posición en cada repetición. 0 es desactivado.",
+  "Join the Liftboard Discord": "Únete al Discord de Liftboard",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "Habla con otros levantadores, compara levantamientos con /compare y pide ayuda. Vincula tu cuenta allí con /link."
 }

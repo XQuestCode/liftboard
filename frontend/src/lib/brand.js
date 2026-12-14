@@ -7,3 +7,6 @@ export const BRAND_SITE = 'liftboard.xquest.dev'
 // over a network are offered its source). Linked from Settings → About and the landing page.
 export const SOURCE_URL = 'https://github.com/XQuestCode/liftboard'
 export const UPSTREAM_URL = 'https://github.com/DuarteSantos8/openGym'
+
+// The Liftboard community on Discord (a permanent invite to #welcome). Landing footer, Settings → About.
+export const DISCORD_URL = 'https://discord.gg/5zGUgKpjDf'

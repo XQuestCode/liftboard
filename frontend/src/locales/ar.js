@@ -6227,4 +6227,6 @@ export default {
   "Hold each rep (s)": "الثبات في كل تكرار (ث)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "كل تكرار: اتخذ الوضعية، اثبت {0} ث، ثم عُد للراحة. أثناء التمرين يعدّ الدليل عنك.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "لإعادة التأهيل والتمارين المضبوطة: توقف في الوضعية في كل تكرار. 0 يعني إيقاف.",
+  "Join the Liftboard Discord": "انضم إلى Discord الخاص بـ Liftboard",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "تحدث مع رياضيين آخرين، وقارن رفعاتك بـ /compare، واحصل على المساعدة. اربط حسابك هناك بـ /link."
 }

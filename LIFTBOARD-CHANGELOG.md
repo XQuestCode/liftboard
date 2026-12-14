@@ -11,6 +11,15 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.2.0 (2026-12-14), built on openGym 1.4.7
+
+- **Discord community** (discord.gg/5zGUgKpjDf), linked from the landing page and Settings → About.
+- **The Liftboard bot**: `/link` your account, then `/today`, `/food`, `/water`, `/supplement`,
+  `/weight`, `/lift`, `/lastworkout` and `/friends`; compete with `/compare` and `/board`, drawn
+  as picture cards you can share in #wins-and-prs.
+- **Fixed:** the AI connector stopped working after 1.1.0 (a renamed openGym file); a new test
+  loads it the way the server does, and the bot now alerts the team if it goes down.
+
 ## v1.1.0 (2026-12-14), built on openGym 1.4.7
 
 - **openGym 1.4.7 merged in**: 5/3/1 and other training-max plans, back-off sets as a % of your top

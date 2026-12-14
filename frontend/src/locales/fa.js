@@ -6138,4 +6138,6 @@ export default {
   "Hold each rep (s)": "نگه‌داشتن هر تکرار (ث)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "هر تکرار: به وضعیت برو، {0} ث نگه دار، به حالت استراحت برگرد. در تمرین، راهنما برایت می‌شمارد.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "برای توانبخشی و حرکت کنترل‌شده: در هر تکرار در وضعیت بمان. 0 یعنی خاموش.",
+  "Join the Liftboard Discord": "به Discord لیفت‌بورد بپیوندید",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "با ورزشکاران دیگر گپ بزنید، با /compare وزنه‌هایتان را مقایسه کنید و کمک بگیرید. حسابتان را آنجا با /link وصل کنید."
 }

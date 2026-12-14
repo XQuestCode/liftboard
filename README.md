@@ -18,6 +18,7 @@ and lets your AI assistant do the typing.
 </p>
 
 <a href="https://ko-fi.com/W0F72CE6HB"><img src="https://img.shields.io/badge/Support%20me%20on-Ko--fi-0d0f0a?style=for-the-badge&logo=kofi&logoColor=c8f031&labelColor=0d0f0a&color=0d0f0a" alt="Support me on Ko-fi"></a>
+<a href="https://discord.gg/5zGUgKpjDf"><img src="https://img.shields.io/badge/Discord-join%20the%20community-0d0f0a?style=for-the-badge&logo=discord&logoColor=c8f031&labelColor=0d0f0a&color=0d0f0a" alt="Join the Liftboard Discord"></a>
 <a href="https://buymeacoffee.com/xquestcodes"><img src="https://img.shields.io/badge/Buy%20me%20a-coffee-0d0f0a?style=for-the-badge&logo=buymeacoffee&logoColor=c8f031&labelColor=0d0f0a&color=0d0f0a" alt="Buy me a coffee"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c8f031?style=for-the-badge&labelColor=0d0f0a" alt="AGPL-3.0"></a>
 
@@ -84,6 +85,13 @@ app: full screen, works offline, and stays signed in.
 Then just talk to it: *"Log chicken, rice and broccoli for lunch"*, *"I did 3×5 at 80 kg on
 squat"*, *"Build me a 4-day upper/lower plan"*. The details are in
 [docs/MCP_REMOTE.md](docs/MCP_REMOTE.md).
+
+## Community on Discord
+
+Join the [Liftboard Discord](https://discord.gg/5zGUgKpjDf) to chat, get help, report bugs and see
+what's coming. Its bot works with your account: `/link` once, then log food, water, weight and
+lifts, see your day with `/today`, and compete with friends using `/compare` (you vs a friend)
+and `/board` (a leaderboard for one lift), drawn as picture cards.
 
 ## Put it on your phone
 

@@ -6079,4 +6079,6 @@ export default {
   "Hold each rep (s)": "Pito joka toistossa (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Joka toisto: asentoon, pidä {0} s, takaisin lepoon. Treenissä opas laskee puolestasi.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Kuntoutukseen ja hallittuun liikkeeseen: pysähdy asentoon joka toistossa. 0 on pois.",
+  "Join the Liftboard Discord": "Liity Liftboardin Discordiin",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "Juttele muiden nostajien kanssa, vertaa nostoja komennolla /compare ja saa apua. Yhdistä tilisi siellä komennolla /link."
 }

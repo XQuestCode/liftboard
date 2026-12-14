@@ -6172,4 +6172,6 @@ export default {
   "Hold each rep (s)": "Her tekrarda tutma (sn)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Her tekrar: pozisyona gel, {0} sn tut, dinlenmeye dön. Antrenmanda bir rehber senin için sayar.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Rehabilitasyon ve kontrollü çalışma için: her tekrarda pozisyonda kal. 0 kapalı demek.",
+  "Join the Liftboard Discord": "Liftboard Discord’una katıl",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "Diğer sporcularla sohbet et, /compare ile kaldırışlarını karşılaştır ve yardım al. Hesabını orada /link ile bağla."
 }

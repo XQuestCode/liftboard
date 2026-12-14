@@ -6,7 +6,7 @@
 // someone pressed through it this session.
 import { useEffect, useRef, useState } from 'react'
 import { BrandMark } from '../components/BrandLogo.jsx'
-import { SOURCE_URL, UPSTREAM_URL } from '../lib/brand.js'
+import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL } from '../lib/brand.js'
 import './landing.css'
 
 // When the landing page shows lives in lib/landing-gate.js, so the startup file can ask without loading this page.
@@ -242,9 +242,14 @@ export default function Landing({ onEnter }) {
       <h2>Your spot on the board is open.</h2>
       <button type="button" className="lp-cta" onClick={enter}>Create your profile</button>
       <button type="button" className="lp-link" onClick={enter}>I already have one</button>
+      {/* xquest: the community, for people who want to see who else lifts here first. */}
+      <a className="lp-discord" href={DISCORD_URL} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.8 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.5-4.3-.8-8-2.9-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+        Join the community on Discord
+      </a>
     </section>
 
-    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
+    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={DISCORD_URL} target="_blank" rel="noopener">Discord</a> · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
       {/* The credit, and Ko-fi's "Support me" button drawn here as a plain link: their widget script
           is an outside script, which this page's Content-Security-Policy does not run. */}
       <div className="lp-credit">

@@ -6176,4 +6176,6 @@ export default {
   "Hold each rep (s)": "Удержание в каждом повторе (с)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Каждый повтор: в позицию, удерживай {0} с, назад в покой. На тренировке подсказка считает за тебя.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Для реабилитации и контролируемой работы: замирай в позиции на каждом повторе. 0 = выкл.",
+  "Join the Liftboard Discord": "Присоединяйся к Discord Liftboard",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "Общайся с другими атлетами, сравнивай веса через /compare и получай помощь. Привяжи там аккаунт командой /link."
 }

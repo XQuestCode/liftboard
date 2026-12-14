@@ -6172,4 +6172,6 @@ export default {
   "Hold each rep (s)": "매 반복 유지 (초)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "매 반복: 자세를 잡고 {0}초 유지한 뒤 휴식 자세로. 운동 중에는 가이드가 대신 세어 줘요.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "재활과 통제된 운동용: 매 반복마다 그 자세에서 멈춰요. 0이면 꺼짐.",
+  "Join the Liftboard Discord": "Liftboard Discord 참여하기",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "다른 리프터와 대화하고, /compare로 기록을 비교하고, 도움을 받으세요. 그곳에서 /link로 계정을 연결하세요."
 }

@@ -6079,4 +6079,6 @@ export default {
   "Hold each rep (s)": "החזקה בכל חזרה (ש׳)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "כל חזרה: לתנוחה, החזק {0} ש׳, חזרה למנוחה. באימון מדריך סופר בשבילך.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "לשיקום ולעבודה מבוקרת: עצור בתנוחה בכל חזרה. 0 זה כבוי.",
+  "Join the Liftboard Discord": "הצטרפו ל-Discord של Liftboard",
+  "Chat with other lifters, compare lifts with /compare, and get help. Link your account there with /link.": "שוחחו עם מתאמנים אחרים, השוו הרמות עם /compare וקבלו עזרה. חברו שם את החשבון עם /link."
 }
