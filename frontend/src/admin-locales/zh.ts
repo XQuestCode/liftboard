@@ -304,4 +304,5 @@ export default {
   'They cannot share or edit anything, and what they shared steps out of sight until you let them again.': '对方无法分享或编辑任何内容，其分享的内容会暂时隐藏，直到你再次允许。',
   '{0} item(s) changed': '{0} 项已更改',
   'A short reason, for the activity log': '简短说明，用于活动日志', 'reason': '原因', 'Cancel': '取消',
+  'Analytics': '数据分析', 'Growth, active users, retention, AI use, installs': '增长、活跃用户、留存、AI 使用、安装',   // xquest
 }

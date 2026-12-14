@@ -489,7 +489,7 @@ export default function Admin() {
     {/* xquest: the whole app's usage, for running it and pitching it */}
     <button type="button" className="card row between xq-an-link" onClick={() => nav('/admin/analytics')}>
       <span className="row" style={{ gap: 12 }}><span className="lrow-i" style={{ background: 'var(--acc)' }}><Icon name="chartLine" /></span>
-        <span style={{ textAlign: 'start' }}><b>Analytics</b><br /><span className="dim small">Growth, active users, retention, AI use, installs</span></span></span>
+        <span style={{ textAlign: 'start' }}><b>{adminT('Analytics')}</b><br /><span className="dim small">{adminT('Growth, active users, retention, AI use, installs')}</span></span></span>
       <Icon name="chevronRight" className="chev" />
     </button>
     <div className="tiles" style={{ marginBottom: 12 }}>

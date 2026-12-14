@@ -31,7 +31,8 @@ afterEach(() => {
   host.remove()
 })
 
-const starterButton = () => [...host.querySelectorAll('button')].find(b => b.textContent === 'Load starter plan')
+// xquest: on Home a new account's Getting started card (StartHereCard) offers the same chooser as "Choose".
+const starterButton = () => [...host.querySelectorAll('button')].find(b => b.textContent === 'Load starter plan' || b.textContent === 'Choose')
 
 describe.each([['Home', Home], ['Plan', Plan]])('%s empty state', (_name, View) => {
   it('opens the starter plan chooser instead of loading one plan blind', () => {

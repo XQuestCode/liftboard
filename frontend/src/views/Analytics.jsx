@@ -66,7 +66,7 @@ export default function Analytics() {
 
   return <div className="narrow an">
     <div className="hdr">
-      <button className="iconbtn" onClick={() => nav('/admin')} aria-label="Back"><Icon name="chevronLeft" /></button>
+      <button className="iconbtn" data-back="/admin" onClick={() => nav('/admin')} aria-label="Back"><Icon name="chevronLeft" /></button>
       <div style={{ flex: 1, marginInlineStart: 12 }}><h1 style={{ margin: 0 }}>Analytics</h1>
         <div className="sub">{r ? `Whole app · updated ${new Date(r.generated).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}` : err || 'Loading…'}</div></div>
       <button className="iconbtn" onClick={load} aria-label="Refresh"><Icon name="reset" /></button>

@@ -305,4 +305,5 @@ export default {
   'They cannot share or edit anything, and what they shared steps out of sight until you let them again.': 'Non può condividere o modificare nulla, e ciò che ha condiviso sparisce dalla vista finché non lo consenti di nuovo.',
   '{0} item(s) changed': 'Elementi modificati: {0}',
   'A short reason, for the activity log': 'Un breve motivo, per il registro attività', 'reason': 'motivo', 'Cancel': 'Annulla',
+  'Analytics': 'Statistiche', 'Growth, active users, retention, AI use, installs': 'Crescita, utenti attivi, fidelizzazione, uso dell’IA, installazioni',   // xquest
 }
