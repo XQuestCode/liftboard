@@ -91,6 +91,14 @@ export async function health() {
   }
 }
 
+/** The AI connector (MCP) answers: without a token it must say 401, anything else means it is down. */
+export async function mcpUp() {
+  try {
+    const r = await fetch(CFG.site + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: '{}', signal: AbortSignal.timeout(10000) })
+    return r.status === 401
+  } catch { return false }
+}
+
 export async function appStats(days = 30) {
   const { stdout } = await run('docker', ['compose', 'exec', '-T', 'api', 'node', 'xquest/stats.js', String(days)], { cwd: CFG.appDir, timeout: 30000 })
   return JSON.parse(stdout)

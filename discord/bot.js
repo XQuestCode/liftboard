@@ -2,7 +2,7 @@
 // daily insights and the GitHub feed. Runs on the VPS as the `liftboard-discord` systemd service;
 // the server's layout comes from setup.js (channel ids in the state file).
 import { Client, GatewayIntentBits, EmbedBuilder, SlashCommandBuilder, PermissionFlagsBits as P, ActivityType, ChannelType, MessageFlags } from 'discord.js'
-import { CFG, ROLES, loadState, saveState, health, appStats, backupInfo, hostInfo, github, ago } from './lib.js'
+import { CFG, ROLES, loadState, saveState, health, mcpUp, appStats, backupInfo, hostInfo, github, ago } from './lib.js'
 import { MEMBER_COMMANDS, MEMBER_NAMES, onMemberCommand, onMemberAutocomplete, onShareButton } from './member.js'
 import { startCallbackServer, linkedCount } from './link.js'
 
@@ -43,11 +43,12 @@ const COMMANDS = [
 ].map(c => c.toJSON())
 
 async function statusEmbed() {
-  const [h, host, b] = await Promise.all([health(), hostInfo(), backupInfo()])
+  const [h, host, b, ai] = await Promise.all([health(), hostInfo(), backupInfo(), mcpUp()])
   return embed(h.ok ? CFG.green : CFG.red, h.ok ? '🟢 Liftboard is up' : '🔴 Liftboard is not answering')
     .setURL(CFG.site)
     .addFields(
       { name: 'Response', value: h.ok ? `${h.ms} ms` : (h.error || `HTTP ${h.status}`), inline: true },
+      { name: 'AI connector', value: ai ? '🟢 up' : '🔴 down', inline: true },
       { name: 'Version', value: host.version ? `v${host.version}` : '?', inline: true },
       { name: 'Up for', value: `${host.uptimeDays} days`, inline: true },
       { name: 'Disk', value: `${host.diskUsedPct}% used, ${host.diskFreeGb} GB free`, inline: true },
@@ -152,7 +153,15 @@ client.on('guildMemberAdd', async m => {   // only with MEMBERS_INTENT=1 (Server
 
 /* ---------- watchers ---------- */
 let down = null, fails = 0
+let aiFails = 0
+async function watchAi() {
+  const up = await mcpUp()
+  if (up) { if (aiFails >= 3) await post('status', { embeds: [embed(CFG.green, '🟢 The AI connector is back')] }); aiFails = 0; return }
+  if (++aiFails === 3) await post('status', { content: teamPing(), embeds: [embed(CFG.red, '🔴 The AI connector is down').setDescription('Claude, ChatGPT and Gemini cannot reach Liftboard, and the Discord commands fail. Check: `docker compose logs mcp`.')], allowedMentions: { roles: state.roles?.team ? [state.roles.team] : [] } })
+}
+
 async function watchHealth() {
+  await watchAi()
   const h = await health()
   if (h.ok) {
     if (down) { await post('status', { embeds: [embed(CFG.green, '🟢 Liftboard is back').setDescription(`Down for about ${Math.max(1, Math.round((Date.now() - down) / 60000))} min.`)] }); down = null }
