@@ -7,6 +7,7 @@ import { DEMO, REPO } from '../lib/demo.js'
 import { guestAllowed } from '../lib/guest.js'
 import { useState, useRef, useEffect } from 'react'
 import BrandLogo from '../components/BrandLogo.jsx'
+import Icon from '../components/Icon.jsx'
 import LanguageChip from '../components/LanguageChip.jsx'
 import { Button, Segmented } from '../components/ui.jsx'
 import { askAddDeviceData } from '../sheets.jsx'
@@ -68,7 +69,7 @@ function RegisterSheet({ close }) {
   </>
 }
 
-export default function Login() {
+export default function Login({ onBack }) {   // xquest: onBack returns to the landing page
   const { setUser, adoptProfile, setGuest } = useStore()
   const config = useStore(s => s.config)
   const canGuest = guestAllowed(config)
@@ -101,6 +102,7 @@ export default function Login() {
   const head = <>
     {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
     <LanguageChip />
+    {onBack && <button type="button" className="btn ghost xq-login-back" onClick={onBack} aria-label={t('Back')}><Icon name="chevronLeft" /><span>{t('Back')}</span></button>}{/* xquest */}
     {/* The official lockup (assets/logo), not an icon from the app's set. */}
     <h1 style={{ margin: '0 0 10px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
   </>

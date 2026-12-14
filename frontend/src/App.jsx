@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react'
 import { DEMO } from './lib/demo.js'
 import { useDailyWebdav } from './lib/use-daily-webdav.js'
 import { offlineBuild } from './lib/build-caps.js'
@@ -72,7 +72,7 @@ import { useAnimPacksBoot, useAnimOffer } from './components/Animations.jsx'
 import { useNfcTagLinks } from './components/Nfc.jsx'
 import { useRoutineLinks } from './components/RoutineShare.jsx'
 import Login from './views/Login.jsx'
-import Landing, { wantsLanding } from './views/Landing.jsx'   // xquest
+import Landing, { wantsLanding, landingAvailable, forgetLandingPassed } from './views/Landing.jsx'   // xquest
 import MobileOnboarding from './views/MobileOnboarding.jsx'
 import PermissionSteps from './views/PermissionSteps.jsx'
 import Home from './views/Home.jsx'
@@ -385,6 +385,14 @@ function Shell() {
 
   const authed = user || isGuest
   const [landing, setLanding] = useState(wantsLanding)   // xquest: signed-out visitors meet the landing page first
+  // xquest: sign-in can go back to the landing page, by its Back button or the browser's back.
+  const showLanding = useCallback(() => { forgetLandingPassed(); setLanding(true) }, [])
+  useEffect(() => {
+    const onPop = () => { if (!useStore.getState().user && !history.state?.lpSignIn && landingAvailable()) showLanding() }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [showLanding])
+  const backToLanding = () => { if (history.state?.lpSignIn) history.back(); else showLanding() }
   // The first setup is through (sign-in or "Use on this device", and the phone's permission
   // steps): "Want a 1-minute tour?" once, on a profile with nothing logged yet, or "Finish the
   // tour?" once after one was closed halfway (lib/tour.js). In the first idle moment after the
@@ -411,7 +419,7 @@ function Shell() {
 
   // xquest: the landing page stands alone, full width, outside the app's page frame.
   if (!authed && landing) return <Landing onEnter={() => setLanding(false)} />
-  const view = l => (!authed ? <Login /> : needsMobileOnboarding ? <MobileOnboarding /> : permSteps ? <PermissionSteps /> : (
+  const view = l => (!authed ? <Login onBack={!isGuest && landingAvailable() ? backToLanding : undefined} /> : needsMobileOnboarding ? <MobileOnboarding /> : permSteps ? <PermissionSteps /> : (
     <Routes location={l}>
       <Route path="/home" element={<Home />} />
       {/* A module switched off (Settings → Modules, lib/modules.js) takes its screens with it: the

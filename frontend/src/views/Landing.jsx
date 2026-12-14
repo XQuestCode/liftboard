@@ -13,16 +13,22 @@ import { DEMO } from '../lib/demo.js'
 import './landing.css'
 
 const KEY = 'xq-landing-passed'
-/** Whether the root of the site should show the landing page instead of sign-in. */
-export function wantsLanding() {
+/** Whether this visit can have the landing page at all (the sign-in screen then offers a way back). */
+export function landingAvailable() {
   try {
     // Not in the phone build, the demo, or the unit tests (they start at the sign-in screen).
     if (MOBILE || DEMO || import.meta.env.MODE === 'test') return false
-    if (isStandalone() || sessionStorage.getItem(KEY)) return false
+    if (isStandalone()) return false
     const h = location.hash
     return (!h || h === '#' || h === '#/' || h === '#/home') && !location.search
   } catch { return false }
 }
+/** Whether the root of the site should show the landing page instead of sign-in. */
+export function wantsLanding() {
+  try { return landingAvailable() && !sessionStorage.getItem(KEY) } catch { return false }
+}
+/** Back to the landing page from sign-in: forget that it was passed. */
+export function forgetLandingPassed() { try { sessionStorage.removeItem(KEY) } catch {} }
 
 // Competition bumper colours. h/w in the barbell drawing's units.
 export const PLATES = [
@@ -143,7 +149,10 @@ export default function Landing({ onEnter }) {
   const [food, setFood] = useState(FOOD0)
   const boardRef = useRef(null)
 
-  const enter = () => { try { sessionStorage.setItem(KEY, '1') } catch {} ; window.scrollTo(0, 0); onEnter() }
+  const enter = () => {
+    try { sessionStorage.setItem(KEY, '1'); history.pushState({ ...(history.state || {}), lpSignIn: 1 }, '') } catch {}
+    window.scrollTo(0, 0); onEnter()
+  }
   useEffect(() => { document.documentElement.classList.add('lp-page'); return () => document.documentElement.classList.remove('lp-page') }, [])
 
   const total = totalOf(plates)

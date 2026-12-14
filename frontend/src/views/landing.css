@@ -149,3 +149,5 @@ html.lp-page,html.lp-page body{background:#c8f031;color-scheme:light}
 @keyframes lp-bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}
 @keyframes lp-word{from{opacity:0}to{opacity:1}}
 @keyframes lp-pulse{50%{box-shadow:0 0 0 8px rgba(244,194,26,0)}}
+/* the sign-in screen's way back here (views/Login.jsx) */
+.btn.xq-login-back{position:fixed;top:calc(var(--sat,0px) + 10px);left:max(8px,env(safe-area-inset-left));right:auto;width:auto;max-width:max-content;margin:0;z-index:6;min-height:44px;display:inline-flex;align-items:center;gap:2px;padding:0 12px 0 6px}
