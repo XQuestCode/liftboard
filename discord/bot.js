@@ -3,7 +3,7 @@
 // the server's layout comes from setup.js (channel ids in the state file).
 import { Client, GatewayIntentBits, EmbedBuilder, SlashCommandBuilder, PermissionFlagsBits as P, ActivityType, ChannelType, MessageFlags } from 'discord.js'
 import { CFG, ROLES, loadState, saveState, health, mcpUp, appStats, backupInfo, hostInfo, github, ago } from './lib.js'
-import { MEMBER_COMMANDS, MEMBER_NAMES, onMemberCommand, onMemberAutocomplete, onShareButton } from './member.js'
+import { MEMBER_COMMANDS, MEMBER_NAMES, onMemberCommand, onMemberAutocomplete, onShareButton, onSharePicture } from './member.js'
 import { startCallbackServer, linkedCount } from './link.js'
 
 const state = loadState()
@@ -140,6 +140,7 @@ client.on('interactionCreate', async i => {
     else if (i.isChatInputCommand()) await onCommand(i)
     else if (i.isButton() && i.customId.startsWith('role:')) await onButton(i)
     else if (i.isButton() && i.customId === 'share:last') await onShareButton(i, memberCtx)
+    else if (i.isButton() && i.customId.startsWith('sharepic:')) await onSharePicture(i, memberCtx)
   } catch (e) {
     if (e.code !== 'TOOL' && e.code !== 'NOT_LINKED') console.error('interaction', i.commandName || i.customId, e.message)
     const msg = { flags: MessageFlags.Ephemeral, components: [], content: e.code === 'NOT_LINKED' ? 'Your Liftboard link has ended. Run `/link` to connect again.' : e.code === 'TOOL' ? '⚠️ ' + e.message.slice(0, 400) : 'Something went wrong: ' + e.message.slice(0, 300) }

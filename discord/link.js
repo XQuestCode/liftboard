@@ -119,6 +119,19 @@ export function startCallbackServer() {
   return srv
 }
 
+/* ---------- who is who ---------- */
+/** The Liftboard user id behind a linked Discord member (asked once, then kept). */
+export async function lbIdOf(uid) {
+  if (!links[uid]) return null
+  if (links[uid].lbId) return links[uid].lbId
+  const r = await tool(uid, 'list_friends', {})
+  const id = r?.me?.user?.id || null
+  if (id) { links[uid].lbId = id; saveLinks() }
+  return id
+}
+/** The Discord member linked to Liftboard user `lbId`, if any. */
+export const discordOf = lbId => Object.entries(links).find(([, l]) => l.lbId === lbId)?.[0] || null
+
 /* ---------- acting for a member ---------- */
 async function accessFor(uid) {
   const l = links[uid]

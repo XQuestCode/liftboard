@@ -3,7 +3,9 @@
 // they press it.
 import { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags } from 'discord.js'
 import { CFG } from './lib.js'
-import { startLink, unlink, isLinked, tool } from './link.js'
+import { AttachmentBuilder } from 'discord.js'
+import { startLink, unlink, isLinked, tool, lbIdOf, discordOf } from './link.js'
+import { compareCard, boardCard } from './cards.js'
 
 const PRIVATE = MessageFlags.Ephemeral
 const MEALS = ['breakfast', 'lunch', 'dinner', 'snack']
@@ -43,6 +45,11 @@ export const MEMBER_COMMANDS = [
     .addStringOption(o => o.setName('unit').setDescription('Default: your profile\'s').addChoices({ name: 'kg', value: 'kg' }, { name: 'lb', value: 'lb' })),
   new SlashCommandBuilder().setName('lastworkout').setDescription('Your last workout, with a button to share it.'),
   new SlashCommandBuilder().setName('friends').setDescription('This week\'s board: you and your Liftboard friends.'),
+  new SlashCommandBuilder().setName('compare').setDescription('You vs a friend: your best lifts side by side, as a picture.')
+    .addStringOption(o => o.setName('friend').setDescription('One of your Liftboard friends').setAutocomplete(true))
+    .addUserOption(o => o.setName('member').setDescription('Or a server member (you must be friends on Liftboard)')),
+  new SlashCommandBuilder().setName('board').setDescription('Leaderboard for one lift: you and your Liftboard friends.')
+    .addStringOption(o => o.setName('exercise').setDescription('Start typing: bench, squat…').setRequired(true).setAutocomplete(true)),
 ].map(c => c.toJSON())
 export const MEMBER_NAMES = new Set(MEMBER_COMMANDS.map(c => c.name))
 
@@ -103,6 +110,113 @@ async function lastWorkoutCard(uid) {
   return e
 }
 
+
+/* ---------- comparing lifts ---------- */
+const LB = 0.45359237
+const toUnit = (v, from, to) => (v == null ? null : from === to ? v : to === 'kg' ? v * LB : v / LB)
+const since120 = () => new Date(Date.now() - 120 * 86400000).toISOString().slice(0, 10)
+const defaultAvatar = n => `https://cdn.discordapp.com/embed/avatars/${n % 6}.png`
+const rendered = new Map()   // interaction id → { png, name, at }, for the Share button (10 minutes)
+
+async function mine(uid) {
+  const [wk, fr] = await Promise.all([tool(uid, 'list_workouts', { from: new Date(Date.now() - 56 * 86400000).toISOString().slice(0, 10), limit: 200 }), tool(uid, 'list_friends', {})])
+  return { unit: wk.unit || 'kg', sessions8: wk.matching_count ?? (wk.workouts || []).length, streak: fr.me?.summary?.streak ?? 0, friends: fr.friends || [], meName: fr.me?.user?.name }
+}
+/** My best e1RM for one exercise in the last 120 days, in my unit. */
+async function myBest(uid, exId) {
+  const r = await tool(uid, 'estimate_1rm', { exercise_id: String(exId) })
+  const cut = since120()
+  const v = Math.max(0, ...(r.trend || []).filter(p => p.date >= cut).map(p => Number(p.est) || 0))
+  return { value: v || null, name: r.exercise?.name }
+}
+/** A friend's shared numbers, or a reason they cannot be compared. */
+async function theirs(uid, fuid) {
+  const v = await tool(uid, 'get_friend', { uid: fuid })
+  const m = v.metrics
+  if (!m) return { error: 'does not share their numbers with you on Liftboard' }
+  const lifts = m.stats?.lifts || []
+  return { unit: m.unit || 'kg', streak: m.streak ?? 0, sessions8: (m.stats?.weeks || []).reduce((a, w) => a + (w.sessions || 0), 0), lifts, name: v.user?.name }
+}
+async function resolveOpponent(i, me) {
+  const member = i.options.getUser('member')
+  if (member) {
+    if (member.id === i.user.id) return { error: 'Pick someone else to compare with.' }
+    if (!isLinked(member.id)) return { error: `${member.displayName || member.username} has not linked Liftboard yet. They can run \`/link\`.` }
+    const id = await lbIdOf(member.id)
+    const f = me.friends.find(x => x.user?.id === id)
+    if (!f) return { error: `You and ${member.displayName || member.username} are not friends on Liftboard yet. Add each other in the app (Friends → code), then try again.` }
+    return { fuid: id, name: member.displayName || f.user.name, avatarUrl: member.displayAvatarURL({ extension: 'png', size: 128 }), discordId: member.id }
+  }
+  const fuid = i.options.getString('friend')
+  if (!fuid) return { error: 'Pick a `friend` (from your Liftboard friends) or a server `member`.' }
+  const f = me.friends.find(x => x.user?.id === fuid)
+  if (!f) return { error: 'That is not one of your Liftboard friends.' }
+  const did = discordOf(fuid)
+  const du = did ? await i.client.users.fetch(did).catch(() => null) : null
+  return { fuid, name: f.user.name, avatarUrl: du ? du.displayAvatarURL({ extension: 'png', size: 128 }) : defaultAvatar(fuid.length), discordId: did }
+}
+const shareRow = id => new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('sharepic:' + id).setLabel('Share in #wins-and-prs').setEmoji('📣').setStyle(ButtonStyle.Primary))
+
+async function compare(i) {
+  const uid = i.user.id
+  const me = await mine(uid)
+  const opp = await resolveOpponent(i, me)
+  if (opp.error) return i.editReply(opp.error)
+  const them = await theirs(uid, opp.fuid)
+  if (them.error) return i.editReply(`${opp.name} ${them.error}. They can change that in Liftboard → Friends.`)
+  if (!them.lifts.length) return i.editReply(`${opp.name} has no lifts from the last 120 days to compare yet.`)
+  const lifts = await Promise.all(them.lifts.map(async l => {
+    const m = await myBest(uid, l.id)
+    return { name: l.name || m.name || String(l.id), mine: m.value, theirs: toUnit(l.e1rm, them.unit, me.unit) }
+  }))
+  lifts.sort((a, b) => (b.mine != null && b.theirs != null) - (a.mine != null && a.theirs != null))
+  const png = await compareCard({ unit: me.unit, lifts,
+    me: { name: i.member?.displayName || i.user.username, avatarUrl: i.user.displayAvatarURL({ extension: 'png', size: 128 }), sessions8: me.sessions8, streak: me.streak },
+    them: { name: opp.name, avatarUrl: opp.avatarUrl, sessions8: them.sessions8, streak: them.streak } })
+  const file = new AttachmentBuilder(png, { name: 'liftboard-compare.png' })
+  // Sharing shows the friend's numbers to the whole server, so only when they are in it and linked.
+  const canShare = !!opp.discordId
+  if (canShare) rendered.set(i.id, { png, name: 'liftboard-compare.png', text: `<@${uid}> vs <@${opp.discordId}>`, users: [uid, opp.discordId], at: Date.now() })
+  return i.editReply({ files: [file], components: canShare ? [shareRow(i.id)] : [], content: canShare ? '' : `_Only you can see this. ${opp.name} is not a linked member of this server, so it cannot be shared here._` })
+}
+
+async function board(i) {
+  const uid = i.user.id
+  const exId = i.options.getString('exercise')
+  const me = await mine(uid)
+  const my = await myBest(uid, exId)
+  const rows = []
+  if (my.value) rows.push({ name: i.member?.displayName || i.user.username, value: my.value, avatarUrl: i.user.displayAvatarURL({ extension: 'png', size: 128 }), me: true })
+  const views = await Promise.all(me.friends.slice(0, 20).map(f => theirs(uid, f.user.id).then(t => ({ f, t })).catch(() => null)))
+  const linked = []
+  for (const x of views.filter(Boolean)) {
+    const l = (x.t.lifts || []).find(l => String(l.id) === String(exId))
+    if (!l) continue
+    const did = discordOf(x.f.user.id)
+    const du = did ? await i.client.users.fetch(did).catch(() => null) : null
+    if (did) linked.push(did)
+    rows.push({ name: du ? (i.guild?.members.cache.get(did)?.displayName || du.username) : x.f.user.name, value: toUnit(l.e1rm, x.t.unit, me.unit), avatarUrl: du ? du.displayAvatarURL({ extension: 'png', size: 128 }) : defaultAvatar(x.f.user.id.length) })
+  }
+  if (rows.length < 2) return i.editReply(`Not enough data for ${my.name || 'that lift'} yet: it needs you or your friends to have logged it in the last 120 days (a friend shows up when it is one of their most-trained lifts and they share their numbers).`)
+  rows.sort((a, b) => b.value - a.value)
+  const png = await boardCard({ lift: my.name || 'Lift', unit: me.unit, rows })
+  const everyoneHere = rows.filter(r => !r.me).length === linked.length
+  if (everyoneHere) rendered.set(i.id, { png, name: 'liftboard-board.png', text: [uid, ...linked].map(d => `<@${d}>`).join(' '), users: [uid, ...linked], at: Date.now() })
+  return i.editReply({ files: [new AttachmentBuilder(png, { name: 'liftboard-board.png' })], components: everyoneHere ? [shareRow(i.id)] : [],
+    content: everyoneHere ? '' : '_Only you can see this: some of these friends are not linked members of this server, so it cannot be shared here._' })
+}
+
+export async function onSharePicture(i, { postWin }) {
+  const key = i.customId.slice(9)
+  const r = rendered.get(key)
+  for (const [k, v] of rendered) if (Date.now() - v.at > 600000) rendered.delete(k)
+  if (!r || !r.users.includes(i.user.id)) return i.reply({ flags: PRIVATE, content: 'That picture expired. Run the command again.' })
+  await i.deferUpdate()
+  const m = await postWin({ content: r.text, files: [new AttachmentBuilder(r.png, { name: r.name })], allowedMentions: { users: [] } })
+  rendered.delete(key)
+  return i.editReply({ components: [], content: m ? `📣 Shared: ${m.url}` : 'Could not post it.' })
+}
+
 /* ---------- handlers ---------- */
 export async function onMemberCommand(i, { postWin }) {
   const uid = i.user.id
@@ -149,6 +263,8 @@ export async function onMemberCommand(i, { postWin }) {
     if (!e) return i.editReply('No workouts yet. Log one in the app or with `/lift`.')
     return i.editReply({ embeds: [e], components: [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('share:last').setLabel('Share in #wins-and-prs').setEmoji('📣').setStyle(ButtonStyle.Primary))] })
   }
+  if (name === 'compare') return compare(i)
+  if (name === 'board') return board(i)
   if (name === 'friends') {
     const r = await tool(uid, 'list_friends', {})
     const rows = [{ name: 'You', s: r.me?.summary }, ...(r.friends || []).map(f => ({ name: f.user?.name || 'Friend', s: f.summary }))]
@@ -164,7 +280,12 @@ export async function onMemberAutocomplete(i) {
   const uid = i.user.id
   if (!isLinked(uid)) return i.respond([{ name: 'Run /link first to connect Liftboard', value: '_' }])
   const q = String(i.options.getFocused() || '')
-  if (i.commandName === 'lift') {
+  if (i.commandName === 'compare') {
+    const r = await tool(uid, 'list_friends', {})
+    const list = (r.friends || []).filter(f => (f.user?.name || '').toLowerCase().includes(q.toLowerCase()))
+    return i.respond(list.length ? list.slice(0, 25).map(f => ({ name: f.user.name.slice(0, 100), value: f.user.id })) : [{ name: 'No Liftboard friends yet: add one in the app (Friends)', value: '_' }])
+  }
+  if (i.commandName === 'lift' || i.commandName === 'board') {
     const r = await tool(uid, 'search_exercises', { query: q || undefined, limit: 15 })
     return i.respond((r.exercises || []).slice(0, 25).map(e => ({ name: `${e.name}${e.equipment ? ' · ' + e.equipment : ''}`.slice(0, 100), value: String(e.id) })))
   }

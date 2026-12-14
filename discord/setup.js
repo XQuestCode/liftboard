@@ -199,7 +199,7 @@ await standing('welcome', 'welcome', { embeds: [
       '',
       `**Get started:** open ${CFG.site}, create a profile with a passkey, and add it to your home screen.`,
       '',
-      '**Use Liftboard from Discord:** type `/link` to connect your account, then `/today`, `/food`, `/water`, `/weight`, `/lift`, `/supplement`, `/lastworkout` and `/friends`. Only you see your own data; nothing is posted unless you press Share.',
+      '**Use Liftboard from Discord:** type `/link` to connect your account, then `/today`, `/food`, `/water`, `/weight`, `/lift`, `/supplement`, `/lastworkout` and `/friends`. Compete with `/compare` (you vs a friend) and `/board` (a leaderboard for one lift). Only you see your own data; nothing is posted unless you press Share.',
     ].join('\n')),
   new EmbedBuilder().setColor(CFG.ink).setTitle('Find your way around').setDescription([
     `${c('announcements')} news, ${c('changelog')} every release`,
