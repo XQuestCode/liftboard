@@ -150,3 +150,21 @@ network is entitled to its source, this branch included.
 - Landing redesign (2026-12-14): lime / iron / chalk bands, Archivo (self-hosted, OFL, `assets/fonts`),
   an interactive barbell (bumper plates, reps, "Log this set") that moves you up an example board,
   and an assistant chat you drive by tapping messages, which fills the kcal/protein tiles.
+
+## Admin analytics
+`#/admin/analytics` (admins only): users, DAU/WAU/MAU, sign-ups, workouts, feature adoption, AI
+connectors and requests, weekly retention, devices and installs, CSV export. Counts only, from the
+`activity` table in xquest.db (api/analytics/). Opens, installs and AI requests are counted from the
+release that added it; sign-ups, workouts and meals have full history.
+
+## Onboarding
+A new profile gets a three-step welcome (components/Welcome.jsx) in place of upstream's
+"How much app / tour?" card: what Liftboard is for, how much to show (module presets), how to start
+(starter plan / own plan / just log). The 1-minute tour is still one tap away. Home then shows one
+"Getting started" checklist (components/StartHereCard.jsx: plan, first workout, friend, AI, home
+screen; each skippable, Hide for good) and holds back the cards it covers, the Advent card and the
+streak question until the first workout.
+
+## Boot screen
+index.html's boot mark is HTML boxes plus one SVG, animated as whole elements, so it keeps moving
+on phones while the app's scripts start (SVG child shapes animated on the main thread and froze).

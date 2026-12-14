@@ -85,12 +85,15 @@
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
   /* xquest: the Liftboard mark. The podium rises step by step, the bar lands on it and reps. */
-  #boot svg{width:104px;height:auto;overflow:visible}
-  #boot rect{transform-box:fill-box}
-  #boot .pod{fill:#a3e635;transform-origin:bottom;animation:boot-rise .34s cubic-bezier(.3,.7,.4,1.2) both}
-  #boot .p2{animation-delay:.08s}
-  #boot .p3{animation-delay:.16s}
-  #boot .db{fill:#a3e635;animation:boot-drop .36s cubic-bezier(.3,.7,.4,1.25) .3s both,boot-rep 1.25s ease-in-out .9s infinite}
+  /* xquest: HTML boxes, not SVG shapes, so the browser's compositor keeps it moving while the
+     phone is busy starting the app's scripts (SVG children animate on the main thread and froze). */
+  #boot .mk{position:relative;width:104px;height:87px}
+  #boot .db{position:absolute;left:0;top:0;width:104px;height:41px;will-change:transform;animation:boot-drop .36s cubic-bezier(.3,.7,.4,1.25) .3s both,boot-rep 1.25s ease-in-out .9s infinite}
+  #boot .db svg{display:block;width:104px;height:41px;fill:#a3e635}
+  #boot .pod{position:absolute;bottom:2px;width:14px;border-radius:3.5px;background:#a3e635;transform-origin:bottom;will-change:transform;animation:boot-rise .34s cubic-bezier(.3,.7,.4,1.2) both}
+  #boot .p1{left:30px;height:35px;animation-delay:.08s}
+  #boot .p0{left:45px;height:47px}
+  #boot .p3{left:60px;height:26px;animation-delay:.16s}
   @keyframes boot-rise{from{transform:scaleY(0)}}
   @keyframes boot-drop{from{transform:translateY(-34px);opacity:0}}
   @keyframes boot-rep{50%{transform:translateY(-10px)}}
@@ -106,16 +109,14 @@
   }
 </style>
 <div id="boot" aria-hidden="true">
-  <svg viewBox="0 0 120 100">
-    <g class="db">
+  <div class="mk">
+    <div class="db"><svg viewBox="0 0 120 47">
       <rect x="2" y="19" width="116" height="9" rx="4.5"/>
       <rect x="8" y="4" width="13" height="39" rx="4"/><rect x="23" y="10" width="9" height="27" rx="3"/>
       <rect x="99" y="4" width="13" height="39" rx="4"/><rect x="88" y="10" width="9" height="27" rx="3"/>
-    </g>
-    <rect class="pod p2" x="35" y="58" width="16" height="40" rx="4"/>
-    <rect class="pod" x="52" y="44" width="16" height="54" rx="4"/>
-    <rect class="pod p3" x="69" y="68" width="16" height="30" rx="4"/>
-  </svg>
+    </svg></div>
+    <i class="pod p1"></i><i class="pod p0"></i><i class="pod p3"></i>
+  </div>
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>

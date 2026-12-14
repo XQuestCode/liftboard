@@ -2,6 +2,7 @@ import NutritionHomeCard from '../components/NutritionHomeCard.jsx'   // xquest
 import FriendsHomeCard from '../components/FriendsHomeCard.jsx'   // xquest
 import InstallHomeCard from '../components/InstallHomeCard.jsx'   // xquest
 import AiHomeCard from '../components/AiHomeCard.jsx'   // xquest
+import StartHereCard, { useStartHere } from '../components/StartHereCard.jsx'   // xquest
 import TrainerNotice from '../components/TrainerNotice.jsx'
 import { lookOnStart } from '../components/WhatsNew.jsx'
 import { useEffect, useMemo, useState } from 'react'
@@ -52,6 +53,9 @@ export default function Home() {
   // The banner switched off and the sync stuck: a dot on the gear (Settings → Show connection status).
   const trouble = useConnectionTrouble()
   const [weekOffset, setWeekOffset] = useState(0)
+  // xquest: Getting started, and whether this is a profile with nothing logged that still sees it.
+  const sh = useStartHere()
+  const fresh = sh.show && !S?.workouts?.length
   // Once per app start: What's new after an update, or that a newer APK is out (components/WhatsNew.jsx).
   // Only once the profile is in: before that an upgrade looks like a fresh install and its notes are lost.
   const ready = useStore(s => s.ready)
@@ -252,12 +256,15 @@ export default function Home() {
     </div>
 
     {/* Christmas (lib/seasonal.js): the advent calendar's card, 1 to 24 December, from the theme's chunk. */}
-    <SeasonDeco spot="home-advent" />
+    {/* xquest: a new profile's one checklist (components/StartHereCard.jsx). While it shows, the
+        cards it stands in for wait, and so do the seasonal extras until there is a first workout. */}
+    <StartHereCard sh={sh} />
+    {!fresh && <SeasonDeco spot="home-advent" />}
 
     {/* December and January: the year in openGym is ready (lib/wrapped.js homeCardYear). */}
     {on('motivation') && <WrappedHomeCard S={S} />}
 
-    {!S.routines.length && !S.active && (
+    {!sh.show && !S.routines.length && !S.active && (
       <div className="card">
         <CardHead icon="calendar" title={t('Welcome!')} sub={t('Set up your weekly routine to get going, or grab a ready-made starter plan.')} />
         <Button variant="primary" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
@@ -267,16 +274,16 @@ export default function Home() {
 
     {/* A new profile picks how forgiving its streak is, once, right under the plan it starts with
         (components/StreakRule.jsx). */}
-    {on('motivation') && S.streakRuleAsk === true && !S.streakRule && <StreakRuleWelcome />}
+    {!fresh && on('motivation') && S.streakRuleAsk === true && !S.streakRule && <StreakRuleWelcome />}
 
     {/* The streak opens its calendar from its text (CardHead open); the weekly-sets line and the
         party banner are buttons of their own beside it, not inside a card that is a button. */}
     {/* The cards below the plan are yours to arrange: Customize at the end of the page
         (components/PageLayout.jsx). Each keeps its own rule for when it has something to say. */}
-    <FriendsHomeCard />{/* xquest: the board first, then Diet, above the cards you arrange */}
+    {!sh.show && <FriendsHomeCard />}{/* xquest: the board first, then Diet, above the cards you arrange */}
     <NutritionHomeCard />
-    <AiHomeCard />
-    <InstallHomeCard />
+    {!sh.show && <AiHomeCard />}
+    {!sh.show && <InstallHomeCard />}
     <Arranged page="home" S={S} items={[
       // Monday: Your week; the 1st: Your month (lib/recap.js). Off in Settings → Look & Home.
       { id: 'recap', node: <RecapHomeCard S={S} /> },

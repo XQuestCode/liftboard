@@ -113,30 +113,33 @@ afterEach(async () => {
 })
 
 describe('the first-run question', () => {
-  it('asks once: the card takes focus, Skip closes it and it is never asked again', async () => {
+  // xquest: a new profile gets Liftboard's three-step welcome (Welcome.jsx) in place of the card.
+  const wl = () => document.querySelector('.wl-card')
+  const wbtn = label => [...document.querySelectorAll('.wl-card button')].find(b => b.textContent === label)
+  it('asks once: the welcome takes focus, Skip closes it and it is never asked again', async () => {
     await act(async () => { openTour({ kind: 'offer' }) })
     await render()
-    expect(card().textContent).toContain('Want a 1-minute tour?')
-    expect(document.activeElement).toBe(card())
+    expect(wl().textContent).toContain('Welcome to Liftboard')
+    expect(document.activeElement).toBe(wl())
     expect(readTour().offered).toBeGreaterThan(0)
-    await click(btn('Skip'))
+    await click(wbtn('Skip'))
     expect(tourState()).toBe(null)
-    expect(card()).toBe(null)
+    expect(wl()).toBe(null)
   })
-  it('also asks how much app this profile wants (Settings → Modules): Everything until a tap, a tap applies it', async () => {
+  it('step two asks how much app this profile wants (Settings → Modules): Everything until a tap, a tap applies it', async () => {
     useStore.setState(st => ({ S: { ...st.S, modules: undefined } }))
     await act(async () => { openTour({ kind: 'offer' }) })
     await render()
-    const radios = [...card().querySelectorAll('[role="radio"]')]
+    await click(wbtn('Set me up'))
+    const radios = [...wl().querySelectorAll('[role="radio"]')]
     expect(radios.map(r => r.querySelector('.tour-tut-t').textContent)).toEqual(['Just training', 'Training and body', 'Everything'])
     expect(radios.map(r => r.getAttribute('aria-checked'))).toEqual(['false', 'false', 'true'])
-    expect(card().textContent).toContain('Change it anytime in Settings → Modules.')
     await click(radios[0])
     expect(useStore.getState().S.modules.body).toBe(false)
     expect(useStore.getState().S.modules.effort).toBe(true)
-    expect(card().querySelector('[data-preset="training"]').getAttribute('aria-checked')).toBe('true')
-    // the choice holds whichever way the card closes, and the tour question is still there
-    await click(btn('Skip'))
+    await click(wbtn('Next'))
+    expect(wl().textContent).toContain('How do you want to start?')
+    await click(wbtn('Skip'))
     expect(useStore.getState().S.modules.body).toBe(false)
     useStore.setState(st => ({ S: { ...st.S, modules: undefined } }))
   })
@@ -146,10 +149,12 @@ describe('the first-run question', () => {
     await render()
     expect(card().querySelector('[role="radiogroup"]')).toBe(null)
   })
-  it('Show me starts the tour on Home, and Escape is a no as well', async () => {
+  it('the last step can start the tour on Home, and Escape closes the welcome', async () => {
     await act(async () => { openTour({ kind: 'offer' }) })
     await render()
-    await click(btn('Show me'))
+    await click(wbtn('Set me up'))
+    await click(wbtn('Next'))
+    await click(wbtn('Show me around first'))
     expect(step()).toBe('today')
     expect(where).toBe('/home')
     await act(async () => { openTour({ kind: 'offer' }) })

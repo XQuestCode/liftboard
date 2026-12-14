@@ -1,0 +1,51 @@
+/* xquest: the first-run welcome (Welcome.jsx) and Home's Getting started card (StartHereCard.jsx). */
+.wl-card{position:fixed;pointer-events:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100vw - 28px));box-sizing:border-box;
+  max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px;border-radius:24px;
+  background:var(--surface-raised,var(--surface));color:var(--label);outline:none;
+  box-shadow:inset 0 0 0 var(--hair,.5px) var(--raised-line,transparent),0 24px 64px -16px rgba(0,0,0,.6)}
+.wl-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wl-dots{display:flex;gap:6px}
+.wl-dots i{width:22px;height:5px;border-radius:3px;background:var(--surface-3,rgba(127,127,127,.3));transition:background-color .2s ease,width .2s ease}
+.wl-dots i.done{background:var(--acc-ink,var(--acc))}
+.wl-dots i.on{width:34px;background:var(--acc)}
+.wl-skip{border:0;background:none;color:var(--label-2,var(--label));font:inherit;font-size:var(--fs-subhead);padding:6px 2px;cursor:pointer}
+.wl-skip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.wl-card h2{margin:0 0 4px;font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:var(--label);text-transform:none}
+.wl-lead{margin:0 0 16px;font-size:var(--fs-subhead);line-height:1.45;color:var(--label-2,var(--label))}
+.wl-foot{margin:10px 0 0;text-align:center;font-size:var(--fs-footnote);color:var(--label-3,var(--label-2))}
+@media (prefers-reduced-motion:no-preference){.wl-step{animation:wl-in .28s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes wl-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.wl-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.wl-row + .wl-row{border-top:var(--hair,.5px) solid var(--sep,rgba(127,127,127,.25))}
+.wl-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#111;background:var(--tint,var(--acc))}
+.wl-ic svg{width:20px;height:20px}
+.wl-ic.sm{width:34px;height:34px;border-radius:10px;background:var(--surface-3,rgba(127,127,127,.25));color:var(--label)}
+.wl-ic.sm svg{width:17px;height:17px}
+.wl-rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wl-rt b{font-size:var(--fs-callout);font-weight:700}
+.wl-rt span{font-size:var(--fs-footnote);line-height:1.4;color:var(--label-2,var(--label))}
+.wl-acts{display:flex;gap:8px;margin-top:16px}
+.wl-acts .btn{flex:1}
+.wl-choice{min-height:60px}
+.wl .tour-list{display:grid;gap:8px}
+
+/* Getting started (Home) */
+.sh-card .sh-bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin:12px 0 4px}
+.sh-card .sh-bar i{display:block;height:100%;width:calc(var(--p) * 100%);border-radius:3px;background:var(--acc);transition:width .4s ease}
+.sh-list{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.sh-item{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:var(--hair,.5px) solid var(--sep,rgba(127,127,127,.25))}
+.sh-item:first-child{border-top:0}
+.sh-tick{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--label-3,rgba(127,127,127,.6))}
+.sh-tick svg{width:14px;height:14px}
+.sh-item.done .sh-tick{background:var(--acc);box-shadow:none;color:#111}
+.sh-item.done .sh-t{color:var(--label-3,var(--label-2));text-decoration:line-through;text-decoration-thickness:1px}
+.sh-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.sh-t{font-size:var(--fs-subhead);font-weight:600}
+.sh-s{font-size:var(--fs-footnote);line-height:1.35;color:var(--label-2,var(--label))}
+.sh-item.next{padding:12px;margin:4px -12px;border-radius:14px;border-top:0;background:var(--surface-2)}
+.sh-item.next + .sh-item{border-top:0}
+.sh-item.next .sh-tick{box-shadow:inset 0 0 0 2px var(--acc)}
+.sh-go{flex:none}
+.sh-later{flex:none;border:0;background:none;padding:6px;color:var(--label-3,var(--label-2));cursor:pointer;border-radius:8px}
+.sh-later:focus-visible{outline:2px solid var(--acc)}
+.sh-done{margin-top:10px;font-size:var(--fs-footnote);color:var(--label-2,var(--label))}

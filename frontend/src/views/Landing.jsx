@@ -261,6 +261,16 @@ export default function Landing({ onEnter }) {
       <button type="button" className="lp-link" onClick={enter}>I already have one</button>
     </section>
 
-    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a></footer>
+    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
+      {/* The credit, and Ko-fi's "Support me" button drawn here as a plain link: their widget script
+          is an outside script, which this page's Content-Security-Policy does not run. */}
+      <div className="lp-credit">
+        <span>Built by Aditya | <a href="https://xquest.dev" target="_blank" rel="noopener">XQuest</a></span>
+        <a className="lp-kofi" href="https://ko-fi.com/W0F72CE6HB" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="#fff" d="M3 6h13v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6Zm13 1.5h1.5a3 3 0 0 1 0 6H16v-2h1.5a1 1 0 0 0 0-2H16v-2Z"/><path fill="#ff5e5b" d="M9.5 9.2c.7-.8 2.2-.5 2.2.8 0 1.2-1.6 2.3-2.2 2.7-.6-.4-2.2-1.5-2.2-2.7 0-1.3 1.5-1.6 2.2-.8Z"/></svg>
+          Support me on Ko-fi
+        </a>
+      </div>
+    </footer>
   </div>
 }
