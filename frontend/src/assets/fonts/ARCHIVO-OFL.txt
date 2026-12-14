@@ -1,0 +1,3 @@
+Archivo (variable, latin subset) by Omnibus-Type, from Google Fonts.
+SIL Open Font License 1.1: https://openfontlicense.org
+Used by views/landing.css (xquest landing page).

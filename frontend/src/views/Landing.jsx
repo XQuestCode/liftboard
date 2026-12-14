@@ -1,10 +1,11 @@
-// xquest: the landing page. Anyone not signed in meets this first at the site's root: what
-// Liftboard is, in one screen and a few short sections, and one button to the sign-in screen
-// (views/Login.jsx). Not shown inside the installed app, on a link that goes somewhere specific
-// (an assistant's #/connect sign-in, an invite), or once someone pressed through it this session.
+// xquest: the landing page. Anyone not signed in meets this first at the site's root. It shows the
+// product working instead of describing it: a barbell you load plate by plate, a weekly board you
+// climb by logging that set, and an assistant you can tap a message to. Every button that is not
+// part of a demo goes to the sign-in screen (views/Login.jsx). Not shown inside the installed app,
+// on a link that goes somewhere specific (an assistant's #/connect sign-in, an invite), or once
+// someone pressed through it this session.
 import { useEffect, useRef, useState } from 'react'
 import { BrandMark } from '../components/BrandLogo.jsx'
-import Icon from '../components/Icon.jsx'
 import { isStandalone } from '../lib/install.js'
 import { SOURCE_URL, UPSTREAM_URL } from '../lib/brand.js'
 import { MOBILE } from '../lib/mobile.js'
@@ -23,120 +24,213 @@ export function wantsLanding() {
   } catch { return false }
 }
 
-const BOARD = [
-  { n: 'Maya', s: 5, c: '#f472b6' },
-  { n: 'You', s: 4, c: '#a3e635', me: true },
-  { n: 'Jon', s: 3, c: '#60a5fa' },
-  { n: 'Sam', s: 1, c: '#fbbf24' },
+// Competition bumper colours. h/w in the barbell drawing's units.
+export const PLATES = [
+  { kg: 25, h: 196, w: 30, c: '#e0312b', d: '#a81f1b' },
+  { kg: 20, h: 196, w: 26, c: '#1e5fd8', d: '#13409a' },
+  { kg: 15, h: 168, w: 24, c: '#f4c21a', d: '#c49408' },
+  { kg: 10, h: 140, w: 22, c: '#1d9a4b', d: '#126b33' },
+  { kg: 5, h: 104, w: 18, c: '#f2efe6', d: '#c9c4b6' },
+  { kg: 2.5, h: 82, w: 14, c: '#2a2c2e', d: '#151617' },
+  { kg: 1.25, h: 66, w: 12, c: '#c3c7cc', d: '#8d9298' },
 ]
-const CHAT = [
-  { me: true, t: 'Bench 80 kg, 5 5 4. Then 3 eggs and oats.' },
-  { me: false, t: 'Logged ✓ Bench press 3 sets, a new best at 80 kg. Breakfast 520 kcal · 32 g protein.' },
-  { me: true, t: 'Make me a 4-day plan for next week.' },
-  { me: false, t: 'Done: Upper / Lower / Push / Pull is in your plan. Starts Monday.' },
-]
-const FEATURES = [
-  { icon: 'dumbbell', tint: '#a3e635', title: 'Every lift, tracked', body: 'Plans, sets, rest timer and PRs. Weights go up on their own as you get stronger.' },
-  { icon: 'apple', tint: '#4ade80', title: 'Eat right', body: 'Calories, protein, water and creatine, all next to your training.' },
-  { icon: 'trophy', tint: '#fbbf24', title: 'The board', body: 'Add friends with a code. See who trained most this week and what they lift.' },
-  { icon: 'sparkles', tint: '#c084fc', title: 'Your AI runs it', body: 'Connect Claude, ChatGPT or Gemini. Say what you ate or lifted and it’s logged.' },
-]
+export const BAR_KG = 20
+const SLEEVE = 186   // room on each sleeve, in drawing units
+const fmt = n => (Math.round(n * 100) / 100).toLocaleString('en', { maximumFractionDigits: 2 })
+export const totalOf = plates => BAR_KG + 2 * plates.reduce((s, p) => s + p.kg, 0)
+export const fits = (plates, p) => plates.reduce((s, x) => s + x.w, 0) + p.w <= SLEEVE
 
-// Sections fade up as they scroll in (none of it when the system asks for less motion).
-function useReveal() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const root = ref.current
-    if (!root || typeof IntersectionObserver === 'undefined') { root?.classList.add('lp-all'); return }
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lp-in'); io.unobserve(e.target) } }), { threshold: 0.15 })
-    root.querySelectorAll('.lp-r').forEach(el => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-  return ref
+// Sample week (marked on the page as an example).
+const FRIENDS = [
+  { id: 'maya', n: 'Maya', t: 14.2, c: '#e0312b' },
+  { id: 'jon', n: 'Jon', t: 11.8, c: '#1e5fd8' },
+  { id: 'you', n: 'You', t: 9.6, c: '#0d0f0a', me: true },
+  { id: 'sam', n: 'Sam', t: 6.1, c: '#f4c21a', tc: '#0d0f0a' },
+]
+/** Rows ranked by tonnes this week, highest first. */
+export const rank = rows => [...rows].sort((a, b) => b.t - a.t)
+
+const PROMPTS = [
+  { q: 'Log 3 eggs, oats and a coffee', a: 'Breakfast logged: 3 eggs, 80 g oats, black coffee. 560 kcal and 33 g protein.', kcal: 560, p: 33 },
+  { q: 'Bench 80 kg for 5, 5 and 4', a: 'Bench press logged, 80 kg × 5, 5, 4. Your estimated max is now 92 kg, a new best.', t: 1.12 },
+  { q: 'Chicken wrap and a shake for lunch', a: 'Lunch logged: chicken wrap and a whey shake. 780 kcal and 61 g protein.', kcal: 780, p: 61 },
+  { q: 'Plan next week, 4 days', a: 'Upper, Lower, Push and Pull are in your plan from Monday. Each starts a little heavier than last time.' },
+]
+const KCAL_GOAL = 2600, P_GOAL = 160
+const FOOD0 = { kcal: 1240, p: 74 }
+
+function Barbell({ plates, last }) {
+  const right = [], left = []
+  let x = 0
+  // Loaded like a real bar: heaviest nearest the collar. `last` is the plate just added.
+  const order = plates.map((p, i) => ({ ...p, i })).sort((a, b) => b.kg - a.kg || a.i - b.i)
+  order.forEach(p => {
+    const i = p.i
+    const y = 120 - p.h / 2
+    const shape = side => <g key={side + i} className={'bb-plate' + (i === last ? ' new' : '')} style={{ '--from': side === 'r' ? '60px' : '-60px' }}>
+      <rect x={side === 'r' ? 584 + x : 216 - x - p.w} y={y} width={p.w} height={p.h} rx="5" fill={p.c} />
+      <rect x={side === 'r' ? 584 + x + p.w * 0.62 : 216 - x - p.w * 0.38} y={y} width={p.w * 0.38} height={p.h} rx="4" fill={p.d} />
+      <rect x={side === 'r' ? 584 + x + 2 : 216 - x - p.w + 2} y={y + 6} width="3" height={p.h - 12} rx="1.5" fill="#fff" opacity=".35" />
+    </g>
+    right.push(shape('r')); left.push(shape('l'))
+    x += p.w
+  })
+  return <svg className="bb" viewBox="0 0 800 260" role="img" aria-label={`Barbell loaded to ${fmt(totalOf(plates))} kilograms`}>
+    <defs>
+      <linearGradient id="bb-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4f5f6" /><stop offset=".45" stopColor="#a7acb1" /><stop offset="1" stopColor="#5d6267" /></linearGradient>
+    </defs>
+    <ellipse cx="400" cy="236" rx={250 + x} ry="9" fill="#0d0f0a" opacity=".16" />
+    <rect x="200" y="112" width="400" height="14" rx="7" fill="url(#bb-steel)" />
+    <g opacity=".28">{Array.from({ length: 34 }, (_, i) => <rect key={i} x={300 + i * 6} y="113" width="2" height="12" fill="#2c3034" />)}</g>
+    <rect x="28" y="106" width="200" height="26" rx="6" fill="url(#bb-steel)" />
+    <rect x="572" y="106" width="200" height="26" rx="6" fill="url(#bb-steel)" />
+    <rect x="216" y="92" width="14" height="54" rx="4" fill="#4b5055" />
+    <rect x="570" y="92" width="14" height="54" rx="4" fill="#4b5055" />
+    {left}{right}
+  </svg>
 }
 
-function Chat() {
-  const [n, setN] = useState(1)
-  useEffect(() => {
-    const id = setInterval(() => setN(x => (x >= CHAT.length ? 1 : x + 1)), 1700)
-    return () => clearInterval(id)
-  }, [])
-  return <div className="lp-chat" aria-label="An assistant logging for you">
-    <div className="lp-chat-top"><Icon name="sparkles" /> Your AI <span>connected to Liftboard</span></div>
-    {CHAT.slice(0, n).map((m, i) => <div key={i} className={'lp-msg' + (m.me ? ' me' : '')}>{m.t}</div>)}
+function Chat({ onDone }) {
+  const [log, setLog] = useState([])
+  const [busy, setBusy] = useState(false)
+  const box = useRef(null)
+  const used = new Set(log.map(m => m.q).filter(Boolean))
+  const ask = p => {
+    if (busy) return
+    setLog(l => [...l, { q: p.q }]); setBusy(true)
+    setTimeout(() => { setLog(l => [...l, { a: p.a }]); setBusy(false); onDone(p) }, 900)
+  }
+  useEffect(() => { const el = box.current; if (el) el.scrollTop = el.scrollHeight }, [log, busy])
+  return <div className="lp-chat">
+    <div className="lp-chat-head"><span className="lp-dot" /> Your assistant <small>connected to Liftboard</small></div>
+    <div className="lp-chat-log" ref={box} aria-live="polite">
+      {!log.length && <p className="lp-chat-empty">Tap a message below. This is what it looks like once Claude, ChatGPT or Gemini is connected.</p>}
+      {log.map((m, i) => m.q ? <p key={i} className="lp-q">{m.q}</p> : <p key={i} className="lp-a">{m.a}</p>)}
+      {busy && <p className="lp-a lp-typing" aria-label="Typing"><i /><i /><i /></p>}
+    </div>
+    <div className="lp-chips">
+      {PROMPTS.filter(p => !used.has(p.q)).map(p => <button key={p.q} type="button" onClick={() => ask(p)} disabled={busy}>{p.q}</button>)}
+      {used.size === PROMPTS.length && !busy && <button type="button" onClick={() => { setLog([]); onDone(null) }}>Start over</button>}
+    </div>
   </div>
 }
 
 export default function Landing({ onEnter }) {
-  const ref = useReveal()
+  const [plates, setPlates] = useState([PLATES[1], PLATES[3]])
+  const [last, setLast] = useState(-1)
+  const [reps, setReps] = useState(5)
+  const [board, setBoard] = useState(FRIENDS)
+  const [news, setNews] = useState('')
+  const [food, setFood] = useState(FOOD0)
+  const boardRef = useRef(null)
+
   const enter = () => { try { sessionStorage.setItem(KEY, '1') } catch {} ; window.scrollTo(0, 0); onEnter() }
   useEffect(() => { document.documentElement.classList.add('lp-page'); return () => document.documentElement.classList.remove('lp-page') }, [])
-  return <div className="lp" ref={ref}>
-    <div className="lp-glow" aria-hidden="true" />
-    <header className="lp-nav">
-      <span className="lp-logo"><BrandMark height={22} /><span><b>Lift</b>board</span></span>
-      <button type="button" className="lp-link" onClick={enter}>Sign in</button>
-    </header>
 
+  const total = totalOf(plates)
+  const add = p => { if (!fits(plates, p)) return; setLast(plates.length); setPlates([...plates, p]) }
+  const undo = () => { setLast(-1); setPlates(plates.slice(0, -1)) }
+  const addTonnes = t => {
+    const before = rank(board).findIndex(r => r.me)
+    const next = board.map(r => (r.me ? { ...r, t: Math.round((r.t + t) * 100) / 100 } : r))
+    const ranked = rank(next), after = ranked.findIndex(r => r.me)
+    setBoard(next)
+    setNews(after < before ? `You passed ${ranked[after + 1].n}. You're #${after + 1} this week.`
+      : after === 0 ? `+${fmt(t * 1000)} kg. Still on top.`
+        : `+${fmt(t * 1000)} kg. ${fmt((ranked[after - 1].t - ranked[after].t) * 1000)} kg behind ${ranked[after - 1].n}.`)
+  }
+  const logSet = () => {
+    addTonnes(total * reps / 1000)
+    boardRef.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+  }
+  const fromChat = p => {
+    if (!p) { setFood(FOOD0); return }
+    if (p.kcal) setFood(f => ({ kcal: f.kcal + p.kcal, p: f.p + p.p }))
+    if (p.t) addTonnes(p.t)
+  }
+  const ranked = rank(board)
+  const top = ranked[0].t
+
+  return <div className="lp">
     <section className="lp-hero">
-      <div className="lp-hero-text">
-        <p className="lp-kicker">Free · No app store needed</p>
-        <h1>Lift. Eat right.<br /><span className="lp-grad">Climb the board.</span></h1>
-        <p className="lp-sub">The gym tracker that keeps your training, your food and your friends in one place, and lets your AI do the logging.</p>
-        <div className="lp-ctas">
-          <button type="button" className="lp-btn" onClick={enter}>Get started <Icon name="chevronRight" /></button>
-          <button type="button" className="lp-btn ghost" onClick={enter}>I have an account</button>
+      <nav className="lp-nav">
+        <span className="lp-logo"><BrandMark height={24} color="#0d0f0a" /><span>Liftboard</span></span>
+        <button type="button" className="lp-signin" onClick={enter}>Sign in</button>
+      </nav>
+      <div className="lp-hero-grid">
+        <div className="lp-copy">
+          <h1>Lift more when your friends can see it.</h1>
+          <p>Liftboard logs your sets and meals, ranks you against your friends every week, and lets your AI assistant do the typing.</p>
+          <div className="lp-ctas">
+            <button type="button" className="lp-cta" onClick={enter}>Create your profile</button>
+            <span>Free, and works in any browser.</span>
+          </div>
+        </div>
+        <div className="lp-rack">
+          <div className="lp-total" aria-live="polite"><b>{fmt(total)}</b><span>kg on the bar</span></div>
+          <Barbell plates={plates} last={last} />
+          <div className="lp-plates" role="group" aria-label="Add a pair of plates">
+            {PLATES.map(p => <button key={p.kg} type="button" className={'lp-plate' + ([15, 5, 1.25].includes(p.kg) ? ' light' : '')} style={{ '--c': p.c, '--d': p.d }}
+              disabled={!fits(plates, p)} onClick={() => add(p)} aria-label={`Add two ${p.kg} kg plates`}>{p.kg}</button>)}
+          </div>
+          <div className="lp-log">
+            <button type="button" className="lp-ghost" onClick={undo} disabled={!plates.length}>Take off</button>
+            <div className="lp-reps" role="group" aria-label="Reps">
+              <button type="button" onClick={() => setReps(Math.max(1, reps - 1))} aria-label="Fewer reps">−</button>
+              <span>× {reps}</span>
+              <button type="button" onClick={() => setReps(Math.min(20, reps + 1))} aria-label="More reps">+</button>
+            </div>
+            <button type="button" className="lp-dark" onClick={logSet}>Log this set</button>
+          </div>
         </div>
       </div>
-      <div className="lp-phone" aria-hidden="true">
-        <div className="lp-card">
-          <div className="lp-card-h"><span className="lp-ic" style={{ background: '#fbbf24' }}><Icon name="trophy" /></span><div><small>The board</small><b>You are #2 this week</b></div></div>
-          {BOARD.map((r, i) => <div key={r.n} className={'lp-row' + (r.me ? ' me' : '')} style={{ '--i': i }}>
+    </section>
+
+    <section className="lp-board-band" ref={boardRef}>
+      <div className="lp-split">
+        <div>
+          <h2>The board resets every Monday.</h2>
+          <p>Friends rank by weight moved this week. Add someone with their code, choose what they see of you, and open their sessions to see exactly what they lifted.</p>
+          <p className="lp-news" key={news} aria-live="polite">{news || 'Load the bar above and log a set to climb.'}</p>
+        </div>
+        <div className="lp-board" style={{ '--n': ranked.length }}>
+          {board.map(r => { const i = ranked.indexOf(r); return <div key={r.id} className={'lp-row' + (r.me ? ' me' : '')} style={{ '--y': i, '--c': r.c, ...(r.tc ? { '--tc': r.tc } : {}) }}>
             <span className="lp-rank">{i + 1}</span>
-            <span className="lp-av" style={{ background: r.c }}>{r.n[0]}</span>
+            <span className="lp-av">{r.n[0]}</span>
             <span className="lp-name">{r.n}</span>
-            <span className="lp-bar"><i style={{ '--p': r.s / 5, background: r.c }} /></span>
-            <span className="lp-num">{r.s}</span>
-          </div>)}
-        </div>
-        <div className="lp-card lp-mini">
-          <div className="lp-card-h"><span className="lp-ic" style={{ background: '#4ade80' }}><Icon name="apple" /></span><div><small>Diet</small><b>1,840 kcal today</b></div></div>
-          <div className="lp-ring"><i style={{ '--p': 0.78 }} /></div>
-          <div className="lp-pills"><span>142 g protein</span><span>2.5 L water</span><span>Creatine ✓</span></div>
+            <span className="lp-bar"><i style={{ width: (r.t / top * 100) + '%' }} /></span>
+            <span className="lp-t">{fmt(r.t)} t</span>
+          </div> })}
+          <small className="lp-note">Example week</small>
         </div>
       </div>
     </section>
 
-    <section className="lp-grid">
-      {FEATURES.map((f, i) => <div key={f.title} className="lp-feat lp-r" style={{ '--i': i }}>
-        <span className="lp-ic" style={{ background: f.tint }}><Icon name={f.icon} /></span>
-        <h3>{f.title}</h3>
-        <p>{f.body}</p>
-      </div>)}
-    </section>
-
-    <section className="lp-ai lp-r">
-      <div>
-        <p className="lp-kicker">AI-native</p>
-        <h2>Just tell it.</h2>
-        <p className="lp-sub">Add Liftboard to Claude, ChatGPT or Gemini in a minute. You choose what it can see and change. It logs your sets and meals, builds your plan and checks your progress.</p>
+    <section className="lp-ai-band">
+      <div className="lp-split">
+        <div>
+          <h2>Tell your assistant. It does the logging.</h2>
+          <p>Add Liftboard to Claude, ChatGPT or Gemini as a connector, sign in, and choose what it may read and change. From then on it logs meals and sets, builds your plan and answers questions about your progress.</p>
+          <div className="lp-today">
+            <div><b>{food.kcal.toLocaleString('en')}</b><span>of {KCAL_GOAL.toLocaleString('en')} kcal today</span><em><i style={{ width: Math.min(100, food.kcal / KCAL_GOAL * 100) + '%' }} /></em></div>
+            <div><b>{food.p} g</b><span>of {P_GOAL} g protein</span><em><i style={{ width: Math.min(100, food.p / P_GOAL * 100) + '%' }} /></em></div>
+          </div>
+        </div>
+        <Chat onDone={fromChat} />
       </div>
-      <Chat />
     </section>
 
-    <section className="lp-steps lp-r">
-      <h2>Up and running in a minute</h2>
-      <ol>
-        <li><b>Make your profile</b><span>A name and a passkey or password. That’s it.</span></li>
-        <li><b>Add it to your home screen</b><span>Opens like an app, stays signed in.</span></li>
-        <li><b>Bring friends and your AI</b><span>Share your code, connect your assistant, start lifting.</span></li>
-      </ol>
+    <section className="lp-facts">
+      <div><b>An app without the app store</b><span>Add it to your home screen from Safari or Chrome. It opens full screen.</span></div>
+      <div><b>Signed in for good</b><span>Open it once in a while and you stay signed in.</span></div>
+      <div><b>Yours to check</b><span>Free and open source. Friends see only what you share with them.</span></div>
     </section>
 
-    <section className="lp-end lp-r">
-      <BrandMark height={46} />
-      <h2>Your board is waiting.</h2>
-      <button type="button" className="lp-btn" onClick={enter}>Get started free <Icon name="chevronRight" /></button>
+    <section className="lp-end">
+      <BrandMark height={56} color="#0d0f0a" />
+      <h2>Your spot on the board is open.</h2>
+      <button type="button" className="lp-cta" onClick={enter}>Create your profile</button>
+      <button type="button" className="lp-link" onClick={enter}>I already have one</button>
     </section>
 
     <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a></footer>

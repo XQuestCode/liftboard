@@ -147,3 +147,6 @@ network is entitled to its source, this branch included.
   and leads to Coach → Use your subscription (Claude / ChatGPT / Gemini connector with OAuth; each
   user approves what their assistant may see and change). It hides once an assistant has used
   its connection. New MCP tool `log_bodyweight` (`mcp/src/body-tools.js`).
+- Landing redesign (2026-12-14): lime / iron / chalk bands, Archivo (self-hosted, OFL, `assets/fonts`),
+  an interactive barbell (bumper plates, reps, "Log this set") that moves you up an example board,
+  and an assistant chat you drive by tapping messages, which fills the kcal/protein tiles.
