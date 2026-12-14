@@ -1,3 +1,8 @@
+> **Liftboard** ([liftboard.xquest.dev](https://liftboard.xquest.dev)) is a fork of openGym with a
+> diet log, friends and a weekly board, and AI-assistant (MCP) tools. This repository is the exact
+> source of what runs there (branch `xquest`); what it adds and where is in [XQUEST.md](XQUEST.md).
+> Licensed AGPL v3 like openGym. The exercise media are licensed for non-commercial use (NOTICE.md).
+
 <div align="center">
 
 <p>

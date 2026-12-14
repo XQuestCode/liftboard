@@ -3,3 +3,7 @@
 // says Liftboard without touching hundreds of strings, and upstream merges stay clean.
 export const BRAND = 'Liftboard'
 export const BRAND_SITE = 'liftboard.xquest.dev'
+// The source of exactly what runs at BRAND_SITE (AGPL v3 §13: users of a modified version served
+// over a network are offered its source). Linked from Settings → About and the landing page.
+export const SOURCE_URL = 'https://github.com/XQuestCode/xquest-fit'
+export const UPSTREAM_URL = 'https://github.com/DuarteSantos8/openGym'

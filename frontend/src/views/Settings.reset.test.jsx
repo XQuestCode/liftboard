@@ -157,6 +157,8 @@ describe('Settings — footer', () => {
   it('links the source code to its home on GitHub, on About & updates', () => {
     act(() => root.render(<Settings page="about" />))
     const link = [...host.querySelectorAll('a')].find(a => a.textContent === 'Source code')
-    expect(link.getAttribute('href')).toBe('https://github.com/DuarteSantos8/openGym')
+    // xquest: this fork's own source (AGPL §13), with openGym linked beside it.
+    expect(link.getAttribute('href')).toBe('https://github.com/XQuestCode/xquest-fit')
+    expect([...host.querySelectorAll('a')].find(a => a.textContent === 'openGym').getAttribute('href')).toBe('https://github.com/DuarteSantos8/openGym')
   })
 })

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BrandMark } from '../components/BrandLogo.jsx'
 import Icon from '../components/Icon.jsx'
 import { isStandalone } from '../lib/install.js'
+import { SOURCE_URL, UPSTREAM_URL } from '../lib/brand.js'
 import { MOBILE } from '../lib/mobile.js'
 import { DEMO } from '../lib/demo.js'
 import './landing.css'
@@ -138,6 +139,6 @@ export default function Landing({ onEnter }) {
       <button type="button" className="lp-btn" onClick={enter}>Get started free <Icon name="chevronRight" /></button>
     </section>
 
-    <footer className="lp-foot">Liftboard · built on <a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">openGym</a> · AGPL v3</footer>
+    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a></footer>
   </div>
 }
