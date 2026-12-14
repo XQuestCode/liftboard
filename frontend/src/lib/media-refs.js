@@ -221,7 +221,7 @@ export function referencedFiles(state, { refs = stateMediaRefs(state) } = {}) {
  * server does not say it keeps them (`sets` false: GET /api/config without media.sets, whose GC
  * would sweep them). A file another ref names without those reasons still goes.
  */
-export function uploadableFiles(state, { sets = true, sounds = true, avatar = true } = {}) {
+export function uploadableFiles(state, { sets = true, sounds = true, avatar = true, videos = true } = {}) {
   const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v)
   const setRefs = new Set(state && typeof state === 'object' && Array.isArray(state.workouts) ? state.workouts.flatMap(setRefsOf) : [])
   // A sound of one's own goes only to a server that says it keeps them (media.sounds, v1.4.5):
@@ -229,7 +229,7 @@ export function uploadableFiles(state, { sets = true, sounds = true, avatar = tr
   // The profile picture likewise (media.avatar, v1.4.5): an older server's GC would sweep it, so
   // there it stays on the device that has it.
   const avatarRef = state && typeof state === 'object' && isObj(state.avatar) ? state.avatar.m : null
-  const refs = stateMediaRefs(state).filter(m => isObj(m) && m.local !== true && (sets || !setRefs.has(m)) && (sounds || m.kind !== 'audio') && (avatar || m !== avatarRef))
+  const refs = stateMediaRefs(state).filter(m => isObj(m) && m.local !== true && (sets || !setRefs.has(m)) && (sounds || m.kind !== 'audio') && (avatar || m !== avatarRef) && (videos || m.kind !== 'video'))   // xquest: videos stay on the device where the server takes none (media.videos)
   return referencedFiles(state, { refs })
 }
 

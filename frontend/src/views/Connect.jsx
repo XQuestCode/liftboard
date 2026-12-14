@@ -24,9 +24,9 @@ export default function Connect() {
   useEffect(() => {
     api('/api/oauth/request?id=' + encodeURIComponent(id || '')).then(r => {
       setReq(r)
-      // What the assistant asked for, else enough to read the training and plan it.
-      const asked = r.scopes && Object.values(r.scopes).some(v => v !== 'off')
-      setScopes(asked ? r.scopes : { workouts: 'view', plans: 'apply', bodyweight: 'view', measurements: 'off', notes: 'off' })
+      // xquest: everything on, at the most each kind allows (see and change), so the assistant can log
+      // what the person tells it without a second trip here. They can still turn any row down first.
+      setScopes(Object.fromEntries((r.categories || TOKEN_CATEGORIES).map(c => [c.id, c.max])))
     }).catch(() => setGone(true))
   }, [id])
 

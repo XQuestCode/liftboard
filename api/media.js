@@ -70,6 +70,8 @@ export function mediaLimits(env = process.env) {
   };
   return {
     enabled: !OFF.test(String(env.MEDIA_UPLOADS || '').trim()),
+    // xquest: MEDIA_VIDEOS=off keeps videos on the phone that made them; photos, GIFs and sounds still upload.
+    videos: !OFF.test(String(env.MEDIA_VIDEOS || '').trim()),
     quotaMB: num('MEDIA_QUOTA_MB', 200, 0),              // 0 = no cap
     imageMB: num('MEDIA_IMAGE_MAX_MB', 2, 0.001),
     gifMB: num('MEDIA_GIF_MAX_MB', 8, 0.001),
@@ -99,7 +101,9 @@ export function mediaLimits(env = process.env) {
 // `avatar: true`: it keeps the profile picture (state.avatar.m, v1.4.5). Served like every other
 // file, from the caller's own folder only, so nobody else (an admin included) can fetch it. An
 // older server would sweep it, so there the picture stays on the device that set it.
-export const mediaConfig = l => ({ imageMB: l.imageMB, gifMB: l.gifMB, videoMB: l.videoMB, videoSec: l.videoSec, audioMB: l.audioMB, quotaMB: l.quotaMB, workouts: true, days: true, sets: true, sounds: true, avatar: true, builtin: true });
+// xquest: `videos: false` (MEDIA_VIDEOS=off): this server takes no videos, so the app keeps every
+// video on the device that has it (a set's video is then never uploaded, as `sets: false` says).
+export const mediaConfig = l => ({ imageMB: l.imageMB, gifMB: l.gifMB, videoMB: l.videoMB, videoSec: l.videoSec, audioMB: l.audioMB, quotaMB: l.quotaMB, workouts: true, days: true, sets: l.videos !== false, videos: l.videos !== false, sounds: true, avatar: true, builtin: true });
 
 /* ---------------------------------------------------------------- errors */
 
@@ -655,6 +659,7 @@ export function createMediaStore({ dir, limits, now = Date.now, readState = () =
     try {
       const declared = MEDIA_TYPES[contentType(req)];
       if (!declared) throw new MediaError(415, 'media-type');
+      if (declared.kind === 'video' && L.videos === false) throw new MediaError(415, 'media-type');   // xquest
       cap = capOf(declared.kind);
       const len = contentLength(req);
       if (len != null && len > cap) {
@@ -699,6 +704,7 @@ export function createMediaStore({ dir, limits, now = Date.now, readState = () =
       if (got.sha !== hash) throw new MediaError(400, 'hash-mismatch');
       const sn = sniffMedia(got.head);
       if (!sn || sn.category !== declared.category) throw new MediaError(415, 'media-type');
+      if (sn.kind === 'video' && L.videos === false) throw new MediaError(415, 'media-type');   // xquest
       if (got.size > capOf(sn.kind)) throw new MediaError(413, 'media-too-large', { maxMB: capMB(sn.kind) });
       if (sn.ext === 'mp4' || sn.ext === 'mov') {
         const fd = fs.openSync(tmp, 'r');
