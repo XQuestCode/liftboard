@@ -3758,7 +3758,8 @@ function bodyDeadline(req) {
 // The Capacitor WebView origins of the Android and iOS app.
 const APP_ORIGINS = new Set(['https://localhost', 'capacitor://localhost', 'http://localhost']);
 
-const server = http.createServer(async (req, res) => {
+// xquest: boot.js may already have the port (standby during a deploy): the handler goes to it.
+const handleRequest = async (req, res) => {
   bodyDeadline(req);
   // Same-origin (the deployed nginx-proxied web app) never triggers CORS, so this only matters
   // for the paired mobile app calling in from its own WebView origin. It carries no cookie
@@ -3858,7 +3859,9 @@ const server = http.createServer(async (req, res) => {
     console.error(key, e);
     if (!res.headersSent) json(res, 500, { error: 'server error' });
   }
-});
+};
+const BOOT = globalThis.__lbBoot || null;
+const server = BOOT ? BOOT.server : http.createServer(handleRequest);
 // Node's default of 300 s for a whole request would answer 408 to a 40 MB video on a ~1 Mbit/s
 // uplink. Half an hour covers that; a stalled upload is cut much sooner by its own 60 s idle
 // timer in media.js, a client that never finishes its headers still meets headersTimeout, and
@@ -3869,7 +3872,8 @@ server.headersTimeout = 60000;
 // port that was actually bound: with PORT=0 the OS picks one, and a caller that did not choose it
 // (the tests spawn the server that way, and so does anyone running two instances on one box) has
 // no other way to learn it.
-server.listen(PORT, () => console.log(`gym-api on :${server.address().port} (rpID=${RP_ID}, origin=${ORIGIN})`));
+if (BOOT) { BOOT.ready(handleRequest); console.log(`gym-api on :${server.address().port} (rpID=${RP_ID}, origin=${ORIGIN})`); }
+else server.listen(PORT, () => console.log(`gym-api on :${server.address().port} (rpID=${RP_ID}, origin=${ORIGIN})`));
 
 // The server's own command for a locked-out owner or admin (#584, recover.js): asked over a local
 // socket only this process's user can open (admin-socket.js explains why not by editing db.json).
@@ -3912,5 +3916,7 @@ installShutdown({
   closers: [
     () => saveDb(),
     () => adminSocket?.close(),
+    // xquest: after the last save, the next api may have the data directory (writer-lock.js).
+    () => BOOT?.release(),
   ],
 });
