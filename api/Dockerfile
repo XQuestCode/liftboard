@@ -53,7 +53,7 @@ RUN npm ci --omit=dev --omit=optional && npm cache clean --force
 
 # Every module server.js imports from the api root has to be named here: the image carries nothing
 # else, and one that is missing only shows at boot, as ERR_MODULE_NOT_FOUND.
-COPY server.js push-messages.js nudge.js nudge-copy.js wrapped.js wrapped-copy.js checkin-reminder.js checkin-copy.js verify-error.js password.js rate-limit.js passkeys-store.js device-link.js watch-relay.js media.js queue.js sync-stamps.js durable.js admin-socket.js recover.js net-guard.js permissions.js consent.js share-log.js tokens.js oauth.js budgets.js role-claims.js origin.js shutdown.js ./
+COPY server.js push-messages.js nudge.js nudge-copy.js wrapped.js wrapped-copy.js checkin-reminder.js checkin-copy.js verify-error.js password.js rate-limit.js passkeys-store.js device-link.js watch-relay.js media.js queue.js sync-stamps.js durable.js admin-socket.js recover.js net-guard.js permissions.js consent.js share-log.js tokens.js oauth.js budgets.js role-claims.js origin.js shutdown.js boot.js writer-lock.js ./
 COPY coach ./coach
 COPY library ./library
 COPY oidc ./oidc
@@ -68,7 +68,8 @@ COPY xquest ./xquest
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
-CMD ["node", "server.js"]
+# xquest: boot.js takes the port, waits for the data directory (writer-lock.js), then loads server.js.
+CMD ["node", "boot.js"]
 
 # Every 30 s, so a fresh container reads "healthy" half a minute after it starts instead of after
 # five (TrueNAS and Portainer wait for it before they call the app running, #844).
