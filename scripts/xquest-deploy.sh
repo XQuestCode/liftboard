@@ -7,6 +7,9 @@
 # Health check fails: goes back to the commit that was running and rebuilds that.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# The same key deploys the beta: GitHub sends "beta" for a push to the beta branch
+# (scripts/xquest-beta-deploy.sh, its own checkout and containers). Anything else is the live site.
+if [ "${SSH_ORIGINAL_COMMAND:-}" = beta ]; then exec scripts/xquest-beta-deploy.sh; fi
 exec 9>.xq-deploy.lock
 flock -w 1800 9
 

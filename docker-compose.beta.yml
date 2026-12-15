@@ -1,0 +1,10 @@
+# xquest: the beta at dev.liftboard.xquest.dev (scripts/xquest-beta-deploy.sh). Its own image names,
+# so building the beta never replaces the images the live site runs. Its own project name
+# (liftboard-beta, given with -p), its own ./data and .env in its own checkout (~/liftboard-beta).
+services:
+  api:
+    image: xquest/liftboard-beta-api:local
+  web:
+    image: xquest/liftboard-beta-web:local
+  mcp:
+    image: xquest/liftboard-beta-mcp:local
