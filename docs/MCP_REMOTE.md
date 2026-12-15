@@ -132,8 +132,8 @@ preview writes with `dry_run`, save after the user agrees.
 | get_measurements | Measurements: See |
 | log_workout | Workouts: Change directly |
 | create_routine, update_routine, delete_routine, create_exercise | Plans: Change directly |
-| log_bodyweight | Body weight: Change directly |
-| add_habit, log_habits, remove_habit, manage_habit_challenge | Habits: Change directly |
+| log_bodyweight, update_body_metrics | Body weight: Change directly |
+| add_habit, update_habit, log_habits, remove_habit, manage_habit_challenge | Habits: Change directly |
 
 `update_routine` with `expected_revision` and `delete_routine` (which needs it, and
 `confirm: true`) write over exactly the revision the user saw, or not at all: a profile that moved

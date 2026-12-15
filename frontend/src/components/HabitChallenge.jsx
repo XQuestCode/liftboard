@@ -13,7 +13,7 @@ export default function HabitChallenge({ S, today, starters, compact = false }) 
   const run = habitChallenge(S, today, starters)
   const choices = habitsForDay(S, today, starters).rows.filter(r => !r.removed)
   if (!run && (compact || !choices.length)) return null
-  const name = run?.all ? t('All habits') : run && (starters[run.id]?.name || S.habits?.[run.id]?.name)
+  const name = run?.all ? t('All habits') : run?.name
   const title = t('21-day challenge')
 
   function start(id) {

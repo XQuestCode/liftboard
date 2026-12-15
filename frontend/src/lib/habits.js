@@ -37,7 +37,8 @@ export function habitChallenge(S, today, starters = starterHabits(key => key), t
   const end = days.at(-1).date
   const count = days.filter(d => d.done).length
   const complete = count === CHALLENGE_DAYS
-  return { id, all, start, end, days, count, complete, finished: complete || today > end || (!all && !!S.habits?.[id]?.removed) }
+  const name = all ? null : S.habits?.[id]?.name || starters[id]?.name
+  return { id, all, name, start, end, days, count, complete, finished: complete || today > end || (!all && !!S.habits?.[id]?.removed) }
 }
 
 // Closing a run keeps its dates for reports. Scores still follow corrections to the daily log.
@@ -57,13 +58,12 @@ export function challengesInRange(S, starters, today, from, to) {
     if (!target?.start || target.start > to || target.start > today) continue
     const run = habitChallenge(S, today, starters, target)
     if (!run) continue
-    const { id, all, start, end } = run
+    const { id, all, name, start, end } = run
     const removed = !all && S.habits?.[id]?.removed
     const last = [end, target.closed, removed].filter(Boolean).sort()[0]
     if (last < from) continue
     const days = run.days.filter(d => d.date >= from && d.date <= to && d.date <= last && d.date <= today)
     if (!days.length) continue
-    const name = all ? null : starters[id]?.name || S.habits?.[id]?.name
     const count = days.filter(d => d.done).length
     const missed = days.filter(d => d.missed).length
     const finished = last <= to && (last < today || !!target.closed || !!removed || run.complete)

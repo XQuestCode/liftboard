@@ -356,3 +356,21 @@ describe('optional scale metrics', () => {
     expect(readingsOf(day(S, to))[0]).not.toHaveProperty('metrics')
   })
 })
+
+it('keeps first and last weights stable after editing metrics on a tied imported reading', () => {
+  const d = '2026-10-01'
+  for (const mode of ['first', 'last', 'avg']) {
+    const weight = { first: 72.34, last: 73, avg: 72.67 }[mode]
+    const S = { bwDaily: mode, bodyweight: [{ d, w: weight, t: 2, ins: [
+      { id: 'scale', w: 72.34, src: 'hc', sid: 'import1', at: '08:00', t: 1 },
+      { id: 'manual', w: 73, at: '08:00', t: 2 },
+    ] }] }
+    const before = structuredClone(S)
+    editWeighIn(S, d, 'scale', { metrics: { bmi: 22 } }, 3)
+    editWeighIn(S, d, 'scale', { metrics: { bmi: 23 } }, 4)
+    for (const state of [S, mergeStates(before, S)]) {
+      expect(state.bodyweight[0].w).toBe(weight)
+      expect(readingsOf(state.bodyweight[0])[0]).toMatchObject({ id: 'scale', w: 72.34, src: 'hc', sid: 'import1', metrics: { bmi: 23 } })
+    }
+  }
+})

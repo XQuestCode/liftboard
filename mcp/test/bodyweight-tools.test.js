@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest'
-import { logBodyweight, addBodyweight } from '../src/bodyweight-tools.js'
+import { logBodyweight, addBodyweight, updateBodyMetrics } from '../src/bodyweight-tools.js'
 import { _resetWriteWindow } from '../src/write-tools.js'
 import { toolAllowed } from '../src/server.js'
 
@@ -70,5 +70,48 @@ describe('log_bodyweight (#1736)', () => {
   test('only a token with Body weight at Change directly gets it', () => {
     expect(toolAllowed('log_bodyweight', { bodyweight: 'apply' })).toBe(true)
     expect(toolAllowed('log_bodyweight', { bodyweight: 'view', workouts: 'apply', plans: 'apply' })).toBe(false)
+  })
+})
+
+describe('update_body_metrics', () => {
+  const date = '2025-05-12'
+  const metrics = { bodyFat: 19, muscleMass: 52.3 }
+  const reading = { id: 'scale', w: 72.34, at: '06:30', t: 20, src: 'hc', sid: 'source-id', metrics }
+  const other = { id: 'manual', w: 73, at: '06:30', t: 25 }
+  const doc = { unit: 'kg', bodyweight: [{ d: date, w: 72.34, t: 25, ins: [reading, other] }] }
+
+  test('requires write access and an unambiguous existing reading', async () => {
+    expect(toolAllowed('update_body_metrics', { bodyweight: 'view', habits: 'apply' })).toBe(false)
+    expect(toolAllowed('update_body_metrics', { bodyweight: 'apply' })).toBe(true)
+    const ctx = stub(doc)
+    for (const wrong of [{}, { time: '06:30' }, { reading_id: 'missing' }, { reading_id: 'scale', time: '08:00' },
+      { date: '2025-05-11' }, { reading_id: 'scale', metrics: {} }, { reading_id: 'scale', metrics: { boneMass: 0 } }]) {
+      const result = await updateBodyMetrics.handler({ date, metrics, ...wrong }, ctx)
+      expect(result.saved).toBe(false)
+    }
+    expect(ctx.s.puts).toHaveLength(0)
+  })
+
+  test('keeps import identity, precision and other readings, previews clears and reuses the date', async () => {
+    const ctx = stub(doc)
+    const patch = { date, reading_id: 'scale', metrics: { muscleMass: null, bodyWater: 58 } }
+    const preview = await updateBodyMetrics.handler({ ...patch, dry_run: true }, ctx)
+    expect(preview.would_save.weigh_in.metrics).toEqual({ bodyFat: 19, bodyWater: 58 })
+    expect(ctx.s.doc).toEqual(doc)
+    const result = await updateBodyMetrics.handler(patch, ctx)
+    expect(result.weigh_in).toEqual(preview.would_save.weigh_in)
+    const day = ctx.s.doc.bodyweight[0]
+    expect(day.w).toBe(72.34)
+    expect(day.ins.find(r => r.id === 'scale')).toMatchObject({ ...reading, t: expect.any(Number), metrics: result.weigh_in.metrics })
+    expect(day.ins.find(r => r.id === 'manual')).toEqual(other)
+    await updateBodyMetrics.handler({ ...patch, metrics: { bodyWater: null, bodyFat: null } }, ctx)
+    expect(ctx.s.doc.bodyweight[0].ins.find(r => r.id === 'scale')).not.toHaveProperty('metrics')
+  })
+
+  test('can add metrics to a single legacy weigh-in without creating another', async () => {
+    const ctx = stub({ unit: 'lb', bodyweight: [{ d: date, w: 159, t: 12 }] })
+    const saved = await updateBodyMetrics.handler({ date, metrics }, ctx)
+    expect(saved.weigh_in).toMatchObject({ date, weight: 159, unit: 'lb', metrics })
+    expect(ctx.s.doc.bodyweight[0].ins).toHaveLength(1)
   })
 })

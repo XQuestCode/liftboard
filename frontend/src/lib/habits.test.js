@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { checkHabit, habitsForDay, habitChallenge } from './habits.js'
+import { checkHabit, habitsForDay, habitChallenge, closeChallenge, challengesInRange } from './habits.js'
 import { mergeStates } from './sync-merge.ts'
 
 const starters = { brush: { name: 'Brush teeth' }, shower: { name: 'Shower' } }
@@ -77,4 +77,14 @@ it('scores all habits against the list due on each date, including later additio
 it('never awards credit for an empty list', () => {
   const S = { habitChallenge: { all: true, start: day }, habits: { brush: { removed: day }, shower: { removed: day } } }
   expect(habitChallenge(S, '2027-01-06')).toMatchObject({ count: 0, complete: false, finished: true })
+})
+
+it('uses a renamed starter on the calendar and in current and archived challenges', () => {
+  const S = { habitChallenge: { id: 'brush', start: day } }
+  checkHabit(S, day, 'brush', true)
+  S.habits = { brush: { name: 'Brush and floss' } }
+  expect(habitsForDay(S, day, starters).rows[0]).toMatchObject({ name: 'Brush and floss', done: true })
+  expect(habitChallenge(S, day, starters)).toMatchObject({ name: 'Brush and floss', count: 1 })
+  closeChallenge(S, day)
+  expect(challengesInRange(S, starters, day, day, day)[0]).toMatchObject({ name: 'Brush and floss', count: 1 })
 })

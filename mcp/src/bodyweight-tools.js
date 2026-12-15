@@ -10,13 +10,23 @@
 import { z } from 'zod'
 import { isoDate } from './tools.js'
 import { writePlan } from './routine-tools.js'
-import { addWeighIn, cleanTime, dailyModeOf, defaultTimeFor, readingsOf } from '../../frontend/src/lib/weigh-ins.js'
+import { addWeighIn, cleanTime, dailyModeOf, defaultTimeFor, editWeighIn, readingsOf } from '../../frontend/src/lib/weigh-ins.js'
 import { weighInOff, WEIGH_IN_OFF } from '../../frontend/src/lib/weigh-in-check.js'
 import { metricFields, readingMetrics } from '../../frontend/src/lib/weight-metrics.js'
 
 const metricsSchema = z.strictObject(Object.fromEntries(metricFields().map(([key, name, unit]) => [
   key, (unit === '%' ? z.number().min(0).max(100) : z.number().positive()).nullable().optional().describe(name + ' (' + unit + ')'),
 ])))
+const readingTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM, 24 h')
+
+function patchedMetrics(reading, patch) {
+  const metrics = { ...reading.metrics }
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === null) delete metrics[key]
+    else if (value !== undefined) metrics[key] = value
+  }
+  return metrics
+}
 
 const LB_TO_KG = 0.45359237
 // The heaviest body weight the app takes (sheets.jsx bwMax): past any person, a slip of a finger.
@@ -55,11 +65,7 @@ export function addBodyweight(S, p, now) {
   if (!reading) return { problems: [{ field: 'weight', problem: 'not a weight the log takes' }] }
   // addWeighIn returns the actual stored reading, including any previous metrics at this time.
   if (parsed.data) {
-    const metrics = { ...reading.metrics }
-    for (const [key, value] of Object.entries(parsed.data)) {
-      if (value === null) delete metrics[key]
-      else if (value !== undefined) metrics[key] = value
-    }
+    const metrics = patchedMetrics(reading, parsed.data)
     if (Object.keys(metrics).length) reading.metrics = metrics
     else delete reading.metrics
   }
@@ -78,7 +84,7 @@ export const logBodyweight = {
     weight: z.number().positive().describe('The body weight, in `unit`.'),
     unit: z.enum(['kg', 'lb']).optional().describe('The unit the user said it in; defaults to the profile\'s. Converted when it differs.'),
     date: isoDate().optional().describe('YYYY-MM-DD of the weigh-in; defaults to today. Not in the future.'),
-    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM, 24 h').optional().describe('Local time of the weigh-in, HH:MM, if the user said it.'),
+    time: readingTime.optional().describe('Local time of the weigh-in, HH:MM, if the user said it.'),
     metrics: metricsSchema.optional().describe('Only measured values. Mass fields always use kg, even for a lb weigh-in. At the same date and time, omitted metrics stay unchanged and null clears a field.'),
     confirmed: z.boolean().optional().describe('The user confirmed a weight far off their last weigh-in.'),
     dry_run: z.boolean().optional(),
@@ -91,7 +97,7 @@ export const logBodyweight = {
       view: (S, out) => {
         const day = (S.bodyweight || []).find(b => b && b.d === out.d)
         return {
-          weigh_in: { date: out.d, time: out.reading.at, weight: out.reading.w, unit: out.unit, ...readingMetrics(out.reading), ...(out.corrected ? { corrected: true } : {}) },
+          weigh_in: { date: out.d, reading_id: out.reading.id, time: out.reading.at, weight: out.reading.w, unit: out.unit, ...readingMetrics(out.reading), ...(out.corrected ? { corrected: true } : {}) },
           day: { date: out.d, weight: day?.w ?? out.reading.w, daily_value: dailyModeOf(S), readings: readingsOf(day).map(r => ({ time: r.at || null, weight: r.w, ...readingMetrics(r) })) },
         }
       },
@@ -99,4 +105,43 @@ export const logBodyweight = {
   },
 }
 
-export const BODYWEIGHT_TOOLS = [logBodyweight]
+export const updateBodyMetrics = {
+  name: 'update_body_metrics',
+  description: 'Add, correct or clear advanced metrics on one existing weigh-in. Weight and time stay unchanged. Use get_bodyweight for the reading_id when a day has several readings. Never creates a weigh-in.',
+  schema: {
+    date: isoDate().describe('Date of the existing weigh-in, YYYY-MM-DD.'),
+    reading_id: z.string().min(1).optional().describe('Exact reading_id within that date from get_bodyweight.'),
+    time: readingTime.optional().describe('Local HH:MM can select a unique reading instead of its id.'),
+    metrics: metricsSchema.describe('Only the fields to change. Use null to clear a field. Masses use kg even for a lb weigh-in.'),
+    dry_run: z.boolean().optional(),
+  },
+  handler: (p, { env = process.env, fetchImpl } = {}) => {
+    const now = Date.now()
+    // Pin the first match so a conflict retry cannot edit a replacement at the same time.
+    let selected = p.reading_id
+    const problem = (field, message) => ({ problems: [{ field, problem: message }] })
+    return writePlan({
+      env, fetchImpl, dryRun: p.dry_run === true,
+      change: S => {
+        if (p.date > localIso(new Date(now))) return problem('date', 'not in the future')
+        const parsed = metricsSchema.safeParse(p.metrics)
+        if (!parsed.success || !Object.keys(parsed.data).length) return problem('metrics', 'provide at least one valid metric or null to clear it')
+        const day = (S.bodyweight || []).find(b => b?.d === p.date)
+        const matches = readingsOf(day).filter(r => (selected == null || r.id === selected) && (p.time == null || r.at === p.time))
+        if (matches.length !== 1) return problem('reading_id', matches.length
+          ? 'multiple weigh-ins match, choose a reading_id from get_bodyweight'
+          : 'no matching weigh-in, check get_bodyweight')
+        const reading = matches[0]
+        selected = reading.id
+        const metrics = patchedMetrics(reading, parsed.data)
+        if (!editWeighIn(S, p.date, selected, { metrics }, now)) return problem('reading_id', 'weigh-in no longer available')
+        return { what: 'update body metrics ' + p.date, reading: readingsOf(day).find(r => r.id === selected) }
+      },
+      view: (S, { reading }) => ({
+        weigh_in: { date: p.date, reading_id: reading.id, time: reading.at, weight: reading.w, unit: S.unit || 'kg', metrics: readingMetrics(reading).metrics || {} },
+      }),
+    })
+  },
+}
+
+export const BODYWEIGHT_TOOLS = [logBodyweight, updateBodyMetrics]

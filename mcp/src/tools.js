@@ -564,7 +564,7 @@ export const getBodyweight = {
         date: b.d,
         weight: b.w,
         delta_vs_goal: goal != null ? Math.round((b.w - goal) * 10) / 10 : null,
-        readings: readingsOf(b).map(r => ({ time: r.at || null, weight: r.w, ...readingMetrics(r), ...(r.src ? { source: r.src } : {}) }))
+        readings: readingsOf(b).map(r => ({ reading_id: r.id, time: r.at || null, weight: r.w, ...readingMetrics(r), ...(r.src ? { source: r.src } : {}) }))
       }))
     }
   }

@@ -75,7 +75,7 @@ export const newReadingId = () => Math.random().toString(36).slice(2, 8) + Date.
 // morning's), then by when it was entered.
 const byTime = (a, b) => {
   const x = a.at || '', y = b.at || ''
-  return x < y ? -1 : x > y ? 1 : num(a.t) - num(b.t)
+  return x < y ? -1 : x > y ? 1 : num(a.enteredAt ?? a.t) - num(b.enteredAt ?? b.t)
 }
 
 function cleanReading(r) {
@@ -311,11 +311,18 @@ export function editWeighIn(S, d, id, { d: to = d, at, w, metrics } = {}, now = 
     if (Object.keys(metrics).length) r.metrics = { ...metrics }
     else delete r.metrics
   }
-  r.w = round1(next.w)
-  r.at = cleanTime(next.at)
+  // A metrics-only edit leaves the exact scale weight and its import identity intact.
+  if (w !== undefined || at !== undefined || metrics === undefined) {
+    r.w = round1(next.w)
+    r.at = cleanTime(next.at)
+    delete r.src
+    delete r.sid
+  } else {
+    // t must advance for sync, but a tie with another reading at the same minute
+    // must keep its order or the chart's first/last weight would change.
+    r.enteredAt ??= num(r.t)
+  }
   r.t = Math.max(num(now), stampOf(day) + 1)
-  delete r.src
-  delete r.sid
   settleDay(day, mode, OWN)
   return { d, id: r.id }
 }

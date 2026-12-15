@@ -81,6 +81,8 @@ Thirteen read-only tools, and six that write:
 | `get_habits` | Daily checklist for a date, habit ids and the current 21-day challenge. |
 | `get_habit_report` | Completion by habit and day, plus current and closed challenge results in the calendar `week`, `month` or `year` containing `date`. |
 | `add_habit`, `remove_habit` | *Writes.* Add a daily habit once starting on a date, or remove it from today with `confirmed: true`. |
+| `update_habit` | *Writes.* Use the id from `get_habits` to change a daily habit’s `name`, `start_date` or both, e.g. `{"id":"brush","name":"Brush and floss"}`. Keeps its checks and challenge links. |
+| `update_body_metrics` | *Writes.* Add, correct or clear individual metrics on an existing weigh-in without sending its weight again. |
 | `log_habits` | *Writes.* Set or undo checks for one date, e.g. `{"checks":[{"id":"brush","done":true},{"id":"shower","done":false}]}`. |
 | `manage_habit_challenge` | *Writes.* Start with `{"action":"start","target":"all"}` or a habit id. Stop with `action: "stop"`, the current target, its start date and `confirmed: true`. |
 | `get_bodyweight` | Weigh-ins, one value per day (the profile's "Daily weigh-in value": morning, average or last), each day's readings with their times, the latest weight, the goal line, and deltas vs goal. |
@@ -272,8 +274,12 @@ the two reads and **Change directly** to edit. The first checklist includes Brus
 and Shower. Completion rolls up into challenges automatically. Try writes with
 `dry_run: true` to preview the result.
 
-**Body weight** covers each reading’s optional `metrics` in both `log_bodyweight`
-and `get_bodyweight`. Example input for a scale reading:
+Renaming an active habit also changes its label in past reports. Changing its daily
+start date recalculates past totals and all-habit challenge scores. The date cannot be
+in the future, after a check mark or after a challenge for that specific habit began.
+
+**Body weight** covers each reading’s optional `metrics` in `log_bodyweight`,
+`get_bodyweight` and `update_body_metrics`. A new scale reading could look like this
 
 ```json
 {
@@ -288,5 +294,14 @@ and `get_bodyweight`. Example input for a scale reading:
 
 The first four metrics use percentages. Masses always use kg, even for a weight in lb.
 Visceral fat is a level, BMI uses kg/m², BMR uses kcal/day and metabolic age uses years.
-Send only measured fields. To correct a manual reading, use its date, time and weight.
-Omitted metrics stay unchanged. Set an individual field to `null` to clear it.
+Send only measured fields. To change metrics on a saved weigh-in use `update_body_metrics`
+with its date and a partial set of values. For example, this updates body fat and clears
+metabolic age, keeping the weight and every other measurement unchanged.
+
+```json
+{"date":"2026-10-20","time":"07:05","metrics":{"bodyFat":21.5,"metabolicAge":null}}
+```
+
+If that date has only one reading, the time is optional. Use the `reading_id` from
+`get_bodyweight` to distinguish readings that share a time. Missing or ambiguous matches
+leave the log unchanged.
