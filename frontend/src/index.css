@@ -4974,3 +4974,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* The e1RM range stays on one line (QA 12-13: "(87–" / "92.6)" split at 390). */
 .e1-range { white-space: nowrap; }
+
+/* xquest: "Recommended" on passkey sign-in (views/Login.jsx) */
+.rec-wrap{position:relative}
+.rec-wrap>.btn{width:100%}
+.rec-badge{
+  position:absolute;top:-9px;inset-inline-end:12px;padding:2px 9px;border-radius:99px;
+  background:var(--green);color:#000;font-size:11px;font-weight:700;letter-spacing:.02em;pointer-events:none;
+  box-shadow:0 0 0 2px var(--bg);
+}
+.rec-note{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--label-2)}
+.rec-note .icn{color:var(--green);flex:none}

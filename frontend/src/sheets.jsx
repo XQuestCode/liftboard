@@ -1,5 +1,6 @@
 import { tempoSheet } from './components/Tempo.jsx'
 import { useCircuit } from './store/useCircuit.js'
+import { splitBuilderSheet, AskAiCard } from './components/SplitBuilder.jsx'   // xquest
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { normalizeTempo, repSec } from './lib/tempo.js'
 import { cleanRepHold, REP_HOLD_MAX } from './lib/rep-hold.ts'
@@ -338,6 +339,14 @@ function StarterPlanChooser({ close }) {
   }
   return <>
     <h3>{t('Choose starter plan')}</h3>
+    {/* xquest: your own days and order (Pull, Push, Legs…) before the fixed plans. */}
+    <div className="list" style={{ marginBottom: 12 }}>
+      <div className="item" data-plan="own" {...tappable(() => { close(); splitBuilderSheet() })}>
+        <span className="lrow-i" style={{ background: 'var(--acc)', color: 'var(--on-acc)' }}><Icon name="calendar" /></span>
+        <div className="grow"><div className="tt">{t('Build my week')}</div><div className="ss">{t('Your days, your order: e.g. Pull, Push, Legs. Exercises included.')}</div></div>
+        <Icon name="chevronRight" className="chev" />
+      </div>
+    </div>
     {profiles.length > 0
       ? <div className="chips" style={{ margin: '0 0 10px' }}>
           <div className="small dim" style={{ width: '100%' }}>{t('Fit to my equipment')}</div>
@@ -358,6 +367,7 @@ function StarterPlanChooser({ close }) {
         })}
       </div>
     </Fragment>)}
+    <AskAiCard onConnect={() => { close(); location.hash = '#/assistants' }} />{/* xquest */}
   </>
 }
 

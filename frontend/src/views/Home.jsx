@@ -1,5 +1,8 @@
 import NutritionHomeCard from '../components/NutritionHomeCard.jsx'   // xquest
 import FriendsHomeCard from '../components/FriendsHomeCard.jsx'   // xquest
+import NotificationsBell from '../components/NotificationsBell.jsx'   // xquest
+// xquest: the beta (dev.liftboard.xquest.dev) says so on Home.
+const IS_BETA = typeof location !== 'undefined' && /^dev\./.test(location.hostname)
 import InstallHomeCard from '../components/InstallHomeCard.jsx'   // xquest
 import AiHomeCard from '../components/AiHomeCard.jsx'   // xquest
 import CommunityHomeCard from '../components/CommunityHomeCard.jsx'   // xquest
@@ -170,8 +173,10 @@ export default function Home() {
   return <div className="narrow">
     <div className="hdr">
       <SeasonDeco spot="header-bats" />
-      <div><h1>{user ? t('Hi {0}', user.name) : 'Liftboard'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
-      <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
+      <div><h1>{user ? t('Hi {0}', user.name) : 'Liftboard'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}{IS_BETA && <span className="beta-pill">{t('Beta')}</span>}</div></div>
+      {/* xquest: the bell (friend requests and what friends do) beside the gear */}
+      <div className="hdr-actions"><NotificationsBell />
+      <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button></div>
     </div>
     <TrainerNotice />
 

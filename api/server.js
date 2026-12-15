@@ -3692,7 +3692,7 @@ const routes = {
   ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest
     users: () => db.users, stateOf: uid => readState(uid), tokens: () => db.apiTokens || [], subs: () => db.subs || [] }),
   ...friendsRoutes({ json, readBody, readSession, tokenAuth, store: friendsStore, audit, origin: ORIGIN, codeGuard, addressOf: limitAddress,
-    userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid) }),
+    userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid), notify: (uid, p) => sendPush(uid, p) }),
 
   /* ---------- trainers, gym leads, studios ---------- */
   // trainers/routes.js. Every decision about another profile is permissions.js; with TRAINERS

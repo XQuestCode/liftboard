@@ -19,7 +19,10 @@ import { CATEGORY_IDS } from '../trainers/scopes.js';
 const DAY = 86400000;
 const isISO = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
-export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, userById, readState, origin, codeGuard, addressOf, audit = () => {} }) {
+export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, userById, readState, origin, codeGuard, addressOf, audit = () => {}, notify = () => {} }) {
+  // A push to the other person's devices (server.js sendPush): someone asked, someone said yes.
+  // Never awaited and never fatal: the request itself has already happened.
+  const tell = (uid, body) => { try { Promise.resolve(notify(uid, { title: 'Liftboard', body, tag: 'friends', url: '#/friends' })).catch(() => {}); } catch { /* no push */ } };
   const query = req => new URL(req.url, 'http://x').searchParams;
   const todayOf = req => {
     const q = query(req).get('today');
@@ -97,13 +100,17 @@ export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, u
       }
       codeGuard.acct.clear(user.id);
       const out = store.request(user.id, o.id);
-      if (!out.already) audit(req, out.status === 'accepted' ? 'friends.accept' : 'friends.request', { user, msg: o.id });
+      if (!out.already) {
+        audit(req, out.status === 'accepted' ? 'friends.accept' : 'friends.request', { user, msg: o.id });
+        tell(o.id, out.status === 'accepted' ? `${user.name || 'Someone'} accepted your friend request` : `${user.name || 'Someone'} wants to be friends`);
+      }
       json(res, 200, { ok: true, ...out, user: person(o) });
     }),
     'POST /api/friends/answer': signedIn(async (req, res, user) => {
       const body = await readBody(req);
       const out = store.answer(user.id, body?.id, !!body?.accept);
       audit(req, 'friends.' + (out.status === 'accepted' ? 'accept' : 'decline'), { user, msg: out.uid });
+      if (out.status === 'accepted') tell(out.uid, `${user.name || 'Someone'} accepted your friend request`);
       json(res, 200, { ok: true, ...out });
     }),
     'POST /api/friends/remove': signedIn(async (req, res, user) => {

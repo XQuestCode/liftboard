@@ -43,8 +43,10 @@ function RegisterSheet({ close }) {
     } catch (e) { if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') useUI.getState().toast(passkeyError(e, t('Registration failed'))) }
   }
   const choose = pwOn && webauthnOK() && <>
-    <Segmented options={[{ value: 'passkey', label: t('Passkey'), icon: 'fingerprint' }, { value: 'password', label: t('Password'), icon: 'key' }]}
+    {/* xquest: passkeys are the way we want people in; a password is the fallback. */}
+    <Segmented options={[{ value: 'passkey', label: t('Passkey (recommended)'), icon: 'fingerprint' }, { value: 'password', label: t('Password'), icon: 'key' }]}
       value={how} onChange={setHow} />
+    {how === 'password' && <div className="rec-note small"><Icon name="fingerprint" /> {t('Passkeys are recommended: faster to sign in, and nothing to forget.')}</div>}
     <div style={{ height: 12 }} />
   </>
   if (pwOn && how === 'password') return <>
@@ -145,7 +147,9 @@ export default function Login({ onBack }) {   // xquest: onBack returns to the l
       {ssoNote}
       {ssoButton}
       {webauthnOK() ? <>
-        <Button variant={sso ? undefined : 'primary'} icon="fingerprint" onClick={signIn}>{t('Sign in with passkey')}</Button>
+        {/* xquest: a "Recommended" badge, so a password is not everyone's first pick. */}
+        <div className="rec-wrap"><Button variant={sso ? undefined : 'primary'} icon="fingerprint" onClick={signIn}>{t('Sign in with passkey')}</Button>
+          {pwOn && <span className="rec-badge" aria-hidden="true">{t('Recommended')}</span>}</div>
         <div style={{ height: 10 }} />
         {pwOn && <><Button icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button><div style={{ height: 10 }} /></>}
         <Button icon="plusCircle" onClick={register}>{t('Create new profile')}</Button>

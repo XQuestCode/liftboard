@@ -10,14 +10,15 @@ import Icon from './Icon.jsx'
 import Elapsed from './Elapsed.jsx'
 import { useConnectionTrouble } from './SyncBanner.jsx'
 import { retapTab } from '../lib/scroll-top.js'
+import { useFriendsData, useFriendsPoll } from '../lib/friends.js'   // xquest
 
 // Module scope, not TabBar's render body. Declared inside it, `Tab` was a new function on every
 // render, so React saw a different component type each time and threw the button away and built a
 // fresh one — on a bar that is fixed on screen, and once a second for the whole of a rest. The
 // state it took with it is the DOM node itself: focus, the :active tint, any in-flight transition.
-function Tab({ active, icon, label, onClick, dot, tour }) {
+function Tab({ active, icon, label, onClick, dot, tour, dotLabel }) {
   return (
-    <button className={active ? 'on' : ''} onClick={onClick} data-tour={tour} aria-label={dot ? label + ', ' + t('Connection problem') : undefined}>
+    <button className={active ? 'on' : ''} onClick={onClick} data-tour={tour} aria-label={dot ? label + ', ' + (dotLabel || t('Connection problem')) : undefined}>
       <span className="tab-ic"><Icon name={icon} />{dot && <span className="tab-dot" aria-hidden="true" />}</span><span>{label}</span>
     </button>
   )
@@ -36,6 +37,11 @@ export default function TabBar({ onStart, onPick }) {
   // With the connection banner switched off, a sync problem shows as a dot on Home, the tab
   // Settings lives under (#369, #330).
   const trouble = useConnectionTrouble()
+  // xquest: Friends has a tab of its own; a request waiting puts a dot on it. The overview is
+  // read here, every few minutes while the app is open, so the dot and Home's bell stay current.
+  useFriendsPoll(!!user)
+  const friends = useFriendsData()
+  const asks = user ? friends?.incoming?.length || 0 : 0
   if (!user && !isGuest) return null
   const cur = loc.pathname.split('/')[1] || 'home'
   // A screen without a tab of its own lights the tab it is opened from (Muscles from both).
@@ -85,6 +91,7 @@ export default function TabBar({ onStart, onPick }) {
   return (
     <nav id="tabbar">
       <Tab active={on('home')} icon="house" label={t('Home')} dot={trouble} onClick={() => switchTab('/home')} tour="tab-home" />
+      <Tab active={on('friends')} icon="people" label={t('Friends')} dot={asks > 0} dotLabel={asks === 1 ? t('1 friend request') : t('{0} friend requests', asks)} onClick={() => switchTab('/friends')} tour="tab-friends" />{/* xquest */}
       <Tab active={on('plan')} icon="calendar" label={t('Plan')} onClick={() => switchTab('/plan')} tour="tab-plan" />
       {/* On the workout screen itself there is nothing to resume, so the button reads as the
           tab it is and stays lit (#29); anywhere else it brings you back to the exercise you

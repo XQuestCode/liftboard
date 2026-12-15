@@ -41,8 +41,8 @@ describe('Plan with no routines', () => {
     act(() => root.render(<Plan />))
     const empty = host.querySelector('.plan-empty')
     const labels = [...empty.querySelectorAll('button')].map(b => b.textContent.trim())
-    expect(labels).toEqual(['Load starter plan', 'New routine'])
-    act(() => [...empty.querySelectorAll('button')][1].click())
+    expect(labels).toEqual(['Build my week', 'Load starter plan', 'New routine'])   // xquest: + Build my week
+    act(() => [...empty.querySelectorAll('button')][2].click())
     expect(mocks.S.routines.length).toBe(1)
     expect(mocks.S.routines[0].ex).toEqual([])
     expect(mocks.nav).toHaveBeenCalledWith('/plan/r/' + mocks.S.routines[0].id)

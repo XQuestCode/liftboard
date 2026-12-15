@@ -73,3 +73,29 @@
 @keyframes fr-ping{0%{box-shadow:0 0 0 2px var(--surface),0 0 0 2px rgba(52,199,89,.6)}70%,100%{box-shadow:0 0 0 2px var(--surface),0 0 0 9px transparent}}
 @keyframes nu-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes nu-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+/* xquest: the bell on Home (components/NotificationsBell.jsx) and its sheet. */
+.nt-bell{position:relative}
+.nt-badge{
+  position:absolute;top:-3px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:var(--red,#ff3b30);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;
+  font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg);pointer-events:none;
+}
+.nt-empty{margin:6px 0 4px}
+.nt-list{display:flex;flex-direction:column}
+.nt-row{display:flex;align-items:center;gap:8px;padding:4px 0}
+.nt-row+.nt-row{box-shadow:inset 0 .5px 0 var(--sep,rgba(127,127,127,.2))}
+.nt-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 4px;border:0;background:none;color:inherit;font:inherit;text-align:start;border-radius:12px}
+.nt-row.new .nt-main{background:rgba(198,244,50,.12);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.nt-av{position:relative;flex:none;display:inline-flex}
+.nt-k{
+  position:absolute;bottom:-3px;inset-inline-end:-5px;width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+  background:var(--acc);color:var(--on-acc);box-shadow:0 0 0 2px var(--bg-el,var(--bg));
+}
+.nt-k .icn{--icon-stroke:2.2}
+.nt-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:var(--fs-subhead,15px);overflow-wrap:anywhere}
+.nt-ex{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-a{display:flex;align-items:center;gap:6px;flex:none}
+/* xquest: Home on the beta site */
+.beta-pill{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:99px;background:var(--orange);color:#000;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}

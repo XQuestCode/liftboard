@@ -155,6 +155,14 @@ function Shell() {
   const navigate = useNavigate()
   const loc = useLocation()
   const navType = useNavigationType()
+  // xquest: a tapped push (a friend request) with the app already open: the worker says where to go.
+  useEffect(() => {
+    const sw = typeof navigator !== 'undefined' ? navigator.serviceWorker : null
+    if (!sw) return
+    const on = e => { const u = e.data?.type === 'lb-open' && typeof e.data.url === 'string' ? e.data.url : ''; if (u.startsWith('#/')) navigate(u.slice(1)) }
+    sw.addEventListener('message', on)
+    return () => sw.removeEventListener('message', on)
+  }, [navigate])
   const { S, user, ready } = useStore()
   // iOS: whether timer sounds get past the ring/silent switch (Settings → Sounds). Page-level,
   // so it is applied here on load and on change rather than at each beep.

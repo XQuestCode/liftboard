@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { splitBuilderSheet } from '../components/SplitBuilder.jsx'   // xquest
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { DAYN, DAYS, weekOrder, weekStartOf, uid, exCount, routineCount, todayISO, fmtDate } from '../lib/format.ts'
@@ -340,6 +341,8 @@ function Schedule({ S, update, nav, mode }) {
     </Section>
 
     {!S.routines.length && <EmptyState className="plan-empty" icon="clipboard" title={t('No routines yet.')} text={t('Make one, or grab the starter plan to get going.')}>
+      {/* xquest: the easy way first: your days, what each one is, done. */}
+      <Button variant="primary" icon="calendar" onClick={() => splitBuilderSheet()}>{t('Build my week')}</Button>
       <Button variant="tinted" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
       <Button variant="plain" icon="plus" onClick={() => newRoutine(update, nav)}>{t('New routine')}</Button>
       {/* Workouts but no routines, an imported history mostly (#1010): start from those. */}
@@ -519,7 +522,9 @@ function Routines({ S, update, nav }) {
       {routines.length > 0
         ? <button className="plan-textbtn" aria-pressed={edit} onClick={() => setEdit(e => !e)}>{edit ? t('Done') : t('Edit')}</button>
         : <span />}
-      <Button size="sm" variant="tinted" icon="plus" data-tour="plan-new" onClick={addRoutine}>{t('New routine')}</Button>
+      {/* xquest: Build my week beside New routine, for a whole week (Pull, Push, Legs…) in two taps a day. */}
+      <span className="plan-new-btns"><Button size="sm" variant="tinted" icon="calendar" onClick={() => splitBuilderSheet()}>{t('Build my week')}</Button>
+      <Button size="sm" variant="tinted" icon="plus" data-tour="plan-new" onClick={addRoutine}>{t('New routine')}</Button></span>
     </div>
     {routines.length ? <>
       {edit

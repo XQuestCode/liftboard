@@ -1,0 +1,19 @@
+/* xquest: Build my week (components/SplitBuilder.jsx) */
+.sb-sub{margin:-2px 0 14px}
+.sb-h{font-weight:700;font-size:var(--fs-subhead,15px);margin:14px 0 8px}
+.sb-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sb-day{min-height:44px;border-radius:12px;border:0;background:var(--surface);color:var(--label);font:inherit;font-weight:600;font-size:14px}
+.sb-day.on{background:var(--acc);color:var(--on-acc)}
+.sb-list{display:flex;flex-direction:column;gap:10px}
+.sb-row{background:var(--surface);border-radius:14px;padding:10px 12px}
+.sb-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sb-row-h .small{text-align:end}
+.sb-kinds{display:flex;flex-wrap:wrap;gap:6px}
+.sb-kinds .chip{min-height:36px}
+.sb-note{margin-top:10px}
+.sb-ai{margin-top:18px;padding:12px;border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sb-ai-h{display:flex;align-items:center;gap:8px}
+.sb-ai-h .icn{color:var(--purple,#bf5af2)}
+.sb-ai-p{width:100%;display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:start;border:0;border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--label);font:inherit;font-size:14px}
+.sb-ai-p .icn{flex:none;color:var(--label-3)}
+.plan-new-btns{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}

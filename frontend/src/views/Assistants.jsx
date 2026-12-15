@@ -21,8 +21,16 @@ import Icon from '../components/Icon.jsx'
 import { Section, Row, Button } from '../components/ui.jsx'
 import { helpPrompt, startPrompt } from '../lib/ai-prompts.js'   // xquest
 import '../components/xquest-cards.css'   // xquest
+import { AI_PLAN_PROMPTS } from '../components/SplitBuilder.jsx'   // xquest
+import '../components/split-builder.css'   // xquest
 
 const open = url => window.open(url, '_blank', 'noopener')
+// xquest: what people actually say, shown on the page.
+const HOW_EXAMPLES = () => [
+  t('Log today: bench press 60 kg 8, 8, 6, then rows 50 kg 3 sets of 10.'),
+  t('I had chicken, rice and a protein shake for lunch.'),
+  ...AI_PLAN_PROMPTS().slice(0, 1),
+]
 const POLL_MS = 5000
 
 export default function Assistants() {
@@ -86,6 +94,18 @@ export default function Assistants() {
     </div>
     <p className="as-lead">{t('Connect Claude, ChatGPT or Gemini once. Then just tell it what you ate or lifted, and it fills in Liftboard for you. Works with the plan you already have, and takes about a minute.')}</p>
     <p className="as-lead">{t('Any other AI app with MCP works too: pick Other apps below.')}</p>{/* xquest */}
+    {/* xquest: people expected a chat inside Liftboard. Say where the talking happens. */}
+    <div className="as-how" role="note">
+      <b>{t('How it works')}</b>
+      <ol>
+        <li><span className="as-n" aria-hidden="true">1</span><span>{t('Connect your AI once, with the steps below.')}</span></li>
+        <li><span className="as-n" aria-hidden="true">2</span><span>{t('Then open Claude, ChatGPT or Gemini in their own app or website, not in Liftboard. Liftboard has no chat box.')}</span></li>
+        <li><span className="as-n" aria-hidden="true">3</span><span>{t('Talk to it there like you always do. It writes into Liftboard for you, and you see it here in a few seconds.')}</span></li>
+      </ol>
+      <div className="as-how-ex"><b>{t('Things to say, tap to copy:')}</b>
+        {HOW_EXAMPLES().map((x, i) => <button key={i} type="button" className="sb-ai-p" onClick={() => copyPrompt(x)}><span>“{x}”</span><Icon name="copy" /></button>)}
+      </div>
+    </div>
 
     {!mcp ? <Unavailable user={user} config={config} nav={nav} /> : <>
       <Section title={t('Your server address')} footer={reach === 'public'

@@ -29,6 +29,28 @@ export function useFriends() {
   return { data, error, reload }
 }
 
+/** The last overview read, without asking the server again (the tab bar's dot, the bell). */
+export function useFriendsData() {
+  const [data, setData] = useState(last)
+  useEffect(() => { listeners.add(setData); setData(last); return () => listeners.delete(setData) }, [])
+  return data
+}
+
+/** Keeps the overview fresh while the app is open: at start, every few minutes while it is on
+ * screen, and whenever it comes back to the front. So a request shows on the bell and the
+ * Friends tab without opening Friends first. */
+export const FRIENDS_POLL_MS = 3 * 60 * 1000
+export function useFriendsPoll(on) {
+  useEffect(() => {
+    if (!on) return
+    const go = () => { if (document.visibilityState !== 'hidden') readFriends().catch(() => {}) }
+    go()
+    const iv = setInterval(go, FRIENDS_POLL_MS)
+    document.addEventListener('visibilitychange', go)
+    return () => { clearInterval(iv); document.removeEventListener('visibilitychange', go) }
+  }, [on])
+}
+
 /** "FR-ABCD-EFGH" out of a pasted link, a scanned QR or a code typed with spaces. */
 export function codeFrom(text) {
   const s = String(text || '')

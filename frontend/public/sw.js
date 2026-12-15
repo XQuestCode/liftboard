@@ -220,15 +220,20 @@ self.addEventListener('push', e => {
       // The status bar draws the badge as a mask: the mark in white on clear, not the square icon.
       badge: 'badge-96.png',
       tag,
-      renotify: true
+      renotify: true,
+      // xquest: where a tap goes ('#/friends' for a friend request); the app's own hash route.
+      data: { url: typeof data.url === 'string' && data.url.startsWith('#/') ? data.url : null }
     })
   })())
 })
 self.addEventListener('notificationclick', e => {
   e.notification.close()
+  const hash = e.notification.data?.url || ''
   e.waitUntil(self.clients.matchAll({ type: 'window' }).then(clients => {
     const c = clients.find(c => 'focus' in c)
-    return c ? c.focus() : self.clients.openWindow('./')
+    // xquest: an open app is told where to go (App.jsx listens); a closed one opens there.
+    if (c) { if (hash) c.postMessage({ type: 'lb-open', url: hash }); return c.focus() }
+    return self.clients.openWindow('./' + hash)
   }))
 })
 // The push service rotated the subscription (key change, expiry): subscribe again with the same
