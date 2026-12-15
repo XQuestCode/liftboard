@@ -3,11 +3,16 @@
   max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px;border-radius:24px;
   background:var(--surface-raised,var(--surface));color:var(--label);outline:none;
   box-shadow:inset 0 0 0 var(--hair,.5px) var(--raised-line,transparent),0 24px 64px -16px rgba(0,0,0,.6)}
+/* The card takes focus when it opens (for screen readers); the app's global focus ring then drew
+   a square-cornered green box around the rounded card, out of line with it. The card is the
+   dialog, not a control: no ring. Its buttons keep theirs. */
+.wl .wl-card:focus,.wl .wl-card:focus-visible{outline:none}
+/* Every step dash the same length: a longer current one read as two boxes out of line. */
 .wl-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .wl-dots{display:flex;gap:6px}
-.wl-dots i{width:22px;height:5px;border-radius:3px;background:var(--surface-3,rgba(127,127,127,.3));transition:background-color .2s ease,width .2s ease}
+.wl-dots i{width:28px;height:5px;border-radius:3px;background:var(--surface-3,rgba(127,127,127,.3));transition:background-color .2s ease,width .2s ease}
 .wl-dots i.done{background:var(--acc-ink,var(--acc))}
-.wl-dots i.on{width:34px;background:var(--acc)}
+.wl-dots i.on{background:var(--acc)}
 .wl-skip{border:0;background:none;color:var(--label-2,var(--label));font:inherit;font-size:var(--fs-subhead);padding:6px 2px;cursor:pointer}
 .wl-skip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 .wl-card h2{margin:0 0 4px;font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:var(--label);text-transform:none}

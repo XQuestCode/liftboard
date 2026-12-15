@@ -10,6 +10,7 @@
 .sb-row-h .small{text-align:end}
 .sb-kinds{display:flex;flex-wrap:wrap;gap:6px}
 .sb-kinds .chip{min-height:36px}
+.sb-kinds .chip:not(.on){background:var(--surface-3,rgba(127,127,127,.22))}
 .sb-note{margin-top:10px}
 .sb-ai{margin-top:18px;padding:12px;border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .sb-ai-h{display:flex;align-items:center;gap:8px}
