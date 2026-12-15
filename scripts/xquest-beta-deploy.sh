@@ -27,6 +27,15 @@ if [ "$want" = "$(cat .xq-deployed 2>/dev/null || true)" ] && [ "$prev" = "$want
 fi
 echo "== beta ${prev:0:8} -> ${want:0:8}"
 git reset -q --hard "$want"
+# No downtime (scripts/xquest-bluegreen.sh, from the beta's own checkout): the next copy starts beside
+# the running one and takes over. If it cannot, the running copy never stopped, so going back is
+# only the checkout. A commit from before that script deploys the old way.
+if [ -x scripts/xquest-bluegreen.sh ]; then
+  if scripts/xquest-bluegreen.sh beta; then echo "$want" > .xq-deployed; echo "== live: https://dev.liftboard.xquest.dev"; exit 0; fi
+  echo "!! beta deploy failed: ${prev:0:8} keeps running"
+  git reset -q --hard "$prev"
+  exit 1
+fi
 if up; then echo "$want" > .xq-deployed; echo "== live: https://dev.liftboard.xquest.dev"; exit 0; fi
 echo "!! beta deploy failed: going back to ${prev:0:8}"
 git reset -q --hard "$prev"
