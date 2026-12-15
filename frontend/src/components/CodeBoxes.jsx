@@ -22,8 +22,9 @@ export default function CodeBoxes({ value, onChange, groups = 3, size = 4, first
   const input = i => e => {
     const typed = clean(e.target.value)
     if (typed.length > size) {
-      // A paste or an autofill: everything from this box on, spread over the boxes.
-      const all = clean(parts.slice(0, i).join('') + typed)
+      // A paste, an autofill, or typing on into a full box: spread over the boxes, keeping what
+      // the later boxes already hold (fast typing can land in a box before focus moves on).
+      const all = clean(parts.slice(0, i).join('') + typed + parts.slice(i + 1).join(''))
       const ps = splitCode(all, groups, size)
       emit(ps)
       const last = ps.findIndex(p => p.length < size)

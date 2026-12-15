@@ -6,6 +6,7 @@ export const BRAND = 'Liftboard'
 // "Liftboard Beta" (BRAND_SHOWN, what t() swaps in) and the logo carries a Beta pill.
 export const IS_BETA = typeof location !== 'undefined' && /^dev\./.test(location.hostname || '')
 export const BRAND_SHOWN = IS_BETA ? BRAND + ' Beta' : BRAND
+if (IS_BETA && typeof document !== 'undefined' && !/Beta/.test(document.title)) document.title = document.title.replace(/^Liftboard/, BRAND_SHOWN)
 export const BRAND_SITE = 'liftboard.xquest.dev'
 // The source of exactly what runs at BRAND_SITE (AGPL v3 §13: users of a modified version served
 // over a network are offered its source). Linked from Settings → About and the landing page.

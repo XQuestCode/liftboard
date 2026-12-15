@@ -55,6 +55,12 @@ describe('CodeBoxes: the Add this device code in three boxes', () => {
     expect(seen.value).toBe('K7WQ-2MZP-4HXA')
   })
 
+  it('typing on into a full box moves the extra on and keeps what the next box holds', () => {
+    const { boxes, seen } = mount('K7WQ-2MZP-H')
+    type(boxes()[1], '2MZP4')
+    expect(seen.value).toBe('K7WQ-2MZP-4H')
+  })
+
   it('clearing every box gives an empty value', () => {
     const { boxes, seen } = mount('K7WQ')
     type(boxes()[0], '')
