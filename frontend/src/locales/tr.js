@@ -6445,5 +6445,10 @@ export default {
   "Empty: you pick the exercises": "Boş: egzersizleri sen seç",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Kod, {0}/{1}. parça",
-  "The code has 12 characters. Check all three boxes.": "Kod 12 karakterden oluşur. Üç kutuyu da kontrol edin."
+  "The code has 12 characters. Check all three boxes.": "Kod 12 karakterden oluşur. Üç kutuyu da kontrol edin.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Arkadaşlar'ın artık kendi sekmesi var, Ana sayfadaki zil arkadaşlık isteklerini ve arkadaşlarının yaptıklarını gösteriyor.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Haftamı kur: antrenman günlerini ve her günün ne olacağını seç, örneğin Çekiş, İtiş, Bacak.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Yapay zekanı bağla artık nasıl çalıştığını anlatıyor: yapay zekayla kendi uygulamasında konuşursun.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Cihaz ekleme: kod üç kutuya yazılır, tire yazmana gerek yok."
 }

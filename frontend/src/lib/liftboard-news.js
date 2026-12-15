@@ -9,6 +9,12 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.5.0': () => [
+    { icon: 'people', text: t('Friends has its own tab, and the bell on Home shows friend requests and what your friends did.') },
+    { icon: 'calendar', text: t('Build my week: pick your training days and what each one is, like Pull, Push, Legs.') },
+    { icon: 'chat', text: t('Connect your AI now explains how it works: you talk to your AI in its own app.') },
+    { icon: 'key', text: t('Adding a device: the code goes in three boxes, no dashes to type.') },
+  ],
   '1.4.0': () => [
     { icon: 'chat', text: t('Send feedback') + ': ' + t('Ideas and problems go straight to the team') },
     { icon: 'brandDiscord', text: t('Join the Liftboard Discord') + ': ' + t('Get help, compare lifts with friends, and tell us what to build next.') },

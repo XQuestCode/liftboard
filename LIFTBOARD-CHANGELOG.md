@@ -11,6 +11,27 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.5.0 (2026-12-15), built on openGym 1.4.7
+
+- **Friends tab:** Friends has its own tab in the bar, with a dot while a friend request waits.
+- **Notifications bell** on Home: friend requests (accept or decline in place), new friends,
+  records, who trained today and who leads the week. A push when someone asks to be friends or
+  says yes.
+- **Build my week:** pick your training days and what each one is (Pull, Push, Legs in any order,
+  Upper, Lower, Full body or your own), on Plan and in the starter plan chooser; plus requests to
+  copy for your AI.
+- **Connect your AI** explains how it works: you talk to Claude, ChatGPT or Gemini in their own
+  app; Liftboard has no chat box. Examples to copy.
+- **Passkeys recommended:** a Recommended badge on passkey sign-in, "Passkey (recommended)" when
+  creating a profile.
+- **Add this device:** the code goes in three boxes that move on by themselves; no dashes to type,
+  and a pasted code fills all three.
+- **Onboarding:** the welcome card no longer shows a stray green ring, and the step dashes are
+  one length.
+- **No downtime on updates:** a deploy starts the new version beside the running one and hands
+  over (scripts/xquest-bluegreen.sh, api/boot.js, api/writer-lock.js).
+- **Beta site** at dev.liftboard.xquest.dev, labelled Beta everywhere, with its own icon.
+
 ## v1.4.1 (2026-12-14), built on openGym 1.4.7
 
 - **Friends:** the weekly board says "You lead with 3" instead of "You leads with 3" (all 30 languages).

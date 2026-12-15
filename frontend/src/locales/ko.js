@@ -6445,5 +6445,10 @@ export default {
   "Empty: you pick the exercises": "비어 있음: 운동은 직접 골라요",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "코드, {1}개 중 {0}번째",
-  "The code has 12 characters. Check all three boxes.": "코드는 12자입니다. 세 칸을 모두 확인하세요."
+  "The code has 12 characters. Check all three boxes.": "코드는 12자입니다. 세 칸을 모두 확인하세요.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "친구에 전용 탭이 생겼고, 홈의 종에서 친구 요청과 친구들의 활동을 볼 수 있어요.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "내 주간 만들기: 운동하는 날과 각 날의 종류를 고르세요. 예: 당기기, 밀기, 하체.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "‘AI 연결’에서 작동 방식을 설명해요: AI와는 그 AI의 앱에서 대화해요.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "기기 추가: 코드는 세 칸에 입력하고 대시는 입력하지 않아요."
 }

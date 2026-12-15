@@ -6352,5 +6352,10 @@ export default {
   "Empty: you pick the exercises": "ריק: אתם בוחרים את התרגילים",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "קוד, חלק {0} מתוך {1}",
-  "The code has 12 characters. Check all three boxes.": "לקוד יש 12 תווים. בדקו את שלוש התיבות."
+  "The code has 12 characters. Check all three boxes.": "לקוד יש 12 תווים. בדקו את שלוש התיבות.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "לחברים יש עכשיו לשונית משלהם, והפעמון בבית מציג בקשות חברות ומה החברים שלך עשו.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "בנה את השבוע שלי: בחרו ימי אימון ומה כל יום, כמו משיכה, דחיפה, רגליים.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "„חיבור ה-AI” מסביר עכשיו איך זה עובד: מדברים עם ה-AI באפליקציה שלו.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "הוספת מכשיר: הקוד נכתב בשלוש תיבות, בלי מקפים."
 }

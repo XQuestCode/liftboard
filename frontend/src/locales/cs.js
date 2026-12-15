@@ -6411,5 +6411,10 @@ export default {
   "Empty: you pick the exercises": "Prázdné: cviky vybereš ty",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Kód, část {0} z {1}",
-  "The code has 12 characters. Check all three boxes.": "Kód má 12 znaků. Zkontrolujte všechna tři pole."
+  "The code has 12 characters. Check all three boxes.": "Kód má 12 znaků. Zkontrolujte všechna tři pole.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Přátelé mají vlastní kartu a zvonek na Domů ukazuje žádosti o přátelství a co tvoji přátelé dělali.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Sestav můj týden: vyber tréninkové dny a co je každý z nich, třeba Tahy, Tlaky, Nohy.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Připojení AI teď vysvětluje, jak to funguje: s AI mluvíš v její vlastní aplikaci.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Přidání zařízení: kód se píše do tří polí, bez pomlček."
 }

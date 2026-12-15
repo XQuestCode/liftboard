@@ -4847,7 +4847,12 @@ export const PT_BR_OVERRIDES = {
   "Empty: you pick the exercises": "Vazio: você escolhe os exercícios",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Código, parte {0} de {1}",
-  "The code has 12 characters. Check all three boxes.": "O código tem 12 caracteres. Confira as três caixas."
+  "The code has 12 characters. Check all three boxes.": "O código tem 12 caracteres. Confira as três caixas.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Amigos tem sua própria aba, e o sino no Início mostra pedidos de amizade e o que seus amigos fizeram.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Montar minha semana: escolha os dias de treino e o que é cada um, como Puxar, Empurrar, Pernas.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Conecte sua IA agora explica como funciona: você conversa com sua IA no próprio app dela.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Adicionar um dispositivo: o código vai em três caixas, sem hífens."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

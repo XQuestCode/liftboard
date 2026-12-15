@@ -6411,5 +6411,10 @@ export default {
   "Empty: you pick the exercises": "خالی: حرکت‌ها را خودت انتخاب می‌کنی",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "کد، بخش {0} از {1}",
-  "The code has 12 characters. Check all three boxes.": "کد ۱۲ نویسه دارد. هر سه کادر را بررسی کنید."
+  "The code has 12 characters. Check all three boxes.": "کد ۱۲ نویسه دارد. هر سه کادر را بررسی کنید.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "دوستان حالا زبانه خودش را دارد و زنگوله صفحه اصلی درخواست‌های دوستی و کارهای دوستانت را نشان می‌دهد.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "ساختن هفته من: روزهای تمرین و نوع هر روز را انتخاب کن، مثل کشش، فشار، پا.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "«وصل کردن هوش مصنوعی» حالا توضیح می‌دهد چطور کار می‌کند: با هوش مصنوعی در برنامه خودش حرف می‌زنی.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "افزودن دستگاه: کد در سه کادر نوشته می‌شود، بدون خط تیره."
 }

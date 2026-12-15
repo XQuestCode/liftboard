@@ -6492,5 +6492,10 @@ export default {
   "Empty: you pick the exercises": "Tom: du väljer övningarna",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Kod, del {0} av {1}",
-  "The code has 12 characters. Check all three boxes.": "Koden har 12 tecken. Kontrollera alla tre rutorna."
+  "The code has 12 characters. Check all three boxes.": "Koden har 12 tecken. Kontrollera alla tre rutorna.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Vänner har en egen flik, och klockan på Hem visar vänförfrågningar och vad dina vänner har gjort.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Bygg min vecka: välj träningsdagar och vad varje dag är, till exempel Drag, Press, Ben.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Anslut din AI förklarar nu hur det fungerar: du pratar med din AI i dess egen app.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Lägga till en enhet: koden skrivs i tre rutor, inga bindestreck."
 }

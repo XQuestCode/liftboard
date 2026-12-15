@@ -6445,5 +6445,10 @@ export default {
   "Empty: you pick the exercises": "空白：动作由你来选",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "代码，第 {0} 部分，共 {1} 部分",
-  "The code has 12 characters. Check all three boxes.": "代码共 12 个字符。请检查全部三个框。"
+  "The code has 12 characters. Check all three boxes.": "代码共 12 个字符。请检查全部三个框。",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "好友有了自己的标签页，主页的铃铛会显示好友请求和好友的动态。",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "安排我的一周：选择训练日和每天练什么，比如拉、推、腿。",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "“连接你的 AI”现在会说明它如何运作：你在 AI 自己的应用里和它对话。",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "添加设备：代码分三个框输入，无需输入短横线。"
 }

@@ -6411,5 +6411,10 @@ export default {
   "Empty: you pick the exercises": "Trống: bạn tự chọn bài tập",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Mã, phần {0}/{1}",
-  "The code has 12 characters. Check all three boxes.": "Mã có 12 ký tự. Hãy kiểm tra cả ba ô."
+  "The code has 12 characters. Check all three boxes.": "Mã có 12 ký tự. Hãy kiểm tra cả ba ô.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Bạn bè giờ có thẻ riêng, và chuông ở Trang chủ hiện lời mời kết bạn cùng những gì bạn bè đã làm.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Xây tuần của tôi: chọn ngày tập và mỗi ngày tập gì, như Kéo, Đẩy, Chân.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Kết nối AI giờ giải thích cách hoạt động: bạn trò chuyện với AI trong ứng dụng của chính nó.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Thêm thiết bị: mã nhập vào ba ô, không cần gõ dấu gạch."
 };

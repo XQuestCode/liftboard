@@ -6377,5 +6377,10 @@ export default {
   "Empty: you pick the exercises": "空：種目は自分で選ぶ",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "コード（{1}つ中{0}つ目）",
-  "The code has 12 characters. Check all three boxes.": "コードは12文字です。3つの欄をすべて確認してください。"
+  "The code has 12 characters. Check all three boxes.": "コードは12文字です。3つの欄をすべて確認してください。",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "フレンドに専用タブができ、ホームのベルでフレンド申請や友達の活動を確認できます。",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "週を組む：トレーニング日と各日の内容を選べます（例：プル、プッシュ、脚）。",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "「AIを接続」で仕組みを説明：AIとはそのAI自身のアプリで話します。",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "デバイスの追加：コードは3つの欄に入力、ハイフンは不要です。"
 }

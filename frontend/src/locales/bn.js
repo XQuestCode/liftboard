@@ -6524,5 +6524,10 @@ export default {
   "Empty: you pick the exercises": "খালি: ব্যায়াম আপনি বাছবেন",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "কোড, {1}-এর মধ্যে {0} অংশ",
-  "The code has 12 characters. Check all three boxes.": "কোডে ১২টি অক্ষর আছে। তিনটি বাক্সই দেখে নিন।"
+  "The code has 12 characters. Check all three boxes.": "কোডে ১২টি অক্ষর আছে। তিনটি বাক্সই দেখে নিন।",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "ফ্রেন্ডসের এখন নিজস্ব ট্যাব আছে, আর হোমের ঘণ্টায় বন্ধুত্বের অনুরোধ ও বন্ধুরা কী করল তা দেখা যায়।",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "আমার সপ্তাহ বানাও: ট্রেনিংয়ের দিন আর প্রতিটি দিন কী হবে বেছে নাও, যেমন পুল, পুশ, লেগস।",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "‘তোমার AI যুক্ত করো’ এখন বুঝিয়ে দেয় এটা কীভাবে কাজ করে: তুমি AI-এর সঙ্গে তার নিজের অ্যাপেই কথা বলো।",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "ডিভাইস যোগ করা: কোড তিনটি বাক্সে বসে, ড্যাশ টাইপ করতে হয় না।"
 }

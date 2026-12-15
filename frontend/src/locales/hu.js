@@ -6448,5 +6448,10 @@ export default {
   "Empty: you pick the exercises": "Üres: te választod a gyakorlatokat",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Kód, {0}. rész a {1}-ből",
-  "The code has 12 characters. Check all three boxes.": "A kód 12 karakteres. Ellenőrizd mindhárom mezőt."
+  "The code has 12 characters. Check all three boxes.": "A kód 12 karakteres. Ellenőrizd mindhárom mezőt.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "A Barátoknak saját lapja van, a Kezdőlap csengője pedig mutatja a barátkéréseket és hogy mit csináltak a barátaid.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Építsd fel a hetem: válaszd ki az edzésnapokat és hogy melyik mi legyen, például Húzás, Nyomás, Láb.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Az MI csatlakoztatása most elmagyarázza, hogyan működik: az MI-vel a saját alkalmazásában beszélsz.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Eszköz hozzáadása: a kód három mezőbe kerül, kötőjelek nélkül."
 }

@@ -6441,5 +6441,10 @@ export default {
   "Empty: you pick the exercises": "Tuščia: pratimus renkiesi pats",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Kodas, {0} dalis iš {1}",
-  "The code has 12 characters. Check all three boxes.": "Kodą sudaro 12 simbolių. Patikrinkite visus tris laukelius."
+  "The code has 12 characters. Check all three boxes.": "Kodą sudaro 12 simbolių. Patikrinkite visus tris laukelius.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Draugai turi savo skirtuką, o Pradžios varpelis rodo draugystės kvietimus ir ką veikė draugai.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Sudaryk mano savaitę: pasirink treniruočių dienas ir ką daryti kiekvieną, pvz., Traukimas, Stūmimas, Kojos.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "„Prijunk DI“ dabar paaiškina, kaip tai veikia: su DI kalbi jo paties programėlėje.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Įrenginio pridėjimas: kodas rašomas į tris laukelius, be brūkšnelių."
 }

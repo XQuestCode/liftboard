@@ -6410,5 +6410,10 @@ export default {
   "Empty: you pick the exercises": "Kosong: kamu pilih latihannya",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Kode, bagian {0} dari {1}",
-  "The code has 12 characters. Check all three boxes.": "Kode terdiri dari 12 karakter. Periksa ketiga kotak."
+  "The code has 12 characters. Check all three boxes.": "Kode terdiri dari 12 karakter. Periksa ketiga kotak.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Teman kini punya tab sendiri, dan lonceng di Beranda menampilkan permintaan teman dan apa yang dilakukan temanmu.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Susun mingguku: pilih hari latihan dan isinya, seperti Tarik, Dorong, Kaki.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Hubungkan AI kini menjelaskan cara kerjanya: kamu bicara dengan AI di aplikasinya sendiri.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Menambah perangkat: kode diisi di tiga kotak, tanpa tanda hubung."
 };

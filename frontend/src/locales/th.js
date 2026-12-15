@@ -6456,5 +6456,10 @@ export default {
   "Empty: you pick the exercises": "ว่าง: คุณเลือกท่าเอง",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "รหัส ส่วนที่ {0} จาก {1}",
-  "The code has 12 characters. Check all three boxes.": "รหัสมี 12 ตัวอักษร ตรวจสอบทั้งสามช่อง"
+  "The code has 12 characters. Check all three boxes.": "รหัสมี 12 ตัวอักษร ตรวจสอบทั้งสามช่อง",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "เพื่อนมีแท็บของตัวเองแล้ว และกระดิ่งที่หน้าหลักแสดงคำขอเป็นเพื่อนและสิ่งที่เพื่อนทำ",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "สร้างสัปดาห์ของฉัน: เลือกวันฝึกและสิ่งที่ทำในแต่ละวัน เช่น ดึง ดัน ขา",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "‘เชื่อมต่อ AI’ อธิบายวิธีทำงานแล้ว: คุณคุยกับ AI ในแอปของมันเอง",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "เพิ่มอุปกรณ์: ใส่รหัสในสามช่อง ไม่ต้องพิมพ์ขีด"
 }

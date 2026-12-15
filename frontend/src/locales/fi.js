@@ -6352,5 +6352,10 @@ export default {
   "Empty: you pick the exercises": "Tyhjä: valitset liikkeet itse",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Koodi, osa {0}/{1}",
-  "The code has 12 characters. Check all three boxes.": "Koodissa on 12 merkkiä. Tarkista kaikki kolme ruutua."
+  "The code has 12 characters. Check all three boxes.": "Koodissa on 12 merkkiä. Tarkista kaikki kolme ruutua.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Kavereilla on oma välilehti, ja Kodin kello näyttää kaveripyynnöt ja mitä kaverisi tekivät.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Rakenna viikkoni: valitse treenipäivät ja mitä kukin on, kuten Veto, Työntö, Jalat.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Yhdistä tekoäly kertoo nyt, miten se toimii: puhut tekoälylle sen omassa sovelluksessa.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Laitteen lisääminen: koodi kirjoitetaan kolmeen ruutuun, ei viivoja."
 }

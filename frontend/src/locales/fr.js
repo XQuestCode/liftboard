@@ -6445,5 +6445,10 @@ export default {
   "Empty: you pick the exercises": "Vide : tu choisis les exercices",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Code, partie {0} sur {1}",
-  "The code has 12 characters. Check all three boxes.": "Le code compte 12 caractères. Vérifiez les trois cases."
+  "The code has 12 characters. Check all three boxes.": "Le code compte 12 caractères. Vérifiez les trois cases.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Amis a son propre onglet, et la cloche de l'Accueil montre les demandes d'ami et ce que vos amis ont fait.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Construire ma semaine : choisissez vos jours d'entraînement et ce qu'est chacun, comme Tirage, Poussée, Jambes.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "Connecter votre IA explique maintenant comment ça marche : vous parlez à votre IA dans sa propre app.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Ajouter un appareil : le code se tape dans trois cases, sans tirets."
 }

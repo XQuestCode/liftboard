@@ -6442,5 +6442,10 @@ export default {
   "Empty: you pick the exercises": "Порожньо: вправи обираєш ти",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "Код, частина {0} з {1}",
-  "The code has 12 characters. Check all three boxes.": "Код має 12 символів. Перевірте всі три поля."
+  "The code has 12 characters. Check all three boxes.": "Код має 12 символів. Перевірте всі три поля.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Друзі тепер мають власну вкладку, а дзвіночок на Головній показує запити в друзі й що робили друзі.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Скласти мій тиждень: виберіть дні тренувань і що в кожен, наприклад Тяга, Жим, Ноги.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "«Підключити ШІ» тепер пояснює, як це працює: ви говорите з ШІ в його власному застосунку.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Додавання пристрою: код вводиться в три поля, дефіси не потрібні."
 }

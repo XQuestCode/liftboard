@@ -6500,5 +6500,10 @@ export default {
   "Empty: you pick the exercises": "فارغ: أنت تختار التمارين",
   // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
   "Code, part {0} of {1}": "الرمز، الجزء {0} من {1}",
-  "The code has 12 characters. Check all three boxes.": "الرمز من 12 حرفًا. تحقّق من المربعات الثلاثة."
+  "The code has 12 characters. Check all three boxes.": "الرمز من 12 حرفًا. تحقّق من المربعات الثلاثة.",
+  // --- xquest: Liftboard strings (What.s new 1.5.0), 2026-12-15 ---
+  "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "للأصدقاء الآن تبويب خاص، وجرس الصفحة الرئيسية يعرض طلبات الصداقة وما فعله أصدقاؤك.",
+  "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "ابنِ أسبوعي: اختر أيام تمرينك وما يكون كل يوم، مثل سحب، دفع، أرجل.",
+  "Connect your AI now explains how it works: you talk to your AI in its own app.": "صفحة «اربط الذكاء الاصطناعي» تشرح الآن طريقة العمل: تتحدث إلى مساعدك في تطبيقه الخاص.",
+  "Adding a device: the code goes in three boxes, no dashes to type.": "إضافة جهاز: يُكتب الرمز في ثلاثة مربعات، دون كتابة شرطات."
 }
