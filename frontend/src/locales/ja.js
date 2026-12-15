@@ -6414,5 +6414,9 @@ export default {
   "{0} of {1} on target": "{1}件中{0}件が目標内",
   "{0} tracked": "{0}件を追跡中",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "更新中"
+  "Refreshing": "更新中",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "カロリーの横でカフェインを、専用セクションで微量栄養素を記録。追跡する項目は追加・削除でき、AIにも頼めます。",
+  "When your AI logs something, the app shows it straight away.": "AIが記録すると、アプリにすぐ反映されます。",
+  "Pull down at the top of a page to refresh.": "ページの上で下に引っ張ると更新できます。"
 }

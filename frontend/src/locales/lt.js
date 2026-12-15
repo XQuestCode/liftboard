@@ -6478,5 +6478,9 @@ export default {
   "{0} of {1} on target": "{0} iš {1} pasiekta",
   "{0} tracked": "Sekama: {0}",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Atnaujinama"
+  "Refreshing": "Atnaujinama",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Sek kofeiną šalia kalorijų, o mikroelementus atskiroje dalyje. Pridėk ar pašalink, ką seki, arba paprašyk DI.",
+  "When your AI logs something, the app shows it straight away.": "Kai tavo DI ką nors įrašo, programėlė tai parodo iškart.",
+  "Pull down at the top of a page to refresh.": "Norėdamas atnaujinti, patrauk puslapio viršų žemyn."
 }

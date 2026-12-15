@@ -6485,5 +6485,9 @@ export default {
   "{0} of {1} on target": "{1}-ből {0} a célon",
   "{0} tracked": "{0} követve",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Frissítés"
+  "Refreshing": "Frissítés",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Kövesd a koffeint a kalóriák mellett, a mikrotápanyagokat külön részben. Add hozzá vagy töröld, amit követsz, vagy kérd meg az MI-t.",
+  "When your AI logs something, the app shows it straight away.": "Ha az MI-d rögzít valamit, az app azonnal mutatja.",
+  "Pull down at the top of a page to refresh.": "Frissítéshez húzd le az oldal tetejét."
 }

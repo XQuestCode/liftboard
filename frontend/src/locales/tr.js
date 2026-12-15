@@ -6482,5 +6482,9 @@ export default {
   "{0} of {1} on target": "{1} hedefin {0} tanesi tuttu",
   "{0} tracked": "{0} takipte",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Yenileniyor"
+  "Refreshing": "Yenileniyor",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Kafeini kalorilerinin yanında, mikro besinleri kendi bölümünde takip et. Takip ettiklerini ekle ya da kaldır veya yapay zekandan iste.",
+  "When your AI logs something, the app shows it straight away.": "Yapay zekan bir şey kaydettiğinde uygulama hemen gösterir.",
+  "Pull down at the top of a page to refresh.": "Yenilemek için sayfanın üstünden aşağı çek."
 }

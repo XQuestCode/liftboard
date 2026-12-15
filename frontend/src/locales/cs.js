@@ -6448,5 +6448,9 @@ export default {
   "{0} of {1} on target": "{0} z {1} v cíli",
   "{0} tracked": "Sledováno: {0}",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Obnovuji"
+  "Refreshing": "Obnovuji",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Sleduj kofein vedle kalorií a mikroživiny ve vlastní sekci. Přidej nebo odeber, co sleduješ, nebo o to požádej AI.",
+  "When your AI logs something, the app shows it straight away.": "Když tvoje AI něco zapíše, aplikace to hned ukáže.",
+  "Pull down at the top of a page to refresh.": "Pro obnovení stáhni stránku shora dolů."
 }

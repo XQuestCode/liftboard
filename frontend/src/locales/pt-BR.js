@@ -4884,7 +4884,11 @@ export const PT_BR_OVERRIDES = {
   "{0} of {1} on target": "{0} de {1} na meta",
   "{0} tracked": "{0} acompanhados",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Atualizando"
+  "Refreshing": "Atualizando",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Acompanhe a cafeína ao lado das calorias e os micronutrientes em uma seção própria. Adicione ou remova o que acompanha, ou peça para sua IA.",
+  "When your AI logs something, the app shows it straight away.": "Quando sua IA registra algo, o app mostra na hora.",
+  "Pull down at the top of a page to refresh.": "Puxe para baixo no topo de uma página para atualizar."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

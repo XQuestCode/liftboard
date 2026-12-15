@@ -6475,5 +6475,9 @@ export default {
   "{0} of {1} on target": "{1} 項中 {0} 項達標",
   "{0} tracked": "追蹤 {0} 項",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "正在重新整理"
+  "Refreshing": "正在重新整理",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "在卡路里旁追蹤咖啡因，微量營養素有獨立的區塊。可以新增或移除追蹤項目，也可以請 AI 處理。",
+  "When your AI logs something, the app shows it straight away.": "你的 AI 記錄內容後，應用程式會立即顯示。",
+  "Pull down at the top of a page to refresh.": "在頁面頂端下拉即可重新整理。"
 }

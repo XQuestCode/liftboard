@@ -6486,5 +6486,9 @@ export default {
   "{0} of {1} on target": "{0} из {1} в норме",
   "{0} tracked": "Отслеживается: {0}",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Обновление"
+  "Refreshing": "Обновление",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Следите за кофеином рядом с калориями, а за микронутриентами — в отдельном разделе. Добавляйте и убирайте, что отслеживаете, или попросите ИИ.",
+  "When your AI logs something, the app shows it straight away.": "Когда ИИ что-то записывает, приложение сразу это показывает.",
+  "Pull down at the top of a page to refresh.": "Потяните вниз вверху страницы, чтобы обновить."
 }

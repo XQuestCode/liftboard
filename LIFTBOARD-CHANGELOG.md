@@ -11,6 +11,18 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.6.0 (2026-12-15), built on openGym 1.4.7
+
+- **Caffeine and micronutrients:** a list of what you track beyond the macros. Caffeine sits
+  beside the calories (400 mg a day as a limit); sodium, potassium, calcium, iron, magnesium,
+  zinc and vitamins C, D and B12 in a **Micronutrients** card. Each has a unit and a daily goal
+  or limit; add your own (fiber, omega-3, ...) or remove any. Foods carry amounts for them.
+- **For your AI:** `log_food` and `update_food` take nutrient amounts; `save_nutrient` and
+  `remove_nutrient` change the list.
+- **Live refresh:** when your AI (or another device, or a friend) changes something, the open app
+  reads it again at once (`GET /api/events`, server-sent events).
+- **Pull to refresh** at the top of a page.
+
 ## v1.5.0 (2026-12-15), built on openGym 1.4.7
 
 - **Friends tab:** Friends has its own tab in the bar, with a dot while a friend request waits.

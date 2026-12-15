@@ -6482,5 +6482,9 @@ export default {
   "{0} of {1} on target": "{1}개 중 {0}개 목표 달성",
   "{0} tracked": "{0}개 추적 중",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "새로고침 중"
+  "Refreshing": "새로고침 중",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "칼로리 옆에서 카페인을, 별도 섹션에서 미량 영양소를 추적하세요. 추적 항목을 추가하거나 삭제하고, AI에게 부탁할 수도 있어요.",
+  "When your AI logs something, the app shows it straight away.": "AI가 무언가를 기록하면 앱에 바로 보여요.",
+  "Pull down at the top of a page to refresh.": "페이지 맨 위에서 아래로 당기면 새로고침돼요."
 }

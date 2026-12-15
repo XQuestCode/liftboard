@@ -9,6 +9,11 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.6.0': () => [
+    { icon: 'apple', text: t('Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.') },
+    { icon: 'sparkles', text: t('When your AI logs something, the app shows it straight away.') },
+    { icon: 'arrowDown', text: t('Pull down at the top of a page to refresh.') },
+  ],
   '1.5.0': () => [
     { icon: 'people', text: t('Friends has its own tab, and the bell on Home shows friend requests and what your friends did.') },
     { icon: 'calendar', text: t('Build my week: pick your training days and what each one is, like Pull, Push, Legs.') },

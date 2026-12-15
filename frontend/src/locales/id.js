@@ -6447,5 +6447,9 @@ export default {
   "{0} of {1} on target": "{0} dari {1} sesuai target",
   "{0} tracked": "{0} dipantau",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Memuat ulang"
+  "Refreshing": "Memuat ulang",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Pantau kafein di samping kalori, dan mikronutrien di bagiannya sendiri. Tambah atau hapus yang dipantau, atau minta AI-mu.",
+  "When your AI logs something, the app shows it straight away.": "Saat AI-mu mencatat sesuatu, aplikasi langsung menampilkannya.",
+  "Pull down at the top of a page to refresh.": "Tarik ke bawah di atas halaman untuk memuat ulang."
 };

@@ -6502,5 +6502,9 @@ export default {
   "{0} of {1} on target": "{0} von {1} im Ziel",
   "{0} tracked": "{0} verfolgt",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Wird aktualisiert"
+  "Refreshing": "Wird aktualisiert",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Verfolge Koffein neben deinen Kalorien und Mikronährstoffe in einem eigenen Bereich. Füge hinzu oder entferne, was du verfolgst, oder bitte deine KI darum.",
+  "When your AI logs something, the app shows it straight away.": "Wenn deine KI etwas einträgt, zeigt die App es sofort.",
+  "Pull down at the top of a page to refresh.": "Zum Aktualisieren oben auf einer Seite nach unten ziehen."
 }

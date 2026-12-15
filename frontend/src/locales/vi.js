@@ -6448,5 +6448,9 @@ export default {
   "{0} of {1} on target": "{0}/{1} đạt mục tiêu",
   "{0} tracked": "Đang theo dõi {0}",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Đang làm mới"
+  "Refreshing": "Đang làm mới",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Theo dõi caffeine cạnh calo, và vi chất trong mục riêng. Thêm hoặc bỏ những gì bạn theo dõi, hoặc nhờ AI.",
+  "When your AI logs something, the app shows it straight away.": "Khi AI ghi lại gì đó, ứng dụng hiện ngay.",
+  "Pull down at the top of a page to refresh.": "Kéo xuống ở đầu trang để làm mới."
 };

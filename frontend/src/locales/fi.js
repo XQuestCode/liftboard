@@ -6389,5 +6389,9 @@ export default {
   "{0} of {1} on target": "{0}/{1} tavoitteessa",
   "{0} tracked": "{0} seurannassa",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "Päivitetään"
+  "Refreshing": "Päivitetään",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Seuraa kofeiinia kalorien vieressä ja hivenaineita omassa osiossaan. Lisää tai poista seurattavia, tai pyydä tekoälyä.",
+  "When your AI logs something, the app shows it straight away.": "Kun tekoälysi kirjaa jotain, sovellus näyttää sen heti.",
+  "Pull down at the top of a page to refresh.": "Päivitä vetämällä sivun yläreunasta alas."
 }

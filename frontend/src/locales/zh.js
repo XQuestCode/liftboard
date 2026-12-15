@@ -6482,5 +6482,9 @@ export default {
   "{0} of {1} on target": "{1} 项中 {0} 项达标",
   "{0} tracked": "追踪 {0} 项",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "正在刷新"
+  "Refreshing": "正在刷新",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "在卡路里旁追踪咖啡因，微量营养素有单独的区域。可以添加或移除追踪项目，也可以让 AI 来做。",
+  "When your AI logs something, the app shows it straight away.": "你的 AI 记录内容后，应用会立即显示。",
+  "Pull down at the top of a page to refresh.": "在页面顶部下拉即可刷新。"
 }

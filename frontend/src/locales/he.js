@@ -6389,5 +6389,9 @@ export default {
   "{0} of {1} on target": "{0} מתוך {1} ביעד",
   "{0} tracked": "{0} במעקב",
   // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
-  "Refreshing": "מרענן"
+  "Refreshing": "מרענן",
+  // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
+  "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "עקבו אחרי קפאין ליד הקלוריות, ואחרי מיקרו-נוטריינטים בחלק משלהם. הוסיפו או הסירו, או בקשו מה-AI.",
+  "When your AI logs something, the app shows it straight away.": "כשה-AI רושם משהו, האפליקציה מציגה אותו מיד.",
+  "Pull down at the top of a page to refresh.": "משכו למטה בראש העמוד כדי לרענן."
 }
