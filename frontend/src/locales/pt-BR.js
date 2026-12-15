@@ -4844,7 +4844,10 @@ export const PT_BR_OVERRIDES = {
   "Chest, back, shoulders, arms": "Peito, costas, ombros, braços",
   "Legs, glutes, calves": "Pernas, glúteos, panturrilhas",
   "A bit of everything": "Um pouco de tudo",
-  "Empty: you pick the exercises": "Vazio: você escolhe os exercícios"
+  "Empty: you pick the exercises": "Vazio: você escolhe os exercícios",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Código, parte {0} de {1}",
+  "The code has 12 characters. Check all three boxes.": "O código tem 12 caracteres. Confira as três caixas."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

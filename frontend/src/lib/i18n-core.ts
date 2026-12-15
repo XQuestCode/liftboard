@@ -89,7 +89,11 @@ let brandName: string | null = null
 export function _setBrand(name: string | null | undefined): void { brandName = name || null }
 export function t(s: string, ...args: unknown[]): string {
   const v = tUpstream(s, ...args)
-  return brandName && typeof v === 'string' && v.includes('openGym') ? v.replaceAll('openGym', brandName) : v
+  if (!brandName || typeof v !== 'string') return v
+  const w = v.includes('openGym') ? v.replaceAll('openGym', brandName) : v
+  // xquest: the beta's name is "Liftboard Beta"; this fork's own copy says Liftboard outright.
+  return brandName !== 'Liftboard' && brandName.startsWith('Liftboard ') && w.includes('Liftboard')
+    ? w.replace(/Liftboard(?! Beta)/g, brandName) : w
 }
 function tUpstream(s: string, ...args: unknown[]): string {
   let v: string | PluralForms = dict[s] || s

@@ -6521,5 +6521,8 @@ export default {
   "Chest, back, shoulders, arms": "বুক, পিঠ, কাঁধ, বাহু",
   "Legs, glutes, calves": "পা, গ্লুটস, কাফ",
   "A bit of everything": "সবকিছু একটু করে",
-  "Empty: you pick the exercises": "খালি: ব্যায়াম আপনি বাছবেন"
+  "Empty: you pick the exercises": "খালি: ব্যায়াম আপনি বাছবেন",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "কোড, {1}-এর মধ্যে {0} অংশ",
+  "The code has 12 characters. Check all three boxes.": "কোডে ১২টি অক্ষর আছে। তিনটি বাক্সই দেখে নিন।"
 }

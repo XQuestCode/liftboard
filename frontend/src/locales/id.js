@@ -6407,5 +6407,8 @@ export default {
   "Chest, back, shoulders, arms": "Dada, punggung, bahu, lengan",
   "Legs, glutes, calves": "Kaki, bokong, betis",
   "A bit of everything": "Sedikit dari semuanya",
-  "Empty: you pick the exercises": "Kosong: kamu pilih latihannya"
+  "Empty: you pick the exercises": "Kosong: kamu pilih latihannya",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kode, bagian {0} dari {1}",
+  "The code has 12 characters. Check all three boxes.": "Kode terdiri dari 12 karakter. Periksa ketiga kotak."
 };

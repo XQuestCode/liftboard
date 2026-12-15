@@ -6408,5 +6408,8 @@ export default {
   "Chest, back, shoulders, arms": "Ngực, lưng, vai, tay",
   "Legs, glutes, calves": "Chân, mông, bắp chân",
   "A bit of everything": "Mỗi thứ một chút",
-  "Empty: you pick the exercises": "Trống: bạn tự chọn bài tập"
+  "Empty: you pick the exercises": "Trống: bạn tự chọn bài tập",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Mã, phần {0}/{1}",
+  "The code has 12 characters. Check all three boxes.": "Mã có 12 ký tự. Hãy kiểm tra cả ba ô."
 };

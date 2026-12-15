@@ -6408,5 +6408,8 @@ export default {
   "Chest, back, shoulders, arms": "Prsa, záda, ramena, paže",
   "Legs, glutes, calves": "Nohy, hýždě, lýtka",
   "A bit of everything": "Od všeho trochu",
-  "Empty: you pick the exercises": "Prázdné: cviky vybereš ty"
+  "Empty: you pick the exercises": "Prázdné: cviky vybereš ty",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kód, část {0} z {1}",
+  "The code has 12 characters. Check all three boxes.": "Kód má 12 znaků. Zkontrolujte všechna tři pole."
 }

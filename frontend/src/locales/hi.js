@@ -6442,5 +6442,8 @@ export default {
   "Chest, back, shoulders, arms": "छाती, पीठ, कंधे, बाँहें",
   "Legs, glutes, calves": "टाँगें, ग्लूट्स, पिंडली",
   "A bit of everything": "सब कुछ थोड़ा-थोड़ा",
-  "Empty: you pick the exercises": "खाली: व्यायाम आप चुनें"
+  "Empty: you pick the exercises": "खाली: व्यायाम आप चुनें",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "कोड, {1} में से भाग {0}",
+  "The code has 12 characters. Check all three boxes.": "कोड में 12 अक्षर हैं। तीनों बॉक्स जाँच लें।"
 }

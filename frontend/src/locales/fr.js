@@ -6442,5 +6442,8 @@ export default {
   "Chest, back, shoulders, arms": "Pectoraux, dos, épaules, bras",
   "Legs, glutes, calves": "Jambes, fessiers, mollets",
   "A bit of everything": "Un peu de tout",
-  "Empty: you pick the exercises": "Vide : tu choisis les exercices"
+  "Empty: you pick the exercises": "Vide : tu choisis les exercices",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Code, partie {0} sur {1}",
+  "The code has 12 characters. Check all three boxes.": "Le code compte 12 caractères. Vérifiez les trois cases."
 }

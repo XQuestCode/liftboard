@@ -61,7 +61,7 @@ describe('Login: a code from another device', () => {
     act(() => button(page, 'Use a code from your other device').click())
     const sheet = mount(mocks.sheets[0](() => {}))
     expect(sheet.querySelector('h3').textContent).toBe('Add this device')
-    expect(sheet.querySelector('input[placeholder="Code from your other device"]')).toBeTruthy()
+    expect(sheet.querySelectorAll('.code-boxes input')).toHaveLength(3)
     // #551: a phone that keeps everything to itself has no code to give, and the sheet says so.
     expect(sheet.textContent).toContain('It only has one while it’s connected to this server')
   })

@@ -6438,5 +6438,8 @@ export default {
   "Chest, back, shoulders, arms": "Krūtinė, nugara, pečiai, rankos",
   "Legs, glutes, calves": "Kojos, sėdmenys, blauzdos",
   "A bit of everything": "Visko po truputį",
-  "Empty: you pick the exercises": "Tuščia: pratimus renkiesi pats"
+  "Empty: you pick the exercises": "Tuščia: pratimus renkiesi pats",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kodas, {0} dalis iš {1}",
+  "The code has 12 characters. Check all three boxes.": "Kodą sudaro 12 simbolių. Patikrinkite visus tris laukelius."
 }

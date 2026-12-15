@@ -1,0 +1,7 @@
+/* xquest: components/CodeBoxes.jsx */
+.code-boxes{display:flex;align-items:center;justify-content:center;gap:0;width:100%}
+.code-box-wrap{display:flex;align-items:center;flex:1;min-width:0}
+.code-dash{flex:none;width:14px;text-align:center;color:var(--label-3);font-weight:700}
+.code-box{flex:1;min-width:0;width:100%;text-align:center;font-weight:700;font-size:1.25rem;letter-spacing:.18em;padding-inline:4px;
+  font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase}
+.code-box::placeholder{letter-spacing:.3em;color:var(--label-3)}

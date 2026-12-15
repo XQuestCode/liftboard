@@ -6446,5 +6446,8 @@ export default {
   "Chest, back, shoulders, arms": "Грудь, спина, плечи, руки",
   "Legs, glutes, calves": "Ноги, ягодицы, икры",
   "A bit of everything": "Всего понемногу",
-  "Empty: you pick the exercises": "Пусто: упражнения выбираешь ты"
+  "Empty: you pick the exercises": "Пусто: упражнения выбираешь ты",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Код, часть {0} из {1}",
+  "The code has 12 characters. Check all three boxes.": "В коде 12 символов. Проверьте все три поля."
 }

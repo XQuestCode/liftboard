@@ -74,6 +74,7 @@ function type(el, value) {
     el.dispatchEvent(new Event('input', { bubbles: true }))
   })
 }
+const codeOf = host => [...host.querySelectorAll('.code-boxes input')].map(i => i.value).join('-')
 const byPlaceholder = (host, p) => host.querySelector(`input[placeholder="${p}"]`)
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent === text)
 const click = async (host, text) => { act(() => button(host, text).click()); await settle() }
@@ -463,7 +464,7 @@ describe('the other device: redeeming a code', () => {
     // A guest is told where this device ends up, and that the code has to be their own.
     expect(host.textContent).toContain(CAUTION)
     expect(host.textContent).not.toMatch(/signed in as/)
-    expect(byPlaceholder(host, 'Code from your other device').value).toBe('K7WQ-2MZP-4HXA')
+    expect(codeOf(host)).toBe('K7WQ-2MZP-4HXA')
     await submit(host)
     // The options already here are used as they are: the prompt opens straight from the tap.
     expect(mocks.calls.filter(c => c.path === '/api/device-link/options')).toHaveLength(1)
@@ -486,7 +487,8 @@ describe('the other device: redeeming a code', () => {
     expect(mocks.calls).toHaveLength(0)
     await submit(host)
     expect(alertText(host)).toBe('Enter the code from your other device.')
-    type(byPlaceholder(host, 'Code from your other device'), 'wrng-code-0000')
+    type(host.querySelector('input[name="device-code"]'), 'wrng-code-0000')
+    expect(codeOf(host)).toBe('WRNG-CODE-0000')
     await submit(host)
     expect(mocks.calls[0].body).toEqual({ code: 'WRNG-CODE-0000' })
     expect(alertText(host)).toMatch(/wrong, already used or expired/)

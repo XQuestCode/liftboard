@@ -5,7 +5,8 @@
 // on a link that goes somewhere specific (an assistant's #/connect sign-in, an invite), or once
 // someone pressed through it this session.
 import { useEffect, useRef, useState } from 'react'
-import { BrandMark } from '../components/BrandLogo.jsx'
+import { BrandMark, BetaPill } from '../components/BrandLogo.jsx'
+import { BRAND_SHOWN } from '../lib/brand.js'
 import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL } from '../lib/brand.js'
 import './landing.css'
 
@@ -106,7 +107,7 @@ function Chat({ onDone }) {
   }
   useEffect(() => { const el = box.current; if (el) el.scrollTop = el.scrollHeight }, [log, busy])
   return <div className="lp-chat">
-    <div className="lp-chat-head"><span className={'lp-dot' + (busy ? ' on' : '')} /> Your assistant <small>{busy === 'think' ? 'thinking…' : busy === 'write' ? 'writing…' : 'connected to Liftboard'}</small></div>
+    <div className="lp-chat-head"><span className={'lp-dot' + (busy ? ' on' : '')} /> Your assistant <small>{busy === 'think' ? 'thinking…' : busy === 'write' ? 'writing…' : 'connected to ' + BRAND_SHOWN}</small></div>
     <div className="lp-chat-log" ref={box}>
       {!log.length && <p className="lp-chat-empty">Tap a message below. This is what it looks like once Claude, ChatGPT or Gemini is connected.</p>}
       {log.map((m, i) => m.q ? <p key={i} className="lp-q">{m.q}</p>
@@ -165,13 +166,13 @@ export default function Landing({ onEnter }) {
   return <div className="lp">
     <section className="lp-hero">
       <nav className="lp-nav">
-        <span className="lp-logo"><BrandMark height={24} color="#0d0f0a" /><span>Liftboard</span></span>
+        <span className="lp-logo"><BrandMark height={24} color="#0d0f0a" /><span>Liftboard</span><BetaPill /></span>
         <button type="button" className="lp-signin" onClick={enter}>Sign in</button>
       </nav>
       <div className="lp-hero-grid">
         <div className="lp-copy">
           <h1>Lift more when your friends can see it.</h1>
-          <p>Liftboard logs your sets and meals, ranks you against your friends every week, and lets your AI assistant do the typing.</p>
+          <p>{BRAND_SHOWN} logs your sets and meals, ranks you against your friends every week, and lets your AI assistant do the typing.</p>
           <div className="lp-ctas">
             <button type="button" className="lp-cta" onClick={enter}>Create your profile</button>
             <span>Free, and works in any browser.</span>
@@ -221,7 +222,7 @@ export default function Landing({ onEnter }) {
       <div className="lp-split">
         <div>
           <h2>Tell your assistant. It does the logging.</h2>
-          <p>Add Liftboard to Claude, ChatGPT or Gemini as a connector, sign in, and choose what it may read and change. From then on it logs meals and sets, builds your plan and answers questions about your progress.</p>
+          <p>Add {BRAND_SHOWN} to Claude, ChatGPT or Gemini as a connector, sign in, and choose what it may read and change. From then on it logs meals and sets, builds your plan and answers questions about your progress.</p>
           <div className="lp-today">
             <div><b>{food.kcal.toLocaleString('en')}</b><span>of {KCAL_GOAL.toLocaleString('en')} kcal today</span><em><i style={{ width: Math.min(100, food.kcal / KCAL_GOAL * 100) + '%' }} /></em></div>
             <div><b>{food.p} g</b><span>of {P_GOAL} g protein</span><em><i style={{ width: Math.min(100, food.p / P_GOAL * 100) + '%' }} /></em></div>
@@ -249,7 +250,7 @@ export default function Landing({ onEnter }) {
       </a>
     </section>
 
-    <footer className="lp-foot">Liftboard · free &amp; open source (AGPL v3) · <a href={DISCORD_URL} target="_blank" rel="noopener">Discord</a> · <a href="/legal/privacy.html">Privacy</a> · <a href="/legal/terms.html">Terms</a> · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
+    <footer className="lp-foot">{BRAND_SHOWN} · free &amp; open source (AGPL v3) · <a href={DISCORD_URL} target="_blank" rel="noopener">Discord</a> · <a href="/legal/privacy.html">Privacy</a> · <a href="/legal/terms.html">Terms</a> · <a href={SOURCE_URL} target="_blank" rel="noopener">Source code</a> · built on <a href={UPSTREAM_URL} target="_blank" rel="noopener">openGym</a>
       {/* The credit, and Ko-fi's "Support me" button drawn here as a plain link: their widget script
           is an outside script, which this page's Content-Security-Policy does not run. */}
       <div className="lp-credit">

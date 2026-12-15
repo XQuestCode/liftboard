@@ -4,6 +4,7 @@
 // server's (api/passkeys-store.js, api/device-link.js and the passkeys block in api/server.js):
 // what needs proof, the last way in, how long a code lives. This only words them.
 import { useEffect, useRef, useState } from 'react'
+import CodeBoxes from './CodeBoxes.jsx'   // xquest
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
@@ -334,6 +335,7 @@ export function DeviceLinkRedeemSheet({ close }) {
     if (busy) return
     const c = code.trim()
     if (!c) { setErr(t('Enter the code from your other device.')); return }
+    if (c.replace(/[^A-Za-z0-9]/g, '').length < 12) { setErr(t('The code has 12 characters. Check all three boxes.')); return }   // xquest
     setBusy(true); setErr(null)
     let spent = false
     try {
@@ -383,9 +385,8 @@ export function DeviceLinkRedeemSheet({ close }) {
       <div>{t('Only continue if this code comes from a device of your own. This browser is then signed in to “{0}”, and what you log here goes to that profile.', joining.name)}</div>
     </div>}
     <form onSubmit={submit} noValidate>
-      <input ref={ref} className="input" name="device-code" autoComplete="one-time-code" placeholder={t('Code from your other device')} maxLength={20}
-        value={code} onChange={e => setCode(e.target.value.toUpperCase())} autoCapitalize="characters" autoCorrect="off" spellCheck={false}
-        dir="ltr" style={{ letterSpacing: '.14em', fontWeight: 600, textAlign: 'center' }} />
+      {/* xquest: three boxes of four, no dashes to type (components/CodeBoxes.jsx). */}
+      <CodeBoxes value={code} onChange={v => { setCode(v); setErr(null) }} firstRef={ref} label={t('Code from your other device')} />
       {err && <div className="small" role="alert" style={errStyle}>{err}</div>}
       <div style={{ height: 12 }} />
       <Button type="submit" variant="primary" disabled={busy}>{t('Create passkey')}</Button>

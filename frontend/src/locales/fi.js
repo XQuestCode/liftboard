@@ -6349,5 +6349,8 @@ export default {
   "Chest, back, shoulders, arms": "Rinta, selkä, olkapäät, kädet",
   "Legs, glutes, calves": "Jalat, pakarat, pohkeet",
   "A bit of everything": "Vähän kaikkea",
-  "Empty: you pick the exercises": "Tyhjä: valitset liikkeet itse"
+  "Empty: you pick the exercises": "Tyhjä: valitset liikkeet itse",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Koodi, osa {0}/{1}",
+  "The code has 12 characters. Check all three boxes.": "Koodissa on 12 merkkiä. Tarkista kaikki kolme ruutua."
 }

@@ -6471,5 +6471,8 @@ export default {
   "Chest, back, shoulders, arms": "Pit, esquena, espatlles, braços",
   "Legs, glutes, calves": "Cames, glutis, bessons",
   "A bit of everything": "Una mica de tot",
-  "Empty: you pick the exercises": "Buit: tu tries els exercicis"
+  "Empty: you pick the exercises": "Buit: tu tries els exercicis",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Codi, part {0} de {1}",
+  "The code has 12 characters. Check all three boxes.": "El codi té 12 caràcters. Revisa les tres caselles."
 }

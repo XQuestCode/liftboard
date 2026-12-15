@@ -1,5 +1,5 @@
 import { showsDashboard } from '../lib/trainer-api.js'
-import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL, PRIVACY_URL, TERMS_URL } from '../lib/brand.js'   // xquest
+import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL, PRIVACY_URL, TERMS_URL, BRAND_SHOWN } from '../lib/brand.js'   // xquest
 import { CommunityRows, openFeedback } from '../components/Feedback.jsx'   // xquest
 import { recordHintsOn } from '../lib/set-records.js'
 import { setRecoveryHint } from '../lib/recovery-hint.js'
@@ -1358,7 +1358,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section footer={t('Opens the bug form on GitHub with your app version and device filled in. The app sends nothing itself.')}>
         <Row icon="flag" iconTint="var(--red)" title={t('Report a problem')} accessory="chevron"
           onClick={() => window.open(bugReportUrl({
-            version: 'Liftboard ' + __LIFTBOARD_VERSION__ + ' / openGym ' + __APP_VERSION__ + (MOBILE ? (ios ? ' (iPhone app)' : play ? ' (Google Play)' : fdroid ? ' (F-Droid)' : selfUpdate ? ' (APK)' : ' (Android app)') : ' (web app)'),
+            version: BRAND_SHOWN + ' ' + __LIFTBOARD_VERSION__ + ' / openGym ' + __APP_VERSION__ + (MOBILE ? (ios ? ' (iPhone app)' : play ? ' (Google Play)' : fdroid ? ' (F-Droid)' : selfUpdate ? ' (APK)' : ' (Android app)') : ' (web app)'),
             environment: environmentOf(typeof navigator !== 'undefined' ? navigator.userAgent : '', { app: MOBILE }),
           }), '_blank', 'noopener')} />
       </Section>
@@ -1415,7 +1415,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           build there is no address bar and no about box, so without this there is no way to tell
           which build you are running, or whether an update actually installed. */}
       <div className="dim small sp-version">
-        Liftboard v{__LIFTBOARD_VERSION__} · built on openGym v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />{/* xquest */}
+        {BRAND_SHOWN} v{__LIFTBOARD_VERSION__} · built on openGym v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />{/* xquest */}
         <a href={SOURCE_URL} target="_blank" rel="noopener"><span>{t('Source code')}</span></a>{' · '}{/* xquest: this fork's own source (AGPL §13) */}
         <a href={UPSTREAM_URL} target="_blank" rel="noopener"><span>openGym</span></a><br />
         {/* Attribution the media licence asks for word for word (agreement §8c), so it is not translated.
@@ -1589,7 +1589,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
       </Fragment>))}
-      <div className="dim small sp-version">Liftboard v{__LIFTBOARD_VERSION__}</div>{/* xquest */}
+      <div className="dim small sp-version">{BRAND_SHOWN} v{__LIFTBOARD_VERSION__}</div>{/* xquest */}
     </>}
   </div>
 }

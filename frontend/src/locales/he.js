@@ -6349,5 +6349,8 @@ export default {
   "Chest, back, shoulders, arms": "חזה, גב, כתפיים, ידיים",
   "Legs, glutes, calves": "רגליים, ישבן, תאומים",
   "A bit of everything": "קצת מהכול",
-  "Empty: you pick the exercises": "ריק: אתם בוחרים את התרגילים"
+  "Empty: you pick the exercises": "ריק: אתם בוחרים את התרגילים",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "קוד, חלק {0} מתוך {1}",
+  "The code has 12 characters. Check all three boxes.": "לקוד יש 12 תווים. בדקו את שלוש התיבות."
 }

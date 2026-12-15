@@ -6435,5 +6435,8 @@ export default {
   "Chest, back, shoulders, arms": "胸、背、肩、手臂",
   "Legs, glutes, calves": "腿、臀、小腿",
   "A bit of everything": "每樣都練一點",
-  "Empty: you pick the exercises": "空白：動作由你來選"
+  "Empty: you pick the exercises": "空白：動作由你來選",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "代碼，第 {0} 部分，共 {1} 部分",
+  "The code has 12 characters. Check all three boxes.": "代碼共 12 個字元。請檢查全部三個框。"
 }

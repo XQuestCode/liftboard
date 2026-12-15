@@ -6442,5 +6442,8 @@ export default {
   "Chest, back, shoulders, arms": "Göğüs, sırt, omuz, kol",
   "Legs, glutes, calves": "Bacak, kalça, baldır",
   "A bit of everything": "Her şeyden biraz",
-  "Empty: you pick the exercises": "Boş: egzersizleri sen seç"
+  "Empty: you pick the exercises": "Boş: egzersizleri sen seç",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kod, {0}/{1}. parça",
+  "The code has 12 characters. Check all three boxes.": "Kod 12 karakterden oluşur. Üç kutuyu da kontrol edin."
 }

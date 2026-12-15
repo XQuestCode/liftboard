@@ -18,7 +18,7 @@ import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
 import { _setBrand } from './lib/i18n-core.js'   // xquest
 import './lib/install.js'   // xquest: catch the browser's install prompt before React starts
-import { BRAND } from './lib/brand.js'   // xquest
+import { BRAND_SHOWN, IS_BETA } from './lib/brand.js'   // xquest
 
 // xquest: this was main.jsx. The startup file (main.jsx) now loads it straight away for the app,
 // or after the landing page is up for a signed-out visitor, and calls startApp() when it is time.
@@ -27,7 +27,8 @@ let started = false
 export function startApp() {
 if (started) return
 started = true
-_setBrand(BRAND)   // xquest: "Liftboard" wherever the copy says openGym
+_setBrand(BRAND_SHOWN)   // xquest: "Liftboard" wherever the copy says openGym
+if (IS_BETA && !/Beta/.test(document.title)) document.title = document.title.replace(/^Liftboard/, 'Liftboard Beta')
 
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.

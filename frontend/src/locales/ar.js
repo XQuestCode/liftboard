@@ -6497,5 +6497,8 @@ export default {
   "Chest, back, shoulders, arms": "الصدر، الظهر، الأكتاف، الذراعان",
   "Legs, glutes, calves": "الأرجل، المؤخرة، السمانة",
   "A bit of everything": "قليل من كل شيء",
-  "Empty: you pick the exercises": "فارغ: أنت تختار التمارين"
+  "Empty: you pick the exercises": "فارغ: أنت تختار التمارين",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "الرمز، الجزء {0} من {1}",
+  "The code has 12 characters. Check all three boxes.": "الرمز من 12 حرفًا. تحقّق من المربعات الثلاثة."
 }

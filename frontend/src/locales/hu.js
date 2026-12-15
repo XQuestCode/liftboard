@@ -6445,5 +6445,8 @@ export default {
   "Chest, back, shoulders, arms": "Mell, hát, váll, kar",
   "Legs, glutes, calves": "Láb, farizom, vádli",
   "A bit of everything": "Egy kicsit mindenből",
-  "Empty: you pick the exercises": "Üres: te választod a gyakorlatokat"
+  "Empty: you pick the exercises": "Üres: te választod a gyakorlatokat",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kód, {0}. rész a {1}-ből",
+  "The code has 12 characters. Check all three boxes.": "A kód 12 karakteres. Ellenőrizd mindhárom mezőt."
 }

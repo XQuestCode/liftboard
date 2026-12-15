@@ -6408,5 +6408,8 @@ export default {
   "Chest, back, shoulders, arms": "سینه، پشت، سرشانه، بازوها",
   "Legs, glutes, calves": "پا، باسن، ساق",
   "A bit of everything": "از هر چیزی کمی",
-  "Empty: you pick the exercises": "خالی: حرکت‌ها را خودت انتخاب می‌کنی"
+  "Empty: you pick the exercises": "خالی: حرکت‌ها را خودت انتخاب می‌کنی",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "کد، بخش {0} از {1}",
+  "The code has 12 characters. Check all three boxes.": "کد ۱۲ نویسه دارد. هر سه کادر را بررسی کنید."
 }

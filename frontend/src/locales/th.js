@@ -6453,5 +6453,8 @@ export default {
   "Chest, back, shoulders, arms": "อก หลัง ไหล่ แขน",
   "Legs, glutes, calves": "ขา สะโพก น่อง",
   "A bit of everything": "ทุกอย่างนิดหน่อย",
-  "Empty: you pick the exercises": "ว่าง: คุณเลือกท่าเอง"
+  "Empty: you pick the exercises": "ว่าง: คุณเลือกท่าเอง",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "รหัส ส่วนที่ {0} จาก {1}",
+  "The code has 12 characters. Check all three boxes.": "รหัสมี 12 ตัวอักษร ตรวจสอบทั้งสามช่อง"
 }

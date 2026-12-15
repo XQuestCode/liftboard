@@ -6442,5 +6442,8 @@ export default {
   "Chest, back, shoulders, arms": "가슴, 등, 어깨, 팔",
   "Legs, glutes, calves": "다리, 둔근, 종아리",
   "A bit of everything": "골고루 조금씩",
-  "Empty: you pick the exercises": "비어 있음: 운동은 직접 골라요"
+  "Empty: you pick the exercises": "비어 있음: 운동은 직접 골라요",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "코드, {1}개 중 {0}번째",
+  "The code has 12 characters. Check all three boxes.": "코드는 12자입니다. 세 칸을 모두 확인하세요."
 }

@@ -6489,5 +6489,8 @@ export default {
   "Chest, back, shoulders, arms": "Bröst, rygg, axlar, armar",
   "Legs, glutes, calves": "Ben, säte, vader",
   "A bit of everything": "Lite av allt",
-  "Empty: you pick the exercises": "Tom: du väljer övningarna"
+  "Empty: you pick the exercises": "Tom: du väljer övningarna",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kod, del {0} av {1}",
+  "The code has 12 characters. Check all three boxes.": "Koden har 12 tecken. Kontrollera alla tre rutorna."
 }

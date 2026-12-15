@@ -6382,5 +6382,8 @@ export default {
   "Chest, back, shoulders, arms": "Bryst, ryg, skuldre, arme",
   "Legs, glutes, calves": "Ben, baller, lægge",
   "A bit of everything": "Lidt af det hele",
-  "Empty: you pick the exercises": "Tom: du vælger øvelserne"
+  "Empty: you pick the exercises": "Tom: du vælger øvelserne",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "Kode, del {0} af {1}",
+  "The code has 12 characters. Check all three boxes.": "Koden har 12 tegn. Tjek alle tre felter."
 }

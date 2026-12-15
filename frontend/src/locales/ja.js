@@ -6374,5 +6374,8 @@ export default {
   "Chest, back, shoulders, arms": "胸・背中・肩・腕",
   "Legs, glutes, calves": "脚・お尻・ふくらはぎ",
   "A bit of everything": "全部少しずつ",
-  "Empty: you pick the exercises": "空：種目は自分で選ぶ"
+  "Empty: you pick the exercises": "空：種目は自分で選ぶ",
+  // --- xquest: Liftboard strings (device code boxes), 2026-12-15 ---
+  "Code, part {0} of {1}": "コード（{1}つ中{0}つ目）",
+  "The code has 12 characters. Check all three boxes.": "コードは12文字です。3つの欄をすべて確認してください。"
 }
