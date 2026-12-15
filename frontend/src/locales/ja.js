@@ -6418,5 +6418,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "カロリーの横でカフェインを、専用セクションで微量栄養素を記録。追跡する項目は追加・削除でき、AIにも頼めます。",
   "When your AI logs something, the app shows it straight away.": "AIが記録すると、アプリにすぐ反映されます。",
-  "Pull down at the top of a page to refresh.": "ページの上で下に引っ張ると更新できます。"
+  "Pull down at the top of a page to refresh.": "ページの上で下に引っ張ると更新できます。",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "食事に追加できるのは写真のみです。",
+  "Up to {0} photos a meal.": "1食につき写真は{0}枚まで。",
+  "Log a meal": "食事を記録",
+  "Add photo": "写真を追加",
+  "Another food": "別の食品",
+  "Add another food": "食品を追加",
+  "Note on the meal (optional)": "食事のメモ（任意）",
+  "{0} foods · {1} kcal": "{0}品目 · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "今は写真だけ：食品はあとで追加するか、Claudeに頼めます。",
+  "Add a food or a photo.": "食品か写真を追加してください。",
+  "Uploading…": "アップロード中…",
+  "Log {0}": "{0}を記録",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "お皿の内容の記録をClaudeに頼めます：この写真を見られます。",
+  "Remove it for good": "完全に削除",
+  "Note on {0}": "{0}のメモ",
+  "Where, with whom, how it felt": "場所、一緒にいた人、感じたこと",
+  "Photo added to {0}": "{0}に写真を追加しました",
+  "Add a photo to {0}": "{0}に写真を追加",
+  "Photo {0} of {1}": "写真 {0}/{1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "今は写真だけです。+をタップして食品を追加するか、写真から記録するようClaudeに頼みましょう。",
+  "Same as yesterday": "昨日と同じ",
+  "Meals": "食事",
+  "Log a meal with its photo, or tell Claude what you ate.": "写真付きで食事を記録するか、食べたものをClaudeに伝えましょう。",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "食事をまとめて記録：朝食、昼食、夕食、間食を複数の食品で。食事ごとに合計を表示します。",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "食事にお皿の写真を追加できます。AIが写真を見て、写っているものを記録します。",
+  "Same as yesterday: log yesterday's meal again with one tap.": "昨日と同じ：昨日の食事をワンタップでもう一度記録。"
 }

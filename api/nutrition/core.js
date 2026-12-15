@@ -10,6 +10,11 @@
  *     nutrients: [Nutrient],                                     what else is tracked, see below
  *     days: { 'YYYY-MM-DD': { food: [Food], water: [{ id, t, ml }], supps: [{ id, t, sid, dose }], note } } }
  *   Food: { id, t, meal, name, amount, kcal, protein, carbs, fat, note, n: { <nutrient key>: amount } }
+ *   A day may also have meals: { <breakfast|lunch|dinner|snack>: { photos: [Photo], note } }. The
+ *     foods of a meal are the day's foods with that `meal`; this only adds what belongs to the meal
+ *     as a whole: photos of the plate (at most 6) and a note.
+ *   Photo: { hash, mime, size, width, height, t }  a file in the profile's uploads (api/media.js),
+ *     uploaded before it is named here; referencedPhotos() keeps it from that folder's clean-up.
  *   Nutrient: { key, name, unit, group: 'main' | 'micro', target, kind: 'goal' | 'limit', active }
  *     The list the user and their AI add to and take from: caffeine beside the calories ('main'),
  *     micronutrients in their own section ('micro'). A food carries an amount for any of them, in
@@ -25,6 +30,8 @@ export const MEALS = ['breakfast', 'lunch', 'dinner', 'snack'];
 export const WHEN = ['any', 'morning', 'midday', 'evening', 'bedtime', 'pre-workout', 'post-workout', 'with-meal'];
 export const UNITS = ['g', 'mg', 'mcg', 'ml', 'IU', 'capsule', 'tablet', 'scoop', 'serving'];
 export const TARGET_KEYS = ['kcal', 'protein', 'carbs', 'fat', 'waterMl'];
+export const MEAL_PHOTOS_MAX = 6;
+export const PHOTO_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
 export const LIMITS = { food: 200, water: 100, supps: 100, supplements: 60, nutrients: 60, days: 3700, text: 120, note: 500, range: 400 };
 export const NUTRIENT_GROUPS = ['main', 'micro'];
 export const NUTRIENT_KINDS = ['goal', 'limit'];
@@ -113,14 +120,77 @@ export function normalize(raw) {
     for (const [k, v] of Object.entries(raw.days)) {
       if (!DATE_RE.test(k) || !v || typeof v !== 'object') continue;
       d.days[k] = { food: Array.isArray(v.food) ? v.food : [], water: Array.isArray(v.water) ? v.water : [], supps: Array.isArray(v.supps) ? v.supps : [], note: typeof v.note === 'string' ? v.note : '' };
+      if (v.meals && typeof v.meals === 'object') {
+        const meals = {};
+        for (const m of MEALS) {
+          const e = v.meals[m];
+          if (!e || typeof e !== 'object') continue;
+          const photos = (Array.isArray(e.photos) ? e.photos : []).map(x => { try { return cleanPhoto(x); } catch { return null; } }).filter(Boolean).slice(0, MEAL_PHOTOS_MAX);
+          const note = typeof e.note === 'string' ? e.note : '';
+          if (photos.length || note) meals[m] = { photos, note };
+        }
+        if (Object.keys(meals).length) d.days[k].meals = meals;
+      }
     }
   }
   return d;
 }
 
 const dayOf = (doc, date) => (doc.days[date] ||= { food: [], water: [], supps: [], note: '' });
-const isEmptyDay = d => !d.food.length && !d.water.length && !d.supps.length && !d.note;
-function tidy(doc, date) { if (doc.days[date] && isEmptyDay(doc.days[date])) delete doc.days[date]; }
+const isEmptyDay = d => !d.food.length && !d.water.length && !d.supps.length && !d.note && !d.meals;
+function tidy(doc, date) {
+  const d = doc.days[date];
+  if (!d) return;
+  if (d.meals) {
+    for (const [m, e] of Object.entries(d.meals)) if (!e.photos.length && !e.note) delete d.meals[m];
+    if (!Object.keys(d.meals).length) delete d.meals;
+  }
+  if (isEmptyDay(d)) delete doc.days[date];
+}
+const mealOf = (day, meal) => ((day.meals ||= {})[meal] ||= { photos: [], note: '' });
+function checkMeal(meal) {
+  if (!MEALS.includes(meal)) throw bad(`meal must be one of ${MEALS.join(', ')}`);
+  return meal;
+}
+
+/** A photo as a meal keeps it, or throws. Only the fields below; the file must already be uploaded. */
+export function cleanPhoto(p) {
+  if (!p || typeof p !== 'object') throw bad('a photo is { hash, mime, size, width, height }');
+  const hash = String(p.hash || '');
+  if (!/^[0-9a-f]{64}$/.test(hash)) throw bad('photo.hash must be the sha256 of the uploaded file (64 lowercase hex)');
+  if (!PHOTO_MIMES.includes(p.mime)) throw bad(`photo.mime must be one of ${PHOTO_MIMES.join(', ')}`);
+  const int = (v, name, max) => { const n = Number(v); if (!Number.isInteger(n) || n < 1 || n > max) throw bad(`photo.${name} must be a whole number from 1 to ${max}`); return n; };
+  return { hash, mime: p.mime, size: int(p.size, 'size', 50 * 1024 * 1024), width: int(p.width, 'width', 16384), height: int(p.height, 'height', 16384), t: Number.isFinite(p.t) && p.t > 0 ? Math.round(p.t) : 0 };
+}
+
+/** Every photo hash any day of the document names: what the uploads clean-up must keep. */
+export function referencedPhotos(doc) {
+  const out = new Set();
+  for (const d of Object.values(doc?.days || {})) for (const e of Object.values(d.meals || {})) for (const p of e.photos || []) out.add(p.hash);
+  return out;
+}
+/** The photos named by a list of ops, so the caller can check their files are there first. */
+export function photosInOps(ops) {
+  const out = [];
+  for (const o of Array.isArray(ops) ? ops : [ops]) {
+    if (!o || typeof o !== 'object') continue;
+    if (o.op === 'addMealPhoto' && o.photo) out.push(o.photo);
+    if (o.op === 'logMeal') for (const p of Array.isArray(o.photos) ? o.photos : o.photo ? [o.photo] : []) out.push(p);
+  }
+  return out.filter(p => p && typeof p === 'object' && typeof p.hash === 'string');
+}
+function addPhotos(day, meal, list, now) {
+  const e = mealOf(day, meal);
+  const added = [];
+  for (const raw of list) {
+    const p = cleanPhoto(raw);
+    if (e.photos.some(x => x.hash === p.hash)) continue;
+    if (e.photos.length >= MEAL_PHOTOS_MAX) throw bad(`at most ${MEAL_PHOTOS_MAX} photos a meal`, 'limit');
+    if (!p.t) p.t = now;
+    e.photos.push(p); added.push(p);
+  }
+  return added;
+}
 
 /** A tracked nutrient by key or name (any case), or null. */
 export function findNutrient(doc, ref) {
@@ -201,6 +271,10 @@ function cleanSupplement(input, prev = null) {
  *   saveNutrient { key?, name?, unit?, group?, target?, kind?, active? }   (no key: a new one, named)
  *   removeNutrient { key }
  *   addFood and updateFood also take nutrients: { <key or name>: amount, ... } (null clears one)
+ *   logMeal { date?, meal, foods: [{ name, amount?, kcal?, ... }], photos?: [Photo], note? }
+ *                                           several foods eaten together, in one go
+ *   addMealPhoto { date?, meal, photo }     removeMealPhoto { date?, meal?, hash }
+ *   setMealNote { date?, meal, note }       copyMeal { from, meal, date?, toMeal? }  (foods only)
  */
 export function applyOp(doc, op, now = Date.now()) {
   if (!op || typeof op !== 'object' || typeof op.op !== 'string') throw bad('an op is needed: { op: "addFood", ... }');
@@ -213,6 +287,62 @@ export function applyOp(doc, op, now = Date.now()) {
       const f = cleanFood(op, null, doc); f.t = now;
       day.food.push(f);
       return { date, food: f };
+    }
+    case 'logMeal': {
+      const date = dateOf(doc, op.date, now);
+      const meal = checkMeal(op.meal);
+      const foods = Array.isArray(op.foods) ? op.foods : [];
+      const photos = Array.isArray(op.photos) ? op.photos : op.photo ? [op.photo] : [];
+      if (!foods.length && !photos.length) throw bad('a meal needs foods or a photo');
+      const day = dayOf(doc, date);
+      if (day.food.length + foods.length > LIMITS.food) throw bad(`at most ${LIMITS.food} foods a day`, 'limit');
+      const added = foods.map((input, i) => {
+        if (!input || typeof input !== 'object') throw bad(`foods[${i}] must be an object`);
+        const f = cleanFood({ ...input, meal }, null, doc); f.t = now;
+        return f;
+      });
+      day.food.push(...added);
+      const pics = addPhotos(day, meal, photos, now);
+      if (has(op, 'note')) mealOf(day, meal).note = str(op.note, LIMITS.note);
+      tidy(doc, date);
+      return { date, meal, foods: added, photos: pics };
+    }
+    case 'addMealPhoto': {
+      const date = dateOf(doc, op.date, now);
+      const meal = checkMeal(op.meal);
+      const [photo] = addPhotos(dayOf(doc, date), meal, [op.photo], now);
+      tidy(doc, date);
+      return { date, meal, photo: photo || null };
+    }
+    case 'removeMealPhoto': {
+      const date = dateOf(doc, op.date, now);
+      const day = doc.days[date];
+      for (const m of op.meal ? [checkMeal(op.meal)] : MEALS) {
+        const e = day?.meals?.[m];
+        const i = e ? e.photos.findIndex(p => p.hash === op.hash) : -1;
+        if (i >= 0) { const [gone] = e.photos.splice(i, 1); tidy(doc, date); return { date, meal: m, removed: gone }; }
+      }
+      throw new NutritionError(404, 'not-found', `no photo ${op.hash} on ${date}`);
+    }
+    case 'setMealNote': {
+      const date = dateOf(doc, op.date, now);
+      const meal = checkMeal(op.meal);
+      mealOf(dayOf(doc, date), meal).note = str(op.note, LIMITS.note);
+      tidy(doc, date);
+      return { date, meal, note: doc.days[date]?.meals?.[meal]?.note || '' };
+    }
+    case 'copyMeal': {
+      const from = dateOf(doc, op.from, now);
+      const meal = checkMeal(op.meal);
+      const to = checkMeal(op.toMeal || meal);
+      const date = dateOf(doc, op.date, now);
+      const src = (doc.days[from]?.food || []).filter(f => f.meal === meal);
+      if (!src.length) throw new NutritionError(404, 'not-found', `nothing logged for ${meal} on ${from}`);
+      const day = dayOf(doc, date);
+      if (day.food.length + src.length > LIMITS.food) throw bad(`at most ${LIMITS.food} foods a day`, 'limit');
+      const added = src.map(f => ({ ...structuredClone(f), id: newId(), t: now, meal: to }));
+      day.food.push(...added);
+      return { date, meal: to, foods: added };
     }
     case 'updateFood': {
       const date = dateOf(doc, op.date, now);
@@ -344,9 +474,18 @@ export function dayView(doc, date) {
   const nameOf = sid => doc.supplements.find(s => s.id === sid)?.name || doc.removedSupplements?.[sid] || sid;
   const unitOf = sid => doc.supplements.find(s => s.id === sid)?.unit || '';
   const takenIds = new Set(d.supps.map(e => e.sid));
+  const food = [...d.food].sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.t - b.t);
+  // Each meal with something in it: its foods, its photos and note, its own totals.
+  const meals = MEALS.map(meal => {
+    const foods = food.filter(f => f.meal === meal);
+    const e = d.meals?.[meal] || { photos: [], note: '' };
+    return { meal, foods, photos: e.photos, note: e.note,
+      totals: { kcal: sum(foods, 'kcal'), protein: sum(foods, 'protein'), carbs: sum(foods, 'carbs'), fat: sum(foods, 'fat') } };
+  }).filter(m => m.foods.length || m.photos.length || m.note);
   return {
     date,
-    food: [...d.food].sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.t - b.t),
+    food,
+    meals,
     water: d.water,
     supplements: d.supps.map(e => ({ ...e, name: nameOf(e.sid), unit: unitOf(e.sid) })),
     note: d.note || '',

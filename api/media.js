@@ -447,7 +447,18 @@ function streamToFile(req, file, { max, maxMB, idleMs }) {
  * profile's stored state, or null when there is none or it does not parse — the store sweeps
  * nobody it gets null for. `now` is injectable so the tests can walk the clock.
  */
-export function createMediaStore({ dir, limits, now = Date.now, readState = () => null, idleMs = 60000, log = console } = {}) {
+// xquest: `extraRefs(uid)` names files kept for something outside the synced state (the photos of
+// meals, api/nutrition): a Set, or null when that something cannot be read now — then the sweep
+// removes nothing, as for an unreadable state.
+export function createMediaStore({ dir, limits, now = Date.now, readState = () => null, extraRefs = () => new Set(), idleMs = 60000, log = console } = {}) {
+  const refsOf = (uid, S) => {
+    const r = referencedHashes(S);
+    let x;
+    try { x = extraRefs(uid); } catch { x = null; }
+    if (!x) return null;
+    for (const h of x) r.add(h);
+    return r;
+  };
   const L = { ...mediaLimits({}), ...(limits || {}) };
   const quotaBytes = L.quotaMB > 0 ? Math.round(L.quotaMB * MB) : 0;
   const capMB = kind => (kind === 'video' ? L.videoMB : kind === 'gif' ? L.gifMB : kind === 'audio' ? L.audioMB : L.imageMB);
@@ -565,7 +576,9 @@ export function createMediaStore({ dir, limits, now = Date.now, readState = () =
     const e = entry(uid);
     if (!e.hashes.size) return false;
     const marks = readMarks(e);
-    const changed = reconcile(e, referencedHashes(state), marks, now());
+    const refs = refsOf(uid, state);
+    if (!refs) return false;
+    const changed = reconcile(e, refs, marks, now());
     if (changed) writeMarks(e, marks);
     return changed;
   }
@@ -576,7 +589,8 @@ export function createMediaStore({ dir, limits, now = Date.now, readState = () =
     if (!e.hashes.size) return res;
     const S = stateOf(uid);
     if (!S) { res.skipped = true; return res; }   // never infer anything from a missing state
-    const refs = referencedHashes(S);
+    const refs = refsOf(uid, S);
+    if (!refs) { res.skipped = true; return res; }
     const marks = readMarks(e);
     const t = now();
     let changed = reconcile(e, refs, marks, t);
@@ -626,7 +640,7 @@ export function createMediaStore({ dir, limits, now = Date.now, readState = () =
 
   function markIfUnreferenced(uid, e, hash) {
     const S = stateOf(uid);
-    if (S && referencedHashes(S).has(hash)) return;
+    if (S && refsOf(uid, S)?.has(hash)) return;
     const marks = readMarks(e);
     marks[hash] = now();
     writeMarks(e, marks);

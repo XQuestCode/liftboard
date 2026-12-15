@@ -6533,5 +6533,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Följ koffein bredvid kalorierna och mikronäringsämnen i en egen del. Lägg till eller ta bort det du följer, eller be din AI.",
   "When your AI logs something, the app shows it straight away.": "När din AI loggar något visar appen det direkt.",
-  "Pull down at the top of a page to refresh.": "Dra nedåt högst upp på en sida för att uppdatera."
+  "Pull down at the top of a page to refresh.": "Dra nedåt högst upp på en sida för att uppdatera.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Bara foton kan läggas till en måltid.",
+  "Up to {0} photos a meal.": "Upp till {0} foton per måltid.",
+  "Log a meal": "Logga en måltid",
+  "Add photo": "Lägg till foto",
+  "Another food": "Ett livsmedel till",
+  "Add another food": "Lägg till ett livsmedel till",
+  "Note on the meal (optional)": "Anteckning om måltiden (valfritt)",
+  "{0} foods · {1} kcal": "{0} livsmedel · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Bara fotot än så länge: lägg till livsmedlen senare eller be Claude göra det.",
+  "Add a food or a photo.": "Lägg till ett livsmedel eller ett foto.",
+  "Uploading…": "Laddar upp…",
+  "Log {0}": "Logga {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Be Claude logga det som ligger på tallriken: Claude kan titta på det här fotot.",
+  "Remove it for good": "Ta bort för gott",
+  "Note on {0}": "Anteckning om {0}",
+  "Where, with whom, how it felt": "Var, med vem, hur det kändes",
+  "Photo added to {0}": "Foto tillagt i {0}",
+  "Add a photo to {0}": "Lägg till ett foto i {0}",
+  "Photo {0} of {1}": "Foto {0} av {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Bara ett foto än så länge. Tryck på + för att lägga till livsmedlen eller be Claude logga dem utifrån fotot.",
+  "Same as yesterday": "Samma som igår",
+  "Meals": "Måltider",
+  "Log a meal with its photo, or tell Claude what you ate.": "Logga en måltid med foto eller berätta för Claude vad du har ätit.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Logga en hel måltid på en gång: frukost, lunch, middag eller ett mellanmål med flera livsmedel, varje måltid med sin egen summa.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Lägg till foton av din tallrik i en måltid. Din AI kan titta på dem och logga det den ser.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Samma som igår: logga gårdagens måltid igen med ett tryck."
 }

@@ -6452,5 +6452,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "کافئین را کنار کالری‌ها و ریزمغذی‌ها را در بخش جداگانه دنبال کن. آنچه دنبال می‌کنی را اضافه یا حذف کن، یا از هوش مصنوعی بخواه.",
   "When your AI logs something, the app shows it straight away.": "وقتی هوش مصنوعی چیزی ثبت می‌کند، برنامه فوراً نشانش می‌دهد.",
-  "Pull down at the top of a page to refresh.": "برای به‌روزرسانی، بالای صفحه را به پایین بکش."
+  "Pull down at the top of a page to refresh.": "برای به‌روزرسانی، بالای صفحه را به پایین بکش.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "فقط می‌توان عکس به وعده اضافه کرد.",
+  "Up to {0} photos a meal.": "حداکثر {0} عکس برای هر وعده.",
+  "Log a meal": "ثبت وعده",
+  "Add photo": "افزودن عکس",
+  "Another food": "خوراکی دیگر",
+  "Add another food": "افزودن خوراکی دیگر",
+  "Note on the meal (optional)": "یادداشت وعده (اختیاری)",
+  "{0} foods · {1} kcal": "{0} خوراکی · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "فعلاً فقط عکس: خوراکی‌ها را بعداً اضافه کنید یا از Claude بخواهید.",
+  "Add a food or a photo.": "یک خوراکی یا عکس اضافه کنید.",
+  "Uploading…": "در حال بارگذاری…",
+  "Log {0}": "ثبت {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "از Claude بخواهید آنچه در بشقاب است را ثبت کند: او می‌تواند این عکس را ببیند.",
+  "Remove it for good": "حذف برای همیشه",
+  "Note on {0}": "یادداشت {0}",
+  "Where, with whom, how it felt": "کجا، با چه کسی، چه حسی داشت",
+  "Photo added to {0}": "عکس به {0} اضافه شد",
+  "Add a photo to {0}": "افزودن عکس به {0}",
+  "Photo {0} of {1}": "عکس {0} از {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "فعلاً فقط یک عکس. برای افزودن خوراکی‌ها روی + بزنید یا از Claude بخواهید از روی عکس ثبتشان کند.",
+  "Same as yesterday": "مثل دیروز",
+  "Meals": "وعده‌ها",
+  "Log a meal with its photo, or tell Claude what you ate.": "یک وعده را با عکسش ثبت کنید یا به Claude بگویید چه خوردید.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "یک وعدهٔ کامل را یک‌جا ثبت کن: صبحانه، ناهار، شام یا میان‌وعده با چند خوراکی، هر وعده با مجموع خودش.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "عکس بشقابت را به وعده اضافه کن. هوش مصنوعی‌ات می‌تواند آن‌ها را ببیند و آنچه می‌بیند را ثبت کند.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "مثل دیروز: وعدهٔ دیروز را با یک ضربه دوباره ثبت کن."
 }

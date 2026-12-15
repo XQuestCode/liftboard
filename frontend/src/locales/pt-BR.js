@@ -4888,7 +4888,35 @@ export const PT_BR_OVERRIDES = {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Acompanhe a cafeína ao lado das calorias e os micronutrientes em uma seção própria. Adicione ou remova o que acompanha, ou peça para sua IA.",
   "When your AI logs something, the app shows it straight away.": "Quando sua IA registra algo, o app mostra na hora.",
-  "Pull down at the top of a page to refresh.": "Puxe para baixo no topo de uma página para atualizar."
+  "Pull down at the top of a page to refresh.": "Puxe para baixo no topo de uma página para atualizar.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Só é possível adicionar fotos a uma refeição.",
+  "Up to {0} photos a meal.": "Até {0} fotos por refeição.",
+  "Log a meal": "Registrar refeição",
+  "Add photo": "Adicionar foto",
+  "Another food": "Outro alimento",
+  "Add another food": "Adicionar outro alimento",
+  "Note on the meal (optional)": "Nota sobre a refeição (opcional)",
+  "{0} foods · {1} kcal": "{0} alimentos · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Só a foto por enquanto: adicione os alimentos depois ou peça ao Claude.",
+  "Add a food or a photo.": "Adicione um alimento ou uma foto.",
+  "Uploading…": "Enviando…",
+  "Log {0}": "Registrar {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Peça ao Claude para registrar o que está no prato: ele pode ver esta foto.",
+  "Remove it for good": "Remover de vez",
+  "Note on {0}": "Nota sobre {0}",
+  "Where, with whom, how it felt": "Onde, com quem, como foi",
+  "Photo added to {0}": "Foto adicionada a {0}",
+  "Add a photo to {0}": "Adicionar uma foto a {0}",
+  "Photo {0} of {1}": "Foto {0} de {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Só uma foto por enquanto. Toque em + para adicionar os alimentos ou peça ao Claude para registrá-los a partir da foto.",
+  "Same as yesterday": "Igual a ontem",
+  "Meals": "Refeições",
+  "Log a meal with its photo, or tell Claude what you ate.": "Registre uma refeição com foto ou conte ao Claude o que você comeu.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registre uma refeição inteira de uma vez: café da manhã, almoço, jantar ou lanche com vários alimentos, cada refeição com seu próprio total.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adicione fotos do seu prato a uma refeição. Sua IA pode olhar e registrar o que vê.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual a ontem: registre de novo a refeição de ontem com um toque."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

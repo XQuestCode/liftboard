@@ -16,7 +16,7 @@ const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]', '::1'])
 // What a session token is made of (api/server.js makeSession: `uid:exp:ver` and a base64url MAC).
 // Checked before it goes into a header, because the header check's own error quotes the value.
 const TOKEN_CHARS = /^[A-Za-z0-9._:~+/=-]+$/
-const TIMEOUT_MS = 15000
+export const TIMEOUT_MS = 15000
 
 function fail(code, message, extra) {
   const err = new Error(message)

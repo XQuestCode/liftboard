@@ -6452,5 +6452,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Theo dõi caffeine cạnh calo, và vi chất trong mục riêng. Thêm hoặc bỏ những gì bạn theo dõi, hoặc nhờ AI.",
   "When your AI logs something, the app shows it straight away.": "Khi AI ghi lại gì đó, ứng dụng hiện ngay.",
-  "Pull down at the top of a page to refresh.": "Kéo xuống ở đầu trang để làm mới."
+  "Pull down at the top of a page to refresh.": "Kéo xuống ở đầu trang để làm mới.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Chỉ có thể thêm ảnh vào bữa ăn.",
+  "Up to {0} photos a meal.": "Tối đa {0} ảnh mỗi bữa.",
+  "Log a meal": "Ghi bữa ăn",
+  "Add photo": "Thêm ảnh",
+  "Another food": "Món khác",
+  "Add another food": "Thêm món khác",
+  "Note on the meal (optional)": "Ghi chú bữa ăn (không bắt buộc)",
+  "{0} foods · {1} kcal": "{0} món · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Tạm thời chỉ có ảnh: thêm món sau, hoặc nhờ Claude.",
+  "Add a food or a photo.": "Thêm một món hoặc một ảnh.",
+  "Uploading…": "Đang tải lên…",
+  "Log {0}": "Ghi {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Nhờ Claude ghi lại những gì trên đĩa: Claude có thể xem ảnh này.",
+  "Remove it for good": "Xóa vĩnh viễn",
+  "Note on {0}": "Ghi chú cho {0}",
+  "Where, with whom, how it felt": "Ở đâu, với ai, cảm thấy thế nào",
+  "Photo added to {0}": "Đã thêm ảnh vào {0}",
+  "Add a photo to {0}": "Thêm ảnh vào {0}",
+  "Photo {0} of {1}": "Ảnh {0} trên {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Hiện mới có ảnh. Chạm + để thêm món, hoặc nhờ Claude ghi lại từ ảnh.",
+  "Same as yesterday": "Giống hôm qua",
+  "Meals": "Bữa ăn",
+  "Log a meal with its photo, or tell Claude what you ate.": "Ghi bữa ăn kèm ảnh, hoặc kể cho Claude bạn đã ăn gì.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Ghi cả bữa ăn cùng lúc: bữa sáng, bữa trưa, bữa tối hoặc bữa phụ với nhiều món, mỗi bữa có tổng riêng.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Thêm ảnh đĩa ăn của bạn vào bữa ăn. AI của bạn có thể xem ảnh và ghi lại những gì nó thấy.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Giống hôm qua: ghi lại bữa ăn hôm qua chỉ với một chạm."
 };

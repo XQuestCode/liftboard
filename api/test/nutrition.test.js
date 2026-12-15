@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { normalize, applyOp, view, todayIn, NutritionError } from '../nutrition/core.js';
+import { normalize, applyOp, view, dayView, todayIn, NutritionError, referencedPhotos } from '../nutrition/core.js';
 import { createNutritionStore } from '../nutrition/store.js';
 import { openXquestDb } from '../xquest/db.js';
 
@@ -179,4 +179,49 @@ test('caffeine can be removed too, and a new name gets a key of its own', () => 
   const { nutrient } = applyOp(d, { op: 'saveNutrient', name: 'Omega-3 (EPA+DHA)', unit: 'mg', group: 'main' }, NOW);
   assert.equal(nutrient.key, 'omega-3-epa-dha');
   assert.equal(nutrient.group, 'main');
+});
+
+// xquest: meals as groups of foods, with photos of the plate and a note.
+test('logMeal adds several foods to one meal; photos and a note belong to the meal', () => {
+  const doc = normalize(null);
+  const P = n => ({ hash: String(n).repeat(64).slice(0, 64), mime: 'image/jpeg', size: 1000, width: 10, height: 10 });
+  const r = applyOp(doc, { op: 'logMeal', date: '2026-12-15', meal: 'dinner', note: 'restaurant', photos: [P(1)],
+    foods: [{ name: 'Steak', kcal: 600, protein: 50 }, { name: 'Salad', kcal: 120, meal: 'breakfast' }] }, 10);
+  assert.equal(r.foods.length, 2);
+  assert.ok(r.foods.every(f => f.meal === 'dinner'), 'the meal decides, not the food');
+  const v = dayView(doc, '2026-12-15');
+  assert.deepEqual(v.meals.map(m => m.meal), ['dinner']);
+  assert.deepEqual(v.meals[0].totals, { kcal: 720, protein: 50, carbs: 0, fat: 0 });
+  assert.equal(v.meals[0].photos[0].t, 10);
+  assert.equal(v.totals.kcal, 720);
+  // The same photo twice is one; the seventh is refused.
+  applyOp(doc, { op: 'addMealPhoto', date: '2026-12-15', meal: 'dinner', photo: P(1) });
+  for (let i = 2; i <= 6; i++) applyOp(doc, { op: 'addMealPhoto', date: '2026-12-15', meal: 'dinner', photo: P(i) });
+  assert.throws(() => applyOp(doc, { op: 'addMealPhoto', date: '2026-12-15', meal: 'dinner', photo: P(7) }), /at most 6/);
+  assert.equal(referencedPhotos(doc).size, 6);
+  assert.throws(() => applyOp(doc, { op: 'addMealPhoto', meal: 'dinner', photo: { ...P(8), mime: 'video/mp4' } }), /photo.mime/);
+  assert.throws(() => applyOp(doc, { op: 'logMeal', meal: 'brunch', foods: [{ name: 'x' }] }), /meal must be/);
+  assert.throws(() => applyOp(doc, { op: 'logMeal', meal: 'lunch' }), /foods or a photo/);
+  // It survives a round trip through the stored form.
+  const back = normalize(JSON.parse(JSON.stringify(doc)));
+  assert.equal(dayView(back, '2026-12-15').meals[0].photos.length, 6);
+  assert.equal(dayView(back, '2026-12-15').meals[0].note, 'restaurant');
+});
+
+test('copyMeal repeats a meal on another day (foods only); an emptied meal leaves no trace', () => {
+  const doc = normalize(null);
+  applyOp(doc, { op: 'logMeal', date: '2026-12-14', meal: 'breakfast', foods: [{ name: 'Oats', kcal: 300 }, { name: 'Coffee', kcal: 5, nutrients: { caffeine: 95 } }],
+    photos: [{ hash: 'f'.repeat(64), mime: 'image/png', size: 5, width: 1, height: 1 }] });
+  const r = applyOp(doc, { op: 'copyMeal', from: '2026-12-14', meal: 'breakfast', date: '2026-12-15', toMeal: 'lunch' }, 99);
+  assert.equal(r.foods.length, 2);
+  const v = dayView(doc, '2026-12-15');
+  assert.equal(v.meals[0].meal, 'lunch');
+  assert.equal(v.meals[0].photos.length, 0);
+  assert.equal(v.totals.nutrients.caffeine, 95);
+  assert.notEqual(r.foods[0].id, doc.days['2026-12-14'].food[0].id);
+  assert.throws(() => applyOp(doc, { op: 'copyMeal', from: '2026-12-13', meal: 'dinner' }), /nothing logged/);
+  // A day that only had a meal photo is gone once the photo is.
+  applyOp(doc, { op: 'addMealPhoto', date: '2026-12-10', meal: 'snack', photo: { hash: 'a'.repeat(64), mime: 'image/jpeg', size: 5, width: 1, height: 1 } });
+  applyOp(doc, { op: 'removeMealPhoto', date: '2026-12-10', hash: 'a'.repeat(64) });
+  assert.equal(doc.days['2026-12-10'], undefined);
 });

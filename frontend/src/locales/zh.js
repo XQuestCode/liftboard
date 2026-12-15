@@ -6486,5 +6486,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "在卡路里旁追踪咖啡因，微量营养素有单独的区域。可以添加或移除追踪项目，也可以让 AI 来做。",
   "When your AI logs something, the app shows it straight away.": "你的 AI 记录内容后，应用会立即显示。",
-  "Pull down at the top of a page to refresh.": "在页面顶部下拉即可刷新。"
+  "Pull down at the top of a page to refresh.": "在页面顶部下拉即可刷新。",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "餐食只能添加照片。",
+  "Up to {0} photos a meal.": "每餐最多 {0} 张照片。",
+  "Log a meal": "记录一餐",
+  "Add photo": "添加照片",
+  "Another food": "其他食物",
+  "Add another food": "再添加一种食物",
+  "Note on the meal (optional)": "餐食备注（可选）",
+  "{0} foods · {1} kcal": "{0} 种食物 · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "暂时只有照片：稍后添加食物，或让 Claude 来记录。",
+  "Add a food or a photo.": "添加食物或照片。",
+  "Uploading…": "正在上传…",
+  "Log {0}": "记录{0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "让 Claude 记录盘中的食物：它可以查看这张照片。",
+  "Remove it for good": "永久删除",
+  "Note on {0}": "{0}备注",
+  "Where, with whom, how it felt": "在哪里、和谁一起、感觉如何",
+  "Photo added to {0}": "已将照片添加到{0}",
+  "Add a photo to {0}": "为{0}添加照片",
+  "Photo {0} of {1}": "第 {0} 张照片，共 {1} 张",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "目前只有照片。轻点 + 添加食物，或让 Claude 根据照片记录。",
+  "Same as yesterday": "和昨天一样",
+  "Meals": "餐食",
+  "Log a meal with its photo, or tell Claude what you ate.": "记录一餐并附上照片，或告诉 Claude 你吃了什么。",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "一次记录整餐：早餐、午餐、晚餐或加餐，可含多种食物，每餐单独计算总计。",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "为一餐添加餐盘照片。你的 AI 可以查看照片，并记录看到的内容。",
+  "Same as yesterday: log yesterday's meal again with one tap.": "和昨天一样：轻点一下，再次记录昨天的那一餐。"
 }

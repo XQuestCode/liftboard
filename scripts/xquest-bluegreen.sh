@@ -37,6 +37,9 @@ case $site in
   *) echo "!! unknown site $site"; exit 2 ;;
 esac
 cd "$DIR"
+# One deploy (or beta data copy, scripts/xquest-beta-sync.sh) at a time per checkout.
+exec 7<"$DIR"
+flock -w 900 7 || { echo "!! [$site] another deploy is still running"; exit 1; }
 
 say() { echo "== [$site] $*"; }
 port() { local v="PORT_$1"; echo "${!v}"; }
@@ -106,8 +109,18 @@ point_nginx "$NP" || back_out "nginx did not take the new upstream"
 sleep 1   # nginx's old workers finish the requests they had
 
 say "hand over: stopping the $cur api"
+# XQ_HANDOVER_HOOK (the beta's hourly data copy): a program run after the old api has saved and
+# let go, before the new api loads. The new api is paused meanwhile, so it cannot take the data
+# directory early; requests wait in its connection queue and are answered once it loads.
+HOOK=${XQ_HANDOVER_HOOK:-}
+if [ -n "$HOOK" ]; then docker pause "$BASE-$next-api-1" >/dev/null; fi
 if [ "$cur" = legacy ]; then docker stop -t 20 "$BASE-api-1" >/dev/null; release_for_legacy
 else docker stop -t 20 "$BASE-$cur-api-1" >/dev/null; fi
+if [ -n "$HOOK" ]; then
+  say "handover hook: $HOOK"
+  "$HOOK" || echo "!! [$site] the handover hook failed (the new api loads what is there)"
+  docker unpause "$BASE-$next-api-1" >/dev/null
+fi
 
 if ! wait_for "$NP" live 60 || ! curl -fsS -m 5 -o /dev/null "http://127.0.0.1:$NP/api/health"; then
   echo "!! [$site] the new api did not come up live: going back to $cur"

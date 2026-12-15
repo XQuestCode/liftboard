@@ -6,7 +6,7 @@
  * start and the folder is renamed nutrition.imported (kept, never deleted). */
 import fs from 'node:fs';
 import path from 'node:path';
-import { normalize, applyOp, view, NutritionError } from './core.js';
+import { normalize, applyOp, view, NutritionError, referencedPhotos } from './core.js';
 
 const UID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const checkUid = uid => {
@@ -54,6 +54,11 @@ export function createNutritionStore(db, { dataDir = null } = {}) {
         put.run(checkUid(uid), doc.rev, now, JSON.stringify(doc));
         return { rev: doc.rev, results };
       });
+    },
+    /** The photo files the profile's meals name (api/media.js keeps them); null if unreadable. */
+    photoHashes(uid) {
+      if (!UID_RE.test(String(uid))) return new Set();
+      try { return referencedPhotos(read(uid)); } catch { return null; }
     },
     remove(uid) { if (UID_RE.test(String(uid))) del.run(String(uid)); },
   };

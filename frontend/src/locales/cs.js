@@ -6452,5 +6452,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Sleduj kofein vedle kalorií a mikroživiny ve vlastní sekci. Přidej nebo odeber, co sleduješ, nebo o to požádej AI.",
   "When your AI logs something, the app shows it straight away.": "Když tvoje AI něco zapíše, aplikace to hned ukáže.",
-  "Pull down at the top of a page to refresh.": "Pro obnovení stáhni stránku shora dolů."
+  "Pull down at the top of a page to refresh.": "Pro obnovení stáhni stránku shora dolů.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "K jídlu lze přidat jen fotky.",
+  "Up to {0} photos a meal.": "Až {0} fotek k jídlu.",
+  "Log a meal": "Zapsat jídlo",
+  "Add photo": "Přidat fotku",
+  "Another food": "Další potravina",
+  "Add another food": "Přidat další potravinu",
+  "Note on the meal (optional)": "Poznámka k jídlu (volitelné)",
+  "{0} foods · {1} kcal": "Potraviny: {0} · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Zatím jen fotka: potraviny přidej později, nebo o to požádej asistenta Claude.",
+  "Add a food or a photo.": "Přidej potravinu nebo fotku.",
+  "Uploading…": "Nahrávání…",
+  "Log {0}": "Zapsat: {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Požádej asistenta Claude, ať zapíše, co je na talíři: tuhle fotku si může prohlédnout.",
+  "Remove it for good": "Odstranit natrvalo",
+  "Note on {0}": "Poznámka: {0}",
+  "Where, with whom, how it felt": "Kde, s kým, jak ti bylo",
+  "Photo added to {0}": "Fotka přidána: {0}",
+  "Add a photo to {0}": "Přidat fotku: {0}",
+  "Photo {0} of {1}": "Fotka {0} z {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Zatím jen fotka. Klepnutím na + přidej potraviny, nebo požádej asistenta Claude, ať je zapíše podle fotky.",
+  "Same as yesterday": "Stejně jako včera",
+  "Meals": "Jídla",
+  "Log a meal with its photo, or tell Claude what you ate.": "Zapiš jídlo s fotkou, nebo řekni asistentovi Claude, co jsi jedl.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Zapiš celé jídlo najednou: snídani, oběd, večeři nebo svačinu s více potravinami, každé jídlo s vlastním součtem.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Přidej k jídlu fotky svého talíře. Tvoje AI se na ně může podívat a zapsat, co na nich vidí.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Stejně jako včera: zapiš včerejší jídlo znovu jedním klepnutím."
 }

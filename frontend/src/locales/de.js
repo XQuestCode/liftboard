@@ -6506,5 +6506,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Verfolge Koffein neben deinen Kalorien und Mikronährstoffe in einem eigenen Bereich. Füge hinzu oder entferne, was du verfolgst, oder bitte deine KI darum.",
   "When your AI logs something, the app shows it straight away.": "Wenn deine KI etwas einträgt, zeigt die App es sofort.",
-  "Pull down at the top of a page to refresh.": "Zum Aktualisieren oben auf einer Seite nach unten ziehen."
+  "Pull down at the top of a page to refresh.": "Zum Aktualisieren oben auf einer Seite nach unten ziehen.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Zu einer Mahlzeit passen nur Fotos.",
+  "Up to {0} photos a meal.": "Bis zu {0} Fotos pro Mahlzeit.",
+  "Log a meal": "Mahlzeit eintragen",
+  "Add photo": "Foto hinzufügen",
+  "Another food": "Weiteres Lebensmittel",
+  "Add another food": "Weiteres Lebensmittel hinzufügen",
+  "Note on the meal (optional)": "Notiz zur Mahlzeit (optional)",
+  "{0} foods · {1} kcal": "{0} Lebensmittel · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Vorerst nur das Foto: Füge die Lebensmittel später hinzu oder lass Claude das machen.",
+  "Add a food or a photo.": "Füge ein Lebensmittel oder ein Foto hinzu.",
+  "Uploading…": "Wird hochgeladen…",
+  "Log {0}": "{0} eintragen",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Bitte Claude, einzutragen, was auf dem Teller ist: Claude kann sich dieses Foto ansehen.",
+  "Remove it for good": "Endgültig entfernen",
+  "Note on {0}": "Notiz zu {0}",
+  "Where, with whom, how it felt": "Wo, mit wem, wie es sich anfühlte",
+  "Photo added to {0}": "Foto zu {0} hinzugefügt",
+  "Add a photo to {0}": "Foto zu {0} hinzufügen",
+  "Photo {0} of {1}": "Foto {0} von {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Bisher nur ein Foto. Tippe auf +, um die Lebensmittel hinzuzufügen, oder lass Claude sie anhand des Fotos eintragen.",
+  "Same as yesterday": "Wie gestern",
+  "Meals": "Mahlzeiten",
+  "Log a meal with its photo, or tell Claude what you ate.": "Trag eine Mahlzeit mit Foto ein oder sag Claude, was du gegessen hast.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Trag eine ganze Mahlzeit auf einmal ein: Frühstück, Mittagessen, Abendessen oder einen Snack mit mehreren Lebensmitteln, jede Mahlzeit mit eigener Summe.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Füg einer Mahlzeit Fotos deines Tellers hinzu. Deine KI kann sie ansehen und eintragen, was sie sieht.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Wie gestern: Trag die Mahlzeit von gestern mit einem Tipp erneut ein."
 }

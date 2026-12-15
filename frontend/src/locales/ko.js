@@ -6486,5 +6486,33 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "칼로리 옆에서 카페인을, 별도 섹션에서 미량 영양소를 추적하세요. 추적 항목을 추가하거나 삭제하고, AI에게 부탁할 수도 있어요.",
   "When your AI logs something, the app shows it straight away.": "AI가 무언가를 기록하면 앱에 바로 보여요.",
-  "Pull down at the top of a page to refresh.": "페이지 맨 위에서 아래로 당기면 새로고침돼요."
+  "Pull down at the top of a page to refresh.": "페이지 맨 위에서 아래로 당기면 새로고침돼요.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "식사에는 사진만 추가할 수 있습니다.",
+  "Up to {0} photos a meal.": "식사당 사진은 최대 {0}장입니다.",
+  "Log a meal": "식사 기록",
+  "Add photo": "사진 추가",
+  "Another food": "다른 음식",
+  "Add another food": "다른 음식 추가",
+  "Note on the meal (optional)": "식사 메모(선택 사항)",
+  "{0} foods · {1} kcal": "음식 {0}개 · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "지금은 사진만: 음식은 나중에 추가하거나 Claude에게 부탁하세요.",
+  "Add a food or a photo.": "음식이나 사진을 추가하세요.",
+  "Uploading…": "업로드 중…",
+  "Log {0}": "{0} 기록",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "접시에 있는 음식을 기록해 달라고 Claude에게 부탁하세요. 이 사진을 볼 수 있습니다.",
+  "Remove it for good": "완전히 삭제",
+  "Note on {0}": "{0} 메모",
+  "Where, with whom, how it felt": "장소, 함께한 사람, 느낌",
+  "Photo added to {0}": "{0}에 사진 추가됨",
+  "Add a photo to {0}": "{0}에 사진 추가",
+  "Photo {0} of {1}": "사진 {0}/{1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "아직 사진만 있습니다. +를 탭해 음식을 추가하거나 Claude에게 사진으로 기록해 달라고 하세요.",
+  "Same as yesterday": "어제와 동일",
+  "Meals": "식사",
+  "Log a meal with its photo, or tell Claude what you ate.": "사진과 함께 식사를 기록하거나 Claude에게 무엇을 먹었는지 알려 주세요.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "식사 전체를 한 번에 기록하세요: 아침, 점심, 저녁, 간식을 여러 음식과 함께, 식사마다 합계가 따로 표시돼요.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "식사에 접시 사진을 추가하세요. AI가 사진을 보고 보이는 음식을 기록할 수 있어요.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "어제와 동일: 어제 먹은 식사를 탭 한 번으로 다시 기록하세요."
 }
