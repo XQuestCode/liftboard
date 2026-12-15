@@ -8,7 +8,7 @@
 import { NutritionError } from './core.js';
 import { allows } from '../tokens.js';
 
-export function nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite, store, audit = () => {} }) {
+export function nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite, store, audit = () => {}, changed = () => {} }) {
   const rangeOf = req => {
     const q = new URL(req.url, 'http://x').searchParams;
     return { from: q.get('from') || undefined, to: q.get('to') || undefined };
@@ -25,6 +25,7 @@ export function nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWr
     const ops = opsOf(body);
     if (!ops) return json(res, 400, { error: 'send { op: ... } or { ops: [...] }', code: 'invalid' });
     const out = store.apply(uid, ops);
+    try { changed(uid); } catch { /* the open apps hear it at their next read */ }
     // The days the change touched, read back so the caller shows what is stored now.
     const dates = out.results.map(r => r.date).filter(Boolean).sort();
     const range = dates.length ? { from: dates[0], to: dates.at(-1) } : rangeOf(req);

@@ -160,7 +160,7 @@ describe('what nginx forwards to the API', () => {
   it('no block hands the API the target as it came in', () => {
     const passes = [...render('/gym').matchAll(/\bproxy_pass\s+([^;]+);/g)].map(m => m[1])
       .filter(to => to.startsWith('$api_upstream'))
-    expect(passes.length).toBe(3)   // /api/, /api/media/ and the OAuth discovery documents
+    expect(passes.length).toBe(4)   // /api/, /api/media/, the OAuth discovery documents and (xquest) /api/events
     for (const to of passes) expect(to).toBe('$api_upstream$api_request_uri')
   })
 

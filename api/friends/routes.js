@@ -19,9 +19,10 @@ import { CATEGORY_IDS } from '../trainers/scopes.js';
 const DAY = 86400000;
 const isISO = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
-export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, userById, readState, origin, codeGuard, addressOf, audit = () => {}, notify = () => {} }) {
+export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, userById, readState, origin, codeGuard, addressOf, audit = () => {}, notify = () => {}, changed = () => {} }) {
   // A push to the other person's devices (server.js sendPush): someone asked, someone said yes.
   // Never awaited and never fatal: the request itself has already happened.
+  const moved = (...uids) => { for (const u of uids) if (u) try { changed(u); } catch { /* best effort */ } };
   const tell = (uid, body) => { try { Promise.resolve(notify(uid, { title: 'Liftboard', body, tag: 'friends', url: '#/friends' })).catch(() => {}); } catch { /* no push */ } };
   const query = req => new URL(req.url, 'http://x').searchParams;
   const todayOf = req => {
@@ -104,6 +105,7 @@ export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, u
         audit(req, out.status === 'accepted' ? 'friends.accept' : 'friends.request', { user, msg: o.id });
         tell(o.id, out.status === 'accepted' ? `${user.name || 'Someone'} accepted your friend request` : `${user.name || 'Someone'} wants to be friends`);
       }
+      if (!out.already) moved(user.id, o.id);
       json(res, 200, { ok: true, ...out, user: person(o) });
     }),
     'POST /api/friends/answer': signedIn(async (req, res, user) => {
@@ -111,17 +113,20 @@ export function friendsRoutes({ json, readBody, readSession, tokenAuth, store, u
       const out = store.answer(user.id, body?.id, !!body?.accept);
       audit(req, 'friends.' + (out.status === 'accepted' ? 'accept' : 'decline'), { user, msg: out.uid });
       if (out.status === 'accepted') tell(out.uid, `${user.name || 'Someone'} accepted your friend request`);
+      moved(user.id, out.uid);
       json(res, 200, { ok: true, ...out });
     }),
     'POST /api/friends/remove': signedIn(async (req, res, user) => {
       const body = await readBody(req);
       const gone = store.remove(user.id, String(body?.uid || ''));
-      if (gone) audit(req, 'friends.remove', { user, msg: String(body.uid) });
+      if (gone) { audit(req, 'friends.remove', { user, msg: String(body.uid) }); moved(user.id, String(body.uid)); }
       json(res, 200, { ok: true, removed: gone });
     }),
     'POST /api/friends/share': signedIn(async (req, res, user) => {
       const body = await readBody(req);
-      json(res, 200, { ok: true, levels: store.setShares(user.id, String(body?.uid || ''), body?.levels) });
+      const levels = store.setShares(user.id, String(body?.uid || ''), body?.levels);
+      moved(String(body?.uid || ''));
+      json(res, 200, { ok: true, levels });
     }),
     'POST /api/friends/code': signedIn(async (req, res, user) => {
       const code = store.resetCode(user.id);

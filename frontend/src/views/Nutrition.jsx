@@ -24,6 +24,15 @@ const toast = m => useUI.getState().toast(m)
 const openSheet = render => useUI.getState().openSheet(render)
 const MEAL_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks' }
 const WHEN_LABEL = { any: 'Any time', morning: 'Morning', midday: 'Midday', evening: 'Evening', bedtime: 'Bedtime', 'pre-workout': 'Before training', 'post-workout': 'After training', 'with-meal': 'With a meal' }
+// Units offered for a tracked nutrient; any other the AI set is kept and shown too.
+const NUTRIENT_UNITS = ['mg', 'mcg', 'g', 'IU', 'ml']
+const NUTRIENT_COLOR = 'var(--teal, #2dd4bf)'
+const amountText = (v, unit) => `${round(v) || 0} ${unit || ''}`.trim()
+/** How a day stands against a nutrient's target: { p (0..1), over } (a limit is over above it). */
+function standing(n, total) {
+  if (!n.target) return { p: 0, over: false }
+  return { p: ratio(total, n.target), over: n.kind === 'limit' && total > n.target }
+}
 const MACROS = [
   { key: 'protein', label: 'Protein', color: 'var(--red)' },
   { key: 'carbs', label: 'Carbs', color: 'var(--orange)' },
@@ -60,13 +69,18 @@ function Field({ label, unit, value, onChange, decimal = true }) {
   </label>
 }
 
-function FoodSheet({ close, date, food, reload }) {
-  const [f, setF] = useState(() => ({ meal: 'snack', name: '', amount: '', kcal: null, protein: null, carbs: null, fat: null, ...food }))
+function FoodSheet({ close, date, food, reload, nutrients = [] }) {
+  const [f, setF] = useState(() => ({ meal: 'snack', name: '', amount: '', kcal: null, protein: null, carbs: null, fat: null, ...food, n: { ...(food?.n || {}) } }))
   const set = k => v => setF(x => ({ ...x, [k]: v }))
+  const setN = key => v => setF(x => ({ ...x, n: { ...x.n, [key]: v } }))
+  const shown = nutrients.filter(n => n.active)
+  const main = shown.filter(n => n.group === 'main'), micro = shown.filter(n => n.group !== 'main')
   const ok = f.name.trim().length > 0
   const submit = async () => {
     if (!ok) return
-    const body = { meal: f.meal, name: f.name.trim(), amount: (f.amount || '').trim(), kcal: f.kcal, protein: f.protein, carbs: f.carbs, fat: f.fat }
+    // Only the nutrients on the form: a new food sends what was filled in, an edit also clears what was emptied.
+    const amounts = Object.fromEntries(shown.map(n => [n.key, f.n[n.key] ?? null]).filter(([k, v]) => v != null || (food?.n && k in food.n)))
+    const body = { meal: f.meal, name: f.name.trim(), amount: (f.amount || '').trim(), kcal: f.kcal, protein: f.protein, carbs: f.carbs, fat: f.fat, ...(Object.keys(amounts).length ? { nutrients: amounts } : {}) }
     if (await save(food ? { op: 'updateFood', date, id: food.id, ...body } : { op: 'addFood', date, ...body }, { reload, done: food ? t('Saved') : t('Logged') })) close()
   }
   const remove = async () => { if (await save({ op: 'removeEntry', date, id: food.id }, { reload, done: t('Deleted') })) close() }
@@ -83,7 +97,14 @@ function FoodSheet({ close, date, food, reload }) {
       <Field label={t('Protein')} unit="g" value={f.protein} onChange={set('protein')} />
       <Field label={t('Carbs')} unit="g" value={f.carbs} onChange={set('carbs')} />
       <Field label={t('Fat')} unit="g" value={f.fat} onChange={set('fat')} />
+      {main.map(n => <Field key={n.key} label={t(n.name)} unit={n.unit} value={f.n[n.key] ?? null} onChange={setN(n.key)} />)}
     </div>
+    {micro.length > 0 && <details className="nu-more" open={micro.some(n => f.n[n.key] != null) || undefined}>
+      <summary>{t('Micronutrients')}</summary>
+      <div className="measure-form">
+        {micro.map(n => <Field key={n.key} label={t(n.name)} unit={n.unit} value={f.n[n.key] ?? null} onChange={setN(n.key)} />)}
+      </div>
+    </details>}
     <div style={{ height: 16 }} />
     <Button variant="primary" onClick={submit} disabled={!ok}>{food ? t('Save') : t('Log food')}</Button>
     {food && <Button variant="ghost" className="nu-danger-btn" icon="trash" onClick={remove}>{t('Delete')}</Button>}
@@ -157,6 +178,71 @@ function TargetsSheet({ close, targets, reload }) {
   </>
 }
 
+function NutrientSheet({ close, nutrient, reload }) {
+  const [n, setN] = useState(() => ({ name: '', unit: 'mg', group: 'micro', target: null, kind: 'goal', ...nutrient }))
+  const set = k => v => setN(x => ({ ...x, [k]: v }))
+  const ok = n.name.trim().length > 0
+  const submit = async () => {
+    if (!ok) return
+    const body = { name: n.name.trim(), unit: n.unit, group: n.group, target: n.target, kind: n.kind }
+    if (await save({ op: 'saveNutrient', ...(nutrient ? { key: nutrient.key } : {}), ...body }, { reload, done: nutrient ? t('Saved') : t('Added') })) close()
+  }
+  const pause = async () => { if (await save({ op: 'saveNutrient', key: nutrient.key, active: !nutrient.active }, { reload, done: nutrient.active ? t('Paused') : t('Resumed') })) close() }
+  const remove = () => confirmSheet({
+    title: t('Stop tracking {0}?', t(nutrient.name)),
+    message: t('It leaves your list. What you already logged stays.'),
+    confirmText: t('Remove'), danger: true,
+    onConfirm: async () => { if (await save({ op: 'removeNutrient', key: nutrient.key }, { reload, done: t('Removed') })) close() },
+  })
+  return <>
+    <h3>{nutrient ? t('Edit nutrient') : t('Track a nutrient')}</h3>
+    <div className="nu-sheet-fields">
+      <TextField placeholder={t('Name, e.g. Fiber or Omega-3')} aria-label={t('Name')} value={n.name} onChange={e => set('name')(e.target.value)} maxLength={40} autoFocus={!nutrient} />
+    </div>
+    <Segmented value={n.group} onChange={set('group')} options={[{ value: 'main', label: t('Beside calories') }, { value: 'micro', label: t('Micronutrients') }]} />
+    <div className="measure-form nu-nutrient-form">
+      <Field label={t('Daily target')} unit={n.unit} value={n.target} onChange={set('target')} />
+      <label className="measure-field"><span>{t('Unit')}</span>
+        <span className="measure-input"><select className="nu-select" value={n.unit} onChange={e => set('unit')(e.target.value)}>
+          {[...new Set([...NUTRIENT_UNITS, n.unit])].map(u => <option key={u} value={u}>{u}</option>)}
+        </select></span>
+      </label>
+    </div>
+    <Segmented value={n.kind} onChange={set('kind')} options={[{ value: 'goal', label: t('Reach it') }, { value: 'limit', label: t('Stay under it') }]} />
+    <div style={{ height: 16 }} />
+    <Button variant="primary" onClick={submit} disabled={!ok}>{nutrient ? t('Save') : t('Track it')}</Button>
+    {nutrient && <div className="nu-sheet-row">
+      <Button variant="ghost" icon={nutrient.active ? 'pause' : 'play'} onClick={pause}>{nutrient.active ? t('Pause') : t('Resume')}</Button>
+      <Button variant="ghost" className="nu-danger-btn" icon="trash" onClick={remove}>{t('Remove')}</Button>
+    </div>}
+  </>
+}
+
+/** Everything tracked beyond the macros, to change or take off the list, and a way to add one. */
+function NutrientsSheet({ close, nutrients, reload }) {
+  const open = nutrient => { close(); openSheet(c => <NutrientSheet close={c} nutrient={nutrient} reload={reload} />) }
+  const groups = [['main', t('Beside calories')], ['micro', t('Micronutrients')]]
+  return <>
+    <h3>{t('What you track')}</h3>
+    <div className="muted small nu-sheet-sub">{t('Add, change or remove what you track. Your AI can too.')}</div>
+    {groups.map(([g, label]) => {
+      const list = nutrients.filter(n => (n.group === 'main') === (g === 'main'))
+      return list.length > 0 && <div key={g} className="nu-meal">
+        <div className="nu-meal-h"><span>{label}</span></div>
+        <div className="nu-list">{list.map(n => <button key={n.key} className="nu-li nu-food" onClick={() => open(n)}>
+          <span className="nu-li-t">
+            <span className="nu-li-n">{t(n.name)}{!n.active && <span className="muted"> · {t('paused')}</span>}</span>
+            <span className="nu-li-s">{n.target ? (n.kind === 'limit' ? t('Under {0}', amountText(n.target, n.unit)) : t('Goal {0}', amountText(n.target, n.unit))) : n.unit}</span>
+          </span>
+          <Icon name="chevronRight" className="chev" />
+        </button>)}</div>
+      </div>
+    })}
+    <div style={{ height: 12 }} />
+    <Button variant="primary" icon="plus" onClick={() => open(null)}>{t('Track a nutrient')}</Button>
+  </>
+}
+
 function WaterSheet({ close, date, reload }) {
   const [ml, setMl] = useState(null)
   const submit = async () => { if (ml > 0 && await save({ op: 'addWater', date, ml }, { reload, done: t('{0} logged', fmtMl(ml)) })) close() }
@@ -204,6 +290,13 @@ export default function Nutrition() {
     : quick({ op: 'takeSupplement', date, supplement: s.id }, t('{0} taken', s.name))
   const sheet = (C, props = {}) => openSheet(close => <C close={close} reload={reload} date={date} {...props} />)
   const kcalLeft = targets.kcal ? Math.round(targets.kcal - totals.kcal) : null
+  const nutrients = data?.nutrients || []
+  const mainN = nutrients.filter(n => n.active && n.group === 'main')
+  const microN = nutrients.filter(n => n.active && n.group !== 'main')
+  const nTotal = key => totals.nutrients?.[key] || 0
+  const microMet = microN.filter(n => n.target && (n.kind === 'limit' ? nTotal(n.key) <= n.target : nTotal(n.key) >= n.target)).length
+  const microTargets = microN.filter(n => n.target).length
+  const foodSheet = (props = {}) => sheet(FoodSheet, { nutrients, ...props })
 
   return <div className="narrow nu">
     <div className="hdr">
@@ -237,6 +330,11 @@ export default function Nutrition() {
             <div className="nu-macro-t"><span>{t(m.label)}</span><span className="nu-num">{round(totals[m.key]) || 0}{targets[m.key] ? <span className="muted"> / {round(targets[m.key])}</span> : null} g</span></div>
             <div className="pbar"><i style={{ '--p': targets[m.key] ? ratio(totals[m.key], targets[m.key]) : 0, background: m.color }} /></div>
           </div>)}
+          {/* What the user tracks beside the calories: caffeine to start with. */}
+          {mainN.map(n => { const st = standing(n, nTotal(n.key)); return <div key={n.key} className={'nu-macro' + (st.over ? ' over' : '')}>
+            <div className="nu-macro-t"><span>{t(n.name)}</span><span className="nu-num">{round(nTotal(n.key)) || 0}{n.target ? <span className="muted"> / {round(n.target)}</span> : null} {n.unit}</span></div>
+            <div className="pbar"><i style={{ '--p': st.p, background: st.over ? 'var(--orange)' : NUTRIENT_COLOR }} /></div>
+          </div> })}
         </div>
       </div>
 
@@ -278,20 +376,35 @@ export default function Nutrition() {
       <div className="card">
         <CardHead icon="apple" tint="var(--green)" eyebrow={t('Food')}
           title={totals.foods ? t('{0} kcal logged', round(totals.kcal)) : t('Nothing logged yet')}
-          action={<Button size="sm" icon="plus" onClick={() => sheet(FoodSheet)}>{t('Log')}</Button>} />
+          action={<Button size="sm" icon="plus" onClick={() => foodSheet()}>{t('Log')}</Button>} />
         {!byMeal.length && <div className="muted small nu-empty">{t('Tap Log, or tell Claude what you ate.')}</div>}
         {byMeal.map(g => <div key={g.meal} className="nu-meal">
           <div className="nu-meal-h"><span>{t(MEAL_LABEL[g.meal])}</span><span className="nu-num">{round(g.items.reduce((n, f) => n + (f.kcal || 0), 0))} kcal</span></div>
           <div className="nu-list">
-            {g.items.map(f => <button key={f.id} className="nu-li nu-food" onClick={() => sheet(FoodSheet, { food: f })}>
+            {g.items.map(f => <button key={f.id} className="nu-li nu-food" onClick={() => foodSheet({ food: f })}>
               <span className="nu-li-t">
                 <span className="nu-li-n">{f.name}</span>
-                <span className="nu-li-s">{[f.amount, f.protein != null && 'P ' + round(f.protein), f.carbs != null && 'C ' + round(f.carbs), f.fat != null && 'F ' + round(f.fat)].filter(Boolean).join(' · ')}</span>
+                <span className="nu-li-s">{[f.amount, f.protein != null && 'P ' + round(f.protein), f.carbs != null && 'C ' + round(f.carbs), f.fat != null && 'F ' + round(f.fat),
+                  ...mainN.filter(n => f.n?.[n.key] != null).map(n => t(n.name) + ' ' + amountText(f.n[n.key], n.unit))].filter(Boolean).join(' · ')}</span>
               </span>
               <span className="nu-li-v nu-num">{f.kcal != null ? round(f.kcal) : '–'}</span>
             </button>)}
           </div>
         </div>)}
+      </div>
+
+      <div className="card nu-micro">
+        <CardHead icon="list" tint={NUTRIENT_COLOR} eyebrow={t('Micronutrients')}
+          title={microTargets ? t('{0} of {1} on target', microMet, microTargets) : microN.length ? t('{0} tracked', microN.length) : t('Nothing tracked')}
+          action={<button className="iconbtn" onClick={() => sheet(NutrientsSheet, { nutrients })} aria-label={t('What you track')}><Icon name="pencil" /></button>} />
+        {!microN.length && <div className="muted small nu-empty">{t('Add what you want to follow, or ask your AI to.')}</div>}
+        <div className="nu-mn">
+          {microN.map(n => { const v = nTotal(n.key), st = standing(n, v); return <button key={n.key} className={'nu-mn-row' + (st.over ? ' over' : '')} onClick={() => sheet(NutrientSheet, { nutrient: n })}>
+            <span className="nu-mn-n">{t(n.name)}</span>
+            <span className="nu-mn-v nu-num">{v ? round(v) : '–'}{n.target ? <span className="muted"> / {round(n.target)}</span> : null} <span className="muted">{n.unit}</span></span>
+            {n.target ? <span className="pbar"><i style={{ '--p': st.p, background: st.over ? 'var(--orange)' : NUTRIENT_COLOR }} /></span> : null}
+          </button> })}
+        </div>
       </div>
 
       <div className="card">

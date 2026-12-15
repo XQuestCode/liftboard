@@ -57,6 +57,8 @@ import { useTourOffer } from './lib/tour-offer.js'
 import { exitWorkoutEdit, beginWorkout, bwSheet, finishWorkoutNow, confirmSheet } from './sheets.jsx'
 import { BrandMark } from './components/BrandLogo.jsx'
 import TabBar from './components/TabBar.jsx'
+import PullToRefresh from './components/PullToRefresh.jsx'   // xquest
+import { startLiveEvents, stopLiveEvents } from './lib/live-events.js'   // xquest
 import { startOrPreview, startPickerSheet } from './components/StartSheets.jsx'
 import ScrollTopButton from './components/ScrollTopButton.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
@@ -164,6 +166,13 @@ function Shell() {
     return () => sw.removeEventListener('message', on)
   }, [navigate])
   const { S, user, ready } = useStore()
+  // xquest: told by the server when this profile changed (the AI, another device, a friend), the
+  // app reads that part again at once (lib/live-events.js).
+  useEffect(() => {
+    if (!ready || !user?.id || DEMO) return
+    startLiveEvents({ checkServer: () => useStore.getState().checkServerNow() })
+    return () => stopLiveEvents()
+  }, [ready, user?.id])
   // iOS: whether timer sounds get past the ring/silent switch (Settings → Sounds). Page-level,
   // so it is applied here on load and on change rather than at each beep.
   useEffect(() => { setPlayOnSilent(!!S.soundOnSilent) }, [S.soundOnSilent])
@@ -490,6 +499,8 @@ function Shell() {
           would ride along with the page for the length of it. Decides for itself when to show —
           including on the sign-in screen, when the server has just ended the session. */}
       <SyncBanner />
+      {/* xquest: pull down at the top of a page to read everything again. */}
+      {authed && user && <PullToRefresh />}
       {!noTabs && <TabBar onStart={startOrPreview} onPick={startPickerSheet} />}
       {!noTabs && authed && <ScrollTopButton off={loc.pathname === '/workout'} path={loc.pathname} />}
       <RestTimer />

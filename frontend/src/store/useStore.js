@@ -2001,6 +2001,10 @@ export const useStore = create((set, get) => {
       return pulling
     },
 
+    // xquest: the server says this profile changed (lib/live-events.js: the AI logged something,
+    // another device saved): the cheap revision check now, instead of at the next half minute.
+    checkServerNow() { return checkRev(true) },
+
     // "Sync now": what is waiting goes, the server's copy is checked, and the answer is the
     // `sync` every screen reads — status 'ok' when the two agree.
     async syncNow() {

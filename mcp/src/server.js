@@ -76,7 +76,7 @@ export function buildServer({ scopes = null, around = fn => fn() } = {}) {
   for (const t of ALL_TOOLS) {
     if (!toolAllowed(t.name, scopes)) continue
     const annotations = WRITES.has(t.name)
-      ? { readOnlyHint: false, destructiveHint: ['delete_routine', 'delete_nutrition_entry', 'remove_supplement'].includes(t.name), idempotentHint: t.name === 'log_workout', openWorldHint: false }
+      ? { readOnlyHint: false, destructiveHint: ['delete_routine', 'delete_nutrition_entry', 'remove_supplement', 'remove_nutrient'].includes(t.name), idempotentHint: t.name === 'log_workout', openWorldHint: false }
       : { readOnlyHint: true, openWorldHint: false }
     const run = async params => {
       try {

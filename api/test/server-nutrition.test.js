@@ -99,3 +99,29 @@ test('a token reads with Nutrition at See and writes only at Change directly', a
   assert.equal(del.status, 200, JSON.stringify(del.body));
   assert.deepEqual(rows(), ['u_n_1'], 'only that profile\'s log');
 });
+
+// xquest: the open app hears that the diet changed (GET /api/events), from the AI's token too.
+test('an open app is told when its diet changes, whoever changed it, and no one else is', async t => {
+  const h = await startServer(t);
+  const listen = uid => {
+    const ac = new AbortController();
+    const got = [];
+    const ready = fetch(h.api + '/api/events', { headers: page(uid), signal: ac.signal }).then(async r => {
+      assert.equal(r.status, 200);
+      assert.match(r.headers.get('content-type'), /text\/event-stream/);
+      const reader = r.body.getReader(); const dec = new TextDecoder();
+      (async () => { try { for (;;) { const { value, done } = await reader.read(); if (done) break; got.push(dec.decode(value)); } } catch { /* aborted */ } })();
+    });
+    t.after(() => ac.abort());
+    return { ready, kinds: () => got.join('').split('\n').filter(l => l.startsWith('data: ')).map(l => JSON.parse(l.slice(6)).kind) };
+  };
+  assert.equal((await h.call('GET', '/api/events')).status, 401);
+  const one = listen('u_n_1'), two = listen('u_n_2');
+  await Promise.all([one.ready, two.ready]);
+  const tok = (await h.call('POST', '/api/tokens', { headers: page('u_n_1'), body: { scopes: { nutrition: 'apply' } } })).body.token;
+  assert.equal((await h.call('POST', '/api/token/nutrition', { headers: bearer(tok), body: { op: 'addFood', name: 'Espresso', nutrients: { caffeine: 63 } } })).status, 200);
+  await h.call('POST', '/api/nutrition', { headers: page('u_n_1'), body: { op: 'addWater', ml: 250 } });
+  for (let i = 0; i < 50 && one.kinds().length < 2; i++) await new Promise(r => setTimeout(r, 20));
+  assert.deepEqual(one.kinds(), ['nutrition', 'nutrition']);
+  assert.deepEqual(two.kinds(), [], 'another profile hears nothing');
+});

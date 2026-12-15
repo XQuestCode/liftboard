@@ -28,7 +28,9 @@ test('food, water and supplements add up per day', () => {
   applyOp(d, { op: 'addWater', date: '2026-12-12', ml: 250 }, NOW);
   applyOp(d, { op: 'takeSupplement', date: '2026-12-12', supplement: 'creatine' }, NOW);
   const day = view(d, { from: '2026-12-12', to: '2026-12-12', now: NOW }).days[0];
-  assert.deepEqual(day.totals, { kcal: 550, protein: 56.5, carbs: 54, fat: 6, waterMl: 750, foods: 2 });
+  const { nutrients, ...rest } = day.totals;
+  assert.deepEqual(rest, { kcal: 550, protein: 56.5, carbs: 54, fat: 6, waterMl: 750, foods: 2 });
+  assert.equal(nutrients.caffeine, 0);
   assert.equal(day.due.length, 0);
   assert.equal(day.supplements[0].dose, 5);
   assert.equal(day.food[0].name, 'Oats');
@@ -101,4 +103,80 @@ test('old per-profile JSON files are taken into the database once', () => {
   assert.equal(store.get('u_old').rev, 4);
   assert.ok(fs.existsSync(path.join(dir, 'nutrition.imported', 'u_old.json')));
   assert.ok(!fs.existsSync(path.join(dir, 'nutrition')));
+});
+
+// Tracked nutrients: caffeine beside the calories, micronutrients in their own section, and a
+// list the user and their AI change.
+test('a new profile tracks caffeine (400 mg limit) and common micronutrients', () => {
+  const v = view(fresh(), { now: NOW });
+  const caf = v.nutrients.find(n => n.key === 'caffeine');
+  assert.deepEqual(caf, { key: 'caffeine', name: 'Caffeine', unit: 'mg', group: 'main', target: 400, kind: 'limit', active: true });
+  assert.ok(v.nutrients.filter(n => n.group === 'micro').length >= 5);
+  assert.ok(v.nutrients.some(n => n.key === 'vitamin-d' && n.unit === 'mcg'));
+});
+
+test('a document from before nutrients gets the defaults; an emptied list stays empty', () => {
+  assert.ok(normalize({ rev: 3, days: {} }).nutrients.some(n => n.key === 'caffeine'));
+  assert.deepEqual(normalize({ rev: 3, nutrients: [] }).nutrients, []);
+});
+
+test('foods carry nutrient amounts by key or name, and the day adds them up', () => {
+  const d = fresh();
+  const { food } = applyOp(d, { op: 'addFood', date: '2026-12-12', name: 'Flat white', kcal: 110, nutrients: { caffeine: 130, Calcium: 250 } }, NOW);
+  assert.deepEqual(food.n, { caffeine: 130, calcium: 250 });
+  applyOp(d, { op: 'addFood', date: '2026-12-12', name: 'Cola', nutrients: { CAFFEINE: 34, sodium: 10 } }, NOW);
+  const day = view(d, { from: '2026-12-12', to: '2026-12-12', now: NOW }).days[0];
+  assert.equal(day.totals.nutrients.caffeine, 164);
+  assert.equal(day.totals.nutrients.calcium, 250);
+  assert.equal(day.totals.nutrients.iron, 0);
+});
+
+test('updating a food changes only the amounts given; null clears one', () => {
+  const d = fresh();
+  const { food } = applyOp(d, { op: 'addFood', date: '2026-12-12', name: 'Espresso', nutrients: { caffeine: 63, potassium: 30 } }, NOW);
+  const up = applyOp(d, { op: 'updateFood', date: '2026-12-12', id: food.id, nutrients: { caffeine: 126 } }, NOW).food;
+  assert.deepEqual(up.n, { caffeine: 126, potassium: 30 });
+  const cleared = applyOp(d, { op: 'updateFood', date: '2026-12-12', id: food.id, nutrients: { caffeine: null, potassium: null } }, NOW).food;
+  assert.equal(cleared.n, undefined);
+  assert.equal(applyOp(d, { op: 'updateFood', date: '2026-12-12', id: food.id, kcal: 2 }, NOW).food.kcal, 2);
+});
+
+test('an amount for something not tracked is refused, and says what is', () => {
+  const d = fresh();
+  assert.throws(() => applyOp(d, { op: 'addFood', name: 'Kale', nutrients: { 'vitamin k': 400 } }, NOW), e => e.code === 'unknown-nutrient' && /caffeine/.test(e.message));
+  assert.throws(() => applyOp(d, { op: 'addFood', name: 'Tea', nutrients: { caffeine: -1 } }, NOW), NutritionError);
+});
+
+test('nutrients are added, changed and removed; a removed one keeps its name, and coming back reconnects its days', () => {
+  const d = fresh();
+  const { nutrient } = applyOp(d, { op: 'saveNutrient', name: 'Vitamin K', unit: 'MCG', target: 120 }, NOW);
+  assert.deepEqual(nutrient, { key: 'vitamin-k', name: 'Vitamin K', unit: 'mcg', group: 'micro', target: 120, kind: 'goal', active: true });
+  assert.throws(() => applyOp(d, { op: 'saveNutrient', name: 'vitamin k' }, NOW), e => e.status === 409);
+  applyOp(d, { op: 'addFood', date: '2026-12-12', name: 'Kale', nutrients: { 'Vitamin K': 390 } }, NOW);
+  applyOp(d, { op: 'saveNutrient', key: 'caffeine', target: 300, group: 'main' }, NOW);
+  assert.equal(d.nutrients.find(n => n.key === 'caffeine').target, 300);
+  applyOp(d, { op: 'saveNutrient', key: 'sodium', kind: 'limit', target: 2300 }, NOW);
+  assert.throws(() => applyOp(d, { op: 'saveNutrient', key: 'sodium', group: 'side' }, NOW), NutritionError);
+
+  applyOp(d, { op: 'removeNutrient', key: 'vitamin-k' }, NOW);
+  let v = view(d, { from: '2026-12-12', to: '2026-12-12', now: NOW });
+  assert.ok(!v.nutrients.some(n => n.key === 'vitamin-k'));
+  assert.deepEqual(v.removedNutrients['vitamin-k'], { name: 'Vitamin K', unit: 'mcg' });
+  assert.equal(v.days[0].food[0].n['vitamin-k'], 390, 'what was logged stays');
+  assert.equal(v.days[0].totals.nutrients['vitamin-k'], 390);
+
+  applyOp(d, { op: 'saveNutrient', name: 'Vitamin K', unit: 'mcg' }, NOW);
+  v = view(d, { from: '2026-12-12', to: '2026-12-12', now: NOW });
+  assert.ok(v.nutrients.some(n => n.key === 'vitamin-k'));
+  assert.equal(v.removedNutrients['vitamin-k'], undefined);
+  assert.throws(() => applyOp(d, { op: 'removeNutrient', key: 'nope' }, NOW), e => e.status === 404);
+});
+
+test('caffeine can be removed too, and a new name gets a key of its own', () => {
+  const d = fresh();
+  applyOp(d, { op: 'removeNutrient', key: 'Caffeine' }, NOW);
+  assert.ok(!d.nutrients.some(n => n.key === 'caffeine'));
+  const { nutrient } = applyOp(d, { op: 'saveNutrient', name: 'Omega-3 (EPA+DHA)', unit: 'mg', group: 'main' }, NOW);
+  assert.equal(nutrient.key, 'omega-3-epa-dha');
+  assert.equal(nutrient.group, 'main');
 });

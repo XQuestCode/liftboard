@@ -10,6 +10,8 @@ const WHEN = ['any', 'morning', 'midday', 'evening', 'bedtime', 'pre-workout', '
 const date = () => z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD')
 const amount = (max, what) => z.number().min(0).max(max).describe(what)
 const fail = (code, message) => Object.assign(new Error(message), { code })
+const nutrientAmounts = () => z.record(z.string().min(1).max(60), z.number().min(0).max(100000).nullable())
+  .describe('amounts for the user\'s tracked nutrients (the `nutrients` list in get_nutrition), by key or name, in each one\'s unit: e.g. { "caffeine": 95, "vitamin-c": 40 }. null clears one.')
 
 const pathOf = cfg => (isScoped(cfg.token) ? '/api/token/nutrition' : '/api/nutrition')
 
@@ -31,7 +33,7 @@ const answer = out => ({ saved: true, results: out.results, days: out.view?.days
 export const NUTRITION_TOOLS = [
   {
     name: 'get_nutrition',
-    description: 'The user\'s diet log: daily targets (kcal, protein, carbs, fat, water ml), their supplement list (with ids), and each day from `from` to `to` (default the last 7 days, newest first) with every food, water entry and supplement taken, the day\'s totals, and the daily supplements still due. Dates are in the user\'s own time zone; `today` in the answer is their today. Read this before logging, to get entry and supplement ids.',
+    description: 'The user\'s diet log: daily targets (kcal, protein, carbs, fat, water ml), their supplement list (with ids), the nutrients they track beyond macros (`nutrients`: key, name, unit, group "main" = shown beside the calories like caffeine, "micro" = the micronutrients section, and a daily target that is a goal or a limit), and each day from `from` to `to` (default the last 7 days, newest first) with every food (its tracked nutrient amounts in `n`), water entry and supplement taken, the day\'s totals (tracked nutrients in totals.nutrients), and the daily supplements still due. Dates are in the user\'s own time zone; `today` in the answer is their today. Read this before logging, to get entry and supplement ids.',
     schema: {
       from: date().optional().describe('first day, YYYY-MM-DD'),
       to: date().optional().describe('last day, YYYY-MM-DD (default today)'),
@@ -40,7 +42,7 @@ export const NUTRITION_TOOLS = [
   },
   {
     name: 'log_food',
-    description: 'Log one or more foods the user ate. Estimate kcal and macros (grams) from what they describe when they do not give them, and say that you estimated. `date` defaults to the user\'s today.',
+    description: 'Log one or more foods the user ate. Estimate kcal and macros (grams) from what they describe when they do not give them, and say that you estimated. Add amounts for the nutrients they track (`nutrients`, see get_nutrition) when the food has them: always caffeine for coffee, tea, energy drinks, cola and pre-workout if caffeine is tracked. `date` defaults to the user\'s today.',
     schema: {
       date: date().optional(),
       foods: z.array(z.object({
@@ -51,6 +53,7 @@ export const NUTRITION_TOOLS = [
         protein: amount(2000, 'grams').optional(),
         carbs: amount(2000, 'grams').optional(),
         fat: amount(2000, 'grams').optional(),
+        nutrients: nutrientAmounts().optional(),
         note: z.string().max(500).optional(),
       })).min(1).max(30),
     },
@@ -64,6 +67,7 @@ export const NUTRITION_TOOLS = [
       name: z.string().min(1).max(120).optional(), meal: z.enum(MEALS).optional(), amount: z.string().max(40).optional(),
       kcal: amount(20000, 'kilocalories').nullable().optional(), protein: amount(2000, 'grams').nullable().optional(),
       carbs: amount(2000, 'grams').nullable().optional(), fat: amount(2000, 'grams').nullable().optional(), note: z.string().max(500).optional(),
+      nutrients: nutrientAmounts().optional().describe('only the ones given change; null clears one'),
     },
     handler: async params => answer(await write({ op: 'updateFood', ...params })),
   },
@@ -124,6 +128,32 @@ export const NUTRITION_TOOLS = [
   },
 ]
 
+NUTRITION_TOOLS.push(
+  {
+    name: 'save_nutrient',
+    description: 'Track a nutrient, or change one the user tracks (give its key). The user decides what they track: add one when they ask to follow it (e.g. fiber, sugar, omega-3, vitamin K), and change its target or unit when they say so. group "main" shows it beside the calories (like caffeine), "micro" in the micronutrients section. target is a daily amount; kind "goal" is one to reach, "limit" one to stay under (caffeine, sodium, sugar). active: false hides it without deleting.',
+    schema: {
+      key: z.string().max(60).optional().describe('to change an existing one (from get_nutrition)'),
+      name: z.string().min(1).max(40).optional(),
+      unit: z.string().max(12).optional().describe('mg, mcg, g, IU, ...'),
+      group: z.enum(['main', 'micro']).optional(),
+      target: z.number().min(0).max(100000).nullable().optional(),
+      kind: z.enum(['goal', 'limit']).optional(),
+      active: z.boolean().optional(),
+    },
+    handler: async params => {
+      if (!params.key && !params.name) throw fail('EINPUT', 'a new nutrient needs a name')
+      return answer(await write({ op: 'saveNutrient', ...params }))
+    },
+  },
+  {
+    name: 'remove_nutrient',
+    description: 'Stop tracking a nutrient (amounts already logged stay on their foods). Needs confirm: true, after the user said yes.',
+    schema: { key: z.string().min(1), confirm: z.literal(true) },
+    handler: async ({ key }) => answer(await write({ op: 'removeNutrient', key })),
+  },
+)
+
 export const NUTRITION_NEEDS = Object.fromEntries(NUTRITION_TOOLS.map(t => [t.name, ['nutrition', t.name === 'get_nutrition' ? 'view' : 'apply']]))
 export const NUTRITION_WRITES = NUTRITION_TOOLS.filter(t => t.name !== 'get_nutrition').map(t => t.name)
-export const NUTRITION_INSTRUCTIONS = 'It also keeps their diet: food with kcal and macros, water, and supplements such as creatine (get_nutrition first; log_food, log_water, log_supplement to log; save_supplement and remove_supplement to manage their supplement list; set_nutrition_targets for daily goals).'
+export const NUTRITION_INSTRUCTIONS = 'It also keeps their diet: food with kcal and macros plus the nutrients they track (caffeine, micronutrients, whatever they added), water, and supplements such as creatine (get_nutrition first; log_food, log_water, log_supplement to log; save_supplement and remove_supplement to manage their supplement list; save_nutrient and remove_nutrient for what they track; set_nutrition_targets for daily goals).'

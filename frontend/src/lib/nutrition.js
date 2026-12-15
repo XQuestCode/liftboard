@@ -30,6 +30,14 @@ export async function changeNutrition(ops) {
   return out
 }
 
+// xquest: told when the log changed somewhere else (the AI, another device: lib/live-events.js) or
+// on a pull to refresh. Every open view reads its own days again; Home's card reads the default.
+const changeListeners = new Set()
+export function nutritionChanged() {
+  if (!changeListeners.size) return readNutrition().catch(() => null)
+  return Promise.all([...changeListeners].map(fn => fn()))
+}
+
 /** The nutrition view for the days `from`..`to`, kept fresh: { data, error, loading, reload }. */
 export function useNutrition({ from, to } = {}) {
   const [data, setData] = useState(last)
@@ -41,6 +49,11 @@ export function useNutrition({ from, to } = {}) {
     finally { setLoading(false) }
   }, [from, to])
   useEffect(() => { reload() }, [reload])
+  useEffect(() => {
+    const fn = () => reload()
+    changeListeners.add(fn)
+    return () => changeListeners.delete(fn)
+  }, [reload])
   useEffect(() => {
     const fn = v => { if (!from && !to) setData(v) }
     listeners.add(fn)

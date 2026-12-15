@@ -67,6 +67,7 @@ import { oidcConfig } from './oidc/config.js';
 import { createProvider } from './oidc/provider.js';
 import { oidcRoutes } from './oidc/routes.js';
 import { nutritionRoutes } from './nutrition/routes.js';   // xquest: diet, water, supplements
+import { createLiveEvents } from './xquest/live-events.js';   // xquest: the open app hears what changed
 import { createNutritionStore } from './nutrition/store.js';
 import { openXquestDb } from './xquest/db.js';                // xquest: SQLite for the fork's own data
 import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
@@ -516,6 +517,9 @@ function readStateCached(uid) {
 // joins the records and the document goes in one revision further. The devices see the new revision
 // on their next check (every half minute) and merge it. `skipIf(result)` true leaves the file alone.
 // A profile with no document on the server yet is refused: there is nothing of theirs to merge into.
+// xquest: the open apps of a profile, told when something of theirs changed (GET /api/events).
+const liveEvents = createLiveEvents({ log: (...a) => console.error(...a) });
+
 function writeStateAs(uid, fn, { skipIf = null } = {}) {
   const cur = readStateStrict(uid);
   if (cur === UNREADABLE) throw new OrgError(503, 'state-unreadable', 'that profile cannot be read right now');
@@ -532,6 +536,7 @@ function writeStateAs(uid, fn, { skipIf = null } = {}) {
   next._wid = crypto.randomBytes(8).toString('hex');
   delete next.active;
   atomicWrite(stateFile(uid), JSON.stringify(next));
+  liveEvents.emit(uid, 'data', { rev: next._rev });   // xquest
   stateCache.delete(uid);
   stateSummaries.delete(uid);
   if (MEDIA_ON) { try { MEDIA.noteState(uid, next); } catch (e) { console.error('media noteState', e); } }
@@ -582,6 +587,7 @@ function commitState(uid, cur, state, { overRead = false, stamped = false } = {}
   try { text = JSON.stringify(state); }
   catch (e) { if (e instanceof RangeError) return { status: 400, body: { error: 'invalid state' } }; throw e; }
   atomicWrite(stateFile(uid), text);
+  liveEvents.emit(uid, 'data', { rev: state._rev });   // xquest: the AI's write, another device's
   // The stat cache cannot see this write on its own: mtime granularity is 4 ms here (ext4 on
   // this kernel — 3901 of 3999 back-to-back same-size writes shared one timestamp), and a
   // `_rev` going from 7 to 8 does not change the file's size, so two writes inside one 4 ms
@@ -3216,6 +3222,12 @@ const routes = {
   // Cheap means the stat cache the reminder tick already uses: parsing a megabytes-long document
   // to read one number off it cost 31 ms per poll on a 2.4 MB state, all of it on the event loop.
   // Every write goes through atomicWrite's rename, so the cache can never hand out a stale rev.
+  // xquest: an event stream that says when something of this profile changed (xquest/live-events.js).
+  'GET /api/events': async (req, res) => {
+    const user = readSession(req);
+    if (!user) return json(res, 401, { error: 'not signed in' });
+    liveEvents.subscribe(user.id, req, res);
+  },
   'GET /api/data/rev': async (req, res) => {
     const user = readSession(req);
     if (!user) return json(res, 401, { error: 'not signed in' });
@@ -3686,13 +3698,13 @@ const routes = {
   ...integrationRoutes({ json, readBody, readSession, hub: integrations, audit, origin: APP_ORIGIN }),
 
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
-  ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit }),
+  ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit, changed: uid => liveEvents.emit(uid, 'nutrition') }),
   ...feedbackRoutes({ json, readBody, readSession, store: feedbackStore }),   // xquest: Send feedback
   /* ---------- friends (xquest addition, friends/routes.js) ---------- */
   ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest
     users: () => db.users, stateOf: uid => readState(uid), tokens: () => db.apiTokens || [], subs: () => db.subs || [] }),
   ...friendsRoutes({ json, readBody, readSession, tokenAuth, store: friendsStore, audit, origin: ORIGIN, codeGuard, addressOf: limitAddress,
-    userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid), notify: (uid, p) => sendPush(uid, p) }),
+    userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid), notify: (uid, p) => sendPush(uid, p), changed: uid => liveEvents.emit(uid, 'friends') }),
 
   /* ---------- trainers, gym leads, studios ---------- */
   // trainers/routes.js. Every decision about another profile is permissions.js; with TRAINERS
@@ -3913,6 +3925,8 @@ const adminSocket = startAdminSocket({
 // belt: every change is already on disk, unless a save failed and only memory has it.
 installShutdown({
   server,
+  // xquest: open event streams end first, or the server would wait on them for its whole grace time.
+  beforeClose: [() => liveEvents.closeAll()],
   closers: [
     () => saveDb(),
     () => adminSocket?.close(),

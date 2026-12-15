@@ -4852,7 +4852,39 @@ export const PT_BR_OVERRIDES = {
   "Friends has its own tab, and the bell on Home shows friend requests and what your friends did.": "Amigos tem sua própria aba, e o sino no Início mostra pedidos de amizade e o que seus amigos fizeram.",
   "Build my week: pick your training days and what each one is, like Pull, Push, Legs.": "Montar minha semana: escolha os dias de treino e o que é cada um, como Puxar, Empurrar, Pernas.",
   "Connect your AI now explains how it works: you talk to your AI in its own app.": "Conecte sua IA agora explica como funciona: você conversa com sua IA no próprio app dela.",
-  "Adding a device: the code goes in three boxes, no dashes to type.": "Adicionar um dispositivo: o código vai em três caixas, sem hífens."
+  "Adding a device: the code goes in three boxes, no dashes to type.": "Adicionar um dispositivo: o código vai em três caixas, sem hífens.",
+  // --- xquest: Liftboard strings (tracked nutrients), 2026-12-15 ---
+  "Add what you want to follow, or ask your AI to.": "Adicione o que quer acompanhar, ou peça para sua IA.",
+  "Add, change or remove what you track. Your AI can too.": "Adicione, mude ou remova o que você acompanha. Sua IA também pode.",
+  "Beside calories": "Ao lado das calorias",
+  "Caffeine": "Cafeína",
+  "Calcium": "Cálcio",
+  "Daily target": "Meta diária",
+  "Edit nutrient": "Editar nutriente",
+  "Goal {0}": "Meta {0}",
+  "Iron": "Ferro",
+  "It leaves your list. What you already logged stays.": "Sai da sua lista. O que você já registrou fica.",
+  "Magnesium": "Magnésio",
+  "Micronutrients": "Micronutrientes",
+  "Name, e.g. Fiber or Omega-3": "Nome, ex. Fibra ou Ômega-3",
+  "Nothing tracked": "Nada acompanhado",
+  "Potassium": "Potássio",
+  "Reach it": "Atingir",
+  "Sodium": "Sódio",
+  "Stay under it": "Ficar abaixo",
+  "Stop tracking {0}?": "Parar de acompanhar {0}?",
+  "Track a nutrient": "Acompanhar um nutriente",
+  "Track it": "Acompanhar",
+  "Under {0}": "Abaixo de {0}",
+  "Vitamin B12": "Vitamina B12",
+  "Vitamin C": "Vitamina C",
+  "Vitamin D": "Vitamina D",
+  "What you track": "O que você acompanha",
+  "Zinc": "Zinco",
+  "{0} of {1} on target": "{0} de {1} na meta",
+  "{0} tracked": "{0} acompanhados",
+  // --- xquest: Liftboard strings (pull to refresh), 2026-12-15 ---
+  "Refreshing": "Atualizando"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

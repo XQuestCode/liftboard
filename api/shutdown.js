@@ -20,7 +20,7 @@
  * @param {{ log: Function, error: Function }} [o.log]
  * @returns {(signal: string) => void} the handler, also installed for SIGTERM and SIGINT
  */
-export function installShutdown({ server, closers = [], graceMs = 5000, exit = code => process.exit(code), log = console, signals = ['SIGTERM', 'SIGINT'] } = {}) {
+export function installShutdown({ server, beforeClose = [], closers = [], graceMs = 5000, exit = code => process.exit(code), log = console, signals = ['SIGTERM', 'SIGINT'] } = {}) {
   let stopping = false, done = false, timer = null;
   const finish = () => {
     if (done) return;
@@ -40,6 +40,8 @@ export function installShutdown({ server, closers = [], graceMs = 5000, exit = c
     if (stopping) { cut(); return; }
     stopping = true;
     log.log(`gym-api: ${signal}, finishing the requests in flight`);
+    // Long-lived responses (xquest: the event streams) end first, so close() is not held open by them.
+    for (const fn of beforeClose) { try { fn(); } catch (e) { log.error('shutdown:', e?.message || e); } }
     server.close(() => finish());
     // Keep-alive sockets with no request on them would hold close() open until they time out.
     try { server.closeIdleConnections?.(); } catch { /* nothing idle */ }

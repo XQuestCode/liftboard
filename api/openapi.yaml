@@ -2454,6 +2454,24 @@ paths:
                   wid: { type: string, description: 'The write id (`_wid`) of the stored document; absent before its first write.' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /api/events:
+    get:
+      tags: [data]
+      summary: What changed, as it happens (server-sent events)
+      description: |
+        Liftboard addition. An event stream for the signed-in profile: an event `change` with
+        `{ kind, at }` each time something of theirs is saved, whoever saved it (another device,
+        an assistant over the MCP connector, a friend). `kind` is `data` (the profile document:
+        workouts, plan), `nutrition` or `friends`. Only the nudge travels; the app reads the part
+        again through its usual route. A comment every 25 s keeps the connection open.
+      responses:
+        '200':
+          description: The stream, open until the client or the server closes it.
+          content:
+            text/event-stream:
+              schema: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
   /api/nudge-check:
     get:
       tags: [data]
