@@ -6417,5 +6417,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Toistaiseksi vain kuva. Lisää ruoat napauttamalla + tai pyydä Claudea kirjaamaan ne kuvan perusteella.",
   "Same as yesterday": "Sama kuin eilen",
   "Meals": "Ateriat",
-  "Log a meal with its photo, or tell Claude what you ate.": "Kirjaa ateria kuvan kanssa tai kerro Claudelle, mitä söit."
+  "Log a meal with its photo, or tell Claude what you ate.": "Kirjaa ateria kuvan kanssa tai kerro Claudelle, mitä söit.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Kirjaa koko ateria kerralla: aamiainen, lounas, päivällinen tai välipala useilla ruoilla, jokaisella aterialla oma yhteissumma.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Lisää aterialle kuvia lautasestasi. Tekoälysi voi katsoa niitä ja kirjata, mitä se näkee.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Sama kuin eilen: kirjaa eilinen ateria uudelleen yhdellä napautuksella."
 }

@@ -6417,5 +6417,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "בינתיים רק תמונה. יש להקיש על + כדי להוסיף את המזונות, או לבקש מ־Claude לתעד אותם לפי התמונה.",
   "Same as yesterday": "כמו אתמול",
   "Meals": "ארוחות",
-  "Log a meal with its photo, or tell Claude what you ate.": "אפשר לתעד ארוחה עם תמונה, או לספר ל־Claude מה אכלת."
+  "Log a meal with its photo, or tell Claude what you ate.": "אפשר לתעד ארוחה עם תמונה, או לספר ל־Claude מה אכלת.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "תעדו ארוחה שלמה בבת אחת: ארוחת בוקר, צהריים, ערב או נשנוש עם כמה מאכלים, ולכל ארוחה סיכום משלה.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "הוסיפו לארוחה תמונות של הצלחת. ה-AI שלכם יכול להסתכל עליהן ולתעד את מה שהוא רואה.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "כמו אתמול: תעדו שוב את הארוחה של אתמול בהקשה אחת."
 }

@@ -6514,5 +6514,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Пока только фото. Нажми +, чтобы добавить продукты, или попроси Claude записать их по фото.",
   "Same as yesterday": "Как вчера",
   "Meals": "Приёмы пищи",
-  "Log a meal with its photo, or tell Claude what you ate.": "Запиши приём пищи с фото или расскажи Claude, что ты ел."
+  "Log a meal with its photo, or tell Claude what you ate.": "Запиши приём пищи с фото или расскажи Claude, что ты ел.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Записывай весь приём пищи сразу: завтрак, обед, ужин или перекус из нескольких продуктов, у каждого приёма пищи свой итог.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Добавляй к приёму пищи фото своей тарелки. Твой ИИ может посмотреть на них и записать то, что видит.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Как вчера: запиши вчерашний приём пищи ещё раз одним касанием."
 }

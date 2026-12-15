@@ -6476,5 +6476,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Zatím jen fotka. Klepnutím na + přidej potraviny, nebo požádej asistenta Claude, ať je zapíše podle fotky.",
   "Same as yesterday": "Stejně jako včera",
   "Meals": "Jídla",
-  "Log a meal with its photo, or tell Claude what you ate.": "Zapiš jídlo s fotkou, nebo řekni asistentovi Claude, co jsi jedl."
+  "Log a meal with its photo, or tell Claude what you ate.": "Zapiš jídlo s fotkou, nebo řekni asistentovi Claude, co jsi jedl.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Zapiš celé jídlo najednou: snídani, oběd, večeři nebo svačinu s více potravinami, každé jídlo s vlastním součtem.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Přidej k jídlu fotky svého talíře. Tvoje AI se na ně může podívat a zapsat, co na nich vidí.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Stejně jako včera: zapiš včerejší jídlo znovu jedním klepnutím."
 }

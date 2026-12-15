@@ -6476,5 +6476,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "فعلاً فقط یک عکس. برای افزودن خوراکی‌ها روی + بزنید یا از Claude بخواهید از روی عکس ثبتشان کند.",
   "Same as yesterday": "مثل دیروز",
   "Meals": "وعده‌ها",
-  "Log a meal with its photo, or tell Claude what you ate.": "یک وعده را با عکسش ثبت کنید یا به Claude بگویید چه خوردید."
+  "Log a meal with its photo, or tell Claude what you ate.": "یک وعده را با عکسش ثبت کنید یا به Claude بگویید چه خوردید.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "یک وعدهٔ کامل را یک‌جا ثبت کن: صبحانه، ناهار، شام یا میان‌وعده با چند خوراکی، هر وعده با مجموع خودش.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "عکس بشقابت را به وعده اضافه کن. هوش مصنوعی‌ات می‌تواند آن‌ها را ببیند و آنچه می‌بیند را ثبت کند.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "مثل دیروز: وعدهٔ دیروز را با یک ضربه دوباره ثبت کن."
 }

@@ -6450,5 +6450,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Kun et billede indtil videre. Tryk på + for at tilføje fødevarerne, eller bed Claude om at registrere dem ud fra billedet.",
   "Same as yesterday": "Samme som i går",
   "Meals": "Måltider",
-  "Log a meal with its photo, or tell Claude what you ate.": "Registrer et måltid med billede, eller fortæl Claude, hvad du har spist."
+  "Log a meal with its photo, or tell Claude what you ate.": "Registrer et måltid med billede, eller fortæl Claude, hvad du har spist.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registrer et helt måltid på én gang: morgenmad, frokost, aftensmad eller et mellemmåltid med flere fødevarer, hvert måltid med sin egen total.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Tilføj billeder af din tallerken til et måltid. Din AI kan se på dem og registrere det, den ser.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Samme som i går: registrer gårsdagens måltid igen med ét tryk."
 }

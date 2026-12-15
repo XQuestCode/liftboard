@@ -6510,5 +6510,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "아직 사진만 있습니다. +를 탭해 음식을 추가하거나 Claude에게 사진으로 기록해 달라고 하세요.",
   "Same as yesterday": "어제와 동일",
   "Meals": "식사",
-  "Log a meal with its photo, or tell Claude what you ate.": "사진과 함께 식사를 기록하거나 Claude에게 무엇을 먹었는지 알려 주세요."
+  "Log a meal with its photo, or tell Claude what you ate.": "사진과 함께 식사를 기록하거나 Claude에게 무엇을 먹었는지 알려 주세요.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "식사 전체를 한 번에 기록하세요: 아침, 점심, 저녁, 간식을 여러 음식과 함께, 식사마다 합계가 따로 표시돼요.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "식사에 접시 사진을 추가하세요. AI가 사진을 보고 보이는 음식을 기록할 수 있어요.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "어제와 동일: 어제 먹은 식사를 탭 한 번으로 다시 기록하세요."
 }

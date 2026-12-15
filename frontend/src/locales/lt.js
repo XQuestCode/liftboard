@@ -6506,5 +6506,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Kol kas tik nuotrauka. Bakstelėk +, kad pridėtum produktus, arba paprašyk Claude įrašyti juos pagal nuotrauką.",
   "Same as yesterday": "Kaip vakar",
   "Meals": "Valgiai",
-  "Log a meal with its photo, or tell Claude what you ate.": "Įrašyk valgį su nuotrauka arba pasakyk Claude, ką valgei."
+  "Log a meal with its photo, or tell Claude what you ate.": "Įrašyk valgį su nuotrauka arba pasakyk Claude, ką valgei.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Įrašyk visą valgį iš karto: pusryčius, pietus, vakarienę ar užkandį su keliais maisto produktais, kiekvienas valgis su sava suma.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Pridėk prie valgio savo lėkštės nuotraukų. Tavo DI gali jas peržiūrėti ir įrašyti, ką mato.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Kaip vakar: vienu bakstelėjimu vėl įrašyk vakarykštį valgį."
 }

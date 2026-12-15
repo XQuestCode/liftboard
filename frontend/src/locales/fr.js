@@ -6510,5 +6510,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Juste une photo pour l’instant. Touchez + pour ajouter les aliments ou demandez à Claude de les enregistrer à partir de la photo.",
   "Same as yesterday": "Comme hier",
   "Meals": "Repas",
-  "Log a meal with its photo, or tell Claude what you ate.": "Enregistrez un repas avec sa photo ou dites à Claude ce que vous avez mangé."
+  "Log a meal with its photo, or tell Claude what you ate.": "Enregistrez un repas avec sa photo ou dites à Claude ce que vous avez mangé.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Ajoute un repas complet d'un coup : petit-déjeuner, déjeuner, dîner ou en-cas avec plusieurs aliments, chaque repas avec son propre total.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Ajoute des photos de ton assiette à un repas. Ton IA peut les regarder et enregistrer ce qu'elle voit.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Comme hier : ajoute à nouveau le repas d'hier en un seul geste."
 }

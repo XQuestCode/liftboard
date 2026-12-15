@@ -4912,7 +4912,11 @@ export const PT_BR_OVERRIDES = {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Só uma foto por enquanto. Toque em + para adicionar os alimentos ou peça ao Claude para registrá-los a partir da foto.",
   "Same as yesterday": "Igual a ontem",
   "Meals": "Refeições",
-  "Log a meal with its photo, or tell Claude what you ate.": "Registre uma refeição com foto ou conte ao Claude o que você comeu."
+  "Log a meal with its photo, or tell Claude what you ate.": "Registre uma refeição com foto ou conte ao Claude o que você comeu.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registre uma refeição inteira de uma vez: café da manhã, almoço, jantar ou lanche com vários alimentos, cada refeição com seu próprio total.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adicione fotos do seu prato a uma refeição. Sua IA pode olhar e registrar o que vê.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual a ontem: registre de novo a refeição de ontem com um toque."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

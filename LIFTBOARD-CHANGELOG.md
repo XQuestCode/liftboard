@@ -11,6 +11,17 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.7.0 (2026-12-15), built on openGym 1.4.7
+
+- **Meals:** the Diet tab groups the day into breakfast, lunch, dinner and snacks, each with
+  its own total. **Log a meal** logs several foods at once. An empty meal offers
+  **Same as yesterday**.
+- **Photos of the plate:** up to six on each meal, from the meal's camera button or while
+  logging it. Photos are shrunk and stripped of their metadata on the phone, then kept on the
+  server for as long as a meal names them. A meal can be just a photo for now; fill it in later.
+- **For your AI:** `log_meal` logs a meal of several foods, `copy_meal` repeats one, and
+  `get_meal_photos` shows it the photos so it can log what is on the plate.
+
 ## v1.6.0 (2026-12-15), built on openGym 1.4.7
 
 - **Caffeine and micronutrients:** a list of what you track beyond the macros. Caffeine sits

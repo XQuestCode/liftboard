@@ -6510,5 +6510,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Şimdilik sadece bir fotoğraf var. Yiyecekleri eklemek için + simgesine dokun ya da Claude’dan fotoğrafa bakarak kaydetmesini iste.",
   "Same as yesterday": "Dünküyle aynı",
   "Meals": "Öğünler",
-  "Log a meal with its photo, or tell Claude what you ate.": "Bir öğünü fotoğrafıyla kaydet ya da ne yediğini Claude’a anlat."
+  "Log a meal with its photo, or tell Claude what you ate.": "Bir öğünü fotoğrafıyla kaydet ya da ne yediğini Claude’a anlat.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Bütün bir öğünü tek seferde kaydet: birden fazla yiyecekle kahvaltı, öğle yemeği, akşam yemeği veya atıştırmalık, her öğünün kendi toplamıyla.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Öğüne tabağının fotoğraflarını ekle. Yapay zekân onlara bakıp gördüğünü kaydedebilir.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Dünküyle aynı: dünkü öğünü tek dokunuşla yeniden kaydet."
 }

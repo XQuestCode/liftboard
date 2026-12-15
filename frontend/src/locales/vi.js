@@ -6476,5 +6476,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Hiện mới có ảnh. Chạm + để thêm món, hoặc nhờ Claude ghi lại từ ảnh.",
   "Same as yesterday": "Giống hôm qua",
   "Meals": "Bữa ăn",
-  "Log a meal with its photo, or tell Claude what you ate.": "Ghi bữa ăn kèm ảnh, hoặc kể cho Claude bạn đã ăn gì."
+  "Log a meal with its photo, or tell Claude what you ate.": "Ghi bữa ăn kèm ảnh, hoặc kể cho Claude bạn đã ăn gì.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Ghi cả bữa ăn cùng lúc: bữa sáng, bữa trưa, bữa tối hoặc bữa phụ với nhiều món, mỗi bữa có tổng riêng.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Thêm ảnh đĩa ăn của bạn vào bữa ăn. AI của bạn có thể xem ảnh và ghi lại những gì nó thấy.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Giống hôm qua: ghi lại bữa ăn hôm qua chỉ với một chạm."
 };

@@ -6510,5 +6510,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "目前只有照片。轻点 + 添加食物，或让 Claude 根据照片记录。",
   "Same as yesterday": "和昨天一样",
   "Meals": "餐食",
-  "Log a meal with its photo, or tell Claude what you ate.": "记录一餐并附上照片，或告诉 Claude 你吃了什么。"
+  "Log a meal with its photo, or tell Claude what you ate.": "记录一餐并附上照片，或告诉 Claude 你吃了什么。",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "一次记录整餐：早餐、午餐、晚餐或加餐，可含多种食物，每餐单独计算总计。",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "为一餐添加餐盘照片。你的 AI 可以查看照片，并记录看到的内容。",
+  "Same as yesterday: log yesterday's meal again with one tap.": "和昨天一样：轻点一下，再次记录昨天的那一餐。"
 }

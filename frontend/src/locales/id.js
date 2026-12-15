@@ -6475,5 +6475,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Baru ada foto. Ketuk + untuk menambahkan makanan, atau minta Claude mencatatnya dari foto.",
   "Same as yesterday": "Sama seperti kemarin",
   "Meals": "Makanan",
-  "Log a meal with its photo, or tell Claude what you ate.": "Catat makanan beserta fotonya, atau beri tahu Claude apa yang kamu makan."
+  "Log a meal with its photo, or tell Claude what you ate.": "Catat makanan beserta fotonya, atau beri tahu Claude apa yang kamu makan.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Catat satu makanan lengkap sekaligus: sarapan, makan siang, makan malam, atau camilan dengan beberapa makanan, masing-masing dengan totalnya sendiri.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Tambahkan foto piringmu ke makanan. AI-mu bisa melihatnya dan mencatat apa yang terlihat.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Sama seperti kemarin: catat lagi makanan kemarin dengan sekali ketuk."
 };

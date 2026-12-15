@@ -9,6 +9,11 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.7.0': () => [
+    { icon: 'apple', text: t('Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.') },
+    { icon: 'camera', text: t('Add photos of your plate to a meal. Your AI can look at them and log what it sees.') },
+    { icon: 'repeat', text: t('Same as yesterday: log yesterday\'s meal again with one tap.') },
+  ],
   '1.6.0': () => [
     { icon: 'apple', text: t('Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.') },
     { icon: 'sparkles', text: t('When your AI logs something, the app shows it straight away.') },

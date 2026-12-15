@@ -6539,5 +6539,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "De moment només hi ha una foto. Toca + per afegir els aliments o demana a Claude que els registri a partir de la foto.",
   "Same as yesterday": "Igual que ahir",
   "Meals": "Àpats",
-  "Log a meal with its photo, or tell Claude what you ate.": "Registra un àpat amb la foto o explica a Claude què has menjat."
+  "Log a meal with its photo, or tell Claude what you ate.": "Registra un àpat amb la foto o explica a Claude què has menjat.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registra un àpat sencer de cop: esmorzar, dinar, sopar o berenar amb diversos aliments, cada àpat amb el seu total.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Afegeix fotos del teu plat a un àpat. La teva IA les pot mirar i registrar el que hi veu.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual que ahir: torna a registrar l'àpat d'ahir amb un toc."
 }

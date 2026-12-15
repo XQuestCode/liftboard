@@ -6513,5 +6513,9 @@ export default {
   "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Egyelőre csak egy fotó. Koppints a + gombra az ételek hozzáadásához, vagy kérd meg Claude-ot, hogy rögzítse őket a fotó alapján.",
   "Same as yesterday": "Ugyanaz, mint tegnap",
   "Meals": "Étkezések",
-  "Log a meal with its photo, or tell Claude what you ate.": "Rögzíts egy étkezést fotóval, vagy mondd el Claude-nak, mit ettél."
+  "Log a meal with its photo, or tell Claude what you ate.": "Rögzíts egy étkezést fotóval, vagy mondd el Claude-nak, mit ettél.",
+  // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
+  "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Rögzíts egy teljes étkezést egyszerre: reggelit, ebédet, vacsorát vagy nassolnivalót több étellel, minden étkezés saját összesítéssel.",
+  "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adj fotókat a tányérodról egy étkezéshez. Az AI-od megnézheti őket, és rögzítheti, amit lát.",
+  "Same as yesterday: log yesterday's meal again with one tap.": "Ugyanaz, mint tegnap: rögzítsd újra a tegnapi étkezést egyetlen koppintással."
 }
