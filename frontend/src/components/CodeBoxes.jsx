@@ -17,7 +17,14 @@ export default function CodeBoxes({ value, onChange, groups = 3, size = 4, first
   const refs = useRef([])
   const parts = splitCode(value, groups, size)
   const emit = ps => onChange(ps.filter(Boolean).length ? ps.join('-').replace(/-+$/, '') : '')
-  const focus = i => { const el = refs.current[Math.max(0, Math.min(groups - 1, i))]; if (el) { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n) } catch { /* not a text field */ } } }
+  // Focus moves at once, so the next key typed lands in the next box; the caret goes to the end
+  // once the new values are drawn.
+  const focus = i => {
+    const el = refs.current[Math.max(0, Math.min(groups - 1, i))]
+    if (!el) return
+    el.focus()
+    setTimeout(() => { const n = el.value.length; try { el.setSelectionRange(n, n) } catch { /* not a text field */ } }, 0)
+  }
 
   const input = i => e => {
     const typed = clean(e.target.value)
@@ -28,12 +35,12 @@ export default function CodeBoxes({ value, onChange, groups = 3, size = 4, first
       const ps = splitCode(all, groups, size)
       emit(ps)
       const last = ps.findIndex(p => p.length < size)
-      setTimeout(() => focus(last === -1 ? groups - 1 : last), 0)
+      focus(last === -1 ? groups - 1 : last)
       return
     }
     const ps = [...parts]; ps[i] = typed
     emit(ps)
-    if (typed.length === size && i < groups - 1) setTimeout(() => focus(i + 1), 0)
+    if (typed.length === size && i < groups - 1) focus(i + 1)
   }
   const key = i => e => {
     if (e.key === 'Backspace' && !e.currentTarget.value && i > 0) { e.preventDefault(); focus(i - 1) }
