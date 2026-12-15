@@ -13,6 +13,14 @@ export default {
   "Brush teeth": "刷牙",
   "Shower": "洗澡",
   "Add daily habit": "添加每日习惯",
+  "Advanced metrics": "高级指标",
+  "Muscle mass": "肌肉量",
+  "Visceral fat": "内脏脂肪",
+  "Subcutaneous fat": "皮下脂肪",
+  "Skeletal muscle mass": "骨骼肌量",
+  "Body protein": "身体蛋白质",
+  "Metabolic age": "代谢年龄",
+  "years": "岁",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社区中的某位用户制作，而非教练。请在自己的能力范围内训练。",
   // --- Home: change today's plan in rotation mode (#1974) ---

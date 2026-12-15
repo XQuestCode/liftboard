@@ -15,6 +15,14 @@ export default {
   "Brush teeth": "Lavarsi i denti",
   "Shower": "Fare la doccia",
   "Add daily habit": "Aggiungi abitudine quotidiana",
+  "Advanced metrics": "Metriche avanzate",
+  "Muscle mass": "Massa muscolare",
+  "Visceral fat": "Grasso viscerale",
+  "Subcutaneous fat": "Grasso sottocutaneo",
+  "Skeletal muscle mass": "Massa muscolare scheletrica",
+  "Body protein": "Proteine corporee",
+  "Metabolic age": "Età metabolica",
+  "years": "anni",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Creato da qualcuno della community, non da un coach. Allenati entro i tuoi limiti.",
   // --- Home: change today's plan in rotation mode (#1974) ---

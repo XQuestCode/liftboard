@@ -13,6 +13,14 @@ export default {
   "Brush teeth": "مسواک زدن",
   "Shower": "دوش گرفتن",
   "Add daily habit": "افزودن عادت روزانه",
+  "Advanced metrics": "شاخص‌های پیشرفته",
+  "Muscle mass": "توده عضلانی",
+  "Visceral fat": "چربی احشایی",
+  "Subcutaneous fat": "چربی زیرپوستی",
+  "Skeletal muscle mass": "توده عضلات اسکلتی",
+  "Body protein": "پروتئین بدن",
+  "Metabolic age": "سن متابولیک",
+  "years": "سال",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "این را کسی از جامعه ساخته، نه یک مربی. در حد توانت تمرین کن.",
   // --- Home: change today's plan in rotation mode (#1974) ---

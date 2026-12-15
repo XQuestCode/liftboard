@@ -1087,6 +1087,12 @@ body.chips-dragging *{cursor:inherit}
 /* where a weigh-in came from and how long ago (#1647): one muted line under its date */
 .bw-src-line{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-caption2);color:var(--label-2)}
 .bw-day{padding:10px 2px 2px}
+.bw-metrics summary{min-height:44px;color:var(--acc);cursor:pointer}
+.bw-metrics summary::-webkit-details-marker{display:none}
+.bw-metrics[open] summary svg{transform:rotate(180deg)}
+.bw-metrics p{margin:0 0 12px}
+.bw-metrics .measure-field{display:flex;flex-direction:column;justify-content:flex-end;overflow-wrap:anywhere}
+.bw-metrics .measure-input i{white-space:nowrap}
 .measure-form{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}
 .measure-field{min-width:0}
 .measure-input{height:47px;background:var(--surface-2);border-radius:var(--r);display:flex;align-items:center;padding:0 12px;gap:6px}

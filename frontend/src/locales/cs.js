@@ -13,6 +13,14 @@ export default {
   "Brush teeth": "Vyčistit si zuby",
   "Shower": "Osprchovat se",
   "Add daily habit": "Přidat denní návyk",
+  "Advanced metrics": "Pokročilé metriky",
+  "Muscle mass": "Svalová hmota",
+  "Visceral fat": "Viscerální tuk",
+  "Subcutaneous fat": "Podkožní tuk",
+  "Skeletal muscle mass": "Hmotnost kosterního svalstva",
+  "Body protein": "Bílkoviny v těle",
+  "Metabolic age": "Metabolický věk",
+  "years": "let",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Vytvořil to někdo z komunity, ne trenér. Cvič v rámci svých možností.",
   // --- Home: change today's plan in rotation mode (#1974) ---

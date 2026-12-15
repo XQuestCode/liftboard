@@ -13,6 +13,14 @@ export default {
   "Brush teeth": "Išsivalyti dantis",
   "Shower": "Nusiprausti po dušu",
   "Add daily habit": "Pridėti kasdienį įprotį",
+  "Advanced metrics": "Išplėstiniai rodikliai",
+  "Muscle mass": "Raumenų masė",
+  "Visceral fat": "Visceraliniai riebalai",
+  "Subcutaneous fat": "Poodiniai riebalai",
+  "Skeletal muscle mass": "Skeleto raumenų masė",
+  "Body protein": "Kūno baltymai",
+  "Metabolic age": "Metabolinis amžius",
+  "years": "m.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",
   // --- Home: change today's plan in rotation mode (#1974) ---

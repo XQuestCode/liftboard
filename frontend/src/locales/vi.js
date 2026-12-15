@@ -13,6 +13,14 @@ export default {
   "Brush teeth": "Đánh răng",
   "Shower": "Tắm",
   "Add daily habit": "Thêm thói quen hằng ngày",
+  "Advanced metrics": "Chỉ số nâng cao",
+  "Muscle mass": "Khối lượng cơ",
+  "Visceral fat": "Mỡ nội tạng",
+  "Subcutaneous fat": "Mỡ dưới da",
+  "Skeletal muscle mass": "Khối lượng cơ xương",
+  "Body protein": "Protein cơ thể",
+  "Metabolic age": "Tuổi chuyển hóa",
+  "years": "năm",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---

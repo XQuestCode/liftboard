@@ -13,6 +13,14 @@ export default {
   "Brush teeth": "Pese hampaat",
   "Shower": "Käy suihkussa",
   "Add daily habit": "Lisää päivittäinen tapa",
+  "Advanced metrics": "Lisämittaukset",
+  "Muscle mass": "Lihasmassa",
+  "Visceral fat": "Sisäelinrasva",
+  "Subcutaneous fat": "Ihonalainen rasva",
+  "Skeletal muscle mass": "Luustolihasmassa",
+  "Body protein": "Kehon proteiini",
+  "Metabolic age": "Aineenvaihdunnallinen ikä",
+  "years": "vuotta",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---
