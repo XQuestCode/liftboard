@@ -1,5 +1,18 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Виклик на 21 день",
+  "All habits": "Усі звички",
+  "Habit report": "Звіт про звички",
+  "Monthly": "Щомісяця",
+  "Yearly": "Щороку",
+  "days": "дн.",
+  "Choose one habit or finish your whole list each day for 21 days.": "Виберіть одну звичку або виконуйте весь список щодня протягом 21 дня.",
+  "Habits repeat daily from the selected date.": "Звички повторюються щодня з вибраної дати.",
+  "Calendar": "Календар",
+  "Habits": "Звички",
+  "Brush teeth": "Почистити зуби",
+  "Shower": "Прийняти душ",
+  "Add daily habit": "Додати щоденну звичку",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Це зробив хтось зі спільноти, а не тренер. Тренуйся в межах своїх можливостей.",
   // --- Home: change today's plan in rotation mode (#1974) ---

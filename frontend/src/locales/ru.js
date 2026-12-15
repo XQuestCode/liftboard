@@ -1,5 +1,18 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Вызов на 21 день",
+  "All habits": "Все привычки",
+  "Habit report": "Отчёт о привычках",
+  "Monthly": "За месяц",
+  "Yearly": "За год",
+  "days": "дн.",
+  "Choose one habit or finish your whole list each day for 21 days.": "Выполняйте одну привычку или весь список каждый день в течение 21 дня.",
+  "Habits repeat daily from the selected date.": "Привычки повторяются ежедневно с выбранной даты.",
+  "Calendar": "Календарь",
+  "Habits": "Привычки",
+  "Brush teeth": "Почистить зубы",
+  "Shower": "Принять душ",
+  "Add daily habit": "Добавить ежедневную привычку",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Это сделал кто-то из сообщества, а не тренер. Тренируйся в пределах своих возможностей.",
   // --- Home: change today's plan in rotation mode (#1974) ---

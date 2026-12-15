@@ -1,5 +1,18 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21일 챌린지",
+  "All habits": "모든 습관",
+  "Habit report": "습관 보고서",
+  "Monthly": "월별",
+  "Yearly": "연도별",
+  "days": "일",
+  "Choose one habit or finish your whole list each day for 21 days.": "21일 동안 매일 한 가지 습관 또는 목록 전체를 실천하세요.",
+  "Habits repeat daily from the selected date.": "습관은 선택한 날짜부터 매일 반복됩니다.",
+  "Calendar": "달력",
+  "Habits": "습관",
+  "Brush teeth": "양치하기",
+  "Shower": "샤워하기",
+  "Add daily habit": "매일 할 습관 추가",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---

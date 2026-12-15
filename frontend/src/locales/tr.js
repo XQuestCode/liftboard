@@ -1,5 +1,18 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21 günlük meydan okuma",
+  "All habits": "Tüm alışkanlıklar",
+  "Habit report": "Alışkanlık raporu",
+  "Monthly": "Aylık",
+  "Yearly": "Yıllık",
+  "days": "gün",
+  "Choose one habit or finish your whole list each day for 21 days.": "21 gün boyunca her gün bir alışkanlığı veya tüm listeyi tamamla.",
+  "Habits repeat daily from the selected date.": "Alışkanlıklar seçilen tarihten itibaren her gün tekrarlanır.",
+  "Calendar": "Takvim",
+  "Habits": "Alışkanlıklar",
+  "Brush teeth": "Dişlerini fırçala",
+  "Shower": "Duş al",
+  "Add daily habit": "Günlük alışkanlık ekle",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---

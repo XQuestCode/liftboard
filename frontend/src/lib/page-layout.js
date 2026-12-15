@@ -40,6 +40,7 @@ export const PAGES = {
     { id: 'totals', label: 'Totals', group: 'overview' },
     { id: 'streak', label: 'Streak', group: 'overview', needs: 'motivation' },
     { id: 'challenges', label: 'Challenges', group: 'overview', needs: 'motivation' },
+    { id: 'habits', label: 'Habit report', group: 'overview' },
     { id: 'dailyform', label: 'Daily form', group: 'overview', needs: 'health' },
     { id: 'cardio', label: 'Cardio', group: 'overview' },
     { id: 'activity', label: 'Activity', group: 'overview' },

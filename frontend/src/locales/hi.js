@@ -1,5 +1,18 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21 दिन की चुनौती",
+  "All habits": "सभी आदतें",
+  "Habit report": "आदतों की रिपोर्ट",
+  "Monthly": "मासिक",
+  "Yearly": "वार्षिक",
+  "days": "दिन",
+  "Choose one habit or finish your whole list each day for 21 days.": "21 दिनों तक रोज़ एक आदत अपनाएँ या पूरी सूची पूरी करें।",
+  "Habits repeat daily from the selected date.": "चुनी गई तारीख से आदतें रोज़ दोहराई जाती हैं।",
+  "Calendar": "कैलेंडर",
+  "Habits": "आदतें",
+  "Brush teeth": "ब्रश करना",
+  "Shower": "नहाना",
+  "Add daily habit": "रोज़ की आदत जोड़ें",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "इसे कम्युनिटी के किसी व्यक्ति ने बनाया है, किसी कोच ने नहीं। अपनी सीमा में रहकर ट्रेन करें।",
   // --- Home: change today's plan in rotation mode (#1974) ---

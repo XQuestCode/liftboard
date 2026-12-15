@@ -1,4 +1,17 @@
 export default {
+  "21-day challenge": "21 天挑戰",
+  "All habits": "全部習慣",
+  "Habit report": "習慣報告",
+  "Monthly": "每月",
+  "Yearly": "每年",
+  "days": "天",
+  "Choose one habit or finish your whole list each day for 21 days.": "連續 21 天，每天完成一項習慣或全部習慣。",
+  "Habits repeat daily from the selected date.": "習慣從所選日期起每天重複。",
+  "Calendar": "日曆",
+  "Habits": "習慣",
+  "Brush teeth": "刷牙",
+  "Shower": "洗澡",
+  "Add daily habit": "新增每日習慣",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社群中的某位使用者製作，而非教練。請在自己的能力範圍內訓練。",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,18 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21 天挑战",
+  "All habits": "全部习惯",
+  "Habit report": "习惯报告",
+  "Monthly": "每月",
+  "Yearly": "每年",
+  "days": "天",
+  "Choose one habit or finish your whole list each day for 21 days.": "连续 21 天，每天完成一个习惯或全部习惯。",
+  "Habits repeat daily from the selected date.": "习惯从所选日期起每天重复。",
+  "Calendar": "日历",
+  "Habits": "习惯",
+  "Brush teeth": "刷牙",
+  "Shower": "洗澡",
+  "Add daily habit": "添加每日习惯",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社区中的某位用户制作，而非教练。请在自己的能力范围内训练。",
   // --- Home: change today's plan in rotation mode (#1974) ---

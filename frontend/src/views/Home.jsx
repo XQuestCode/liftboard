@@ -26,6 +26,7 @@ import { deriveSessionName } from '../lib/session-merge.js'
 import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
+import HabitWeek from '../components/HabitWeek.jsx'
 import QueueRow from '../components/QueueRow.jsx'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
 import { queueOf, queueView, weekTally } from '../lib/queue.ts'
@@ -103,9 +104,11 @@ export default function Home() {
   const coveredToday = id => !queueIds.includes(id) && loggedToday.some(w => (Array.isArray(w.routineIds) ? w.routineIds : [w.routineId]).includes(id))
   const doneToday = (todayRoutines.every(r => coveredToday(r.id)) && loggedToday.at(-1)) || null
   const strip = []
+  const weekDates = []
   for (let i = 0; i < 7; i++) {
     const d = new Date(wkStart); d.setDate(wkStart.getDate() + i)
     const iso = isoOf(d)
+    weekDates.push(iso)
     const eff = effectiveRoutineIds(S, iso).length > 0, ovr = S.dayPlan[iso] !== undefined, done = doneDays.has(iso)
     // A day off with a note (#261) reads as excused, not as a plan that went by.
     // Activities (blue) and recovery sessions (teal) match the month calendar (sheets.jsx).
@@ -198,9 +201,13 @@ export default function Home() {
         </div>
         <div className="week">{strip}</div>
       </>}
+      <HabitWeek key={rotating ? todayISO() : weekDates[0]} S={S} dates={rotating ? [todayISO()] : weekDates}
+        today={todayISO()} openCalendar={day => calendarSheet(day, { habits: true })} />
       {/* The week's plan as a countdown (#753, lib/week-left.js): "2 of 4 left this week". */}
-      {left && <div className={'small dim wkleft' + (left.left > 0 ? '' : ' done')}>
+      {left && <div className="small muted workout-countdown">
+        {t('Workouts')} · <span className={'wkleft' + (left.left > 0 ? '' : ' done')}>
         {left.left > 0 ? tn('{0} of {1} left this week', '{0} of {1} left this week', left.left, left.of) : t('All done this week. Nice.')}
+        </span>
       </div>}
       {/* Once today's session is logged the row stops asking for it. The week strip already
           knew (its dot goes 'done'); this row did not, so a finished day kept showing the

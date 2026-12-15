@@ -1,5 +1,18 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21 päivän haaste",
+  "All habits": "Kaikki tavat",
+  "Habit report": "Taparaportti",
+  "Monthly": "Kuukausittain",
+  "Yearly": "Vuosittain",
+  "days": "päivää",
+  "Choose one habit or finish your whole list each day for 21 days.": "Valitse yksi tapa tai käy koko lista läpi päivittäin 21 päivän ajan.",
+  "Habits repeat daily from the selected date.": "Tavat toistuvat päivittäin valitusta päivästä alkaen.",
+  "Calendar": "Kalenteri",
+  "Habits": "Tavat",
+  "Brush teeth": "Pese hampaat",
+  "Shower": "Käy suihkussa",
+  "Add daily habit": "Lisää päivittäinen tapa",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---

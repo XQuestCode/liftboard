@@ -1,5 +1,18 @@
 // Hebrew UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "אתגר 21 יום",
+  "All habits": "כל ההרגלים",
+  "Habit report": "דוח הרגלים",
+  "Monthly": "חודשי",
+  "Yearly": "שנתי",
+  "days": "ימים",
+  "Choose one habit or finish your whole list each day for 21 days.": "בחרו הרגל אחד או השלימו את כל הרשימה בכל יום במשך 21 יום.",
+  "Habits repeat daily from the selected date.": "ההרגלים חוזרים מדי יום מהתאריך שנבחר.",
+  "Calendar": "לוח שנה",
+  "Habits": "הרגלים",
+  "Brush teeth": "צחצוח שיניים",
+  "Shower": "מקלחת",
+  "Add daily habit": "הוספת הרגל יומי",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "נוצר על ידי מישהו מהקהילה, לא על ידי מאמן. התאמנו בגבולות היכולת שלכם.",
   // --- Home: change today's plan in rotation mode (#1974) ---

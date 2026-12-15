@@ -1,5 +1,18 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Výzva na 21 dní",
+  "All habits": "Všechny návyky",
+  "Habit report": "Přehled návyků",
+  "Monthly": "Měsíčně",
+  "Yearly": "Ročně",
+  "days": "dní",
+  "Choose one habit or finish your whole list each day for 21 days.": "Po dobu 21 dní plň každý den jeden návyk nebo celý seznam.",
+  "Habits repeat daily from the selected date.": "Návyky se opakují denně od vybraného data.",
+  "Calendar": "Kalendář",
+  "Habits": "Návyky",
+  "Brush teeth": "Vyčistit si zuby",
+  "Shower": "Osprchovat se",
+  "Add daily habit": "Přidat denní návyk",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Vytvořil to někdo z komunity, ne trenér. Cvič v rámci svých možností.",
   // --- Home: change today's plan in rotation mode (#1974) ---

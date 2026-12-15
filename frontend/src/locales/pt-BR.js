@@ -4,6 +4,14 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "21-day challenge": "Desafio de 21 dias",
+  "All habits": "Todos os hábitos",
+  "Habit report": "Relatório de hábitos",
+  "Monthly": "Mensal",
+  "Yearly": "Anual",
+  "days": "dias",
+  "Choose one habit or finish your whole list each day for 21 days.": "Escolha um hábito ou complete a lista inteira todos os dias durante 21 dias.",
+  "Habits repeat daily from the selected date.": "Os hábitos se repetem diariamente a partir da data escolhida.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treine dentro dos seus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,18 @@
 // French UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Défi de 21 jours",
+  "All habits": "Toutes les habitudes",
+  "Habit report": "Rapport des habitudes",
+  "Monthly": "Mensuel",
+  "Yearly": "Annuel",
+  "days": "jours",
+  "Choose one habit or finish your whole list each day for 21 days.": "Choisis une habitude ou termine toute ta liste chaque jour pendant 21 jours.",
+  "Habits repeat daily from the selected date.": "Les habitudes se répètent chaque jour à partir de la date choisie.",
+  "Calendar": "Calendrier",
+  "Habits": "Habitudes",
+  "Brush teeth": "Se brosser les dents",
+  "Shower": "Prendre une douche",
+  "Add daily habit": "Ajouter une habitude quotidienne",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Fait par quelqu’un de la communauté, pas par un coach. Entraîne-toi dans tes limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

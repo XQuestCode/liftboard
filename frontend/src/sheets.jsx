@@ -60,6 +60,7 @@ import { SeasonDeco } from './components/Seasonal.jsx'
 import { useNfcSupported, nfcExerciseSheet } from './components/Nfc.jsx'
 import { usesBands, withBandEx, setBandsOf, toggleSetBand, bandText, bandsOf } from './lib/bands.js'
 import { BandChips } from './components/Bands.jsx'
+import HabitCalendar from './components/HabitCalendar.jsx'
 import { Button, Slider, Switch, Segmented, SelectRow, Row, TextField, NumberField, MultiSelectRow, Check, openSelectSheet } from './components/ui.jsx'
 import { glyphOf, GLYPH_GROUPS, DEFAULT_GLYPH } from './lib/glyphs.js'
 import BodyMap from './components/BodyMap.jsx'
@@ -4230,7 +4231,9 @@ function mediaGoesToo(rec) {
 export const workoutDetailSheet = (w, { again } = {}) => ui().openSheet(close => <WorkoutDetail w={w} close={close} again={again} />)
 
 /* ============================ calendar ============================ */
-function Calendar({ start, close, help = false }) {
+function Calendar({ start, close, help = false, showHabits }) {
+  const [view, setView] = useState(showHabits ? 'habits' : 'workouts')
+  const habits = view === 'habits'
   const st = useStore(s => s.S)
   // The streak's week by week (components/StreakCalendar.jsx), with Motivation on and a workout
   // to count: a mark at the end of each row, the frozen weeks washed, one tapped week explained.
@@ -4264,7 +4267,7 @@ function Calendar({ start, close, help = false }) {
   const monthMs = monthWs.reduce((a, w) => a + Math.max(0, (w.end || w.start) - w.start), 0)
   const cells = []
   for (let i = 0; i < startOffset; i++) cells.push(<div key={'e' + i} />)
-  for (let d = 1; d <= daysIn; d++) {
+  for (let d = 1; !habits && d <= daysIn; d++) {
     const iso = y + '-' + String(mo + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0')
     // A fulfilled pin (a coach session pinned here and since done) reads as no override, as it does everywhere else.
     const ws = byDay[iso], planned = effectiveRoutineIds(st, iso).length > 0, ovr = dayOverridden(st, iso, todayISO())
@@ -4297,12 +4300,19 @@ function Calendar({ start, close, help = false }) {
     }
   }
   return <>
-    {weeks && <StreakSummary info={weeks.info} help={help} />}
+    <Segmented className="seg-range" value={view} onChange={next => {
+      if (next === 'habits' && isoOf(cur) > today) setCur(new Date())
+      setView(next)
+    }}
+      options={[{ value: 'workouts', label: t('Workouts') }, { value: 'habits', label: t('Habits') }]} />
+    {!habits && weeks && <StreakSummary info={weeks.info} help={help} />}
     <div className="row between" style={{ marginBottom: 2 }}>
       <button className="iconbtn" onClick={() => setCur(new Date(y, mo - 1, 1))} aria-label={t('Previous month')}><Icon name="chevronLeft" /></button>
       <h3 style={{ margin: 0 }}>{t(MONTHS_LONG[mo])} {y}</h3>
-      <button className="iconbtn" onClick={() => setCur(new Date(y, mo + 1, 1))} aria-label={t('Next month')}><Icon name="chevronRight" /></button>
+      <button className="iconbtn" disabled={habits && isoOf(new Date(y, mo + 1, 1)) > today} onClick={() => setCur(new Date(y, mo + 1, 1))} aria-label={t('Next month')}><Icon name="chevronRight" /></button>
     </div>
+    {habits ? <HabitCalendar initialDay={showHabits ? start : undefined} year={y} month={mo} offset={startOffset} days={daysIn} weekStart={ws}
+      today={today} onToday={() => setCur(new Date())} /> : <>
     <div className="small muted" style={{ textAlign: 'center' }}>{monthWs.length ? `${tn('{0} workout', '{0} workouts', monthWs.length)} · ${fmtDur(monthMs)} · ${fmtVol(monthVol, st.unit)}` : t('No workouts this month')}</div>
     <div className={'cal-grid' + (weeks ? ' with-wk' : '')}>{weekOrder(ws).map(d => <div key={d} className="cal-h">{t(DAYS[d])}</div>)}{weeks && <div className="cal-h" aria-hidden="true" />}{cells}</div>
     <div className="cal-legend">
@@ -4321,10 +4331,11 @@ function Calendar({ start, close, help = false }) {
       entry={selDay ? weeks.log.get(weekKey(selDay, weekStartOf(st))) : selWk ? weeks.log.get(selWk) : null}
       onOpenDay={iso => { close(); dayOverrideSheet(iso) }} /></>}
     <div className="small dim" style={{ textAlign: 'center', marginTop: 10 }}>{t('Tap a trained day for details · tap any other day to plan a session')}</div>
+    </>}
   </>
 }
 // `help` opens the streak's how-to even after "Got it" (Stats → the streak card's link).
-export const calendarSheet = (start, { help = false } = {}) => ui().openSheet(close => <Calendar start={start} close={close} help={help} />)
+export const calendarSheet = (start, { help = false, habits = false } = {}) => ui().openSheet(close => <Calendar start={start} showHabits={habits} close={close} help={help} />)
 
 /* shared small workout row (used in lists) */
 export function WorkoutRow({ w, onClick, tour }) {

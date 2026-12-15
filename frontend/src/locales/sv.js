@@ -1,5 +1,18 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21-dagarsutmaning",
+  "All habits": "Alla vanor",
+  "Habit report": "Vanerapport",
+  "Monthly": "Månadsvis",
+  "Yearly": "Årsvis",
+  "days": "dagar",
+  "Choose one habit or finish your whole list each day for 21 days.": "Välj en vana eller gör klart hela listan varje dag i 21 dagar.",
+  "Habits repeat daily from the selected date.": "Vanor upprepas dagligen från det valda datumet.",
+  "Calendar": "Kalender",
+  "Habits": "Vanor",
+  "Brush teeth": "Borsta tänderna",
+  "Shower": "Duscha",
+  "Add daily habit": "Lägg till daglig vana",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Gjort av någon i communityn, inte av en tränare. Träna inom dina gränser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

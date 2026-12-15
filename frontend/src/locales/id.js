@@ -1,5 +1,18 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Tantangan 21 hari",
+  "All habits": "Semua kebiasaan",
+  "Habit report": "Laporan kebiasaan",
+  "Monthly": "Bulanan",
+  "Yearly": "Tahunan",
+  "days": "hari",
+  "Choose one habit or finish your whole list each day for 21 days.": "Pilih satu kebiasaan atau selesaikan seluruh daftar setiap hari selama 21 hari.",
+  "Habits repeat daily from the selected date.": "Kebiasaan berulang setiap hari mulai tanggal yang dipilih.",
+  "Calendar": "Kalender",
+  "Habits": "Kebiasaan",
+  "Brush teeth": "Sikat gigi",
+  "Shower": "Mandi",
+  "Add daily habit": "Tambah kebiasaan harian",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Dibuat oleh seseorang dari komunitas, bukan pelatih. Berlatihlah sesuai batas kemampuanmu.",
   // --- Home: change today's plan in rotation mode (#1974) ---

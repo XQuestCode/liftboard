@@ -1,5 +1,18 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "تحدي 21 يومًا",
+  "All habits": "جميع العادات",
+  "Habit report": "تقرير العادات",
+  "Monthly": "شهري",
+  "Yearly": "سنوي",
+  "days": "أيام",
+  "Choose one habit or finish your whole list each day for 21 days.": "اختر عادة واحدة أو أكمل قائمتك كلها كل يوم لمدة 21 يومًا.",
+  "Habits repeat daily from the selected date.": "تتكرر العادات يوميًا بدءًا من التاريخ المحدد.",
+  "Calendar": "التقويم",
+  "Habits": "العادات",
+  "Brush teeth": "تنظيف الأسنان",
+  "Shower": "الاستحمام",
+  "Add daily habit": "إضافة عادة يومية",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "صنعه شخص من المجتمع، وليس مدربًا. تمرّن في حدود قدرتك.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { useStore } from '../store/useStore.js'
 import { isoOf, weekDayOffset } from '../lib/format.ts'
+import { calendarSheet, dayOverrideSheet } from '../sheets.jsx'
 import Home from './Home.jsx'
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
@@ -97,4 +98,69 @@ describe('Home week strip dots for activities and recovery sessions', () => {
     expect(css).toMatch(/\.wday \.dot\.sport\{background:var\(--blue\)\}/)
     expect(css).toMatch(/\.wday \.dot\.recov\{background:var\(--teal\)\}/)
   })
+})
+
+describe('habit progress in the Home week', () => {
+  it('keeps the date for planning and the ring for the daily checklist', () => {
+    mountWith({ habits: {}, habitChecks: {} })
+    const dates = weekDates()
+    const today = isoOf(new Date())
+    const i = dates.indexOf(today)
+    const rings = host.querySelectorAll('.habit-days button')
+    expect(rings).toHaveLength(i + 1)
+    act(() => host.querySelectorAll('.week .wday')[i].click())
+    expect(dayOverrideSheet).toHaveBeenCalledWith(today)
+    act(() => rings[i].click())
+    const check = host.querySelector('.habit-week [role=checkbox]')
+    expect(check.textContent).toBe('Brush teeth')
+    act(() => check.click())
+    expect(rings[i].getAttribute('aria-label')).toContain('1/2')
+    expect(useStore.getState().S.habitChecks[today + ':brush'].done).toBe(true)
+    act(() => host.querySelector('.habit-week .iconbtn').click())
+    expect(calendarSheet).toHaveBeenCalledWith(today, { habits: true })
+  })
+
+  it('follows the displayed week and resets the open checklist on navigation', () => {
+    mountWith({ habits: {}, habitChecks: {}, weekStart: 0 })
+    const click = label => act(() => host.querySelector('[aria-label="' + label + '"]').click())
+    click('Previous week')
+    expect(host.querySelectorAll('.habit-days button')).toHaveLength(7)
+    act(() => host.querySelector('.habit-days button').click())
+    expect(host.querySelector('.habit-week [role=checkbox]')).toBeTruthy()
+    click('Next week')
+    expect(host.querySelector('.habit-week [role=checkbox]')).toBeNull()
+    click('Next week')
+    expect(host.querySelector('.habit-week')).toBeNull()
+  })
+})
+
+it('starts a challenge from Home, counts the usual check and lets the user stop', () => {
+  mountWith({ habits: {}, habitChecks: {}, habitChallenge: null })
+  const click = selector => act(() => host.querySelector(selector).click())
+  click('.habit-toggle')
+  click('.habit-challenge>button')
+  click('.habit-challenge>button:last-child')
+  expect(useStore.getState().S.habitChallenge.id).toBe('shower')
+  expect(host.querySelectorAll('.habit-track i')).toHaveLength(21)
+  click('.habit-row + .habit-row [role=checkbox]')
+  expect(host.querySelector('.habit-challenge').textContent).toContain('1/21')
+  click('.habit-toggle')
+  expect(host.querySelectorAll('.habit-track .done')).toHaveLength(1)
+  click('.habit-challenge>button')
+  click('.habit-challenge .btn')
+  expect(useStore.getState().S.habitChallenge).toBeNull()
+  expect(Object.values(useStore.getState().S.habitChecks)[0].done).toBe(true)
+})
+
+it('offers an all-habits challenge that needs the whole checklist', () => {
+  mountWith({ habits: {}, habitChecks: {}, habitChallenge: null })
+  const click = el => act(() => el.click())
+  click(host.querySelector('.habit-toggle'))
+  click(host.querySelector('.habit-challenge>button'))
+  click([...host.querySelectorAll('.habit-challenge>button')].find(b => b.textContent.includes('All habits')))
+  const checks = host.querySelectorAll('.habit-week [role=checkbox]')
+  click(checks[0])
+  expect(host.querySelector('.habit-challenge').textContent).toContain('0/21')
+  click(checks[1])
+  expect(host.querySelector('.habit-challenge').textContent).toContain('1/21')
 })

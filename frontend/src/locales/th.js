@@ -1,5 +1,18 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "ชาเลนจ์ 21 วัน",
+  "All habits": "กิจวัตรทั้งหมด",
+  "Habit report": "รายงานกิจวัตร",
+  "Monthly": "รายเดือน",
+  "Yearly": "รายปี",
+  "days": "วัน",
+  "Choose one habit or finish your whole list each day for 21 days.": "เลือกกิจวัตรหนึ่งอย่างหรือทำให้ครบทั้งรายการทุกวันเป็นเวลา 21 วัน",
+  "Habits repeat daily from the selected date.": "กิจวัตรจะทำซ้ำทุกวันตั้งแต่วันที่เลือก",
+  "Calendar": "ปฏิทิน",
+  "Habits": "กิจวัตร",
+  "Brush teeth": "แปรงฟัน",
+  "Shower": "อาบน้ำ",
+  "Add daily habit": "เพิ่มกิจวัตรประจำวัน",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "สร้างโดยคนในคอมมูนิตี้ ไม่ใช่โค้ช ฝึกให้อยู่ในขีดจำกัดของตัวเอง",
   // --- Home: change today's plan in rotation mode (#1974) ---

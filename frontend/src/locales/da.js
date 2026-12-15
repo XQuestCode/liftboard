@@ -1,6 +1,19 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "21-day challenge": "21-dages udfordring",
+  "All habits": "Alle vaner",
+  "Habit report": "Vanerapport",
+  "Monthly": "Månedlig",
+  "Yearly": "Årlig",
+  "days": "dage",
+  "Choose one habit or finish your whole list each day for 21 days.": "Vælg én vane, eller gennemfør hele listen hver dag i 21 dage.",
+  "Habits repeat daily from the selected date.": "Vanerne gentages dagligt fra den valgte dato.",
+  "Calendar": "Kalender",
+  "Habits": "Vaner",
+  "Brush teeth": "Børst tænder",
+  "Shower": "Tag et bad",
+  "Add daily habit": "Tilføj daglig vane",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lavet af en fra fællesskabet, ikke af en træner. Træn inden for dine grænser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

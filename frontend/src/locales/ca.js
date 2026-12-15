@@ -1,5 +1,18 @@
 // Catalan UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Repte de 21 dies",
+  "All habits": "Tots els hàbits",
+  "Habit report": "Informe d’hàbits",
+  "Monthly": "Mensual",
+  "Yearly": "Anual",
+  "days": "dies",
+  "Choose one habit or finish your whole list each day for 21 days.": "Tria un hàbit o completa tota la llista cada dia durant 21 dies.",
+  "Habits repeat daily from the selected date.": "Els hàbits es repeteixen cada dia a partir de la data seleccionada.",
+  "Calendar": "Calendari",
+  "Habits": "Hàbits",
+  "Brush teeth": "Rentar-se les dents",
+  "Shower": "Dutxar-se",
+  "Add daily habit": "Afegeix un hàbit diari",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Ho ha fet algú de la comunitat, no un entrenador. Entrena dins dels teus límits.",
   // --- Home: change today's plan in rotation mode (#1974) ---

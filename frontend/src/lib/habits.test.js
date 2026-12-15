@@ -1,0 +1,80 @@
+import { expect, it } from 'vitest'
+import { checkHabit, habitsForDay, habitChallenge } from './habits.js'
+import { mergeStates } from './sync-merge.ts'
+
+const starters = { brush: { name: 'Brush teeth' }, shower: { name: 'Shower' } }
+const day = '2026-12-16'
+
+it('keeps the starter checklist localised and preserves earlier dates when habits change', () => {
+  const S = { habits: { brush: { removed: day }, walk: { name: 'Walk', start: day } } }
+  checkHabit(S, '2026-12-15', 'brush', true)
+  const past = habitsForDay(S, '2026-12-15', starters)
+  expect(past.count).toBe(1)
+  expect(past.rows.map(r => r.name)).toEqual(['Brush teeth', 'Shower'])
+  expect(habitsForDay(S, day, starters).rows.map(r => r.name)).toEqual(['Shower', 'Walk'])
+  expect(habitsForDay(S, day, starters).count).toBe(0)
+})
+
+it('merges independent checks on the same date and keeps an explicit uncheck', () => {
+  const phone = { _ts: 100, unit: 'kg' }
+  const web = { _ts: 200, unit: 'kg' }
+  checkHabit(phone, day, 'brush', true, 100)
+  checkHabit(web, day, 'shower', true, 200)
+  const merged = mergeStates(phone, web)
+  expect(habitsForDay(merged, day, starters).count).toBe(2)
+  checkHabit(phone, day, 'brush', false, 300)
+  expect(habitsForDay(mergeStates(merged, phone), day, starters).count).toBe(1)
+})
+
+it('tracks only the selected habit over 21 local dates, including the start and end', () => {
+  const S = { habitChallenge: { id: 'brush', start: day } }
+  checkHabit(S, '2026-12-15', 'brush', true)
+  checkHabit(S, day, 'shower', true)
+  checkHabit(S, '2026-12-17', 'brush', true)
+  checkHabit(S, '2027-01-06', 'brush', true)
+  expect(habitChallenge(S, day)).toMatchObject({ count: 0, end: '2027-01-05' })
+  const run = habitChallenge(S, '2026-12-18')
+  expect(run.days[0].missed).toBe(true)
+  expect(run.count).toBe(1)
+  expect(habitChallenge(S, '2027-01-06')).toMatchObject({ finished: true, complete: false, count: 1 })
+  for (const d of run.days) checkHabit(S, d.date, 'brush', true)
+  expect(habitChallenge(S, '2027-01-04')).toMatchObject({ count: 20, finished: false })
+  expect(habitChallenge(S, '2027-01-05')).toMatchObject({ count: 21, complete: true })
+  checkHabit(S, day, 'brush', false)
+  expect(habitChallenge(S, '2027-01-05').count).toBe(20)
+})
+
+it('counts calendar dates across daylight saving and ends when the target is removed', () => {
+  const S = { habitChallenge: { id: 'walk', start: '2026-10-01' } }
+  const run = habitChallenge(S, '2026-10-14')
+  expect(run.end).toBe('2026-10-21')
+  expect(new Set(run.days.map(d => d.date)).size).toBe(21)
+  S.habits = { walk: { name: 'Walk', removed: '2026-10-14' } }
+  expect(habitChallenge(S, '2026-10-14').finished).toBe(true)
+  S.habitChallenge = null
+  expect(habitChallenge(S, '2026-10-14')).toBeNull()
+})
+
+it('scores all habits against the list due on each date, including later additions and removals', () => {
+  const S = {
+    habitChallenge: { all: true, start: day },
+    habits: { walk: { name: 'Walk', start: '2026-12-17' }, shower: { removed: '2026-12-18' } },
+  }
+  checkHabit(S, day, 'brush', true)
+  expect(habitChallenge(S, day).count).toBe(0)
+  checkHabit(S, day, 'shower', true)
+  checkHabit(S, '2026-12-17', 'brush', true)
+  checkHabit(S, '2026-12-17', 'shower', true)
+  checkHabit(S, '2026-12-18', 'brush', true)
+  checkHabit(S, '2026-12-18', 'walk', true)
+  expect(habitChallenge(S, '2026-12-18')).toMatchObject({ count: 2, all: true, finished: false })
+  checkHabit(S, '2026-12-17', 'walk', true)
+  expect(habitChallenge(S, '2026-12-18').count).toBe(3)
+  checkHabit(S, day, 'brush', false)
+  expect(habitChallenge(S, '2026-12-18').count).toBe(2)
+})
+
+it('never awards credit for an empty list', () => {
+  const S = { habitChallenge: { all: true, start: day }, habits: { brush: { removed: day }, shower: { removed: day } } }
+  expect(habitChallenge(S, '2027-01-06')).toMatchObject({ count: 0, complete: false, finished: true })
+})

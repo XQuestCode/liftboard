@@ -1,5 +1,18 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "২১ দিনের চ্যালেঞ্জ",
+  "All habits": "সব অভ্যাস",
+  "Habit report": "অভ্যাসের প্রতিবেদন",
+  "Monthly": "মাসিক",
+  "Yearly": "বার্ষিক",
+  "days": "দিন",
+  "Choose one habit or finish your whole list each day for 21 days.": "২১ দিন ধরে প্রতিদিন একটি অভ্যাস বা পুরো তালিকা সম্পন্ন করুন।",
+  "Habits repeat daily from the selected date.": "নির্বাচিত তারিখ থেকে অভ্যাসগুলো প্রতিদিন পুনরাবৃত্তি হয়।",
+  "Calendar": "ক্যালেন্ডার",
+  "Habits": "অভ্যাস",
+  "Brush teeth": "দাঁত মাজা",
+  "Shower": "গোসল করা",
+  "Add daily habit": "দৈনিক অভ্যাস যোগ করুন",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,18 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "21-day challenge": "Thử thách 21 ngày",
+  "All habits": "Tất cả thói quen",
+  "Habit report": "Báo cáo thói quen",
+  "Monthly": "Hằng tháng",
+  "Yearly": "Hằng năm",
+  "days": "ngày",
+  "Choose one habit or finish your whole list each day for 21 days.": "Chọn một thói quen hoặc hoàn thành cả danh sách mỗi ngày trong 21 ngày.",
+  "Habits repeat daily from the selected date.": "Thói quen lặp lại hằng ngày từ ngày đã chọn.",
+  "Calendar": "Lịch",
+  "Habits": "Thói quen",
+  "Brush teeth": "Đánh răng",
+  "Shower": "Tắm",
+  "Add daily habit": "Thêm thói quen hằng ngày",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---

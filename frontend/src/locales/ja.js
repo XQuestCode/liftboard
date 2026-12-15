@@ -1,5 +1,18 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21日間チャレンジ",
+  "All habits": "すべての習慣",
+  "Habit report": "習慣レポート",
+  "Monthly": "月別",
+  "Yearly": "年別",
+  "days": "日",
+  "Choose one habit or finish your whole list each day for 21 days.": "21日間、毎日1つの習慣またはリスト全体に取り組みましょう。",
+  "Habits repeat daily from the selected date.": "選択した日から毎日繰り返されます。",
+  "Calendar": "カレンダー",
+  "Habits": "習慣",
+  "Brush teeth": "歯を磨く",
+  "Shower": "シャワーを浴びる",
+  "Add daily habit": "毎日の習慣を追加",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---

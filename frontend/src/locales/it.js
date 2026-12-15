@@ -2,6 +2,19 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "21-day challenge": "Sfida di 21 giorni",
+  "All habits": "Tutte le abitudini",
+  "Habit report": "Resoconto abitudini",
+  "Monthly": "Mensile",
+  "Yearly": "Annuale",
+  "days": "giorni",
+  "Choose one habit or finish your whole list each day for 21 days.": "Scegli un’abitudine o completa tutta la lista ogni giorno per 21 giorni.",
+  "Habits repeat daily from the selected date.": "Le abitudini si ripetono ogni giorno dalla data selezionata.",
+  "Calendar": "Calendario",
+  "Habits": "Abitudini",
+  "Brush teeth": "Lavarsi i denti",
+  "Shower": "Fare la doccia",
+  "Add daily habit": "Aggiungi abitudine quotidiana",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Creato da qualcuno della community, non da un coach. Allenati entro i tuoi limiti.",
   // --- Home: change today's plan in rotation mode (#1974) ---

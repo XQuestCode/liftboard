@@ -1,5 +1,18 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "21 napos kihívás",
+  "All habits": "Minden szokás",
+  "Habit report": "Szokások összesítése",
+  "Monthly": "Havi",
+  "Yearly": "Éves",
+  "days": "nap",
+  "Choose one habit or finish your whole list each day for 21 days.": "Válassz egy szokást, vagy teljesítsd a teljes listát mindennap 21 napon át.",
+  "Habits repeat daily from the selected date.": "A szokások a kiválasztott dátumtól naponta ismétlődnek.",
+  "Calendar": "Naptár",
+  "Habits": "Szokások",
+  "Brush teeth": "Fogmosás",
+  "Shower": "Zuhanyzás",
+  "Add daily habit": "Napi szokás hozzáadása",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "A közösség egyik tagja készítette, nem edző. Edz a saját határaidon belül.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,18 @@
 // Polish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "21-day challenge": "Wyzwanie na 21 dni",
+  "All habits": "Wszystkie nawyki",
+  "Habit report": "Raport nawyków",
+  "Monthly": "Miesięcznie",
+  "Yearly": "Rocznie",
+  "days": "dni",
+  "Choose one habit or finish your whole list each day for 21 days.": "Przez 21 dni codziennie realizuj jeden nawyk lub całą listę.",
+  "Habits repeat daily from the selected date.": "Nawyki powtarzają się codziennie od wybranej daty.",
+  "Calendar": "Kalendarz",
+  "Habits": "Nawyki",
+  "Brush teeth": "Umyć zęby",
+  "Shower": "Wziąć prysznic",
+  "Add daily habit": "Dodaj codzienny nawyk",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Zrobione przez kogoś ze społeczności, nie przez trenera. Trenuj w granicach swoich możliwości.",
   // --- Home: change today's plan in rotation mode (#1974) ---
