@@ -51,17 +51,23 @@ fi
 
 echo "== backup of ./data"
 # xquest.db (friends, diet) copied consistently first, whatever the api is writing meanwhile.
-docker compose exec -T api node -e "const {DatabaseSync}=require('node:sqlite');const fs=require('node:fs');try{fs.unlinkSync('/data/xquest.backup.db')}catch{};if(fs.existsSync('/data/xquest.db')){new DatabaseSync('/data/xquest.db').exec(\"VACUUM INTO '/data/xquest.backup.db'\");fs.chmodSync('/data/xquest.backup.db',0o600)}" 2>/dev/null || echo "   (api not running: the database file is copied as it is)"
+docker exec -i "$(scripts/xquest-api.sh)" node -e "const {DatabaseSync}=require('node:sqlite');const fs=require('node:fs');try{fs.unlinkSync('/data/xquest.backup.db')}catch{};if(fs.existsSync('/data/xquest.db')){new DatabaseSync('/data/xquest.db').exec(\"VACUUM INTO '/data/xquest.backup.db'\");fs.chmodSync('/data/xquest.backup.db',0o600)}" 2>/dev/null || echo "   (api not running: the database file is copied as it is)"
 mkdir -p ../backups
 out="../backups/opengym-data-$(date +%Y%m%d-%H%M%S).tgz"
 sudo tar czf "$out" data && sudo chown "$(id -u):$(id -g)" "$out" && chmod 600 "$out"
-echo "== build"
-docker compose build
-echo "== restart"
-docker compose up -d --force-recreate
-sleep 8
-docker compose ps
-curl -fsS http://127.0.0.1:8080/api/health && echo
+if [ -x scripts/xquest-bluegreen.sh ]; then
+  # No downtime: the next copy starts beside the running one and takes over. If it cannot, the
+  # running copy keeps serving and this exits non-zero.
+  scripts/xquest-bluegreen.sh live
+else
+  echo "== build"
+  docker compose build
+  echo "== restart"
+  docker compose up -d --force-recreate
+  sleep 8
+  docker compose ps
+  curl -fsS http://127.0.0.1:8080/api/health && echo
+fi
 git rev-parse HEAD > .xq-deployed
 # A merge done here goes to GitHub too, so GitHub stays the copy to work from. The deploy that
 # push starts sees this commit is already running and does nothing.

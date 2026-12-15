@@ -31,5 +31,10 @@ if scripts/xquest-update.sh --rebuild; then
 fi
 echo "!! deploy failed: going back to ${prev:0:8}"
 git reset -q --hard "$prev"
+# A failed no-downtime switch leaves the running copy serving: then going back is only the checkout.
+up=$(sed -n 's/.*127\.0\.0\.1:\([0-9]*\);.*/\1/p' /etc/nginx/liftboard/live-upstream.conf 2>/dev/null || true)
+if [ -n "$up" ] && curl -fsS -m 5 -o /dev/null "http://127.0.0.1:$up/api/health"; then
+  echo "== ${prev:0:8} is still serving"; echo "$prev" > .xq-deployed; exit 1
+fi
 scripts/xquest-update.sh --rebuild && echo "$prev" > .xq-deployed
 exit 1

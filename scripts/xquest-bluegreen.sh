@@ -18,8 +18,9 @@
 # If the new api does not come up live in step 5, the old api is started again, nginx goes back
 # to the old copy, and the new one is stopped: the only case with a few seconds' gap.
 #
-# The first run in a checkout still on one plain compose project ("legacy") stops that project's
-# api before starting the new copy, as its api takes no lock: a one-time gap of a few seconds.
+# The first run in a checkout still on one plain compose project ("legacy", from before this
+# script) moves it to green the same way: that api takes no lock, so the script holds one for it
+# until it has stopped and saved.
 #
 # Usage: scripts/xquest-bluegreen.sh beta|live
 set -euo pipefail
@@ -66,9 +67,21 @@ say "running: $cur, deploying to: $next (127.0.0.1:$NP)"
 say "build"
 dc "$next" build
 
+LOCK=data/.writer.lock
+HB=
+release_for_legacy() {   # the single project's api has stopped and saved: the next api may load
+  [ -n "$HB" ] && { kill "$HB" 2>/dev/null || true; HB=; }
+  grep -q '^single project' "$LOCK" 2>/dev/null && rm -f "$LOCK"
+  return 0
+}
 if [ "$cur" = legacy ]; then
-  say "one-time move off the single project: stopping its api"
-  legacy stop -t 20 api
+  # Its api takes no lock, so this script holds one for it (and keeps it fresh) until it has
+  # stopped: the next api waits on standby exactly as it would behind a blue or green one.
+  [ -e "$LOCK" ] && { echo "!! [$site] $LOCK exists, but no copy is recorded as running: look first"; exit 1; }
+  say "one-time move off the single project: holding the data directory for its api"
+  printf 'single project %s, held by xquest-bluegreen.sh\n' "$BASE" > "$LOCK"
+  ( while sleep 1; do touch -c "$LOCK"; done ) & HB=$!
+  trap 'release_for_legacy' EXIT
 fi
 
 say "start $next"
@@ -77,12 +90,10 @@ dc "$next" up -d --force-recreate --remove-orphans
 back_out() {   # before the switch: the running copy never stopped serving
   echo "!! [$site] $*: $next is stopped, $cur keeps serving"
   dc "$next" stop -t 10 || true
-  [ "$cur" = legacy ] && legacy start api
   exit 1
 }
 
-if [ "$cur" = legacy ]; then wait_for "$NP" live 90 || back_out "the new api did not start"
-else wait_for "$NP" standby live 90 || back_out "the new api did not start"; fi
+wait_for "$NP" standby live 90 || back_out "the new api did not start"
 for i in $(seq 1 60); do curl -fsS -m 2 -o /dev/null "http://127.0.0.1:$NP/" && break; sleep 0.5; done
 curl -fsS -m 2 -o /dev/null "http://127.0.0.1:$NP/" || back_out "the new web does not answer"
 if docker compose -p "$BASE-$next" "${FILES[@]}" ps --services 2>/dev/null | grep -qx mcp; then
@@ -92,12 +103,11 @@ fi
 
 say "switch nginx to $next"
 point_nginx "$NP" || back_out "nginx did not take the new upstream"
-sleep 3   # nginx's old workers finish the requests they had
+sleep 1   # nginx's old workers finish the requests they had
 
-if [ "$cur" != legacy ]; then
-  say "hand over: stopping the $cur api"
-  docker stop -t 20 "$BASE-$cur-api-1" >/dev/null
-fi
+say "hand over: stopping the $cur api"
+if [ "$cur" = legacy ]; then docker stop -t 20 "$BASE-api-1" >/dev/null; release_for_legacy
+else docker stop -t 20 "$BASE-$cur-api-1" >/dev/null; fi
 
 if ! wait_for "$NP" live 60 || ! curl -fsS -m 5 -o /dev/null "http://127.0.0.1:$NP/api/health"; then
   echo "!! [$site] the new api did not come up live: going back to $cur"
