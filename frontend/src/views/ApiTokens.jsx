@@ -14,8 +14,8 @@ import { Section, Row, SelectRow, Button, TextField } from '../components/ui.jsx
    server keeps only a hash, so a new token is shown once. */
 
 export const MCP_REMOTE_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/MCP_REMOTE.md'
-export const ICON = { workouts: 'dumbbell', plans: 'calendar', bodyweight: 'scale', measurements: 'ruler', notes: 'pencil', nutrition: 'apple', friends: 'personCircle' }   // xquest: the last two
-export const TINT = { workouts: 'var(--green)', plans: 'var(--orange)', bodyweight: 'var(--teal)', measurements: 'var(--indigo)', notes: 'var(--yellow)', nutrition: 'var(--green)', friends: 'var(--blue)' }
+export const ICON = { workouts: 'dumbbell', plans: 'calendar', bodyweight: 'scale', habits: 'target', measurements: 'ruler', notes: 'pencil', nutrition: 'apple', friends: 'personCircle' }   // xquest: the last two
+export const TINT = { workouts: 'var(--green)', plans: 'var(--orange)', bodyweight: 'var(--teal)', habits: 'var(--green)', measurements: 'var(--indigo)', notes: 'var(--yellow)', nutrition: 'var(--green)', friends: 'var(--blue)' }
 const sheet = render => useUI.getState().openSheet(render)
 const errText = e => e?.message || t('Something went wrong')
 
@@ -81,7 +81,7 @@ function TokenDetail({ tok, close, onRevoked }) {
 function NewToken({ close, defaultDays, onMade }) {
   const toast = useUI(s => s.toast)
   const [name, setName] = useState('')
-  const [scopes, setScopes] = useState({ workouts: 'view', plans: 'view', bodyweight: 'off', measurements: 'off', notes: 'off' })
+  const [scopes, setScopes] = useState({ workouts: 'view', plans: 'view', bodyweight: 'off', habits: 'off', measurements: 'off', notes: 'off' })
   const [days, setDays] = useState(defaultDays)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState(null)
@@ -117,6 +117,7 @@ function NewToken({ close, defaultDays, onMade }) {
       {TOKEN_CATEGORIES.map(c => {
         const opts = c.max === 'apply' ? ['off', 'view', 'apply'] : ['off', 'view']
         return <SelectRow key={c.id} icon={ICON[c.id]} iconTint={TINT[c.id]} title={categoryLabel(c.id)} value={scopes[c.id]}
+          subtitle={c.id === 'bodyweight' ? t('Advanced metrics') : c.id === 'habits' ? t('21-day challenge') : undefined}
           options={opts.map(lv => ({ value: lv, label: levelLabel(lv) }))} onChange={v => { setScopes(s => ({ ...s, [c.id]: v })); setProblem(null) }} />
       })}
     </Section>

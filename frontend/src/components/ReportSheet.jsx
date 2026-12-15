@@ -1,15 +1,15 @@
 // "Performance report (PDF)": pick a stretch of days, get everything it adds up to on paper
 // (lib/report-print.js). Opened from Stats, History and Settings > Data.
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
 import { todayISO, fmtDate } from '../lib/format.ts'
-import { reportRange, inRange } from '../lib/report.js'
+import { reportRange, inRange, optionalSections } from '../lib/report.js'
 import { printReport } from '../lib/report-print.js'
 import { useNutritionLink } from './SisterApps.jsx'
 import { daysIn } from '../lib/sister-nutrition.js'
-import { Button, Segmented, Row } from './ui.jsx'
+import { Button, Segmented, Row, Switch } from './ui.jsx'
 import DateField from './DateField.jsx'
 
 export function ReportSheet({ close }) {
@@ -19,6 +19,9 @@ export function ReportSheet({ close }) {
   const [from, setFrom] = useState(() => reportRange('4w', { today }).from)
   const [to, setTo] = useState(today)
   const r = reportRange(range, { from, to, today })
+  const [include, setInclude] = useState({})
+  const available = useMemo(() => optionalSections(S, { from: r.from, to: r.to }, today,
+    { metrics: true, habits: true, challenges: true }), [S, r.from, r.to, today])
   const count = inRange(S, r).length
   // openNutrition, when this device is linked and the report is allowed to show it: the days are
   // fetched while the sheet is open (printing has to start from the tap, it cannot wait on the network).
@@ -27,7 +30,7 @@ export function ReportSheet({ close }) {
   const make = () => {
     const owner = useStore.getState().user?.name || ''
     close()
-    printReport(S, { range, from: r.from, to: r.to, owner, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
+    printReport(S, { range, from: r.from, to: r.to, owner, include, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
   }
   return <>
     <h3>{t('Performance report')}</h3>
@@ -50,6 +53,13 @@ export function ReportSheet({ close }) {
       {(r.from === r.to ? fmtDate(r.from, true, true) : fmtDate(r.from, false, true) + ' – ' + fmtDate(r.to, false, true)) + ' · ' + tn('{0} workout', '{0} workouts', count)}
       {withFood && <><br />{t('With your nutrition from openNutrition.')}</>}
     </div>
+    {[
+      ['metrics', 'scale', t('Advanced metrics')],
+      ['habits', 'calendar', t('Habit report')],
+      ['challenges', 'target', t('21-day challenge')],
+    ].map(([key, icon, label]) => available[key] && <Row className="report-option" key={key} icon={icon} title={label}>
+      <Switch aria-label={label} checked={!!include[key]} onChange={checked => setInclude(prev => ({ ...prev, [key]: checked }))} />
+    </Row>)}
     <Button variant="primary" icon="note" onClick={make}>{t('Create PDF')}</Button>
   </>
 }

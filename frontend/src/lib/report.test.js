@@ -201,3 +201,55 @@ describe('report and workout printouts', () => {
     expect(lineChartSVG([])).toBe('')
   })
 })
+
+describe('optional performance report sections', () => {
+  const opts = { today: '2026-11-11', range: 'custom', from: '2026-11-09', to: '2026-11-11' }
+  const include = { metrics: true, habits: true, challenges: true }
+  const S = {
+    workouts: [], unit: 'lb',
+    bodyweight: [
+      { d: '2026-11-08', w: 154, ins: [{ id: 'a', at: '08:00', w: 154, metrics: { bmr: 1821 } }] },
+      { d: '2026-11-10', w: 153, ins: [
+        { id: 'b', at: '20:00', w: 155, metrics: { bodyFat: 0, bmi: 21 } },
+        { id: 'c', at: '07:00', w: 153, metrics: { bodyFat: 20, muscleMass: 53, unknown: 98 } },
+      ] },
+    ],
+    habits: { walk: { name: '<Walk & run>', start: '2026-11-10' } },
+    habitChecks: { '2026-11-08:brush': { done: true }, '2026-11-10:walk': { done: true } },
+    habitChallenge: { id: 'walk', start: '2026-11-10' },
+    habitRuns: { old: { all: true, start: '2026-11-05', closed: '2026-11-09' } },
+  }
+
+  it('omits every private section by default and each can be included independently', () => {
+    const plain = reportPrintHTML(S, opts)
+    for (const word of ['Advanced metrics', 'Habit report', '21-day challenge', 'Walk', 'Muscle mass']) expect(plain).not.toContain(word)
+    const metrics = reportPrintHTML(S, { ...opts, include: { metrics: true } })
+    expect(metrics).toContain('53 kg')
+    expect(metrics).toContain('0 %')
+    expect(metrics).not.toContain('BMR')
+    expect(metrics).not.toContain('Walk')
+    const habits = reportPrintHTML(S, { ...opts, include: { habits: true } })
+    expect(habits).toContain('&lt;Walk &amp; run&gt;')
+    expect(habits).toContain('1/8')
+    expect(habits).not.toContain('21-day challenge')
+    const challenge = reportPrintHTML(S, { ...opts, include: { challenges: true } })
+    expect(challenge).toContain('&lt;Walk &amp; run&gt;')
+    expect(challenge).not.toContain('<Walk')
+    expect(challenge).not.toContain('Habit report')
+    expect(challenge).toContain('21-day challenge')
+    expect(challenge).not.toContain('Muscle mass')
+  })
+
+  it('uses individual readings and only the overlapping days of current and closed challenges', () => {
+    const data = reportData(S, { ...opts, include })
+    expect(data.metrics).toHaveLength(3)
+    expect(data.metrics[0]).toMatchObject({ key: 'bodyFat', first: 20, last: 0, count: 2 })
+    expect(data.habits).toMatchObject({ count: 1, total: 8, tracked: 3 })
+    expect(data.challenges).toMatchObject([
+      { id: 'walk', count: 1, missed: 0, finished: false },
+      { all: true, count: 0, missed: 1, finished: true, offset: 4 },
+    ])
+    const none = reportData(S, { ...opts, from: '2026-10-01', to: '2026-10-07', include })
+    for (const key of Object.keys(include)) expect(none[key]).toBeUndefined()
+  })
+})

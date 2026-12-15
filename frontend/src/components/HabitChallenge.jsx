@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { t } from '../lib/i18n.js'
 import { fmtDate, fmtDateRange } from '../lib/format.ts'
-import { CHALLENGE_DAYS, habitChallenge, habitsForDay } from '../lib/habits.js'
+import { closeChallenge, CHALLENGE_DAYS, habitChallenge, habitsForDay } from '../lib/habits.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import Icon from './Icon.jsx'
@@ -22,11 +22,16 @@ export default function HabitChallenge({ S, today, starters, compact = false }) 
   }
   function stop() {
     const previous = S.habitChallenge
-    update(s => { s.habitChallenge = null })
+    let key
+    update(s => { key = closeChallenge(s, today) })
     setExpanded(false)
     useUI.getState().toast(title + ' · ' + name, {
       action: t('Undo'),
-      onAction: () => update(s => { if (!s.habitChallenge) s.habitChallenge = previous }),
+      onAction: () => update(s => {
+        if (s.habitChallenge) return
+        s.habitChallenge = previous
+        s.habitRuns[key] = { void: true, _ts: Date.now() }
+      }),
     })
   }
 

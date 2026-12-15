@@ -60,3 +60,20 @@ describe('ReportSheet', () => {
     expect(summary()).toContain('3 workouts')
   })
 })
+
+it('offers only sections with data, starts them off and sends the selection to the PDF', () => {
+  expect(host.querySelectorAll('[role=switch]')).toHaveLength(0)
+  mocks.S = {
+    ...mocks.S, habitChallenge: { all: true, start: todayISO() },
+    bodyweight: [{ d: iso(20), w: 75, ins: [{ id: 'a', at: '07:30', w: 75, metrics: { bmi: 21 } }] }],
+  }
+  act(() => root.render(<ReportSheet close={close} />))
+  const toggles = [...host.querySelectorAll('[role=switch]')]
+  expect(toggles.map(el => el.getAttribute('aria-label'))).toEqual(['Advanced metrics', 'Habit report', '21-day challenge'])
+  expect(toggles.every(el => el.getAttribute('aria-checked') === 'false')).toBe(true)
+  act(() => toggles[1].click())
+  act(() => button('7 days').click())
+  expect(host.textContent).not.toContain('Advanced metrics')
+  act(() => button('Create PDF').click())
+  expect(mocks.printReport.mock.calls[0][1].include).toEqual({ habits: true })
+})

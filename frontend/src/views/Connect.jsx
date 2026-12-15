@@ -24,9 +24,8 @@ export default function Connect() {
   useEffect(() => {
     api('/api/oauth/request?id=' + encodeURIComponent(id || '')).then(r => {
       setReq(r)
-      // xquest: everything on, at the most each kind allows (see and change), so the assistant can log
-      // what the person tells it without a second trip here. They can still turn any row down first.
-      setScopes(Object.fromEntries((r.categories || TOKEN_CATEGORIES).map(c => [c.id, c.max])))
+      // Daily habits are opt-in. Keep the existing connector defaults for other categories.
+      setScopes(Object.fromEntries((r.categories || TOKEN_CATEGORIES).map(c => [c.id, c.id === 'habits' ? 'off' : c.max])))
     }).catch(() => setGone(true))
   }, [id])
 
@@ -57,6 +56,7 @@ export default function Connect() {
       {TOKEN_CATEGORIES.map(c => {
         const opts = c.max === 'apply' ? ['off', 'view', 'apply'] : ['off', 'view']
         return <SelectRow key={c.id} icon={ICON[c.id]} iconTint={TINT[c.id]} title={categoryLabel(c.id)} value={scopes[c.id]}
+          subtitle={c.id === 'bodyweight' ? t('Advanced metrics') : c.id === 'habits' ? t('21-day challenge') : undefined}
           options={opts.map(lv => ({ value: lv, label: levelLabel(lv) }))} onChange={v => { setScopes(s => ({ ...s, [c.id]: v })); setProblem(null) }} />
       })}
     </Section>

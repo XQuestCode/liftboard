@@ -1,6 +1,8 @@
 // The example profile behind the demo build (see demo.js). Imported dynamically, so it stays
 // out of the bundle self-hosters ship.
 import { isoOf, uid } from './format.ts'
+import { addDays } from './recap-period.ts'
+import { checkHabit, closeChallenge } from './habits.js'
 import { starterRoutines } from './starter.js'
 import { modeOf } from './history.ts'
 import { emptyMeasurement } from './measurements.js'
@@ -90,7 +92,10 @@ export function buildDemoState() {
     // weigh-ins: Monday and Thursday mornings
     if (day.getDay() === 1 || day.getDay() === 4) {
       const w = BW_FROM + (BW_TO - BW_FROM) * p + (rnd() - 0.5) * 0.7
-      bodyweight.push({ d: iso, w: Math.round(w * 10) / 10, t: at(day, 7, 30) })
+      const weight = Math.round(w * 10) / 10
+      const metrics = { bodyFat: Math.round(204 - 38 * p) / 10, muscleMass: Math.round(563 + 12 * p) / 10, bodyWater: 58 }
+      const reading = { id: 'demo-' + iso, at: '07:30', w: weight, t: at(day, 7, 30), metrics }
+      bodyweight.push({ d: iso, w: weight, t: reading.t, ins: [reading] })
     }
 
     // A fortnightly tape check gives every measurement chart enough points to be useful in
@@ -172,6 +177,15 @@ export function buildDemoState() {
   // the next routine in the rotation is moved onto today — which also shows off rescheduling.
   const dayPlan = {}
   const tIso = isoOf(today)
+  // A past challenge lets the demo show the report and leaves today open to start a new one.
+  const habits = { habitChallenge: { all: true, start: addDays(tIso, -21) } }
+  for (let i = 28; i > 0; i--) {
+    const date = addDays(tIso, -i)
+    const stamp = new Date(date + 'T08:30:00').getTime()
+    checkHabit(habits, date, 'brush', i % 9 !== 0, stamp)
+    checkHabit(habits, date, 'shower', i % 5 !== 0, stamp)
+  }
+  closeChallenge(habits, addDays(tIso, -1), at(today, 0, 0))
   if (!byWeekday[today.getDay()] && !workouts.some(w => w.d === tIso)) {
     const order = [push, pull, legs]
     const lastName = workouts.length ? workouts[workouts.length - 1].name : legs.name
@@ -182,7 +196,7 @@ export function buildDemoState() {
     routines: [push, pull, legs],
     week: { 1: push.id, 3: pull.id, 5: legs.id },
     dayPlan,
-    workouts, bodyweight, measurements, exWeights,
+    workouts, bodyweight, measurements, exWeights, ...habits,
     targetW: TARGET_W,
     // The history is rated, so the demo turns the column on and the stats get a scale to
     // label their aggregates with instead of guessing one (see displayScale).

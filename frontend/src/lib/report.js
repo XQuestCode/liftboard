@@ -15,6 +15,11 @@ import { isWarmupRow } from './workout-model.ts'
 import { loadOfWorkouts, rankOf, MUSCLE_NAME } from './muscles.ts'
 import { e1rmSeries, bestSetOf, formulaOf } from './onerm.ts'
 import { isAssisted } from './exercises.ts'
+import { allReadings } from './weigh-ins.js'
+import { metricFields, validMetric } from './weight-metrics.js'
+import { challengesInRange, starterHabits } from './habits.js'
+import { habitsInRange } from './habit-report.js'
+import { t } from './i18n-core.ts'
 import { weighInAt } from './bodyweight.js'
 import { isoOf, todayISO, weekKey, weekStartOf } from './format.ts'
 import { activityTotals } from './activities.js'
@@ -215,7 +220,7 @@ function longestDayRun(workouts) {
  * (lib/sister-nutrition.js daysIn), summed up as `R.nutrition`; null leaves it out. Activities
  * (lib/activities.js: runs, matches) are always counted, as `R.activities`.
  */
-export function reportData(S, { range = '4w', from, to, today = todayISO(), nutrition = null } = {}) {
+export function reportData(S, { range = '4w', from, to, today = todayISO(), nutrition = null, include = {} } = {}) {
   const r = reportRange(range, { from, to, today })
   const ws = weekStartOf(S)
   const workouts = inRange(S, r)
@@ -224,6 +229,7 @@ export function reportData(S, { range = '4w', from, to, today = todayISO(), nutr
   const prevWorkouts = inRange(S, before)
   const totals = totalsOf(workouts, weighIns, S)
   return {
+    ...optionalSections(S, r, today, include),
     range: { ...r, kind: range },
     workouts,
     totals,
@@ -246,4 +252,31 @@ export function reportData(S, { range = '4w', from, to, today = todayISO(), nutr
     activities: activityTotals(S, r.from, r.to),
     nutrition: nutrition ? nutritionSummary(nutrition.filter(d => d.date >= r.from && d.date <= r.to), r) : null,
   }
+}
+
+// The picker and printout share the same range and eligibility checks. Keep personal data
+// out of the report entirely unless the person creating this PDF selects it.
+export function optionalSections(S, { from, to }, today, include) {
+  const sections = {}
+  if (include.metrics) {
+    const readings = allReadings(S.bodyweight).filter(r => r.d >= from && r.d <= to && r.metrics)
+    const metrics = []
+    for (const [key, label, unit] of metricFields(t)) {
+      const recorded = readings.filter(r => validMetric(r.metrics[key], unit))
+      if (!recorded.length) continue
+      const first = recorded[0], last = recorded.at(-1)
+      metrics.push({ key, label, unit, first: first.metrics[key], last: last.metrics[key], date: last.d, count: recorded.length })
+    }
+    if (metrics.length) sections.metrics = metrics
+  }
+  const starters = starterHabits(t)
+  if (include.habits && (S.habitChallenge || [S.habits, S.habitChecks, S.habitRuns].some(map => Object.keys(map || {}).length))) {
+    const habits = habitsInRange(S, starters, today, from, to)
+    if (habits.total) sections.habits = habits
+  }
+  if (include.challenges) {
+    const runs = challengesInRange(S, starters, today, from, to)
+    if (runs.length) sections.challenges = runs
+  }
+  return sections
 }

@@ -28,6 +28,7 @@ import { loadOfWorkouts, rankOf, levelsOf } from '../../frontend/src/lib/muscles
 import { policyFor, profileRule } from '../../frontend/src/lib/progression.ts'
 import { buildSessionEntries, startsFromLast } from '../../frontend/src/lib/session-start.js'
 import { programmesOf, programmeStatus, programmeRoutineIds } from '../../frontend/src/lib/programmes.js'
+import { readingMetrics } from '../../frontend/src/lib/weight-metrics.js'
 import { readingsOf, dailyModeOf } from '../../frontend/src/lib/weigh-ins.js'
 import { setVideosOf, setVideoCount } from '../../frontend/src/lib/set-videos.js'
 import { workoutMediaOf } from '../../frontend/src/lib/media-refs.js'
@@ -536,7 +537,7 @@ export const getWorkout = {
 /** get_bodyweight — recent weigh-ins with the goal line. */
 export const getBodyweight = {
   name: 'get_bodyweight',
-  description: t('tool_get_bodyweight'),
+  description: t('tool_get_bodyweight') + ' Individual readings can include metrics (mass in kg, body composition in %, visceralFat as a level, bmi in kg/m², bmr in kcal/day, metabolicAge in years).',
   schema: {
     from: isoDate().optional().describe(t('arg_from_bodyweight')),
     to: isoDate().optional().describe(t('arg_to'))
@@ -563,7 +564,7 @@ export const getBodyweight = {
         date: b.d,
         weight: b.w,
         delta_vs_goal: goal != null ? Math.round((b.w - goal) * 10) / 10 : null,
-        readings: readingsOf(b).map(r => ({ time: r.at || null, weight: r.w, ...(r.src ? { source: r.src } : {}) }))
+        readings: readingsOf(b).map(r => ({ time: r.at || null, weight: r.w, ...readingMetrics(r), ...(r.src ? { source: r.src } : {}) }))
       }))
     }
   }

@@ -23,7 +23,7 @@ export const sharingExport = () => api('/api/sharing/export')
 
 // The words for each category and level. Keys are English source strings, like every t().
 export const categoryLabel = id => ({
-  metrics: t('Key numbers'), workouts: t('Workouts'), plans: t('Plans & routines'), bodyweight: t('Body weight'),
+  metrics: t('Key numbers'), workouts: t('Workouts'), plans: t('Plans & routines'), bodyweight: t('Body weight'), habits: t('Habits'),
   measurements: t('Body measurements'), photos: t('Progress photos'), notes: t('Notes'), nutrition: t('Nutrition'),
   friends: t('Friends'),   // xquest (API tokens)
 }[id] || id)

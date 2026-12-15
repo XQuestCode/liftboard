@@ -22,7 +22,7 @@ test('a token is shown once and stored only as its SHA-256', () => {
   assert.ok(!JSON.stringify(db).includes(token.slice(4)), 'db.json never holds the token');
   assert.match(row.h, /^[0-9a-f]{64}$/);
   assert.equal(row.hint, token.slice(4, 10));
-  assert.deepEqual(row.scopes, { workouts: 'view', plans: 'off', bodyweight: 'off', measurements: 'off', notes: 'off', nutrition: 'off', friends: 'off' });
+  assert.deepEqual(row.scopes, { workouts: 'view', plans: 'off', bodyweight: 'off', habits: 'off', measurements: 'off', notes: 'off', nutrition: 'off', friends: 'off' });
   const listed = listTokens(db, user());
   assert.equal(listed.length, 1);
   assert.equal(listed[0].h, undefined, 'the list carries no hash');
@@ -30,7 +30,7 @@ test('a token is shown once and stored only as its SHA-256', () => {
 
 test('scopes are capped and a token that sees nothing is refused', () => {
   assert.deepEqual(cleanTokenScopes({ notes: 'apply', workouts: 'suggest', plans: 'apply', admin: 'apply' }),
-    { workouts: 'off', plans: 'apply', bodyweight: 'off', measurements: 'off', notes: 'view', nutrition: 'off', friends: 'off' });
+    { workouts: 'off', plans: 'apply', bodyweight: 'off', habits: 'off', measurements: 'off', notes: 'view', nutrition: 'off', friends: 'off' });
   assert.throws(() => createToken({}, user(), { scopes: {} }), e => e instanceof ScopeError && e.code === 'nothing-granted');
   assert.throws(() => createToken({}, user(), { scopes: { workouts: 'view' }, days: 5 }), e => e.code === 'bad-days');
   const db = {};
@@ -215,4 +215,16 @@ test('mergeScoped: a plans token sets how an exercise is loaded (#1425)', () => 
   const bw = scopedState(S, { bodyweight: 'view' });
   assert.equal('loadKind' in bw, false);
   assert.equal('barWeights' in bw, false);
+});
+
+test('habits and challenges require a separate grant, even with body weight enabled', () => {
+  const data = { habits: { walk: { name: 'Walk' } }, habitChecks: {}, habitChallenge: { all: true, start: '2026-03-04' }, habitRuns: {} };
+  const profile = { ...data, bodyweight: [{ d: '2026-03-04', w: 81, ins: [{ metrics: { bmi: 24 } }] }] };
+  assert.deepEqual(scopedState(profile, { bodyweight: 'apply' }), { bodyweight: profile.bodyweight });
+  assert.deepEqual(scopedState(profile, { habits: 'view' }), data);
+  for (const key of Object.keys(data)) {
+    const change = { [key]: { changed: true } };
+    assert.throws(() => mergeScoped(profile, change, { habits: 'view', bodyweight: 'apply' }), e => e.code === 'scope');
+    assert.deepEqual(mergeScoped(profile, change, { habits: 'apply' }), { next: { ...profile, ...change }, touched: ['habits'] });
+  }
 });

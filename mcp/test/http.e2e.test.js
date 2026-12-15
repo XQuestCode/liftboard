@@ -196,17 +196,72 @@ describe.skipIf(!HAVE_API)('MCP over HTTP with scoped tokens', () => {
     const names = (await client.listTools()).tools.map(t => t.name)
     expect(names).toContain('log_bodyweight')
     expect(names).not.toContain('log_workout')
+    expect(names).not.toContain('get_habits')
+    const metrics = { bodyFat: 22, muscleMass: 55, visceralFat: 6, subcutaneousFat: 15, skeletalMuscleMass: 31, boneMass: 3, bodyWater: 61, bodyProtein: 17, bmi: 24, bmr: 1650, metabolicAge: 33 }
     const before = stored(B)
-    const r = await call(client, 'log_bodyweight', { weight: 81.2, date: '2026-10-20', time: '07:05', confirmed: true })
+    const r = await call(client, 'log_bodyweight', { weight: 81.2, date: '2026-10-20', time: '07:05', metrics, confirmed: true })
     expect(r.saved).toBe(true)
     const S = stored(B)
     const day = S.bodyweight.find(b => b.d === '2026-10-20')
     expect(day.w).toBe(81.2)
     expect(day.ins.map(x => x.at)).toEqual(['07:05'])
+    expect(r.weigh_in.metrics).toEqual(metrics)
+    expect(day.ins[0].metrics).toEqual(metrics)
+    const fix = { weight: 81.2, date: day.d, time: '07:05' }
+    expect((await call(client, 'log_bodyweight', { ...fix, metrics: { bodyFat: 101 } })).error).toBeTruthy()
+    expect((await call(client, 'log_bodyweight', { ...fix, metrics: { typo: 25 } })).error).toBeTruthy()
+    const corrected = await call(client, 'log_bodyweight', { ...fix, metrics: { bodyFat: 0, bmi: null } })
+    const expected = { ...metrics, bodyFat: 0 }
+    delete expected.bmi
+    expect(corrected.weigh_in.metrics).toEqual(expected)
+    const read = await call(client, 'get_bodyweight', { from: day.d, to: day.d })
+    expect(read.entries[0].readings[0].metrics).toEqual(expected)
     expect(S.workouts).toEqual(before.workouts)
     expect(S.coach.chat[0].text).toBe('private')
     await client.close()
   })
+
+  test('scoped habit tools create, check, undo, score and archive through the real API', async () => {
+    const reader = await connect((await makeToken(B, { habits: 'view' })).token)
+    const editor = await connect((await makeToken(B, { habits: 'apply' })).token)
+    try {
+      expect((await reader.listTools()).tools.map(t => t.name).sort()).toEqual(['get_habit_report', 'get_habits'])
+      expect((await call(reader, 'add_habit', { name: 'Walk' })).error).toBeTruthy()
+      const { date, habits } = await call(reader, 'get_habits')
+      expect(habits.map(h => h.id)).toEqual(['brush', 'shower'])
+      const before = stored(B)
+      expect((await call(editor, 'add_habit', { name: 'Walk', dry_run: true })).saved).toBe(false)
+      expect(stored(B)).toEqual(before)
+      const added = await call(editor, 'add_habit', { name: 'Walk' })
+      expect(added.saved).toBe(true)
+      const id = added.habits.find(h => h.name === 'Walk').id
+      expect((await call(editor, 'add_habit', { name: 'walk' })).saved).toBe(false)
+      const start = { action: 'start', target: id }
+      expect((await call(editor, 'manage_habit_challenge', start)).challenge.id).toBe(id)
+      const checks = [{ id, done: true }]
+      expect((await call(editor, 'log_habits', { checks: [...checks, { id: 'missing', done: true }] })).saved).toBe(false)
+      expect((await call(reader, 'get_habits')).count).toBe(0)
+      expect((await call(editor, 'log_habits', { checks })).challenge.count).toBe(1)
+      expect((await call(editor, 'log_habits', { checks: [{ id, done: false }] })).challenge.count).toBe(0)
+      const stop = { action: 'stop', target: id, start: date }
+      expect((await call(editor, 'manage_habit_challenge', stop)).saved).toBe(false)
+      expect((await call(editor, 'manage_habit_challenge', { ...stop, confirmed: true })).challenge).toBeNull()
+      await call(editor, 'manage_habit_challenge', { action: 'start', target: 'all' })
+      const done = await call(editor, 'log_habits', { checks: added.habits.map(h => ({ id: h.id, done: true })) })
+      expect(done.challenge).toMatchObject({ all: true, count: 1 })
+      for (const period of ['week', 'month', 'year']) {
+        const report = await call(reader, 'get_habit_report', { period, date })
+        expect(report).toMatchObject({ count: 3, total: 3, complete: 1 })
+        expect(report.challenges).toHaveLength(2)
+      }
+      expect((await call(editor, 'remove_habit', { id, confirmed: true })).saved).toBe(true)
+      expect(stored(B).habits[id].removed).toBe(date)
+      expect(stored(B).bodyweight).toEqual(before.bodyweight)
+    } finally {
+      await reader.close()
+      await editor.close()
+    }
+  }, 15000)
 
   test('workouts at apply: log_workout goes through the token route', async () => {
     const { token } = await makeToken(B, { workouts: 'apply' })

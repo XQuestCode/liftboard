@@ -10,6 +10,7 @@ function trackingStart(S, today) {
     if (date && date < first) first = date
   }
   include(S.habitChallenge?.start)
+  for (const run of Object.values(S.habitRuns || {})) include(run?.start)
   for (const key of Object.keys(S.habitChecks || {})) include(key.slice(0, 10))
   for (const habit of Object.values(S.habits || {})) {
     include(habit?.start)
@@ -33,6 +34,10 @@ export function reportPeriod(anchor, period, weekStart) {
 
 export function habitReport(S, starters, today, anchor, period) {
   const { from, to } = reportPeriod(anchor, period, weekStartOf(S))
+  return habitsInRange(S, starters, today, from, to)
+}
+
+export function habitsInRange(S, starters, today, from, to) {
   const first = trackingStart(S, today)
   const byHabit = new Map()
   const days = []

@@ -25,8 +25,8 @@ export function checkHabit(S, day, id, done, now = Date.now()) {
 
 // Only the target and start date are saved. Correcting a past check also corrects the score.
 export const CHALLENGE_DAYS = 21
-export function habitChallenge(S, today, starters = starterHabits(key => key)) {
-  const { id, start, all = false } = S.habitChallenge || {}
+export function habitChallenge(S, today, starters = starterHabits(key => key), target = S.habitChallenge) {
+  const { id, start, all = false } = target || {}
   if ((!all && !id) || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return null
   const days = Array.from({ length: CHALLENGE_DAYS }, (_, i) => {
     const date = addDays(start, i)
@@ -38,4 +38,36 @@ export function habitChallenge(S, today, starters = starterHabits(key => key)) {
   const count = days.filter(d => d.done).length
   const complete = count === CHALLENGE_DAYS
   return { id, all, start, end, days, count, complete, finished: complete || today > end || (!all && !!S.habits?.[id]?.removed) }
+}
+
+// Closing a run keeps its dates for reports. Scores still follow corrections to the daily log.
+export function closeChallenge(S, today, now = Date.now()) {
+  const run = S.habitChallenge
+  const key = run.start + ':' + (run.all ? 'all' : run.id)
+  S.habitRuns ??= {}
+  S.habitRuns[key] = { ...run, closed: today, _ts: now }
+  S.habitChallenge = null
+  return key
+}
+
+// Only count days inside both the report and the challenge. Today is still open.
+export function challengesInRange(S, starters, today, from, to) {
+  const result = []
+  for (const target of [...Object.values(S.habitRuns || {}), S.habitChallenge]) {
+    if (!target?.start || target.start > to || target.start > today) continue
+    const run = habitChallenge(S, today, starters, target)
+    if (!run) continue
+    const { id, all, start, end } = run
+    const removed = !all && S.habits?.[id]?.removed
+    const last = [end, target.closed, removed].filter(Boolean).sort()[0]
+    if (last < from) continue
+    const days = run.days.filter(d => d.date >= from && d.date <= to && d.date <= last && d.date <= today)
+    if (!days.length) continue
+    const name = all ? null : starters[id]?.name || S.habits?.[id]?.name
+    const count = days.filter(d => d.done).length
+    const missed = days.filter(d => d.missed).length
+    const finished = last <= to && (last < today || !!target.closed || !!removed || run.complete)
+    result.push({ id, all, name, start, end: last, offset: run.days.indexOf(days[0]), count, missed, days, finished, complete: finished && run.complete && last === end })
+  }
+  return result.sort((a, b) => b.start.localeCompare(a.start))
 }

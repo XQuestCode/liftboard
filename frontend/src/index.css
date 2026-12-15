@@ -3183,6 +3183,8 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .habit-grid [aria-pressed=true] small{color:inherit}
 .habit-grid .cal-d:disabled{opacity:.35}
 .habit-repeat{margin:6px 0 0}
+.report-option .lrow-t{font-size:var(--fs-subhead)}
+.report-option + .btn{margin-top:10px}
 .habit-report h2{margin:0}
 .habit-report .seg{margin:10px 0 4px}
 .habit-period{font-size:var(--fs-subhead)}

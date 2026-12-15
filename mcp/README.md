@@ -78,6 +78,11 @@ Thirteen read-only tools, and six that write:
 | `get_week_plan` | What's planned when: the next seven days with their routines and how each was decided (coach week, a pinned session, an override, the weekday plan), the current coach week when one is running, and the weekday table. |
 | `list_workouts` | Recent sessions — newest first, with dates, sets done/planned, volume, duration, PRs. |
 | `get_workout` | Full set-by-set breakdown of one session, by `workout_id` or by date. On a day with two sessions the date alone returns both ids to pick from rather than guessing at one. `form_videos` says how many sets were filmed; the videos themselves never leave the app. A set with a note of its own (set menu → Note) carries it as `sets[].note`; the session's note is `note`, each exercise's `entries[].note` (with `note_pinned` when it is pinned), and `attached_media` counts the photos and videos on the workout, which never leave the app either. Each set's tick time (`at`) and heart rate (`hr`, implausible readings dropped as the app drops them), and the session's `started_at`, `finished_at` and `hr`, place the work inside the session. |
+| `get_habits` | Daily checklist for a date, habit ids and the current 21-day challenge. |
+| `get_habit_report` | Completion by habit and day, plus current and closed challenge results in the calendar `week`, `month` or `year` containing `date`. |
+| `add_habit`, `remove_habit` | *Writes.* Add a daily habit once starting on a date, or remove it from today with `confirmed: true`. |
+| `log_habits` | *Writes.* Set or undo checks for one date, e.g. `{"checks":[{"id":"brush","done":true},{"id":"shower","done":false}]}`. |
+| `manage_habit_challenge` | *Writes.* Start with `{"action":"start","target":"all"}` or a habit id. Stop with `action: "stop"`, the current target, its start date and `confirmed: true`. |
 | `get_bodyweight` | Weigh-ins, one value per day (the profile's "Daily weigh-in value": morning, average or last), each day's readings with their times, the latest weight, the goal line, and deltas vs goal. |
 | `estimate_1rm` | All-time best 1RM for an exercise + the trend, or a PR table across all exercises. Uses the formula picked in Settings unless `formula` names one (any of the app's, `weighted` included), and every estimate comes with `low` and `high`, the spread of the other formulas. |
 | `get_measurements` | Body measurements from the Measurements screen, one entry per day with the day's note, each field's change over the window and its unit (stored cm, kg, %, mmHg, bpm). Pick fields by key or name. |
@@ -259,3 +264,29 @@ a laptop and fails under `CI`). The workout it builds is tested in
 ## License
 
 AGPL-3.0-or-later, same as openGym.
+
+### Habits and advanced body metrics
+
+Enable **Habits** in the connector consent screen or on an API token. Use **See** for
+the two reads and **Change directly** to edit. The first checklist includes Brush teeth
+and Shower. Completion rolls up into challenges automatically. Try writes with
+`dry_run: true` to preview the result.
+
+**Body weight** covers each reading’s optional `metrics` in both `log_bodyweight`
+and `get_bodyweight`. Example input for a scale reading:
+
+```json
+{
+  "weight": 78.4, "unit": "kg", "time": "07:15",
+  "metrics": {
+    "bodyFat": 22, "subcutaneousFat": 15, "bodyWater": 59, "bodyProtein": 17,
+    "muscleMass": 54, "skeletalMuscleMass": 30, "boneMass": 3,
+    "visceralFat": 6, "bmi": 24, "bmr": 1650, "metabolicAge": 33
+  }
+}
+```
+
+The first four metrics use percentages. Masses always use kg, even for a weight in lb.
+Visceral fat is a level, BMI uses kg/m², BMR uses kcal/day and metabolic age uses years.
+Send only measured fields. To correct a manual reading, use its date, time and weight.
+Omitted metrics stay unchanged. Set an individual field to `null` to clear it.

@@ -16,7 +16,8 @@ Each category is **Off**, **See** or **Change directly**:
 |---|---|---|
 | Workouts | the workout history, confirmed weights, your own exercises | Change directly |
 | Plans & routines | routines, the weekly plan, the floating week (`queue`), rotations, programmes, date targets, your own exercises, how each exercise is loaded (per side or a single stack, the bar or machine weight) | Change directly |
-| Body weight | weigh-ins, goal weight, weekly rate | Change directly |
+| Body weight | weigh-ins including advanced metrics, goal weight, weekly rate | Change directly |
+| Habits | daily habits, check marks and 21-day challenges | Change directly |
 | Body measurements | check-ins and your own fields | Change directly |
 | Notes | day notes, standing exercise notes | See |
 

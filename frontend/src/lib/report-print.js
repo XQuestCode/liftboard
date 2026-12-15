@@ -11,6 +11,7 @@ import { t, tn, dateLocale } from './i18n-core.ts'
 import { speedUnitOf } from './speed.js'
 import { printedName } from './plan-share.js'
 import { esc, printShell, printDocument, probeMarks, paperDate } from './print-doc.js'
+import { CHALLENGE_DAYS } from './habits.js'
 import { reportData, workSetsOf } from './report.js'
 import { viewEntry, exUnitOf } from './ex-unit.js'
 import { SPORT_LABEL } from './activities.js'
@@ -175,6 +176,11 @@ const CHART_CSS = `
   svg .dot { fill: #3b404b; stroke: #fff; stroke-width: 1.2; }
   svg .dot.hot { fill: #a3e635; stroke: #3f6212; stroke-width: 1.4; }
   svg.cal { display: block; }
+  .habit-cal svg { max-width: 100%; height: auto; margin: 6pt 0; }
+  .challenge-days { display: flex; gap: 3pt; margin-top: 6pt; }
+  .challenge-days i { flex: 1; height: 6pt; background: #f0f1f4; border-radius: 2pt; }
+  .challenge-days .hit { background: #4d7c0f; }
+  .challenge-days .miss { background: #9ca3af; }
   svg.cal .l0 { fill: #f0f1f4; } svg.cal .l1 { fill: #e2f5bd; } svg.cal .l2 { fill: #bfe57a; }
   svg.cal .l3 { fill: #84cc16; } svg.cal .l4 { fill: #3f6212; }
 `
@@ -485,11 +491,11 @@ function workoutListItem(S, w, unit, speedUnit, m, id, lead = '') {
  * calendar, muscles, estimated 1RM of the top lifts, body weight), and the lists (new bests,
  * every workout with its sets).
  */
-export function reportPrintHTML(S, { range = '4w', from, to, owner = '', probe = false, today, nutrition = null } = {}) {
+export function reportPrintHTML(S, { range = '4w', from, to, owner = '', probe = false, today, nutrition = null, include = {} } = {}) {
   const m = probeMarks(probe)
   const unit = S.unit || 'kg'
   const speedUnit = speedUnitOf(S)
-  const R = reportData(S, { range, from, to, today, nutrition })
+  const R = reportData(S, { range, from, to, today, nutrition, include })
   const r = R.range
   // A section: its heading travels with its first block, which stays whole on a page.
   const section = (id, title, html) => `<div class="keep panel">${m.s(id)}${m.h(id)}<h3 class="sec-h">${esc(title)}</h3>${html}${m.e(id)}</div>`
@@ -516,6 +522,20 @@ export function reportPrintHTML(S, { range = '4w', from, to, owner = '', probe =
     parts.push(section('bw', t('Body weight'), lineChartSVG(pts, { from: t0, to: t1, labels: [[t0, fmtDate(r.from)], [t1, fmtDate(r.to)]] })
       + `<div class="note-line">${esc(unit)} · ${esc(tn('{0} weigh-in', '{0} weigh-ins', R.bodyweight.length))}</div>`))
   }
+  if (R.metrics) parts.push(section('metrics', t('Advanced metrics'), metricsHTML(R.metrics)))
+  if (R.habits) {
+    const { days, rows, count, total, complete, tracked } = R.habits
+    const cells = days.map(d => ({ d: d.date, level: d.total ? (d.count === d.total ? 4 : Math.ceil(3 * d.count / d.total)) : 0 }))
+    const summary = '<div class="facts-row"><div>' + esc(t('Completed')) + ' <b>' + score(count, total)
+      + '</b></div><div>' + esc(t('All habits')) + ' <b>' + complete + '/' + tracked + '</b> ' + esc(t('days')) + '</div></div>'
+    const grid = '<div class="habit-cal">' + calendarSVG(cells, R.weekStart) + '</div>'
+    for (let i = 0; i < rows.length; i += 12) {
+      const table = rows.slice(i, i + 12).map(row => '<tr><td class="ex-n">' + esc(row.name)
+        + '</td><td class="num">' + score(row.count, row.total) + '</td></tr>').join('')
+      parts.push(section('habits' + i, t('Habit report'), (i ? '' : summary + grid) + '<table><tbody>' + table + '</tbody></table>'))
+    }
+  }
+  R.challenges?.forEach((run, i) => parts.push(section('challenge' + i, t('21-day challenge'), challengeHTML(run))))
   // Beyond the gym (gm-hooks): runs and matches, and what openNutrition says you ate.
   if (R.activities?.n) parts.push(section('sport', t('Runs, rides and matches'), activitiesHTML(R, unit)))
   if (R.nutrition) parts.push(section('food', t('Nutrition'), nutritionHTML(R)))
@@ -538,4 +558,29 @@ export function printReport(S, opts) {
 /** Print one finished workout. */
 export function printWorkout(S, w, opts) {
   return printDocument(workoutPrintHTML(S, w, opts), w.name || t('Workout'))
+}
+
+const score = (count, total) => count + '/' + total + ' · ' + Math.round(count * 100 / total) + '%'
+
+function metricsHTML(metrics) {
+  const header = [t('Measurement'), t('Date'), t('Latest'), 'Δ'].map((label, i) =>
+    '<th' + (i ? ' class="num"' : '') + '>' + esc(label) + '</th>').join('')
+  const rows = metrics.map(({ label, unit, first, last, count, date }) =>
+    '<tr><td>' + esc(label) + '</td><td class="num">' + esc(fmtDate(date)) + '</td><td class="num"><b>'
+    + esc(fmtNum(last) + ' ' + unit) + '</b></td><td class="num">' + (count > 1 ? esc(signed(last - first)) : '–') + '</td></tr>').join('')
+  return '<table><thead><tr>' + header + '</tr></thead><tbody>' + rows + '</tbody></table>'
+}
+
+function challengeHTML(run) {
+  const name = run.all ? t('All habits') : run.name
+  const status = run.complete ? t('Completed') : run.finished ? t('Finished') : t('Current')
+  const bars = Array.from({ length: CHALLENGE_DAYS }, (_, i) => {
+    const day = run.days[i - run.offset]
+    return '<i class="' + (day?.done ? 'hit' : day?.missed ? 'miss' : '') + '"></i>'
+  }).join('')
+  return '<div class="ex-n">' + esc(name) + ' · ' + esc(status) + '</div>'
+    + '<div class="note-line">' + esc(paperDate(run.start) + ' – ' + paperDate(run.end)) + '</div>'
+    + '<div class="challenge-days">' + bars + '</div>'
+    + '<div class="facts-row"><div>' + esc(t('Completed')) + ' <b>' + run.count + '/' + run.days.length + '</b> '
+    + esc(t('days')) + '</div><div>' + esc(t('Missed')) + ' <b>' + run.missed + '</b></div></div>'
 }

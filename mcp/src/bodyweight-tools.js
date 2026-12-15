@@ -12,6 +12,11 @@ import { isoDate } from './tools.js'
 import { writePlan } from './routine-tools.js'
 import { addWeighIn, cleanTime, dailyModeOf, defaultTimeFor, readingsOf } from '../../frontend/src/lib/weigh-ins.js'
 import { weighInOff, WEIGH_IN_OFF } from '../../frontend/src/lib/weigh-in-check.js'
+import { metricFields, readingMetrics } from '../../frontend/src/lib/weight-metrics.js'
+
+const metricsSchema = z.strictObject(Object.fromEntries(metricFields().map(([key, name, unit]) => [
+  key, (unit === '%' ? z.number().min(0).max(100) : z.number().positive()).nullable().optional().describe(name + ' (' + unit + ')'),
+])))
 
 const LB_TO_KG = 0.45359237
 // The heaviest body weight the app takes (sheets.jsx bwMax): past any person, a slip of a finger.
@@ -44,8 +49,20 @@ export function addBodyweight(S, p, now) {
   }
   const before = days.find(b => b && b.d === d)
   const corrected = !!before && readingsOf(before).some(r => r.at === at && !r.src)
+  const parsed = metricsSchema.optional().safeParse(p.metrics)
+  if (!parsed.success) return { problems: parsed.error.issues.map(i => ({ field: ['metrics', ...i.path].join('.'), problem: i.message })) }
   const reading = addWeighIn(S, { d, at, w: n, t: now })
   if (!reading) return { problems: [{ field: 'weight', problem: 'not a weight the log takes' }] }
+  // addWeighIn returns the actual stored reading, including any previous metrics at this time.
+  if (parsed.data) {
+    const metrics = { ...reading.metrics }
+    for (const [key, value] of Object.entries(parsed.data)) {
+      if (value === null) delete metrics[key]
+      else if (value !== undefined) metrics[key] = value
+    }
+    if (Object.keys(metrics).length) reading.metrics = metrics
+    else delete reading.metrics
+  }
   return { reading, d, unit: profileUnit, corrected, what: `weigh-in ${d} ${at}` }
 }
 
@@ -62,6 +79,7 @@ export const logBodyweight = {
     unit: z.enum(['kg', 'lb']).optional().describe('The unit the user said it in; defaults to the profile\'s. Converted when it differs.'),
     date: isoDate().optional().describe('YYYY-MM-DD of the weigh-in; defaults to today. Not in the future.'),
     time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM, 24 h').optional().describe('Local time of the weigh-in, HH:MM, if the user said it.'),
+    metrics: metricsSchema.optional().describe('Only measured values. Mass fields always use kg, even for a lb weigh-in. At the same date and time, omitted metrics stay unchanged and null clears a field.'),
     confirmed: z.boolean().optional().describe('The user confirmed a weight far off their last weigh-in.'),
     dry_run: z.boolean().optional(),
   },
@@ -73,8 +91,8 @@ export const logBodyweight = {
       view: (S, out) => {
         const day = (S.bodyweight || []).find(b => b && b.d === out.d)
         return {
-          weigh_in: { date: out.d, time: out.reading.at, weight: out.reading.w, unit: out.unit, ...(out.corrected ? { corrected: true } : {}) },
-          day: { date: out.d, weight: day?.w ?? out.reading.w, daily_value: dailyModeOf(S), readings: readingsOf(day).map(r => ({ time: r.at || null, weight: r.w })) },
+          weigh_in: { date: out.d, time: out.reading.at, weight: out.reading.w, unit: out.unit, ...readingMetrics(out.reading), ...(out.corrected ? { corrected: true } : {}) },
+          day: { date: out.d, weight: day?.w ?? out.reading.w, daily_value: dailyModeOf(S), readings: readingsOf(day).map(r => ({ time: r.at || null, weight: r.w, ...readingMetrics(r) })) },
         }
       },
     })
