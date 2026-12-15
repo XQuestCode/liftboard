@@ -18,7 +18,7 @@ import { useUI } from '../store/useUI.js'
 import { MEALS, changeNutrition, readNutrition, round } from '../lib/nutrition.js'
 import { MEAL_PHOTOS_MAX, isMealPhoto, photoRef, uploadMealPhoto, mealForTime } from '../lib/meal-photos.js'
 import { useMediaPicker } from './CustomMediaField.jsx'
-import { CustomThumb, MediaView, openPhotoZoom } from './CustomMedia.jsx'
+import { MediaView, openPhotoZoom, useMediaUrl } from './CustomMedia.jsx'
 import { Button, NumberField, Segmented, TextField } from './ui.jsx'
 import Icon from './Icon.jsx'
 import './meals.css'
@@ -54,6 +54,15 @@ function usePhotoPicker() {
   }
   const upload = m => uploadMealPhoto(m, { account: user?.id })
   return { add, upload, busy, busyLabel, input, open: () => input.current?.click() }
+}
+
+/** A meal photo's square: the photo itself (a meal's photos have no separate poster), from this
+ *  device's media store or fetched from the server into it. */
+function MealThumb({ m }) {
+  const { url, status, load } = useMediaUrl(m)
+  const [broken, setBroken] = useState(null)
+  if (url && broken !== url) return <img className="thumb" loading="lazy" decoding="async" draggable={false} src={url} alt="" onError={() => setBroken(url)} />
+  return <span className={'thumb thumb-x' + (status === 'loading' ? ' ml-loading' : '')} onClick={status === 'missing' || status === 'offline' ? e => { e.stopPropagation(); load() } : undefined}><Icon name="image" /></span>
 }
 
 const sumOf = (items, k) => round(items.reduce((n, f) => n + (Number(f[k]) || 0), 0)) || 0
@@ -125,7 +134,7 @@ export function MealSheet({ close, date, meal: start, reload, nutrients = [] }) 
 
     <div className="ml-photos">
       {photos.map(p => <div key={p.m.hash} className={'ml-photo' + (p.photo ? '' : p.failed ? ' failed' : ' up')}>
-        <CustomThumb ex={{ custom: true, media: p.m }} />
+        <MealThumb m={p.m} />
         {!p.photo && !p.failed && <span className="ml-photo-state" aria-label={t('Uploading')}><Icon name="arrowUp" /></span>}
         <button type="button" className="ml-photo-x" aria-label={t('Remove photo')} onClick={() => setPhotos(list => list.filter(x => x.m.hash !== p.m.hash))}>×</button>
       </div>)}
@@ -245,7 +254,7 @@ export function MealsList({ date, day, prevDay, reload, nutrients = [], onFood }
         {g?.photos.length > 0 && <div className="ml-strip">
           {g.photos.map((p, i) => <button key={p.hash} type="button" className="ml-photo" onClick={() => sheet(MealPhotoSheet, { meal, photo: p })}
             aria-label={t('Photo {0} of {1}', i + 1, g.photos.length)}>
-            <CustomThumb ex={{ custom: true, media: photoRef(p) }} />
+            <MealThumb m={photoRef(p)} />
           </button>)}
         </div>}
         {g?.note && <button type="button" className="ml-note" onClick={() => sheet(MealNoteSheet, { meal, note: g.note })}>{g.note}</button>}

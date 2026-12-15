@@ -6479,5 +6479,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "在卡路里旁追蹤咖啡因，微量營養素有獨立的區塊。可以新增或移除追蹤項目，也可以請 AI 處理。",
   "When your AI logs something, the app shows it straight away.": "你的 AI 記錄內容後，應用程式會立即顯示。",
-  "Pull down at the top of a page to refresh.": "在頁面頂端下拉即可重新整理。"
+  "Pull down at the top of a page to refresh.": "在頁面頂端下拉即可重新整理。",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "餐點只能加入照片。",
+  "Up to {0} photos a meal.": "每餐最多 {0} 張照片。",
+  "Log a meal": "記錄一餐",
+  "Add photo": "加入照片",
+  "Another food": "其他食物",
+  "Add another food": "再加入一種食物",
+  "Note on the meal (optional)": "餐點備註（選填）",
+  "{0} foods · {1} kcal": "{0} 種食物 · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "目前只有照片：稍後再加入食物，或請 Claude 代為記錄。",
+  "Add a food or a photo.": "加入食物或照片。",
+  "Uploading…": "正在上傳…",
+  "Log {0}": "記錄{0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "請 Claude 記錄盤中的食物：它可以查看這張照片。",
+  "Remove it for good": "永久移除",
+  "Note on {0}": "{0}備註",
+  "Where, with whom, how it felt": "在哪裡、和誰一起、感覺如何",
+  "Photo added to {0}": "已將照片加入{0}",
+  "Add a photo to {0}": "為{0}加入照片",
+  "Photo {0} of {1}": "第 {0} 張照片，共 {1} 張",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "目前只有照片。點一下 + 加入食物，或請 Claude 根據照片記錄。",
+  "Same as yesterday": "和昨天一樣",
+  "Meals": "餐點",
+  "Log a meal with its photo, or tell Claude what you ate.": "記錄一餐並附上照片，或告訴 Claude 你吃了什麼。"
 }

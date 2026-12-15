@@ -6486,5 +6486,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Suivez la caféine à côté de vos calories, et les micronutriments dans leur propre section. Ajoutez ou retirez ce que vous suivez, ou demandez-le à votre IA.",
   "When your AI logs something, the app shows it straight away.": "Quand votre IA note quelque chose, l'app l'affiche aussitôt.",
-  "Pull down at the top of a page to refresh.": "Tirez vers le bas en haut d'une page pour actualiser."
+  "Pull down at the top of a page to refresh.": "Tirez vers le bas en haut d'une page pour actualiser.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Seules des photos peuvent être ajoutées à un repas.",
+  "Up to {0} photos a meal.": "Jusqu’à {0} photos par repas.",
+  "Log a meal": "Ajouter un repas",
+  "Add photo": "Ajouter une photo",
+  "Another food": "Autre aliment",
+  "Add another food": "Ajouter un autre aliment",
+  "Note on the meal (optional)": "Note sur le repas (facultatif)",
+  "{0} foods · {1} kcal": "{0} aliments · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Juste la photo pour l’instant : ajoutez les aliments plus tard ou demandez à Claude de le faire.",
+  "Add a food or a photo.": "Ajoutez un aliment ou une photo.",
+  "Uploading…": "Envoi…",
+  "Log {0}": "Ajouter : {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Demandez à Claude d’enregistrer le contenu de l’assiette : il peut voir cette photo.",
+  "Remove it for good": "Supprimer définitivement",
+  "Note on {0}": "Note : {0}",
+  "Where, with whom, how it felt": "Où, avec qui, comment c’était",
+  "Photo added to {0}": "Photo ajoutée : {0}",
+  "Add a photo to {0}": "Ajouter une photo : {0}",
+  "Photo {0} of {1}": "Photo {0} sur {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Juste une photo pour l’instant. Touchez + pour ajouter les aliments ou demandez à Claude de les enregistrer à partir de la photo.",
+  "Same as yesterday": "Comme hier",
+  "Meals": "Repas",
+  "Log a meal with its photo, or tell Claude what you ate.": "Enregistrez un repas avec sa photo ou dites à Claude ce que vous avez mangé."
 }

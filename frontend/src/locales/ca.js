@@ -6515,5 +6515,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Segueix la cafeïna al costat de les calories, i els micronutrients en una secció pròpia. Afegeix o treu el que segueixes, o demana-ho a la teva IA.",
   "When your AI logs something, the app shows it straight away.": "Quan la teva IA registra alguna cosa, l'app ho mostra a l'instant.",
-  "Pull down at the top of a page to refresh.": "Estira cap avall a dalt d'una pàgina per actualitzar."
+  "Pull down at the top of a page to refresh.": "Estira cap avall a dalt d'una pàgina per actualitzar.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Només es poden afegir fotos a un àpat.",
+  "Up to {0} photos a meal.": "Fins a {0} fotos per àpat.",
+  "Log a meal": "Registra un àpat",
+  "Add photo": "Afegeix una foto",
+  "Another food": "Un altre aliment",
+  "Add another food": "Afegeix un altre aliment",
+  "Note on the meal (optional)": "Nota sobre l’àpat (opcional)",
+  "{0} foods · {1} kcal": "{0} aliments · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "De moment només la foto: afegeix els aliments més tard o demana-ho a Claude.",
+  "Add a food or a photo.": "Afegeix un aliment o una foto.",
+  "Uploading…": "S’està pujant…",
+  "Log {0}": "Registra {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Demana a Claude que registri el que hi ha al plat: pot veure aquesta foto.",
+  "Remove it for good": "Elimina-la definitivament",
+  "Note on {0}": "Nota sobre {0}",
+  "Where, with whom, how it felt": "On, amb qui, com t’has sentit",
+  "Photo added to {0}": "Foto afegida a {0}",
+  "Add a photo to {0}": "Afegeix una foto a {0}",
+  "Photo {0} of {1}": "Foto {0} de {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "De moment només hi ha una foto. Toca + per afegir els aliments o demana a Claude que els registri a partir de la foto.",
+  "Same as yesterday": "Igual que ahir",
+  "Meals": "Àpats",
+  "Log a meal with its photo, or tell Claude what you ate.": "Registra un àpat amb la foto o explica a Claude què has menjat."
 }

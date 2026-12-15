@@ -6426,5 +6426,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Følg koffein ved siden af kalorierne og mikronæringsstoffer i deres egen sektion. Tilføj eller fjern, hvad du følger, eller bed din AI om det.",
   "When your AI logs something, the app shows it straight away.": "Når din AI logger noget, viser appen det med det samme.",
-  "Pull down at the top of a page to refresh.": "Træk ned øverst på en side for at opdatere."
+  "Pull down at the top of a page to refresh.": "Træk ned øverst på en side for at opdatere.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Der kan kun tilføjes billeder til et måltid.",
+  "Up to {0} photos a meal.": "Op til {0} billeder pr. måltid.",
+  "Log a meal": "Registrer et måltid",
+  "Add photo": "Tilføj billede",
+  "Another food": "Endnu en fødevare",
+  "Add another food": "Tilføj endnu en fødevare",
+  "Note on the meal (optional)": "Note om måltidet (valgfrit)",
+  "{0} foods · {1} kcal": "{0} fødevarer · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Kun billedet indtil videre: tilføj fødevarerne senere, eller bed Claude om det.",
+  "Add a food or a photo.": "Tilføj en fødevare eller et billede.",
+  "Uploading…": "Uploader…",
+  "Log {0}": "Registrer {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Bed Claude om at registrere, hvad der er på tallerkenen: Claude kan se dette billede.",
+  "Remove it for good": "Fjern for altid",
+  "Note on {0}": "Note om {0}",
+  "Where, with whom, how it felt": "Hvor, med hvem, hvordan det føltes",
+  "Photo added to {0}": "Billede føjet til {0}",
+  "Add a photo to {0}": "Føj et billede til {0}",
+  "Photo {0} of {1}": "Billede {0} af {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Kun et billede indtil videre. Tryk på + for at tilføje fødevarerne, eller bed Claude om at registrere dem ud fra billedet.",
+  "Same as yesterday": "Samme som i går",
+  "Meals": "Måltider",
+  "Log a meal with its photo, or tell Claude what you ate.": "Registrer et måltid med billede, eller fortæl Claude, hvad du har spist."
 }

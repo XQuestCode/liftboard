@@ -6497,5 +6497,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "ติดตามคาเฟอีนข้างแคลอรี่ และสารอาหารรองในส่วนของตัวเอง เพิ่มหรือลบสิ่งที่ติดตามได้ หรือขอให้ AI ทำ",
   "When your AI logs something, the app shows it straight away.": "เมื่อ AI บันทึกอะไร แอปจะแสดงทันที",
-  "Pull down at the top of a page to refresh.": "ดึงลงที่ด้านบนของหน้าเพื่อรีเฟรช"
+  "Pull down at the top of a page to refresh.": "ดึงลงที่ด้านบนของหน้าเพื่อรีเฟรช",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "เพิ่มได้เฉพาะรูปภาพในมื้ออาหาร",
+  "Up to {0} photos a meal.": "สูงสุด {0} รูปต่อมื้อ",
+  "Log a meal": "บันทึกมื้ออาหาร",
+  "Add photo": "เพิ่มรูปภาพ",
+  "Another food": "อาหารอื่น",
+  "Add another food": "เพิ่มอาหารอื่น",
+  "Note on the meal (optional)": "บันทึกเกี่ยวกับมื้อนี้ (ไม่บังคับ)",
+  "{0} foods · {1} kcal": "อาหาร {0} รายการ · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "มีแค่รูปไปก่อน: เพิ่มอาหารภายหลัง หรือให้ Claude ช่วย",
+  "Add a food or a photo.": "เพิ่มอาหารหรือรูปภาพ",
+  "Uploading…": "กำลังอัปโหลด…",
+  "Log {0}": "บันทึก{0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "ให้ Claude บันทึกสิ่งที่อยู่บนจาน: Claude ดูรูปนี้ได้",
+  "Remove it for good": "ลบถาวร",
+  "Note on {0}": "บันทึกเกี่ยวกับ{0}",
+  "Where, with whom, how it felt": "ที่ไหน กับใคร รู้สึกอย่างไร",
+  "Photo added to {0}": "เพิ่มรูปภาพใน{0}แล้ว",
+  "Add a photo to {0}": "เพิ่มรูปภาพใน{0}",
+  "Photo {0} of {1}": "รูปที่ {0} จาก {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "ตอนนี้มีแค่รูปภาพ แตะ + เพื่อเพิ่มอาหาร หรือให้ Claude บันทึกจากรูป",
+  "Same as yesterday": "เหมือนเมื่อวาน",
+  "Meals": "มื้ออาหาร",
+  "Log a meal with its photo, or tell Claude what you ate.": "บันทึกมื้ออาหารพร้อมรูป หรือบอก Claude ว่าคุณกินอะไร"
 }

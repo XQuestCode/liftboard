@@ -6565,5 +6565,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "ক্যালরির পাশে ক্যাফেইন আর আলাদা অংশে অণুপুষ্টি ট্র্যাক করুন। যা ট্র্যাক করেন তা যোগ করুন বা সরান, অথবা AI-কে বলুন।",
   "When your AI logs something, the app shows it straight away.": "আপনার AI কিছু লগ করলে অ্যাপে সঙ্গে সঙ্গে দেখা যায়।",
-  "Pull down at the top of a page to refresh.": "রিফ্রেশ করতে পেজের ওপরে নিচের দিকে টানুন।"
+  "Pull down at the top of a page to refresh.": "রিফ্রেশ করতে পেজের ওপরে নিচের দিকে টানুন।",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "খাবারে শুধু ছবি যোগ করা যায়।",
+  "Up to {0} photos a meal.": "প্রতি খাবারে সর্বোচ্চ {0}টি ছবি।",
+  "Log a meal": "খাবার লগ করুন",
+  "Add photo": "ছবি যোগ করুন",
+  "Another food": "আরেকটি খাদ্য",
+  "Add another food": "আরেকটি খাদ্য যোগ করুন",
+  "Note on the meal (optional)": "খাবার নিয়ে নোট (ঐচ্ছিক)",
+  "{0} foods · {1} kcal": "{0}টি খাদ্য · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "আপাতত শুধু ছবি: খাদ্যগুলো পরে যোগ করুন, বা Claude-কে করতে বলুন।",
+  "Add a food or a photo.": "একটি খাদ্য বা ছবি যোগ করুন।",
+  "Uploading…": "আপলোড হচ্ছে…",
+  "Log {0}": "{0} লগ করুন",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "প্লেটে কী আছে তা লগ করতে Claude-কে বলুন: সে এই ছবিটি দেখতে পারে।",
+  "Remove it for good": "চিরতরে সরান",
+  "Note on {0}": "{0} নিয়ে নোট",
+  "Where, with whom, how it felt": "কোথায়, কার সাথে, কেমন লাগল",
+  "Photo added to {0}": "{0}-এ ছবি যোগ হয়েছে",
+  "Add a photo to {0}": "{0}-এ ছবি যোগ করুন",
+  "Photo {0} of {1}": "ছবি {0}/{1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "এখন পর্যন্ত শুধু একটি ছবি। খাদ্য যোগ করতে + ট্যাপ করুন, বা ছবি দেখে লগ করতে Claude-কে বলুন।",
+  "Same as yesterday": "গতকালের মতো",
+  "Meals": "খাবার",
+  "Log a meal with its photo, or tell Claude what you ate.": "ছবিসহ একটি খাবার লগ করুন, বা Claude-কে বলুন আপনি কী খেয়েছেন।"
 }

@@ -6482,5 +6482,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Sek kofeiną šalia kalorijų, o mikroelementus atskiroje dalyje. Pridėk ar pašalink, ką seki, arba paprašyk DI.",
   "When your AI logs something, the app shows it straight away.": "Kai tavo DI ką nors įrašo, programėlė tai parodo iškart.",
-  "Pull down at the top of a page to refresh.": "Norėdamas atnaujinti, patrauk puslapio viršų žemyn."
+  "Pull down at the top of a page to refresh.": "Norėdamas atnaujinti, patrauk puslapio viršų žemyn.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Prie valgio galima pridėti tik nuotraukas.",
+  "Up to {0} photos a meal.": "Iki {0} nuotraukų vienam valgiui.",
+  "Log a meal": "Įrašyti valgį",
+  "Add photo": "Pridėti nuotrauką",
+  "Another food": "Kitas produktas",
+  "Add another food": "Pridėti kitą produktą",
+  "Note on the meal (optional)": "Pastaba apie valgį (neprivaloma)",
+  "{0} foods · {1} kcal": "Produktų: {0} · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Kol kas tik nuotrauka: produktus pridėk vėliau arba paprašyk Claude.",
+  "Add a food or a photo.": "Pridėk produktą arba nuotrauką.",
+  "Uploading…": "Įkeliama…",
+  "Log {0}": "Įrašyti: {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Paprašyk Claude įrašyti, kas lėkštėje: jis gali peržiūrėti šią nuotrauką.",
+  "Remove it for good": "Pašalinti visam laikui",
+  "Note on {0}": "Pastaba: {0}",
+  "Where, with whom, how it felt": "Kur, su kuo, kaip jauteisi",
+  "Photo added to {0}": "Nuotrauka pridėta: {0}",
+  "Add a photo to {0}": "Pridėti nuotrauką: {0}",
+  "Photo {0} of {1}": "Nuotrauka {0} iš {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Kol kas tik nuotrauka. Bakstelėk +, kad pridėtum produktus, arba paprašyk Claude įrašyti juos pagal nuotrauką.",
+  "Same as yesterday": "Kaip vakar",
+  "Meals": "Valgiai",
+  "Log a meal with its photo, or tell Claude what you ate.": "Įrašyk valgį su nuotrauka arba pasakyk Claude, ką valgei."
 }

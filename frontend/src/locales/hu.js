@@ -6489,5 +6489,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Kövesd a koffeint a kalóriák mellett, a mikrotápanyagokat külön részben. Add hozzá vagy töröld, amit követsz, vagy kérd meg az MI-t.",
   "When your AI logs something, the app shows it straight away.": "Ha az MI-d rögzít valamit, az app azonnal mutatja.",
-  "Pull down at the top of a page to refresh.": "Frissítéshez húzd le az oldal tetejét."
+  "Pull down at the top of a page to refresh.": "Frissítéshez húzd le az oldal tetejét.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Étkezéshez csak fotó adható.",
+  "Up to {0} photos a meal.": "Étkezésenként legfeljebb {0} fotó.",
+  "Log a meal": "Étkezés rögzítése",
+  "Add photo": "Fotó hozzáadása",
+  "Another food": "Másik étel",
+  "Add another food": "Másik étel hozzáadása",
+  "Note on the meal (optional)": "Megjegyzés az étkezéshez (nem kötelező)",
+  "{0} foods · {1} kcal": "{0} étel · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Egyelőre csak a fotó: az ételeket később is hozzáadhatod, vagy megkérheted rá Claude-ot.",
+  "Add a food or a photo.": "Adj hozzá egy ételt vagy egy fotót.",
+  "Uploading…": "Feltöltés…",
+  "Log {0}": "{0} rögzítése",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Kérd meg Claude-ot, hogy rögzítse, mi van a tányéron: meg tudja nézni ezt a fotót.",
+  "Remove it for good": "Végleges eltávolítás",
+  "Note on {0}": "Megjegyzés: {0}",
+  "Where, with whom, how it felt": "Hol, kivel, milyen volt",
+  "Photo added to {0}": "Fotó hozzáadva: {0}",
+  "Add a photo to {0}": "Fotó hozzáadása: {0}",
+  "Photo {0} of {1}": "{0}/{1}. fotó",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Egyelőre csak egy fotó. Koppints a + gombra az ételek hozzáadásához, vagy kérd meg Claude-ot, hogy rögzítse őket a fotó alapján.",
+  "Same as yesterday": "Ugyanaz, mint tegnap",
+  "Meals": "Étkezések",
+  "Log a meal with its photo, or tell Claude what you ate.": "Rögzíts egy étkezést fotóval, vagy mondd el Claude-nak, mit ettél."
 }

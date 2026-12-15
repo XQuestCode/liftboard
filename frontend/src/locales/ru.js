@@ -6490,5 +6490,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Следите за кофеином рядом с калориями, а за микронутриентами — в отдельном разделе. Добавляйте и убирайте, что отслеживаете, или попросите ИИ.",
   "When your AI logs something, the app shows it straight away.": "Когда ИИ что-то записывает, приложение сразу это показывает.",
-  "Pull down at the top of a page to refresh.": "Потяните вниз вверху страницы, чтобы обновить."
+  "Pull down at the top of a page to refresh.": "Потяните вниз вверху страницы, чтобы обновить.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "К приёму пищи можно добавлять только фото.",
+  "Up to {0} photos a meal.": "До {0} фото на приём пищи.",
+  "Log a meal": "Записать приём пищи",
+  "Add photo": "Добавить фото",
+  "Another food": "Ещё продукт",
+  "Add another food": "Добавить ещё продукт",
+  "Note on the meal (optional)": "Заметка о приёме пищи (необязательно)",
+  "{0} foods · {1} kcal": "Продуктов: {0} · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Пока только фото: добавь продукты позже или попроси Claude.",
+  "Add a food or a photo.": "Добавь продукт или фото.",
+  "Uploading…": "Загрузка…",
+  "Log {0}": "Записать: {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Попроси Claude записать, что на тарелке: он может посмотреть это фото.",
+  "Remove it for good": "Удалить навсегда",
+  "Note on {0}": "Заметка: {0}",
+  "Where, with whom, how it felt": "Где, с кем, какие ощущения",
+  "Photo added to {0}": "Фото добавлено: {0}",
+  "Add a photo to {0}": "Добавить фото: {0}",
+  "Photo {0} of {1}": "Фото {0} из {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Пока только фото. Нажми +, чтобы добавить продукты, или попроси Claude записать их по фото.",
+  "Same as yesterday": "Как вчера",
+  "Meals": "Приёмы пищи",
+  "Log a meal with its photo, or tell Claude what you ate.": "Запиши приём пищи с фото или расскажи Claude, что ты ел."
 }

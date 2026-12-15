@@ -6393,5 +6393,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Seuraa kofeiinia kalorien vieressä ja hivenaineita omassa osiossaan. Lisää tai poista seurattavia, tai pyydä tekoälyä.",
   "When your AI logs something, the app shows it straight away.": "Kun tekoälysi kirjaa jotain, sovellus näyttää sen heti.",
-  "Pull down at the top of a page to refresh.": "Päivitä vetämällä sivun yläreunasta alas."
+  "Pull down at the top of a page to refresh.": "Päivitä vetämällä sivun yläreunasta alas.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Aterialle voi lisätä vain kuvia.",
+  "Up to {0} photos a meal.": "Enintään {0} kuvaa ateriaa kohden.",
+  "Log a meal": "Kirjaa ateria",
+  "Add photo": "Lisää kuva",
+  "Another food": "Toinen ruoka",
+  "Add another food": "Lisää toinen ruoka",
+  "Note on the meal (optional)": "Huomio ateriasta (valinnainen)",
+  "{0} foods · {1} kcal": "{0} ruokaa · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Toistaiseksi vain kuva: lisää ruoat myöhemmin tai pyydä Claudea tekemään se.",
+  "Add a food or a photo.": "Lisää ruoka tai kuva.",
+  "Uploading…": "Ladataan…",
+  "Log {0}": "Kirjaa: {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Pyydä Claudea kirjaamaan lautasen sisältö: se voi katsoa tätä kuvaa.",
+  "Remove it for good": "Poista lopullisesti",
+  "Note on {0}": "Huomio: {0}",
+  "Where, with whom, how it felt": "Missä, kenen kanssa, miltä tuntui",
+  "Photo added to {0}": "Kuva lisätty: {0}",
+  "Add a photo to {0}": "Lisää kuva: {0}",
+  "Photo {0} of {1}": "Kuva {0}/{1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Toistaiseksi vain kuva. Lisää ruoat napauttamalla + tai pyydä Claudea kirjaamaan ne kuvan perusteella.",
+  "Same as yesterday": "Sama kuin eilen",
+  "Meals": "Ateriat",
+  "Log a meal with its photo, or tell Claude what you ate.": "Kirjaa ateria kuvan kanssa tai kerro Claudelle, mitä söit."
 }

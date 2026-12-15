@@ -6451,5 +6451,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Pantau kafein di samping kalori, dan mikronutrien di bagiannya sendiri. Tambah atau hapus yang dipantau, atau minta AI-mu.",
   "When your AI logs something, the app shows it straight away.": "Saat AI-mu mencatat sesuatu, aplikasi langsung menampilkannya.",
-  "Pull down at the top of a page to refresh.": "Tarik ke bawah di atas halaman untuk memuat ulang."
+  "Pull down at the top of a page to refresh.": "Tarik ke bawah di atas halaman untuk memuat ulang.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Hanya foto yang bisa ditambahkan ke makanan.",
+  "Up to {0} photos a meal.": "Maksimal {0} foto per makanan.",
+  "Log a meal": "Catat makanan",
+  "Add photo": "Tambah foto",
+  "Another food": "Makanan lain",
+  "Add another food": "Tambah makanan lain",
+  "Note on the meal (optional)": "Catatan makanan (opsional)",
+  "{0} foods · {1} kcal": "{0} makanan · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Fotonya saja dulu: tambahkan makanannya nanti, atau minta Claude.",
+  "Add a food or a photo.": "Tambahkan makanan atau foto.",
+  "Uploading…": "Mengunggah…",
+  "Log {0}": "Catat {0}",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Minta Claude mencatat isi piring: Claude bisa melihat foto ini.",
+  "Remove it for good": "Hapus permanen",
+  "Note on {0}": "Catatan {0}",
+  "Where, with whom, how it felt": "Di mana, dengan siapa, bagaimana rasanya",
+  "Photo added to {0}": "Foto ditambahkan ke {0}",
+  "Add a photo to {0}": "Tambah foto ke {0}",
+  "Photo {0} of {1}": "Foto {0} dari {1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Baru ada foto. Ketuk + untuk menambahkan makanan, atau minta Claude mencatatnya dari foto.",
+  "Same as yesterday": "Sama seperti kemarin",
+  "Meals": "Makanan",
+  "Log a meal with its photo, or tell Claude what you ate.": "Catat makanan beserta fotonya, atau beri tahu Claude apa yang kamu makan."
 };

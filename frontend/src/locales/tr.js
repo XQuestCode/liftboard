@@ -6486,5 +6486,29 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.6.0), 2026-12-15 ---
   "Track caffeine beside your calories, and micronutrients in their own section. Add or remove what you track, or ask your AI to.": "Kafeini kalorilerinin yanında, mikro besinleri kendi bölümünde takip et. Takip ettiklerini ekle ya da kaldır veya yapay zekandan iste.",
   "When your AI logs something, the app shows it straight away.": "Yapay zekan bir şey kaydettiğinde uygulama hemen gösterir.",
-  "Pull down at the top of a page to refresh.": "Yenilemek için sayfanın üstünden aşağı çek."
+  "Pull down at the top of a page to refresh.": "Yenilemek için sayfanın üstünden aşağı çek.",
+  // --- xquest: Liftboard strings (meals and meal photos), 2026-12-15 ---
+  "Only photos can go on a meal.": "Öğüne yalnızca fotoğraf eklenebilir.",
+  "Up to {0} photos a meal.": "Öğün başına en fazla {0} fotoğraf.",
+  "Log a meal": "Öğün kaydet",
+  "Add photo": "Fotoğraf ekle",
+  "Another food": "Başka bir yiyecek",
+  "Add another food": "Başka bir yiyecek ekle",
+  "Note on the meal (optional)": "Öğün notu (isteğe bağlı)",
+  "{0} foods · {1} kcal": "{0} yiyecek · {1} kcal",
+  "Just the photo for now: add the foods later, or ask Claude to.": "Şimdilik sadece fotoğraf: yiyecekleri sonra ekle ya da Claude’dan iste.",
+  "Add a food or a photo.": "Bir yiyecek ya da fotoğraf ekle.",
+  "Uploading…": "Yükleniyor…",
+  "Log {0}": "{0} kaydet",
+  "Ask Claude to log what is on the plate: it can look at this photo.": "Tabakta ne olduğunu kaydetmesini Claude’dan iste: bu fotoğrafa bakabilir.",
+  "Remove it for good": "Kalıcı olarak kaldır",
+  "Note on {0}": "{0} notu",
+  "Where, with whom, how it felt": "Nerede, kiminle, nasıl hissettirdi",
+  "Photo added to {0}": "Fotoğraf {0} öğününe eklendi",
+  "Add a photo to {0}": "{0} öğününe fotoğraf ekle",
+  "Photo {0} of {1}": "Fotoğraf {0}/{1}",
+  "Just a photo so far. Tap + to add the foods, or ask Claude to log it from the photo.": "Şimdilik sadece bir fotoğraf var. Yiyecekleri eklemek için + simgesine dokun ya da Claude’dan fotoğrafa bakarak kaydetmesini iste.",
+  "Same as yesterday": "Dünküyle aynı",
+  "Meals": "Öğünler",
+  "Log a meal with its photo, or tell Claude what you ate.": "Bir öğünü fotoğrafıyla kaydet ya da ne yediğini Claude’a anlat."
 }
