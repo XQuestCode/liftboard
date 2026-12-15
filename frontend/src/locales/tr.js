@@ -1,5 +1,13 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Gelişmiş ölçümler",
+  "Muscle mass": "Kas kütlesi",
+  "Visceral fat": "İç organ yağları",
+  "Subcutaneous fat": "Deri altı yağ",
+  "Skeletal muscle mass": "İskelet kası kütlesi",
+  "Body protein": "Vücut proteini",
+  "Metabolic age": "Metabolik yaş",
+  "years": "yıl",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---

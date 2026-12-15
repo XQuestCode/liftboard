@@ -1,5 +1,13 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "詳細な測定項目",
+  "Muscle mass": "筋肉量",
+  "Visceral fat": "内臓脂肪",
+  "Subcutaneous fat": "皮下脂肪",
+  "Skeletal muscle mass": "骨格筋量",
+  "Body protein": "体タンパク質",
+  "Metabolic age": "代謝年齢",
+  "years": "歳",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---

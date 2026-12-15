@@ -1,5 +1,13 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "উন্নত পরিমাপ",
+  "Muscle mass": "পেশির ভর",
+  "Visceral fat": "অঙ্গের চারপাশের চর্বি",
+  "Subcutaneous fat": "ত্বকের নিচের চর্বি",
+  "Skeletal muscle mass": "কঙ্কালপেশির ভর",
+  "Body protein": "শরীরের প্রোটিন",
+  "Metabolic age": "বিপাকীয় বয়স",
+  "years": "বছর",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---

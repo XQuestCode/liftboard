@@ -1,5 +1,13 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "고급 측정 항목",
+  "Muscle mass": "근육량",
+  "Visceral fat": "내장 지방",
+  "Subcutaneous fat": "피하 지방",
+  "Skeletal muscle mass": "골격근량",
+  "Body protein": "체단백질",
+  "Metabolic age": "대사 나이",
+  "years": "세",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---
