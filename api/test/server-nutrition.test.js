@@ -11,6 +11,7 @@ import { spawn } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { boundPort } from './helpers.mjs';
+import * as M from './media-samples.mjs';
 
 const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SECRET = crypto.randomBytes(32).toString('hex');
@@ -124,4 +125,48 @@ test('an open app is told when its diet changes, whoever changed it, and no one 
   for (let i = 0; i < 50 && one.kinds().length < 2; i++) await new Promise(r => setTimeout(r, 20));
   assert.deepEqual(one.kinds(), ['nutrition', 'nutrition']);
   assert.deepEqual(two.kinds(), [], 'another profile hears nothing');
+});
+
+// xquest: a meal is several foods and up to six photos. A photo is uploaded first (PUT /api/media)
+// and only then named; the AI's token can look at it, and the uploads clean-up keeps it.
+test('a meal with several foods and a photo: uploaded first, seen by the AI, kept by the sweep', async t => {
+  const h = await startServer(t);
+  const pic = M.jpeg(2000);
+  const hash = crypto.createHash('sha256').update(pic).digest('hex');
+  const photo = { hash, mime: 'image/jpeg', size: pic.length, width: 800, height: 600 };
+  const meal = { op: 'logMeal', date: '2026-12-15', meal: 'breakfast', note: 'at home', photos: [photo],
+    foods: [{ name: 'Eggs', amount: '2', kcal: 140, protein: 12 }, { name: 'Toast', kcal: 90, carbs: 15 }] };
+  const before = await h.call('POST', '/api/nutrition', { headers: page('u_n_1'), body: meal });
+  assert.equal(before.status, 409);
+  assert.equal(before.body.code, 'photo-missing');
+  const up = await fetch(h.api + '/api/media/' + hash, { method: 'PUT', headers: { ...page('u_n_1'), 'Content-Type': 'image/jpeg', Origin: 'http://localhost:8080' }, body: pic });
+  assert.equal(up.status, 201);
+  const w = await h.call('POST', '/api/nutrition', { headers: page('u_n_1'), body: meal });
+  assert.equal(w.status, 200, JSON.stringify(w.body));
+  const day = w.body.view.days[0];
+  assert.equal(day.meals.length, 1);
+  assert.equal(day.meals[0].foods.length, 2);
+  assert.equal(day.meals[0].totals.kcal, 230);
+  assert.equal(day.meals[0].photos[0].hash, hash);
+  assert.equal(day.meals[0].note, 'at home');
+  // Another profile cannot name a file it never uploaded.
+  const other = await h.call('POST', '/api/nutrition', { headers: page('u_n_2'), body: { op: 'addMealPhoto', meal: 'lunch', photo } });
+  assert.equal(other.status, 409);
+  // The AI (Nutrition at See) fetches the photo of a meal, and nothing else.
+  const see = (await h.call('POST', '/api/tokens', { headers: page('u_n_1'), body: { scopes: { nutrition: 'view' } } })).body.token;
+  const none = (await h.call('POST', '/api/tokens', { headers: page('u_n_1'), body: { scopes: { workouts: 'view' } } })).body.token;
+  const got = await fetch(h.api + '/api/token/nutrition/photo?hash=' + hash, { headers: bearer(see) });
+  assert.equal(got.status, 200);
+  assert.equal(got.headers.get('content-type'), 'image/jpeg');
+  assert.ok(Buffer.from(await got.arrayBuffer()).equals(pic));
+  assert.equal((await fetch(h.api + '/api/token/nutrition/photo?hash=' + hash, { headers: bearer(none) })).status, 403);
+  assert.equal((await fetch(h.api + '/api/token/nutrition/photo?hash=' + 'e'.repeat(64), { headers: bearer(see) })).status, 404);
+  // "Reset everything" sweeps every file the state does not name, at once; a meal's photo stays.
+  const sweep = await h.call('POST', '/api/media/sweep', { headers: { ...page('u_n_1'), Origin: 'http://localhost:8080' }, body: {} });
+  assert.equal(sweep.status, 200, JSON.stringify(sweep.body));
+  assert.equal(sweep.body.removed, 0);
+  // Taken off the meal, it is the state's business again: the next sweep removes it.
+  assert.equal((await h.call('POST', '/api/nutrition', { headers: page('u_n_1'), body: { op: 'removeMealPhoto', date: '2026-12-15', hash } })).status, 200);
+  const again = await h.call('POST', '/api/media/sweep', { headers: { ...page('u_n_1'), Origin: 'http://localhost:8080' }, body: {} });
+  assert.equal(again.body.removed, 1);
 });

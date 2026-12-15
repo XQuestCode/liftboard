@@ -6087,6 +6087,19 @@ paths:
         '401': { $ref: '#/components/responses/TokenRefused' }
         '403': { description: The token may not change nutrition. }
         '429': { description: Too many writes for this token. }
+  /api/token/nutrition/photo:
+    get:
+      tags: [tokens]
+      operationId: tokenNutritionPhoto
+      summary: One photo of a meal, for a token with Nutrition at See (an AI looking at the plate)
+      security: [{ tokenAuth: [] }]
+      parameters:
+        - { name: hash, in: query, required: true, schema: { type: string, pattern: '^[0-9a-f]{64}$' } }
+      responses:
+        '200': { description: The photo's bytes., content: { image/jpeg: {}, image/png: {}, image/webp: {} } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not see nutrition. }
+        '404': { description: No meal of this profile has that photo. }
   /api/friends:
     get:
       tags: [data]

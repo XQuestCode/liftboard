@@ -2242,7 +2242,9 @@ const passkeyRoutes = {
 // either way: an admin deleting a profile must still remove files uploaded while it was on.
 const MEDIA_LIMITS = mediaLimits(process.env);
 const MEDIA_ON = MEDIA_LIMITS.enabled;
-const MEDIA = createMediaStore({ dir: path.join(DATA, 'uploads'), limits: MEDIA_LIMITS, readState });
+// xquest: the photos of meals (api/nutrition) are kept too; nutritionStore is made further down,
+// and only asked once a sweep runs.
+const MEDIA = createMediaStore({ dir: path.join(DATA, 'uploads'), limits: MEDIA_LIMITS, readState, extraRefs: uid => nutritionStore.photoHashes(uid) });
 // Leftovers of uploads the previous process was receiving when it stopped.
 try { MEDIA.cleanTmp(); } catch (e) { console.error('media: boot cleanup failed', e.message); }
 // Per profile, not per address: every upload is signed in, and behind a proxy one address can be
@@ -3698,7 +3700,8 @@ const routes = {
   ...integrationRoutes({ json, readBody, readSession, hub: integrations, audit, origin: APP_ORIGIN }),
 
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
-  ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit, changed: uid => liveEvents.emit(uid, 'nutrition') }),
+  ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit, changed: uid => liveEvents.emit(uid, 'nutrition'),
+    photoFile: (uid, hash) => (HASH_RE.test(hash) ? MEDIA.file(uid, hash) : null), sendPhoto: sendMediaFile }),
   ...feedbackRoutes({ json, readBody, readSession, store: feedbackStore }),   // xquest: Send feedback
   /* ---------- friends (xquest addition, friends/routes.js) ---------- */
   ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest

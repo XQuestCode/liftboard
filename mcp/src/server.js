@@ -83,6 +83,8 @@ export function buildServer({ scopes = null, around = fn => fn() } = {}) {
         // A write keeps the keys it does not know (loose objects) only to say them (#1613).
         const ignored = WRITES.has(t.name) ? ignoredFields(t.schema, params || {}) : []
         const result = await around(() => t.handler(params || {}))
+        // xquest: a tool that answers with images (get_meal_photos) gives its content as it is.
+        if (result && Array.isArray(result.mcpContent)) return { content: result.mcpContent }
         return { content: [{ type: 'text', text: JSON.stringify(withIgnored(result, ignored), null, 2) }] }
       } catch (err) {
         return { isError: true, content: [{ type: 'text', text: `${err.code || 'ERROR'}: ${err.message}` }] }

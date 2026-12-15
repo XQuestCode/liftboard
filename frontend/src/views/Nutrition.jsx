@@ -15,6 +15,7 @@ import CardHead from '../components/CardHead.jsx'
 import { Drop } from '../components/NutritionHomeCard.jsx'
 import { Button, Check, NumberField, Segmented, Switch, TextField } from '../components/ui.jsx'
 import { confirmSheet } from '../sheets.jsx'
+import { MealsList, MealSheet } from '../components/Meals.jsx'
 import {
   MEALS, WHEN, UNITS, WATER_STEPS, useNutrition, changeNutrition, readNutrition, addDays, round, ratio, fmtMl, doseText,
 } from '../lib/nutrition.js'
@@ -277,7 +278,7 @@ export default function Nutrition() {
   const daily = active.filter(s => s.daily)
   const taken = sid => (day?.supplements || []).filter(e => e.sid === sid).length
   const doneCount = daily.filter(s => taken(s.id)).length
-  const byMeal = MEALS.map(m => ({ meal: m, items: (day?.food || []).filter(f => f.meal === m) })).filter(g => g.items.length)
+  const prevDay = data?.days?.find(d => d.date === addDays(date, -1))
 
   const quick = async (op, done) => {
     if (busy) return
@@ -374,23 +375,11 @@ export default function Nutrition() {
       </div>
 
       <div className="card">
-        <CardHead icon="apple" tint="var(--green)" eyebrow={t('Food')}
+        <CardHead icon="apple" tint="var(--green)" eyebrow={t('Meals')}
           title={totals.foods ? t('{0} kcal logged', round(totals.kcal)) : t('Nothing logged yet')}
-          action={<Button size="sm" icon="plus" onClick={() => foodSheet()}>{t('Log')}</Button>} />
-        {!byMeal.length && <div className="muted small nu-empty">{t('Tap Log, or tell Claude what you ate.')}</div>}
-        {byMeal.map(g => <div key={g.meal} className="nu-meal">
-          <div className="nu-meal-h"><span>{t(MEAL_LABEL[g.meal])}</span><span className="nu-num">{round(g.items.reduce((n, f) => n + (f.kcal || 0), 0))} kcal</span></div>
-          <div className="nu-list">
-            {g.items.map(f => <button key={f.id} className="nu-li nu-food" onClick={() => foodSheet({ food: f })}>
-              <span className="nu-li-t">
-                <span className="nu-li-n">{f.name}</span>
-                <span className="nu-li-s">{[f.amount, f.protein != null && 'P ' + round(f.protein), f.carbs != null && 'C ' + round(f.carbs), f.fat != null && 'F ' + round(f.fat),
-                  ...mainN.filter(n => f.n?.[n.key] != null).map(n => t(n.name) + ' ' + amountText(f.n[n.key], n.unit))].filter(Boolean).join(' · ')}</span>
-              </span>
-              <span className="nu-li-v nu-num">{f.kcal != null ? round(f.kcal) : '–'}</span>
-            </button>)}
-          </div>
-        </div>)}
+          action={<Button size="sm" icon="plus" onClick={() => sheet(MealSheet, { nutrients })}>{t('Log')}</Button>} />
+        {!totals.foods && !day?.meals?.length && <div className="muted small nu-empty">{t('Log a meal with its photo, or tell Claude what you ate.')}</div>}
+        <MealsList date={date} day={day} prevDay={prevDay} reload={reload} nutrients={nutrients} onFood={f => foodSheet({ food: f })} />
       </div>
 
       <div className="card nu-micro">
