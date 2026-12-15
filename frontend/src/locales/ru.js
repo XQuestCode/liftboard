@@ -1,5 +1,13 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Дополнительные показатели",
+  "Muscle mass": "Мышечная масса",
+  "Visceral fat": "Висцеральный жир",
+  "Subcutaneous fat": "Подкожный жир",
+  "Skeletal muscle mass": "Масса скелетных мышц",
+  "Body protein": "Белок в организме",
+  "Metabolic age": "Метаболический возраст",
+  "years": "лет",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Это сделал кто-то из сообщества, а не тренер. Тренируйся в пределах своих возможностей.",
   // --- Home: change today's plan in rotation mode (#1974) ---

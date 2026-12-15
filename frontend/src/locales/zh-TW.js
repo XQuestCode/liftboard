@@ -1,4 +1,12 @@
 export default {
+  "Advanced metrics": "進階指標",
+  "Muscle mass": "肌肉量",
+  "Visceral fat": "內臟脂肪",
+  "Subcutaneous fat": "皮下脂肪",
+  "Skeletal muscle mass": "骨骼肌量",
+  "Body protein": "身體蛋白質",
+  "Metabolic age": "代謝年齡",
+  "years": "歲",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社群中的某位使用者製作，而非教練。請在自己的能力範圍內訓練。",
   // --- Home: change today's plan in rotation mode (#1974) ---

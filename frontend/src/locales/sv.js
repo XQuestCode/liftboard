@@ -1,5 +1,13 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Avancerade mätvärden",
+  "Muscle mass": "Muskelmassa",
+  "Visceral fat": "Visceralt fett",
+  "Subcutaneous fat": "Underhudsfett",
+  "Skeletal muscle mass": "Skelettmuskelmassa",
+  "Body protein": "Kroppsprotein",
+  "Metabolic age": "Metabolisk ålder",
+  "years": "år",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Gjort av någon i communityn, inte av en tränare. Träna inom dina gränser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

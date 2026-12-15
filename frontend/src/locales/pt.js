@@ -1,5 +1,13 @@
 // Portuguese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Métricas avançadas",
+  "Muscle mass": "Massa muscular",
+  "Visceral fat": "Gordura visceral",
+  "Subcutaneous fat": "Gordura subcutânea",
+  "Skeletal muscle mass": "Massa muscular esquelética",
+  "Body protein": "Proteína corporal",
+  "Metabolic age": "Idade metabólica",
+  "years": "anos",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treina dentro dos teus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

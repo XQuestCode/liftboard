@@ -1,5 +1,13 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "उन्नत माप",
+  "Muscle mass": "मांसपेशियों का द्रव्यमान",
+  "Visceral fat": "आंतरिक अंगों की चर्बी",
+  "Subcutaneous fat": "त्वचा के नीचे की चर्बी",
+  "Skeletal muscle mass": "कंकालीय मांसपेशियों का द्रव्यमान",
+  "Body protein": "शरीर में प्रोटीन",
+  "Metabolic age": "चयापचय आयु",
+  "years": "वर्ष",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "इसे कम्युनिटी के किसी व्यक्ति ने बनाया है, किसी कोच ने नहीं। अपनी सीमा में रहकर ट्रेन करें।",
   // --- Home: change today's plan in rotation mode (#1974) ---
