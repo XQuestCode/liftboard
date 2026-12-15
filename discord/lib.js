@@ -102,7 +102,9 @@ export async function mcpUp() {
 }
 
 export async function appStats(days = 30) {
-  const { stdout } = await run('docker', ['compose', 'exec', '-T', 'api', 'node', 'xquest/stats.js', String(days)], { cwd: CFG.appDir, timeout: 30000 })
+  // The api container that serves now: blue or green (scripts/xquest-bluegreen.sh), named by scripts/xquest-api.sh.
+  const api = (await run(CFG.appDir + '/scripts/xquest-api.sh', [], { cwd: CFG.appDir, timeout: 10000 })).stdout.trim()
+  const { stdout } = await run('docker', ['exec', '-i', api, 'node', 'xquest/stats.js', String(days)], { cwd: CFG.appDir, timeout: 30000 })
   return JSON.parse(stdout)
 }
 
