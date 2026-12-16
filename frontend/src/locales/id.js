@@ -1,5 +1,11 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Kebiasaan bawaan",
+  "Floss": "Gunakan benang gigi",
+  "Stretch": "Lakukan peregangan",
+  "Read": "Membaca",
+  "Meditate": "Meditasi",
+  "Changes apply from today. Past check-ins stay saved.": "Perubahan berlaku mulai hari ini. Catatan sebelumnya tetap tersimpan.",
   "Habit challenge": "Tantangan kebiasaan",
   "Edit challenge": "Edit tantangan",
   "Start date": "Tanggal mulai",

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { challengeSetup, checkHabit, habitsForDay, habitChallenge, closeChallenge, challengesInRange } from './habits.js'
+import { defaultHabitOptions, setDefaultHabits, starterHabits, challengeSetup, checkHabit, habitsForDay, habitChallenge, closeChallenge, challengesInRange } from './habits.js'
 import { mergeStates } from './sync-merge.ts'
 
 const starters = { brush: { name: 'Brush teeth' }, shower: { name: 'Shower' } }
@@ -121,4 +121,35 @@ it('reuses checks after changing target, start and duration and preserves separa
   expect(challengesInRange(S, starters, '2026-12-19', day, '2026-12-19')).toMatchObject([
     { duration: 1, count: 1, complete: true }, { duration: 3, count: 1, missed: 2, complete: false },
   ])
+})
+
+it('enables defaults from today, skips paused days and keeps earlier check marks after restoring', () => {
+  const presets = starterHabits(k => k)
+  const S = { habitChallenge: { all: true, start: day } }
+  const due = d => habitsForDay(S, d, presets).rows.map(r => r.id)
+  expect(due(day)).toEqual(['brush', 'shower'])
+  setDefaultHabits(S, day, presets, { read: true, shower: false }, 10)
+  checkHabit(S, day, 'brush', true)
+  checkHabit(S, day, 'read', true)
+  setDefaultHabits(S, '2026-12-17', presets, { read: false }, 20)
+  checkHabit(S, '2026-12-17', 'brush', true)
+  setDefaultHabits(S, '2026-12-19', presets, { read: true, shower: true }, 30)
+  expect(due('2026-12-15')).toEqual(['brush', 'shower'])
+  expect(due(day)).toEqual(['brush', 'read'])
+  expect(due('2026-12-17')).toEqual(['brush'])
+  expect(due('2026-12-18')).toEqual(['brush'])
+  expect(due('2026-12-19')).toEqual(['brush', 'shower', 'read'])
+  expect(habitChallenge(S, '2026-12-19').count).toBe(2)
+  expect(habitsForDay(S, '2026-12-19', starterHabits(k => k === 'Read' ? 'Lire' : k)).rows.at(-1).name).toBe('Lire')
+})
+
+it('respects custom names and avoids duplicating an existing habit', () => {
+  const presets = starterHabits(k => k)
+  const S = { habits: { brush: { name: 'Brush twice' }, yoga: { name: 'stretch', start: day } } }
+  const opts = defaultHabitOptions(S, day, presets)
+  expect(opts[0]).toMatchObject({ name: 'Brush twice', enabled: true })
+  expect(opts.find(o => o.id === 'stretch').duplicate).toBe(true)
+  setDefaultHabits(S, day, presets, { stretch: true, brush: false })
+  expect(S.habits.stretch).toBeUndefined()
+  expect(S.habits.brush.name).toBe('Brush twice')
 })

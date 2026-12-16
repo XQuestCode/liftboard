@@ -1,5 +1,11 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "Default habits": "Thói quen mặc định",
+  "Floss": "Dùng chỉ nha khoa",
+  "Stretch": "Giãn cơ",
+  "Read": "Đọc sách",
+  "Meditate": "Thiền",
+  "Changes apply from today. Past check-ins stay saved.": "Thay đổi áp dụng từ hôm nay. Các bản ghi trước đây vẫn được lưu.",
   "Habit challenge": "Thử thách thói quen",
   "Edit challenge": "Chỉnh sửa thử thách",
   "Start date": "Ngày bắt đầu",

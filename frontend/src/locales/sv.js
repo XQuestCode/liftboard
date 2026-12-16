@@ -1,5 +1,11 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Standardvanor",
+  "Floss": "Använd tandtråd",
+  "Stretch": "Stretcha",
+  "Read": "Läs",
+  "Meditate": "Meditera",
+  "Changes apply from today. Past check-ins stay saved.": "Ändringarna gäller från och med idag. Tidigare registreringar sparas.",
   "Habit challenge": "Vaneutmaning",
   "Edit challenge": "Redigera utmaning",
   "Start date": "Startdatum",

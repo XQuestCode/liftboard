@@ -1,5 +1,11 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "デフォルトの習慣",
+  "Floss": "フロスを使う",
+  "Stretch": "ストレッチ",
+  "Read": "読書",
+  "Meditate": "瞑想",
+  "Changes apply from today. Past check-ins stay saved.": "変更は今日から適用されます。過去の記録は残ります。",
   "Habit challenge": "習慣チャレンジ",
   "Edit challenge": "チャレンジを編集",
   "Start date": "開始日",

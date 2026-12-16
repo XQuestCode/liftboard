@@ -1,6 +1,12 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "Default habits": "Standardvaner",
+  "Floss": "Brug tandtråd",
+  "Stretch": "Stræk ud",
+  "Read": "Læs",
+  "Meditate": "Meditér",
+  "Changes apply from today. Past check-ins stay saved.": "Ændringer gælder fra i dag. Tidligere registreringer bevares.",
   "Habit challenge": "Vaneudfordring",
   "Edit challenge": "Rediger udfordring",
   "Start date": "Startdato",

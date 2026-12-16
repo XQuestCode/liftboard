@@ -4,6 +4,12 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "Default habits": "Hábitos padrão",
+  "Floss": "Usar fio dental",
+  "Stretch": "Fazer alongamentos",
+  "Read": "Ler",
+  "Meditate": "Meditar",
+  "Changes apply from today. Past check-ins stay saved.": "As alterações valem a partir de hoje. Os registros anteriores são mantidos.",
   "Habit challenge": "Desafio de hábitos",
   "Edit challenge": "Editar desafio",
   "Start date": "Data de início",

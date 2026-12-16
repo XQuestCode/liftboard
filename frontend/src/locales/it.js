@@ -2,6 +2,12 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "Default habits": "Abitudini predefinite",
+  "Floss": "Usare il filo interdentale",
+  "Stretch": "Fare stretching",
+  "Read": "Leggere",
+  "Meditate": "Meditare",
+  "Changes apply from today. Past check-ins stay saved.": "Le modifiche valgono da oggi. Le registrazioni precedenti restano salvate.",
   "Habit challenge": "Sfida delle abitudini",
   "Edit challenge": "Modifica sfida",
   "Start date": "Data di inizio",

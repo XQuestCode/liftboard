@@ -1,4 +1,10 @@
 export default {
+  "Default habits": "預設習慣",
+  "Floss": "使用牙線",
+  "Stretch": "伸展",
+  "Read": "閱讀",
+  "Meditate": "冥想",
+  "Changes apply from today. Past check-ins stay saved.": "變更從今天起生效。過去的打卡紀錄會保留。",
   "Habit challenge": "習慣挑戰",
   "Edit challenge": "編輯挑戰",
   "Start date": "開始日期",

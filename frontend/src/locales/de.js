@@ -1,5 +1,11 @@
 // German UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Standardgewohnheiten",
+  "Floss": "Zahnseide benutzen",
+  "Stretch": "Dehnen",
+  "Read": "Lesen",
+  "Meditate": "Meditieren",
+  "Changes apply from today. Past check-ins stay saved.": "Änderungen gelten ab heute. Frühere Einträge bleiben gespeichert.",
   "Habit challenge": "Gewohnheits-Challenge",
   "Edit challenge": "Challenge bearbeiten",
   "Start date": "Startdatum",

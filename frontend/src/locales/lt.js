@@ -1,5 +1,11 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Numatytieji įpročiai",
+  "Floss": "Naudoti dantų siūlą",
+  "Stretch": "Atlikti tempimo pratimus",
+  "Read": "Skaityti",
+  "Meditate": "Medituoti",
+  "Changes apply from today. Past check-ins stay saved.": "Pakeitimai galioja nuo šiandien. Ankstesni įrašai išlieka.",
   "Habit challenge": "Įpročių iššūkis",
   "Edit challenge": "Redaguoti iššūkį",
   "Start date": "Pradžios data",

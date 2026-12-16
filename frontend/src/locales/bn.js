@@ -1,5 +1,11 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "ডিফল্ট অভ্যাস",
+  "Floss": "দাঁতে ফ্লস করা",
+  "Stretch": "স্ট্রেচিং",
+  "Read": "বই পড়া",
+  "Meditate": "ধ্যান করা",
+  "Changes apply from today. Past check-ins stay saved.": "পরিবর্তন আজ থেকে কার্যকর হবে। আগের রেকর্ডগুলো সংরক্ষিত থাকবে।",
   "Habit challenge": "অভ্যাসের চ্যালেঞ্জ",
   "Edit challenge": "চ্যালেঞ্জ সম্পাদনা করুন",
   "Start date": "শুরুর তারিখ",

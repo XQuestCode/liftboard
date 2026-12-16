@@ -1,5 +1,11 @@
 // Catalan UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Hàbits predeterminats",
+  "Floss": "Passar el fil dental",
+  "Stretch": "Fer estiraments",
+  "Read": "Llegir",
+  "Meditate": "Meditar",
+  "Changes apply from today. Past check-ins stay saved.": "Els canvis s’apliquen a partir d’avui. Es conserven els registres anteriors.",
   "Habit challenge": "Repte d’hàbits",
   "Edit challenge": "Edita el repte",
   "Start date": "Data d’inici",

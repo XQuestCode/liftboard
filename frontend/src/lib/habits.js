@@ -1,6 +1,46 @@
 import { addDays } from './recap-period.ts'
 
-export const starterHabits = t => ({ brush: { name: t('Brush teeth') }, shower: { name: t('Shower') } })
+// Keep translated labels out of the synced profile until the user supplies a custom name.
+export const starterHabits = t => ({
+  brush: { name: t('Brush teeth') },
+  shower: { name: t('Shower') },
+  floss: { name: t('Floss'), optional: true },
+  stretch: { name: t('Stretch'), optional: true },
+  read: { name: t('Read'), optional: true },
+  meditate: { name: t('Meditate'), optional: true },
+})
+
+export function defaultHabitOptions(S, today, starters) {
+  const active = habitsForDay(S, today, starters).rows.filter(r => !r.removed)
+  return Object.entries(starters).map(([id, preset]) => {
+    const name = S.habits?.[id]?.name || preset.name
+    const enabled = active.some(r => r.id === id)
+    const duplicate = !enabled && active.some(r => r.name.toLowerCase() === name.toLowerCase())
+    return { id, name, enabled, duplicate }
+  })
+}
+
+// A gap is excluded from past checklists and report denominators even after re-enabling.
+// A completed check on the day of removal still belongs to that day.
+export function setDefaultHabits(S, today, starters, changes, now = Date.now()) {
+  for (const { id, enabled, duplicate } of defaultHabitOptions(S, today, starters)) {
+    const on = changes[id]
+    if (typeof on !== 'boolean' || on === enabled || duplicate) continue
+    S.habits ??= {}
+    const habit = { ...S.habits[id] }
+    if (on) {
+      if (habit.removed && habit.removed < today) {
+        habit.pauses = [...(habit.pauses || []), { from: habit.removed, until: today }]
+      }
+      if (!habit.removed) habit.start = today
+      delete habit.removed
+    } else {
+      habit.removed = today
+    }
+    habit._ts = Math.max(now, (habit._ts || 0) + 1)
+    S.habits[id] = habit
+  }
+}
 
 // Stable keys let the starter habits follow the display language without resetting history.
 export function habitsForDay(S, day, starters) {
@@ -8,9 +48,10 @@ export function habitsForDay(S, day, starters) {
   const rows = []
   for (const [id, habit] of Object.entries(habits)) {
     const name = habit?.name || starters[id]?.name
-    if (typeof name !== 'string' || !habit || habit.start > day) continue
+    if (typeof name !== 'string' || !habit || habit.optional || habit.start > day) continue
     const done = !!S.habitChecks?.[day + ':' + id]?.done
-    if (habit.removed && day >= habit.removed && !done) continue
+    if (!done && habit.removed && day >= habit.removed) continue
+    if (!done && Array.isArray(habit.pauses) && habit.pauses.some(p => day >= p.from && day < p.until)) continue
     rows.push({ id, name, done, removed: !!habit.removed })
   }
   const count = rows.filter(r => r.done).length

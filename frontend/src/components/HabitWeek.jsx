@@ -3,6 +3,7 @@ import { t } from '../lib/i18n.js'
 import { fmtDate } from '../lib/format.ts'
 import { starterHabits, habitsForDay } from '../lib/habits.js'
 import { HabitRows } from './HabitCalendar.jsx'
+import { DefaultHabitsButton } from './DefaultHabits.jsx'
 import HabitChallenge from './HabitChallenge.jsx'
 import Icon from './Icon.jsx'
 
@@ -56,6 +57,7 @@ export default function HabitWeek({ S, dates, today, openCalendar }) {
         aria-haspopup="dialog" onClick={() => openCalendar(day)}><Icon name="calendar" /></button>
     </div>
     {picked && <HabitRows rows={rows} selected={picked} />}
+    {picked && day === today && <DefaultHabitsButton />}
     {day === today && <HabitChallenge S={S} today={today} starters={starters} compact={!picked} />}
   </div>
 }

@@ -271,7 +271,7 @@ AGPL-3.0-or-later, same as openGym.
 
 Enable **Habits** in the connector consent screen or on an API token. Use **See** for
 the two reads and **Change directly** to edit. The first checklist includes Brush teeth
-and Shower. Completion rolls up into challenges automatically. Try writes with
+and Shower. In Home → Habits → Default habits you can also enable Floss, Stretch, Read and Meditate. Completion rolls up into challenges automatically. Try writes with
 `dry_run: true` to preview the result.
 
 #### Editing a habit challenge

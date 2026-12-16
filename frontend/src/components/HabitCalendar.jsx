@@ -5,6 +5,7 @@ import { t } from '../lib/i18n.js'
 import { fmtDate, isoOf, uid, DAYS, weekOrder } from '../lib/format.ts'
 import { starterHabits, habitsForDay, checkHabit } from '../lib/habits.js'
 import { Button, TextField } from './ui.jsx'
+import { DefaultHabitsButton } from './DefaultHabits.jsx'
 import HabitChallenge from './HabitChallenge.jsx'
 import Icon from './Icon.jsx'
 
@@ -84,6 +85,7 @@ export default function HabitCalendar({ initialDay, year, month, offset, days, w
         : rows.length > 0 && <Button size="sm" variant="ghost" onClick={() => setManage(!manage)}>{manage ? t('Done') : t('Manage')}</Button>}
     </div>
     <HabitRows rows={rows} selected={selected} remove={manage && selected === today ? remove : null} />
+    <DefaultHabitsButton />
     <form className="row habit-add" onSubmit={add}>
       <TextField maxLength={60} placeholder={t('Add daily habit')} aria-label={t('Add daily habit')}
         value={name} onChange={e => setName(e.target.value)} />

@@ -1,5 +1,11 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Varsayılan alışkanlıklar",
+  "Floss": "Diş ipi kullan",
+  "Stretch": "Esneme yap",
+  "Read": "Kitap oku",
+  "Meditate": "Meditasyon yap",
+  "Changes apply from today. Past check-ins stay saved.": "Değişiklikler bugünden itibaren geçerlidir. Önceki kayıtlar korunur.",
   "Habit challenge": "Alışkanlık meydan okuması",
   "Edit challenge": "Meydan okumayı düzenle",
   "Start date": "Başlangıç tarihi",

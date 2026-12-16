@@ -1,5 +1,11 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Alapértelmezett szokások",
+  "Floss": "Fogselyem használata",
+  "Stretch": "Nyújtás",
+  "Read": "Olvasás",
+  "Meditate": "Meditáció",
+  "Changes apply from today. Past check-ins stay saved.": "A módosítások mától érvényesek. A korábbi bejegyzések megmaradnak.",
   "Habit challenge": "Szokáskihívás",
   "Edit challenge": "Kihívás szerkesztése",
   "Start date": "Kezdés dátuma",

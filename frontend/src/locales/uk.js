@@ -1,5 +1,11 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Типові звички",
+  "Floss": "Скористатися зубною ниткою",
+  "Stretch": "Розтяжка",
+  "Read": "Читання",
+  "Meditate": "Медитація",
+  "Changes apply from today. Past check-ins stay saved.": "Зміни діють відсьогодні. Попередні відмітки зберігаються.",
   "Habit challenge": "Виклик звичок",
   "Edit challenge": "Редагувати виклик",
   "Start date": "Дата початку",

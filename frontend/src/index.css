@@ -3232,6 +3232,11 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .habit-row{border-top:1px solid var(--sep)}
 .habit-row button[role=checkbox]{font-size:var(--fs-subhead);min-height:48px;text-align:start;overflow-wrap:anywhere;gap:12px}
 .habit-row .chk{flex-shrink:0}
+.habit-defaults{border-top:1px solid var(--sep);color:var(--acc-ink);font-size:var(--fs-footnote);width:100%;min-height:44px;text-align:start}
+.habit-defaults .icn{font-size:var(--fs-subhead)}
+.habit-options .lrow-t{font-size:var(--fs-subhead)}
+.habit-options .lrow-m{min-width:0;overflow-wrap:anywhere}
+.habit-default-actions .btn{flex:1}
 .habit-add{margin-top:12px}
 .habit-add .field{font-size:var(--fs-callout);min-width:0;flex:1;background:var(--surface-2)}
 .cal-d:active{background:var(--press-fill)}

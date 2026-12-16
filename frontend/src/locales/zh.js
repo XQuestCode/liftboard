@@ -1,5 +1,11 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "默认习惯",
+  "Floss": "使用牙线",
+  "Stretch": "拉伸",
+  "Read": "阅读",
+  "Meditate": "冥想",
+  "Changes apply from today. Past check-ins stay saved.": "更改从今天开始生效。以往的打卡记录会保留。",
   "Habit challenge": "习惯挑战",
   "Edit challenge": "编辑挑战",
   "Start date": "开始日期",

@@ -1,5 +1,11 @@
 // Hebrew UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "הרגלי ברירת מחדל",
+  "Floss": "שימוש בחוט דנטלי",
+  "Stretch": "מתיחות",
+  "Read": "קריאה",
+  "Meditate": "מדיטציה",
+  "Changes apply from today. Past check-ins stay saved.": "השינויים חלים מהיום. הרישומים הקודמים נשמרים.",
   "Habit challenge": "אתגר הרגלים",
   "Edit challenge": "עריכת האתגר",
   "Start date": "תאריך התחלה",

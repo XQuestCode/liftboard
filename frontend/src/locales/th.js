@@ -1,5 +1,11 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "นิสัยเริ่มต้น",
+  "Floss": "ใช้ไหมขัดฟัน",
+  "Stretch": "ยืดเหยียด",
+  "Read": "อ่านหนังสือ",
+  "Meditate": "นั่งสมาธิ",
+  "Changes apply from today. Past check-ins stay saved.": "การเปลี่ยนแปลงมีผลตั้งแต่วันนี้ บันทึกก่อนหน้านี้จะยังคงอยู่",
   "Habit challenge": "ชาเลนจ์สร้างนิสัย",
   "Edit challenge": "แก้ไขชาเลนจ์",
   "Start date": "วันที่เริ่มต้น",

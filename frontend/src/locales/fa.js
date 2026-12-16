@@ -1,5 +1,11 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
+  "Default habits": "عادت‌های پیش‌فرض",
+  "Floss": "نخ دندان کشیدن",
+  "Stretch": "حرکات کششی",
+  "Read": "مطالعه",
+  "Meditate": "مدیتیشن",
+  "Changes apply from today. Past check-ins stay saved.": "تغییرات از امروز اعمال می‌شوند. سوابق قبلی حفظ می‌شوند.",
   "Habit challenge": "چالش عادت",
   "Edit challenge": "ویرایش چالش",
   "Start date": "تاریخ شروع",

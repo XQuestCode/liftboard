@@ -1,5 +1,11 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Привычки по умолчанию",
+  "Floss": "Использовать зубную нить",
+  "Stretch": "Растяжка",
+  "Read": "Чтение",
+  "Meditate": "Медитация",
+  "Changes apply from today. Past check-ins stay saved.": "Изменения действуют с сегодняшнего дня. Прошлые отметки сохраняются.",
   "Habit challenge": "Челлендж привычек",
   "Edit challenge": "Изменить челлендж",
   "Start date": "Дата начала",

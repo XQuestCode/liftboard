@@ -1,5 +1,11 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Oletustavat",
+  "Floss": "Käytä hammaslankaa",
+  "Stretch": "Venyttele",
+  "Read": "Lue",
+  "Meditate": "Meditoi",
+  "Changes apply from today. Past check-ins stay saved.": "Muutokset tulevat voimaan tänään. Aiemmat merkinnät säilyvät.",
   "Habit challenge": "Tapahaaste",
   "Edit challenge": "Muokkaa haastetta",
   "Start date": "Aloituspäivä",

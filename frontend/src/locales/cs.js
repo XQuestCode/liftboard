@@ -1,5 +1,11 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Default habits": "Výchozí návyky",
+  "Floss": "Použít zubní nit",
+  "Stretch": "Protáhnout se",
+  "Read": "Číst",
+  "Meditate": "Meditovat",
+  "Changes apply from today. Past check-ins stay saved.": "Změny platí ode dneška. Dřívější záznamy zůstanou uložené.",
   "Habit challenge": "Výzva pro návyky",
   "Edit challenge": "Upravit výzvu",
   "Start date": "Datum zahájení",
