@@ -213,12 +213,13 @@ const sortDays = S => S.bodyweight.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 
  * them was read in from elsewhere. `t` is when it was entered; `id`, `src` and `sid` as in the
  * header. Returns the reading, or null when the weight is no weight.
  */
-export function addWeighIn(S, { d, at = null, w, t = Date.now(), id = null, src = null, sid = null } = {}, mode = dailyModeOf(S)) {
+export function addWeighIn(S, { d, at = null, w, t = Date.now(), id = null, src = null, sid = null, metrics } = {}, mode = dailyModeOf(S)) {
   const n = round1(w)
   if (!(n > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(String(d || ''))) return null
   if (!Array.isArray(S.bodyweight)) S.bodyweight = []
   const tm = cleanTime(at)
   const r = { id: String(id || newReadingId()), at: tm, w: n, t: num(t) }
+  if (metrics && Object.keys(metrics).length) r.metrics = { ...metrics }
   if (src) r.src = src
   if (sid) r.sid = String(sid)
   let day = S.bodyweight.find(b => b && b.d === d)
@@ -293,11 +294,12 @@ export function restoreWeighIn(S, undo, now = Date.now(), mode = dailyModeOf(S))
  * first (as removeWeighIn) and adds it there under the same id. Returns the reading's day and id,
  * or null. Mutates S.
  */
-export function editWeighIn(S, d, id, { d: to = d, at, w } = {}, now = Date.now(), mode = dailyModeOf(S)) {
+export function editWeighIn(S, d, id, { d: to = d, at, w, metrics } = {}, now = Date.now(), mode = dailyModeOf(S)) {
   const day = list(S?.bodyweight).find(b => b && b.d === d)
   const old = day && readingsOf(day).find(r => r.id === String(id))
   if (!old) return null
   const next = { w: w != null ? w : old.w, at: at !== undefined ? at : old.at }
+  if (metrics !== undefined) next.metrics = metrics
   if (to !== d) {
     removeWeighIn(S, d, id, now, mode)
     const r = addWeighIn(S, { ...old, ...next, d: to, t: now, src: null, id: old.id }, mode)
@@ -305,6 +307,10 @@ export function editWeighIn(S, d, id, { d: to = d, at, w } = {}, now = Date.now(
   }
   toReadings(day, mode)
   const r = day.ins.find(x => String(x.id) === old.id)
+  if (metrics !== undefined) {
+    if (Object.keys(metrics).length) r.metrics = { ...metrics }
+    else delete r.metrics
+  }
   r.w = round1(next.w)
   r.at = cleanTime(next.at)
   r.t = Math.max(num(now), stampOf(day) + 1)

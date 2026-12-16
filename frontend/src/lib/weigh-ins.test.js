@@ -334,3 +334,25 @@ describe('weighInSource (#1647)', () => {
     expect(weighInSource('health')).toEqual({ icon: 'heart', line: null })
   })
 })
+
+describe('optional scale metrics', () => {
+  it('keeps measurements with their reading through corrections, sync, moves and undo', () => {
+    const S = { bodyweight: [] }
+    const d = '2026-09-01'
+    const metrics = { bodyFat: 21.3, muscleMass: 45 }
+    const am = addWeighIn(S, { d, at: '07:00', w: 75, metrics, t: 1 })
+    const original = clone(day(S, d))
+    addWeighIn(S, { d, at: '07:00', w: 76, t: 2 })
+    addWeighIn(S, { d, at: '18:00', w: 77, t: 3 })
+    const merged = mergeDay(original, day(S, d))
+    expect(merged.w).toBe(76)
+    expect(readingsOf(merged).map(r => r.metrics)).toEqual([metrics, undefined])
+    const to = '2026-09-02'
+    editWeighIn(S, d, am.id, { d: to }, 4)
+    const undo = removeWeighIn(S, to, am.id, 5)
+    restoreWeighIn(S, undo, 6)
+    expect(readingsOf(day(S, to))[0].metrics).toEqual(metrics)
+    editWeighIn(S, to, am.id, { metrics: {} }, 7)
+    expect(readingsOf(day(S, to))[0]).not.toHaveProperty('metrics')
+  })
+})
