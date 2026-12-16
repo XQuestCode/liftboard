@@ -11,6 +11,15 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.7.1 (2026-12-16), built on openGym 1.4.7
+
+- **No more promotions from openGym's family:** the openNutrition door in the advent calendar
+  and the Sister apps section in Integrations are gone.
+- **Support Liftboard** in Settings now points to Liftboard's own Buy Me a Coffee and Ko-fi; the
+  rating and sponsor rows for openGym's apps are gone.
+- **The built-in AI Coach is off** (`COACH_DISABLED`), so it no longer asks to be set up, on the
+  admin page or anywhere else. Claude through the connector does that job.
+
 ## v1.7.0 (2026-12-15), built on openGym 1.4.7
 
 - **Meals:** the Diet tab groups the day into breakfast, lunch, dinner and snacks, each with

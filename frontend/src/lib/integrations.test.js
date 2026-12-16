@@ -12,7 +12,7 @@ describe('the directory', () => {
     expect(cardState('webhook', web)).toEqual({ status: 'server', action: null })
     expect(cardState('mcp', web)).toEqual({ status: 'server', action: null })
     expect(ids(web)).not.toContain('coach')   // the server's Coach, not offered here
-    expect(directory(web).map(c => c.id)).toEqual(['health', 'training', 'backup', 'automation', 'ai', 'sister'])
+    expect(directory(web).map(c => c.id)).toEqual(['health', 'training', 'backup', 'automation', 'ai'])   // xquest: no sister apps
   })
 
   it('openNutrition (gm-hooks): this device links itself, no server needed; off until linked, never in the demo', () => {

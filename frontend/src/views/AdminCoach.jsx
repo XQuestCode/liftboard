@@ -137,7 +137,9 @@ export default function AdminCoach() {
 
   if (!d) return <div className="card"><div className="muted small">{adminT('Loading Coach status…')}</div></div>
 
-  if (d.disabledByEnv) return <div className="card">
+  // xquest: switched off on purpose (COACH_DISABLED): nothing to show, nothing to set up.
+  if (d.disabledByEnv) return null
+  if (false) return <div className="card">
     <h2 style={{ margin: '0 0 6px' }}>{adminT('AI Coach')}</h2>
     <div className="adm-lead">{adminT('Force-disabled by ')}<code>COACH_DISABLED</code>{adminT(' in the server environment. Remove that variable and restart to configure the Coach here.')}</div>
   </div>

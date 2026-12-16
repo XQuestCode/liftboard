@@ -176,7 +176,8 @@ describe('AdminCoach — loading and the env kill switch', () => {
   it('COACH_DISABLED in the environment leaves no control on the screen — the switch is absent, not merely off', async () => {
     mocks.routes['/api/admin/coach'] = status({ disabledByEnv: true })
     await mount()
-    expect(host.textContent).toContain('COACH_DISABLED')
+    // xquest: switched off on purpose, so the card is gone altogether.
+    expect(host.textContent).toBe('')
     expect(master()).toBeFalsy()
     expect([...host.querySelectorAll('button')]).toHaveLength(0)
     expect(sent('/api/admin/coach/config')).toHaveLength(0)
