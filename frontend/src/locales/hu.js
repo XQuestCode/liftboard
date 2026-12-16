@@ -1,5 +1,8 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Szokáskihívás",
+  "Edit challenge": "Kihívás szerkesztése",
+  "Start date": "Kezdés dátuma",
   "21-day challenge": "21 napos kihívás",
   "All habits": "Minden szokás",
   "Habit report": "Szokások összesítése",

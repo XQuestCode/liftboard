@@ -1,5 +1,8 @@
 // Polish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Wyzwanie nawyków",
+  "Edit challenge": "Edytuj wyzwanie",
+  "Start date": "Data rozpoczęcia",
   "21-day challenge": "Wyzwanie na 21 dni",
   "All habits": "Wszystkie nawyki",
   "Habit report": "Raport nawyków",

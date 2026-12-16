@@ -1,5 +1,8 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
+  "Habit challenge": "چالش عادت",
+  "Edit challenge": "ویرایش چالش",
+  "Start date": "تاریخ شروع",
   "21-day challenge": "چالش ۲۱ روزه",
   "All habits": "همه عادت‌ها",
   "Habit report": "گزارش عادت‌ها",

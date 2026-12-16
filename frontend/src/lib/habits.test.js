@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { checkHabit, habitsForDay, habitChallenge, closeChallenge, challengesInRange } from './habits.js'
+import { challengeSetup, checkHabit, habitsForDay, habitChallenge, closeChallenge, challengesInRange } from './habits.js'
 import { mergeStates } from './sync-merge.ts'
 
 const starters = { brush: { name: 'Brush teeth' }, shower: { name: 'Shower' } }
@@ -87,4 +87,38 @@ it('uses a renamed starter on the calendar and in current and archived challenge
   expect(habitChallenge(S, day, starters)).toMatchObject({ name: 'Brush and floss', count: 1 })
   closeChallenge(S, day)
   expect(challengesInRange(S, starters, day, day, day)[0]).toMatchObject({ name: 'Brush and floss', count: 1 })
+})
+
+it('validates whole-day lengths, calendar dates and eligibility for the selected target', () => {
+  const S = { habits: { walk: { name: 'Walk', start: day } } }
+  const make = changes => challengeSetup(S, starters, day, { target: 'walk', start: day, duration: 21, ...changes })
+  for (const duration of [0, 366, 1.2, NaN]) expect(make({ duration }).error).toBe('duration')
+  expect(make({ start: '2026-02-30' }).error).toBe('start')
+  expect(make({ start: '2026-12-15' })).toEqual({ error: 'start', earliest: day })
+  expect(make({ target: 'missing' }).error).toBe('target')
+  expect(make({ target: 'all', duration: 365 }).config).toEqual({ all: true, start: day, duration: 365 })
+  expect(make({ duration: 1 }).config).toEqual({ id: 'walk', start: day, duration: 1 })
+})
+
+it('keeps scheduled challenges out of reports and cancels them without phantom history', () => {
+  const S = { habitChallenge: { all: true, start: '2026-12-17', duration: 30 } }
+  expect(habitChallenge(S, day)).toMatchObject({ count: 0, finished: false, end: '2027-01-15' })
+  expect(challengesInRange(S, starters, day, day, '2027-01-15')).toEqual([])
+  expect(closeChallenge(S, day)).toBeNull()
+  expect(S.habitRuns).toBeUndefined()
+  expect(S.habitChallenge).toBeNull()
+})
+
+it('reuses checks after changing target, start and duration and preserves separate archived runs', () => {
+  const S = { habitChallenge: { all: true, start: day } }
+  checkHabit(S, day, 'brush', true)
+  expect(habitChallenge(S, day)).toMatchObject({ count: 0, duration: 21 })
+  S.habitChallenge = { id: 'brush', start: day, duration: 1 }
+  expect(habitChallenge(S, day)).toMatchObject({ complete: true, count: 1, end: day })
+  closeChallenge(S, day, 1)
+  S.habitChallenge = { id: 'brush', start: day, duration: 3 }
+  closeChallenge(S, '2026-12-19', 2)
+  expect(challengesInRange(S, starters, '2026-12-19', day, '2026-12-19')).toMatchObject([
+    { duration: 1, count: 1, complete: true }, { duration: 3, count: 1, missed: 2, complete: false },
+  ])
 })

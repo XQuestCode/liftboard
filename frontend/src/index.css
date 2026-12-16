@@ -3209,7 +3209,21 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .habit-challenge>button>.icn:first-child,.habit-challenge>button>b{color:var(--acc-ink)}
 .habit-challenge>button .muted{display:block;font-size:var(--fs-caption);margin-top:2px}
 .habit-challenge p{margin:0 0 4px}
-.habit-track{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;padding:2px 0 12px}
+.habit-actions{flex-wrap:wrap;gap:6px;padding:6px 0 10px}
+.habit-editor{padding-bottom:10px;scroll-margin-block:48px 85px}
+.habit-editor .lrow{padding:6px 0;min-height:46px;flex-wrap:wrap;gap:6px}
+.habit-editor .lrow-m{min-width:0;overflow-wrap:anywhere}
+.habit-editor .lrow-t,.habit-editor .lrow-v,.habit-editor .datef{font-size:var(--fs-subhead)}
+.habit-editor .lrow+.lrow::before{inset-inline-start:0}
+.habit-editor .stp,.habit-editor .timef{margin-inline-start:auto;background:var(--surface)}
+.habit-editor .stp{width:min(100%,10.5rem)}
+.habit-editor .btn{flex:1}
+.habit-preview{font-size:var(--fs-caption);padding-top:8px}
+.habit-preview .row{gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.habit-preview b{color:var(--acc-ink)}
+.habit-meter{height:6px;border-radius:3px;overflow:hidden;background:var(--sep);margin:2px 0 12px}
+.habit-meter i{display:block;height:100%;background:var(--acc)}
+.habit-track{display:grid;gap:3px;padding:2px 0 12px}
 .habit-track i{height:6px;background:var(--sep);border-radius:2px}
 .habit-track .done{background:var(--acc)}
 .habit-track .current{box-shadow:inset 0 0 0 1px var(--acc-ink)}

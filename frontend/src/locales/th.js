@@ -1,5 +1,8 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "ชาเลนจ์สร้างนิสัย",
+  "Edit challenge": "แก้ไขชาเลนจ์",
+  "Start date": "วันที่เริ่มต้น",
   "21-day challenge": "ชาเลนจ์ 21 วัน",
   "All habits": "กิจวัตรทั้งหมด",
   "Habit report": "รายงานกิจวัตร",

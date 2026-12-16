@@ -1,6 +1,9 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "Habit challenge": "Vaneudfordring",
+  "Edit challenge": "Rediger udfordring",
+  "Start date": "Startdato",
   "21-day challenge": "21-dages udfordring",
   "All habits": "Alle vaner",
   "Habit report": "Vanerapport",

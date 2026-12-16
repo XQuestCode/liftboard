@@ -177,7 +177,7 @@ const CHART_CSS = `
   svg .dot.hot { fill: #a3e635; stroke: #3f6212; stroke-width: 1.4; }
   svg.cal { display: block; }
   .habit-cal svg { max-width: 100%; height: auto; margin: 6pt 0; }
-  .challenge-days { display: flex; gap: 3pt; margin-top: 6pt; }
+  .challenge-days { display: grid; gap: 2pt; margin-top: 6pt; }
   .challenge-days i { flex: 1; height: 6pt; background: #f0f1f4; border-radius: 2pt; }
   .challenge-days .hit { background: #4d7c0f; }
   .challenge-days .miss { background: #9ca3af; }
@@ -535,7 +535,7 @@ export function reportPrintHTML(S, { range = '4w', from, to, owner = '', probe =
       parts.push(section('habits' + i, t('Habit report'), (i ? '' : summary + grid) + '<table><tbody>' + table + '</tbody></table>'))
     }
   }
-  R.challenges?.forEach((run, i) => parts.push(section('challenge' + i, t('21-day challenge'), challengeHTML(run))))
+  R.challenges?.forEach((run, i) => parts.push(section('challenge' + i, run.duration === CHALLENGE_DAYS ? t('21-day challenge') : t('Habit challenge'), challengeHTML(run))))
   // Beyond the gym (gm-hooks): runs and matches, and what openNutrition says you ate.
   if (R.activities?.n) parts.push(section('sport', t('Runs, rides and matches'), activitiesHTML(R, unit)))
   if (R.nutrition) parts.push(section('food', t('Nutrition'), nutritionHTML(R)))
@@ -574,13 +574,15 @@ function metricsHTML(metrics) {
 function challengeHTML(run) {
   const name = run.all ? t('All habits') : run.name
   const status = run.complete ? t('Completed') : run.finished ? t('Finished') : t('Current')
-  const bars = Array.from({ length: CHALLENGE_DAYS }, (_, i) => {
+  const columns = Math.min(run.duration, 42)
+  const bars = Array.from({ length: run.duration }, (_, i) => {
     const day = run.days[i - run.offset]
     return '<i class="' + (day?.done ? 'hit' : day?.missed ? 'miss' : '') + '"></i>'
   }).join('')
-  return '<div class="ex-n">' + esc(name) + ' · ' + esc(status) + '</div>'
+  const duration = run.duration + ' ' + (run.duration === 1 ? t('Day') : t('days'))
+  return '<div class="ex-n">' + esc(name) + ' · ' + esc(duration) + ' · ' + esc(status) + '</div>'
     + '<div class="note-line">' + esc(paperDate(run.start) + ' – ' + paperDate(run.end)) + '</div>'
-    + '<div class="challenge-days">' + bars + '</div>'
+    + '<div class="challenge-days" style="grid-template-columns:repeat(' + columns + ',1fr)">' + bars + '</div>'
     + '<div class="facts-row"><div>' + esc(t('Completed')) + ' <b>' + run.count + '/' + run.days.length + '</b> '
     + esc(t('days')) + '</div><div>' + esc(t('Missed')) + ' <b>' + run.missed + '</b></div></div>'
 }

@@ -23,12 +23,31 @@ export function checkHabit(S, day, id, done, now = Date.now()) {
   S.habitChecks[day + ':' + id] = { done, _ts: now }
 }
 
-// Only the target and start date are saved. Correcting a past check also corrects the score.
+// Profiles created before custom durations used 21 days for every challenge.
+export const MAX_CHALLENGE_DAYS = 365
 export const CHALLENGE_DAYS = 21
+const validDuration = n => Number.isInteger(n) && n >= 1 && n <= MAX_CHALLENGE_DAYS
+const validStart = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && addDays(date, 0) === date
+
+// Both the editor and MCP use the same rules. Return a replacement rather than
+// merging fields, so switching to "all" never leaves a stale single-habit id.
+export function challengeSetup(S, starters, today, { target, start, duration }) {
+  if (!validDuration(duration)) return { error: 'duration' }
+  if (!validStart(start) || addDays(start, duration - 1).length !== 10) return { error: 'start' }
+  const all = target === 'all'
+  const choices = habitsForDay(S, today, starters).rows.filter(r => !r.removed)
+  const matching = choices.filter(r => all || r.id === target)
+  if (!matching.length) return { error: 'target' }
+  const earliest = matching.map(r => S.habits?.[r.id]?.start || '').sort()[0]
+  if (earliest && earliest > start) return { error: 'start', earliest }
+  return { config: { ...(all ? { all: true } : { id: target }), start, duration } }
+}
+
+// Correcting a check or moving the date window recalculates the score from the log.
 export function habitChallenge(S, today, starters = starterHabits(key => key), target = S.habitChallenge) {
-  const { id, start, all = false } = target || {}
-  if ((!all && !id) || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return null
-  const days = Array.from({ length: CHALLENGE_DAYS }, (_, i) => {
+  const { id, start, all = false, duration = CHALLENGE_DAYS } = target || {}
+  if ((!all && !id) || !validStart(start) || !validDuration(duration)) return null
+  const days = Array.from({ length: duration }, (_, i) => {
     const date = addDays(start, i)
     // Use each day's checklist, so a new habit doesn't change earlier days.
     const done = date <= today && (all ? habitsForDay(S, date, starters).complete : !!S.habitChecks?.[date + ':' + id]?.done)
@@ -36,18 +55,19 @@ export function habitChallenge(S, today, starters = starterHabits(key => key), t
   })
   const end = days.at(-1).date
   const count = days.filter(d => d.done).length
-  const complete = count === CHALLENGE_DAYS
+  const complete = count === duration
   const name = all ? null : S.habits?.[id]?.name || starters[id]?.name
-  return { id, all, name, start, end, days, count, complete, finished: complete || today > end || (!all && !!S.habits?.[id]?.removed) }
+  return { id, all, name, start, end, duration, days, count, complete, finished: complete || today > end || (!all && !!S.habits?.[id]?.removed) }
 }
 
 // Closing a run keeps its dates for reports. Scores still follow corrections to the daily log.
 export function closeChallenge(S, today, now = Date.now()) {
   const run = S.habitChallenge
-  const key = run.start + ':' + (run.all ? 'all' : run.id)
+  S.habitChallenge = null
+  if (run.start > today) return null
+  const key = run.start + ':' + (run.all ? 'all' : run.id) + ':' + now
   S.habitRuns ??= {}
   S.habitRuns[key] = { ...run, closed: today, _ts: now }
-  S.habitChallenge = null
   return key
 }
 
@@ -56,6 +76,7 @@ export function challengesInRange(S, starters, today, from, to) {
   const result = []
   for (const target of [...Object.values(S.habitRuns || {}), S.habitChallenge]) {
     if (!target?.start || target.start > to || target.start > today) continue
+    if (target.closed && target.closed < from) continue
     const run = habitChallenge(S, today, starters, target)
     if (!run) continue
     const { id, all, name, start, end } = run
@@ -67,7 +88,7 @@ export function challengesInRange(S, starters, today, from, to) {
     const count = days.filter(d => d.done).length
     const missed = days.filter(d => d.missed).length
     const finished = last <= to && (last < today || !!target.closed || !!removed || run.complete)
-    result.push({ id, all, name, start, end: last, offset: run.days.indexOf(days[0]), count, missed, days, finished, complete: finished && run.complete && last === end })
+    result.push({ id, all, name, start, end: last, duration: run.duration, offset: run.days.indexOf(days[0]), count, missed, days, finished, complete: finished && run.complete && last === end })
   }
   return result.sort((a, b) => b.start.localeCompare(a.start))
 }

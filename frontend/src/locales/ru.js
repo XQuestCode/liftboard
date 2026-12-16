@@ -1,5 +1,8 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Челлендж привычек",
+  "Edit challenge": "Изменить челлендж",
+  "Start date": "Дата начала",
   "21-day challenge": "Вызов на 21 день",
   "All habits": "Все привычки",
   "Habit report": "Отчёт о привычках",

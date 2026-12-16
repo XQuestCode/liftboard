@@ -1,5 +1,8 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Tapahaaste",
+  "Edit challenge": "Muokkaa haastetta",
+  "Start date": "Aloituspäivä",
   "21-day challenge": "21 päivän haaste",
   "All habits": "Kaikki tavat",
   "Habit report": "Taparaportti",

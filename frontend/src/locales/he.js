@@ -1,5 +1,8 @@
 // Hebrew UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "אתגר הרגלים",
+  "Edit challenge": "עריכת האתגר",
+  "Start date": "תאריך התחלה",
   "21-day challenge": "אתגר 21 יום",
   "All habits": "כל ההרגלים",
   "Habit report": "דוח הרגלים",

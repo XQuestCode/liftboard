@@ -1,5 +1,8 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "习惯挑战",
+  "Edit challenge": "编辑挑战",
+  "Start date": "开始日期",
   "21-day challenge": "21 天挑战",
   "All habits": "全部习惯",
   "Habit report": "习惯报告",

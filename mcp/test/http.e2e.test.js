@@ -290,6 +290,42 @@ describe.skipIf(!HAVE_API)('MCP over HTTP with scoped tokens', () => {
     }
   }, 15000)
 
+  test('MCP previews and edits challenge settings, then reports the new dates and score', async () => {
+    const editor = await connect((await makeToken(A, { habits: 'apply' })).token)
+    const reader = await connect((await makeToken(A, { habits: 'view' })).token)
+    const manage = args => call(editor, 'manage_habit_challenge', args)
+    try {
+      const start = '2024-02-28'
+      const edit = { action: 'update', target: 'brush', start, duration: 3 }
+      expect((await call(reader, 'manage_habit_challenge', edit)).error).toBeTruthy()
+      expect((await manage(edit)).saved).toBe(false)
+      await call(editor, 'log_habits', { date: '2024-02-29', checks: [{ id: 'brush', done: true }] })
+      const created = await manage({ action: 'start', target: 'all', start: '2024-02-27', duration: 10 })
+      expect(created.challenge).toMatchObject({ duration: 10, all: true, count: 0 })
+      const before = stored(A)
+      for (const duration of [0, 366, 1.5]) expect((await manage({ ...edit, duration })).error).toBeTruthy()
+      expect((await manage({ action: 'update' })).saved).toBe(false)
+      expect((await manage({ ...edit, target: 'missing' })).saved).toBe(false)
+      const preview = await manage({ ...edit, dry_run: true })
+      expect(preview.would_save.challenge).toMatchObject({ id: 'brush', start, end: '2024-03-01', duration: 3, count: 1 })
+      expect(stored(A)).toEqual(before)
+      expect((await manage(edit)).challenge).toEqual(preview.would_save.challenge)
+      expect(stored(A).habitChecks).toEqual(before.habitChecks)
+      const report = await call(reader, 'get_habit_report', { period: 'month', date: start })
+      expect(report.challenges).toMatchObject([{ name: 'Brush teeth', start, duration: 3, count: 1, missed: 1 }])
+      expect(report.challenges[0].days).toHaveLength(2)
+      const resized = await manage({ action: 'update', duration: 7 })
+      expect(resized.challenge).toMatchObject({ id: 'brush', start, duration: 7, count: 1 })
+      expect((await manage({ action: 'update', target: 'all' })).challenge).toMatchObject({ all: true, count: 0, start, duration: 7 })
+      expect(stored(A).habitChallenge).not.toHaveProperty('id')
+      await manage({ action: 'stop', target: 'all', start, confirmed: true })
+      expect((await call(reader, 'get_habit_report', { period: 'year', date: start })).challenges).toMatchObject([{ all: true, duration: 7, start }])
+    } finally {
+      await reader.close()
+      await editor.close()
+    }
+  }, 15000)
+
   test('workouts at apply: log_workout goes through the token route', async () => {
     const { token } = await makeToken(B, { workouts: 'apply' })
     const client = await connect(token)

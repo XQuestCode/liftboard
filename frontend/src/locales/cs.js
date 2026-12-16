@@ -1,5 +1,8 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Výzva pro návyky",
+  "Edit challenge": "Upravit výzvu",
+  "Start date": "Datum zahájení",
   "21-day challenge": "Výzva na 21 dní",
   "All habits": "Všechny návyky",
   "Habit report": "Přehled návyků",

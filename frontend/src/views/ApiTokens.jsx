@@ -117,7 +117,7 @@ function NewToken({ close, defaultDays, onMade }) {
       {TOKEN_CATEGORIES.map(c => {
         const opts = c.max === 'apply' ? ['off', 'view', 'apply'] : ['off', 'view']
         return <SelectRow key={c.id} icon={ICON[c.id]} iconTint={TINT[c.id]} title={categoryLabel(c.id)} value={scopes[c.id]}
-          subtitle={c.id === 'bodyweight' ? t('Advanced metrics') : c.id === 'habits' ? t('21-day challenge') : undefined}
+          subtitle={c.id === 'bodyweight' ? t('Advanced metrics') : c.id === 'habits' ? t('Habit challenge') : undefined}
           options={opts.map(lv => ({ value: lv, label: levelLabel(lv) }))} onChange={v => { setScopes(s => ({ ...s, [c.id]: v })); setProblem(null) }} />
       })}
     </Section>

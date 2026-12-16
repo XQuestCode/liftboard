@@ -1,5 +1,8 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "অভ্যাসের চ্যালেঞ্জ",
+  "Edit challenge": "চ্যালেঞ্জ সম্পাদনা করুন",
+  "Start date": "শুরুর তারিখ",
   "21-day challenge": "২১ দিনের চ্যালেঞ্জ",
   "All habits": "সব অভ্যাস",
   "Habit report": "অভ্যাসের প্রতিবেদন",

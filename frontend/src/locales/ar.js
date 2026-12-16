@@ -1,5 +1,8 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "تحدي العادات",
+  "Edit challenge": "تعديل التحدي",
+  "Start date": "تاريخ البدء",
   "21-day challenge": "تحدي 21 يومًا",
   "All habits": "جميع العادات",
   "Habit report": "تقرير العادات",

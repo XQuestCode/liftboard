@@ -1,5 +1,8 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Виклик звичок",
+  "Edit challenge": "Редагувати виклик",
+  "Start date": "Дата початку",
   "21-day challenge": "Виклик на 21 день",
   "All habits": "Усі звички",
   "Habit report": "Звіт про звички",

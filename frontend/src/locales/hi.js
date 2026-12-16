@@ -1,5 +1,8 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "आदत की चुनौती",
+  "Edit challenge": "चुनौती संपादित करें",
+  "Start date": "शुरू होने की तारीख",
   "21-day challenge": "21 दिन की चुनौती",
   "All habits": "सभी आदतें",
   "Habit report": "आदतों की रिपोर्ट",

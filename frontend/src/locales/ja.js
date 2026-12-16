@@ -1,5 +1,8 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "習慣チャレンジ",
+  "Edit challenge": "チャレンジを編集",
+  "Start date": "開始日",
   "21-day challenge": "21日間チャレンジ",
   "All habits": "すべての習慣",
   "Habit report": "習慣レポート",

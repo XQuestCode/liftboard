@@ -69,7 +69,7 @@ it('offers only sections with data, starts them off and sends the selection to t
   }
   act(() => root.render(<ReportSheet close={close} />))
   const toggles = [...host.querySelectorAll('[role=switch]')]
-  expect(toggles.map(el => el.getAttribute('aria-label'))).toEqual(['Advanced metrics', 'Habit report', '21-day challenge'])
+  expect(toggles.map(el => el.getAttribute('aria-label'))).toEqual(['Advanced metrics', 'Habit report', 'Habit challenge'])
   expect(toggles.every(el => el.getAttribute('aria-checked') === 'false')).toBe(true)
   act(() => toggles[1].click())
   act(() => button('7 days').click())

@@ -1,5 +1,8 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "습관 챌린지",
+  "Edit challenge": "챌린지 수정",
+  "Start date": "시작일",
   "21-day challenge": "21일 챌린지",
   "All habits": "모든 습관",
   "Habit report": "습관 보고서",

@@ -1,5 +1,8 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "Habit challenge": "Thử thách thói quen",
+  "Edit challenge": "Chỉnh sửa thử thách",
+  "Start date": "Ngày bắt đầu",
   "21-day challenge": "Thử thách 21 ngày",
   "All habits": "Tất cả thói quen",
   "Habit report": "Báo cáo thói quen",

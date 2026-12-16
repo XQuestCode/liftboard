@@ -56,7 +56,7 @@ export function ReportSheet({ close }) {
     {[
       ['metrics', 'scale', t('Advanced metrics')],
       ['habits', 'calendar', t('Habit report')],
-      ['challenges', 'target', t('21-day challenge')],
+      ['challenges', 'target', t('Habit challenge')],
     ].map(([key, icon, label]) => available[key] && <Row className="report-option" key={key} icon={icon} title={label}>
       <Switch aria-label={label} checked={!!include[key]} onChange={checked => setInclude(prev => ({ ...prev, [key]: checked }))} />
     </Row>)}

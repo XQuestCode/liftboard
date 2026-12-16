@@ -1,5 +1,8 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Tantangan kebiasaan",
+  "Edit challenge": "Edit tantangan",
+  "Start date": "Tanggal mulai",
   "21-day challenge": "Tantangan 21 hari",
   "All habits": "Semua kebiasaan",
   "Habit report": "Laporan kebiasaan",

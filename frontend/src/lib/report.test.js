@@ -253,3 +253,19 @@ describe('optional performance report sections', () => {
     for (const key of Object.keys(include)) expect(none[key]).toBeUndefined()
   })
 })
+
+it('prints the edited challenge window, target and duration with counts scoped to the selected dates', () => {
+  const S = { workouts: [], habitChallenge: { id: 'brush', start: '2026-10-11', duration: 30 },
+    habitChecks: { '2026-10-11:brush': { done: true }, '2026-10-13:brush': { done: true } } }
+  const opts = { today: '2026-10-20', from: '2026-10-12', to: '2026-10-14', range: 'custom', include: { challenges: true } }
+  const html = reportPrintHTML(S, opts)
+  expect(html).toContain('Brush teeth · 30 days')
+  expect(html).not.toContain('21-day challenge')
+  expect(html).toContain('1/3')
+  expect(reportData(S, opts).challenges).toMatchObject([{ start: '2026-10-11', end: '2026-11-09', duration: 30, count: 1, missed: 2, offset: 1 }])
+  S.habitChallenge = { all: true, start: '2026-10-13', duration: 365 }
+  const updated = reportPrintHTML(S, opts)
+  expect(updated).toContain('All habits · 365 days')
+  expect(updated).not.toContain('Brush teeth')
+  expect(updated).toContain('0/2')
+})

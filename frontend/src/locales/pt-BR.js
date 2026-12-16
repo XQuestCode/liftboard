@@ -4,6 +4,9 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "Habit challenge": "Desafio de hábitos",
+  "Edit challenge": "Editar desafio",
+  "Start date": "Data de início",
   "21-day challenge": "Desafio de 21 dias",
   "All habits": "Todos os hábitos",
   "Habit report": "Relatório de hábitos",

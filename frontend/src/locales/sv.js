@@ -1,5 +1,8 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Vaneutmaning",
+  "Edit challenge": "Redigera utmaning",
+  "Start date": "Startdatum",
   "21-day challenge": "21-dagarsutmaning",
   "All habits": "Alla vanor",
   "Habit report": "Vanerapport",

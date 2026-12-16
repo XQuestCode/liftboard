@@ -4,7 +4,7 @@ import { getState } from './state.js'
 import { t } from './i18n.js'
 import { writePlan } from './routine-tools.js'
 import { todayISO, uid } from '../../frontend/src/lib/format.ts'
-import { starterHabits, habitsForDay, checkHabit, habitChallenge, challengesInRange, closeChallenge } from '../../frontend/src/lib/habits.js'
+import { starterHabits, habitsForDay, checkHabit, habitChallenge, challengesInRange, closeChallenge, challengeSetup, CHALLENGE_DAYS, MAX_CHALLENGE_DAYS } from '../../frontend/src/lib/habits.js'
 import { habitReport } from '../../frontend/src/lib/habit-report.js'
 
 const starters = starterHabits(key => key)
@@ -22,7 +22,7 @@ function daily(S, day, today) {
 
 export const getHabits = {
   name: 'get_habits',
-  description: 'List the daily checklist with ids and check marks on a date, plus the current 21-day challenge through today.',
+  description: 'List the daily checklist with ids and check marks on a date, plus the current habit challenge through today.',
   schema: { date },
   handler: p => {
     const S = getState()
@@ -33,7 +33,7 @@ export const getHabits = {
 
 export const getHabitReport = {
   name: 'get_habit_report',
-  description: 'Calendar week, month or year containing date. Includes daily and per-habit counts, fully completed days and 21-day challenges. Challenge counts cover only days in the period. Future dates are excluded from totals.',
+  description: 'Calendar week, month or year containing date. Includes daily and per-habit counts, fully completed days and habit challenges. Challenge counts cover only days in the period. Future dates are excluded from totals.',
   schema: { period: z.enum(['week', 'month', 'year']), date },
   handler: p => {
     const S = getState()
@@ -52,9 +52,16 @@ function write(name, description, schema, apply) {
     handler: (p, { env = process.env, fetchImpl } = {}) => {
       const today = todayISO(), now = Date.now(), id = uid()
       const day = schema.date && p.date || today
+      let originalChallenge
       return writePlan({
         env, fetchImpl, dryRun: p.dry_run === true,
         change: S => {
+          // A retry on a fresh revision must never replace another device's challenge edit.
+          if (name === 'manage_habit_challenge') {
+            const current = JSON.stringify(S.habitChallenge ?? null)
+            originalChallenge ??= current
+            if (current !== originalChallenge) return problem('action', 'challenge changed, read get_habits before trying again')
+          }
           if (day > today) return problem('date', 'not in the future')
           const rows = habitsForDay(S, day, starters).rows
           return apply(S, p, { day, today, now, rows, id }) || { what: name }
@@ -121,22 +128,38 @@ export const removeHabit = write('remove_habit',
   })
 
 export const manageChallenge = write('manage_habit_challenge',
-  'Start a 21-day challenge today for one habit id or "all" daily habits. To stop or dismiss the current challenge, confirm with the user and supply its start date and target from get_habits. Keeps history.',
-  { action: z.enum(['start', 'stop']), target: habitId, start: isoDate().optional(), confirmed: z.boolean().optional() },
-  (S, p, { today, rows, now }) => {
+  'Start, update or stop the current habit challenge. Start defaults to today and 21 days. To update, supply only the changes to target, start or duration. Check marks stay intact. Preview the recalculated score with dry_run. To stop, confirm with the user and supply the current target and start from get_habits.',
+  {
+    action: z.enum(['start', 'update', 'stop']),
+    target: z.string().min(1).max(128).optional().describe('An active habit id from get_habits or "all". Required for start and stop.'),
+    start: isoDate().optional().describe('First day, YYYY-MM-DD. Past or future dates are allowed.'),
+    duration: z.number().int().min(1).max(MAX_CHALLENGE_DAYS).optional().describe('Number of calendar days, including the start date.'),
+    confirmed: z.boolean().optional(),
+  },
+  (S, p, { today, now }) => {
     const run = S.habitChallenge
+    const currentTarget = run?.all ? 'all' : run?.id
     if (p.action === 'stop') {
-      if (!p.confirmed || !run || run.start !== p.start || (run.all ? 'all' : run.id) !== p.target) {
+      if (!p.confirmed || !run || run.start !== p.start || currentTarget !== p.target || p.duration != null && p.duration !== (run.duration ?? CHALLENGE_DAYS)) {
         return problem('start', 'confirm the current challenge, target and start date before stopping')
       }
       closeChallenge(S, today, now)
       return
     }
-    if (run) return problem('action', 'a challenge is already on the calendar, inspect get_habits before closing it')
-    if (p.start && p.start !== today) return problem('start', 'new challenges start today')
-    const all = p.target === 'all'
-    if (!rows.some(r => !r.removed && (all || r.id === p.target))) return problem('target', 'choose an active habit or all')
-    S.habitChallenge = all ? { all: true, start: today } : { id: p.target, start: today }
+    if (p.action === 'start' && run) return problem('action', 'a challenge exists, use update to change it')
+    if (p.action === 'update') {
+      if (!run) return problem('action', 'no current challenge to update')
+      if (!p.target && !p.start && p.duration == null) return problem('action', 'supply target, start or duration')
+    }
+    const { config, error, earliest } = challengeSetup(S, starters, today, {
+      target: p.target ?? currentTarget,
+      start: p.start ?? run?.start ?? today,
+      duration: p.duration ?? run?.duration ?? CHALLENGE_DAYS,
+    })
+    if (error === 'target') return problem(error, 'choose an active habit or all')
+    if (error === 'start') return problem(error, earliest ? 'choose a start on or after ' + earliest : 'invalid challenge dates')
+    if (error) return problem(error, 'choose a whole number of days from 1 to ' + MAX_CHALLENGE_DAYS)
+    S.habitChallenge = config
   })
 
 export const HABIT_WRITES = [addHabit, updateHabit, logHabits, removeHabit, manageChallenge]

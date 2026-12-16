@@ -1,5 +1,8 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Habit challenge": "Įpročių iššūkis",
+  "Edit challenge": "Redaguoti iššūkį",
+  "Start date": "Pradžios data",
   "21-day challenge": "21 dienos iššūkis",
   "All habits": "Visi įpročiai",
   "Habit report": "Įpročių ataskaita",

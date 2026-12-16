@@ -2,6 +2,9 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "Habit challenge": "Sfida delle abitudini",
+  "Edit challenge": "Modifica sfida",
+  "Start date": "Data di inizio",
   "21-day challenge": "Sfida di 21 giorni",
   "All habits": "Tutte le abitudini",
   "Habit report": "Resoconto abitudini",

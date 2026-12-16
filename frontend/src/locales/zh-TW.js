@@ -1,4 +1,7 @@
 export default {
+  "Habit challenge": "習慣挑戰",
+  "Edit challenge": "編輯挑戰",
+  "Start date": "開始日期",
   "21-day challenge": "21 天挑戰",
   "All habits": "全部習慣",
   "Habit report": "習慣報告",
