@@ -1,0 +1,62 @@
+# CodeRabbit (https://coderabbit.ai): AI review of every pull request on XQuestCode/liftboard.
+# Schema: https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: 'Be brief and concrete. Flag real bugs, security and data-loss risks first; skip style nits the code already settles.'
+early_access: false
+
+reviews:
+  profile: chill                  # fewer, higher-signal comments
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  poem: false
+  sequence_diagrams: false
+  changed_files_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+    # xquest is live (liftboard.xquest.dev), beta is dev.liftboard.xquest.dev: both deploy on merge.
+    base_branches: ['xquest', 'beta']
+  path_filters:
+    - '!**/*.json.gz'
+    - '!frontend/src/locales/**'         # 29 translation packs, generated
+    - '!frontend/src/instr/**'
+    - '!frontend/src/exercise-names/**'
+    - '!frontend/src/exercise-desc/**'
+    - '!catalogue/**'
+    - '!package-lock.json'
+    - '!**/package-lock.json'
+  path_instructions:
+    - path: '**/*'
+      instructions: |
+        Public repo (AGPL-3.0). Flag any secret, token, private key, password, personal email or
+        real user data committed in the diff. Secrets belong in .env (git-ignored) or /etc files.
+    - path: 'api/**/*.js'
+      instructions: |
+        Node ESM server, no framework. Check auth on every route (readSession for the app,
+        tokenAuth + allows(scopes, …) for tokens), input validation, and that writes to
+        xquest.db stay inside db.tx. Schema changes must be new numbered MIGRATIONS entries in
+        api/xquest/db.js, never edits to old ones. New routes need an api/openapi.yaml entry.
+        Outbound requests must not send any user's personal details.
+    - path: 'scripts/**'
+      instructions: |
+        Deploy scripts run on the production VPS (blue/green, flock-guarded). Flag anything that
+        could cause downtime, delete data/, block outbound HTTPS, or touch the
+        claude-remote-control service.
+    - path: 'frontend/src/**/*.{js,jsx,ts,tsx}'
+      instructions: |
+        React PWA also shipped as a Capacitor app. User-facing strings go through t() so they
+        can be translated. Watch for missing cleanup in effects and stale async results.
+    - path: 'mcp/**'
+      instructions: |
+        MCP server for Claude. Read tools need the 'view' scope, write tools 'apply'; tool
+        descriptions are what the model reads, so they must be accurate.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: local
