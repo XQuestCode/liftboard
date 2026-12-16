@@ -69,6 +69,9 @@ import { oidcRoutes } from './oidc/routes.js';
 import { nutritionRoutes } from './nutrition/routes.js';   // xquest: diet, water, supplements
 import { createLiveEvents } from './xquest/live-events.js';   // xquest: the open app hears what changed
 import { createNutritionStore } from './nutrition/store.js';
+import { foodRoutes } from './nutrition/foods-routes.js';      // xquest: food search + barcodes (from openNutrition)
+import { createFoodCatalog } from './nutrition/catalog.js';
+import { createBarcodeLookup } from './nutrition/barcode.js';
 import { openXquestDb } from './xquest/db.js';                // xquest: SQLite for the fork's own data
 import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
 import { createActivityStore } from './analytics/store.js';   // xquest
@@ -1342,6 +1345,12 @@ const TOKEN_WRITES = createWindow({ max: Math.max(1, +(process.env.TOKEN_WRITES_
 setInterval(() => { TOKEN_READS.sweep(); TOKEN_WRITES.sweep(); }, 60000).unref();
 const xquestDb = openXquestDb(DATA);   // xquest: data/xquest.db
 const nutritionStore = createNutritionStore(xquestDb, { dataDir: DATA });   // xquest
+// xquest: the USDA catalogue loads on first search (a few MB in memory); barcodes go to Open Food
+// Facts with a User-Agent naming the app, never a person. FOOD_BARCODES=0 turns lookups off.
+let foodCatalog = null;
+const foodCatalogLazy = { search: (q, o) => (foodCatalog ||= createFoodCatalog()).search(q, o), get: id => (foodCatalog ||= createFoodCatalog()).get(id) };
+const barcodeLookup = process.env.FOOD_BARCODES === '0' ? null
+  : createBarcodeLookup({ db: xquestDb, userAgent: `Liftboard (${ORIGIN})` });
 const friendsStore = createFriendsStore(xquestDb);   // xquest
 const activityStore = createActivityStore(xquestDb);   // xquest: usage counts for Analytics
 const feedbackStore = createFeedbackStore(xquestDb);   // xquest: Send feedback
@@ -3702,6 +3711,7 @@ const routes = {
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
   ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit, changed: uid => liveEvents.emit(uid, 'nutrition'),
     photoFile: (uid, hash) => (HASH_RE.test(hash) ? MEDIA.file(uid, hash) : null), sendPhoto: sendMediaFile }),
+  ...foodRoutes({ json, readSession, tokenAuth, catalog: foodCatalogLazy, barcodes: barcodeLookup, usage: uid => nutritionStore.usage(uid) }),   // xquest
   ...feedbackRoutes({ json, readBody, readSession, store: feedbackStore }),   // xquest: Send feedback
   /* ---------- friends (xquest addition, friends/routes.js) ---------- */
   ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest

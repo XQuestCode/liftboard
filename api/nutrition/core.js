@@ -222,6 +222,17 @@ function cleanFood(input, prev = null, doc = null) {
   if (has(input, 'amount')) f.amount = str(input.amount, 40);
   for (const k of ['kcal', 'protein', 'carbs', 'fat']) if (has(input, k)) f[k] = num(input[k], k, k === 'kcal' ? 20000 : 2000);
   if (has(input, 'note')) f.note = str(input.note, LIMITS.note);
+  // Where the numbers came from: a catalogue food (usda:…, off:…) and the grams eaten, so the
+  // app can offer it again and the reports can name good sources. Null clears it.
+  if (has(input, 'ref')) {
+    const r = input.ref;
+    if (r === null) delete f.ref;
+    else {
+      const id = typeof r?.id === 'string' && /^(usda|off):[0-9A-Za-z_-]{1,40}$/.test(r.id) ? r.id : null;
+      if (!id) throw bad('ref must be { id: "usda:…" or "off:…", g }');
+      f.ref = { id, g: num(r.g, 'ref.g', 10000) };
+    }
+  }
   if (doc && has(input, 'nutrients')) {
     const n = cleanNutrientAmounts(doc, input.nutrients, f.n || {});
     if (Object.keys(n).length) f.n = n; else delete f.n;

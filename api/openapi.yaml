@@ -6100,6 +6100,62 @@ paths:
         '401': { $ref: '#/components/responses/TokenRefused' }
         '403': { description: The token may not see nutrition. }
         '404': { description: No meal of this profile has that photo. }
+  /api/foods/search:
+    get:
+      tags: [data]
+      operationId: foodsSearch
+      summary: Foods from the USDA catalogue by name (per 100 g), the ones this profile logs often first
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 2, maxLength: 100 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+        - { name: locale, in: query, schema: { type: string } }
+      responses:
+        '200': { description: The foods found., content: { application/json: { schema: { type: object } } } }
+        '400': { description: q is shorter than 2 letters. }
+        '401': { description: Not signed in. }
+        '503': { description: The catalogue is not loaded. }
+  /api/foods/barcode:
+    get:
+      tags: [data]
+      operationId: foodsBarcode
+      summary: A packaged food from Open Food Facts by its barcode (EAN-13, EAN-8, UPC-A, UPC-E)
+      parameters:
+        - { name: code, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: The product as a food per 100 g or 100 ml., content: { application/json: { schema: { type: object } } } }
+        '400': { description: Not a barcode. }
+        '401': { description: Not signed in. }
+        '404': { description: Open Food Facts does not know the product. }
+        '429': { description: Too many scans this minute. }
+        '502': { description: Open Food Facts answered with an error. }
+        '503': { description: Lookups are busy or off. }
+        '504': { description: Open Food Facts did not answer. }
+  /api/token/foods/search:
+    get:
+      tags: [tokens]
+      operationId: tokenFoodsSearch
+      summary: Food search for a token with Nutrition at See (an AI looking up real numbers)
+      security: [{ tokenAuth: [] }]
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 2, maxLength: 100 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+      responses:
+        '200': { description: The foods found., content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not see nutrition. }
+  /api/token/foods/barcode:
+    get:
+      tags: [tokens]
+      operationId: tokenFoodsBarcode
+      summary: Barcode lookup for a token with Nutrition at See
+      security: [{ tokenAuth: [] }]
+      parameters:
+        - { name: code, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: The product as a food., content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/TokenRefused' }
+        '403': { description: The token may not see nutrition. }
+        '404': { description: Open Food Facts does not know the product. }
   /api/friends:
     get:
       tags: [data]

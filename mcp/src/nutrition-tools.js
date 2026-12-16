@@ -67,6 +67,7 @@ export const NUTRITION_TOOLS = [
         carbs: amount(2000, 'grams').optional(),
         fat: amount(2000, 'grams').optional(),
         nutrients: nutrientAmounts().optional(),
+        ref: z.object({ id: z.string().regex(/^(usda|off):[0-9A-Za-z_-]{1,40}$/), g: z.number().min(0).max(10000) }).optional().describe('the search_foods food this came from and the grams eaten'),
         note: z.string().max(500).optional(),
       })).min(1).max(30),
     },
@@ -182,6 +183,7 @@ NUTRITION_TOOLS.push(
         carbs: amount(2000, 'grams').optional(),
         fat: amount(2000, 'grams').optional(),
         nutrients: nutrientAmounts().optional(),
+        ref: z.object({ id: z.string().regex(/^(usda|off):[0-9A-Za-z_-]{1,40}$/), g: z.number().min(0).max(10000) }).optional().describe('the search_foods food this came from and the grams eaten'),
         note: z.string().max(500).optional(),
       })).min(1).max(30),
       note: z.string().max(500).optional(),
@@ -212,6 +214,26 @@ NUTRITION_TOOLS.push(
     },
   },
   {
+    name: 'search_foods',
+    description: 'Look foods up in the food database instead of estimating: `query` searches about 13,600 USDA foods by name (any language works best in English, e.g. "oats rolled dry"), `barcode` finds a packaged product in Open Food Facts (the digits under the bars). Each food comes per 100 g (or 100 ml for drinks) with kcal, protein, carbs, fat, fiber, sugar, other nutrients in `n` (mg or mcg as usual for each) and typical portions in grams. Scale to what was eaten, then log it with log_food or log_meal, passing ref { id, g } so the app knows the source.',
+    schema: {
+      query: z.string().min(2).max(100).optional(),
+      barcode: z.string().regex(/^[\d\s-]{8,20}$/).optional(),
+      limit: z.number().int().min(1).max(20).optional().describe('default 8, for query'),
+    },
+    handler: async ({ query, barcode, limit }) => {
+      if (!query === !barcode) throw fail('EINVALID', 'give either query or barcode')
+      const cfg = apiConfig()
+      const base = isScoped(cfg.token) ? '/api/token/foods/' : '/api/foods/'
+      const r = await apiFetch(cfg, base + (barcode
+        ? 'barcode?code=' + encodeURIComponent(barcode.replace(/[\s-]/g, ''))
+        : 'search?' + new URLSearchParams({ q: query, limit: String(limit || 8) })))
+      if (r.status === 404) return { found: false, note: 'Open Food Facts does not know this product: estimate it, or ask the user for the label.' }
+      if (r.status >= 400) throw fail('EAPI', r.body?.error || 'the food lookup failed')
+      return barcode ? { found: true, food: r.body.food, source: r.body.source } : { foods: r.body.foods, source: r.body.source }
+    },
+  },
+  {
     name: 'copy_meal',
     description: 'Log a meal again: copies the foods of `meal` on `from` to `date` (default today), as `toMeal` (default the same meal). For "same breakfast as yesterday". Photos are not copied.',
     schema: { from: date(), meal: z.enum(MEALS), date: date().optional(), toMeal: z.enum(MEALS).optional() },
@@ -219,7 +241,7 @@ NUTRITION_TOOLS.push(
   },
 )
 
-export const NUTRITION_NEEDS = Object.fromEntries(NUTRITION_TOOLS.map(t => [t.name, ['nutrition', ['get_nutrition', 'get_meal_photos'].includes(t.name) ? 'view' : 'apply']]))
-const NUTRITION_READS = ['get_nutrition', 'get_meal_photos']
+const NUTRITION_READS = ['get_nutrition', 'get_meal_photos', 'search_foods']
+export const NUTRITION_NEEDS = Object.fromEntries(NUTRITION_TOOLS.map(t => [t.name, ['nutrition', NUTRITION_READS.includes(t.name) ? 'view' : 'apply']]))
 export const NUTRITION_WRITES = NUTRITION_TOOLS.filter(t => !NUTRITION_READS.includes(t.name)).map(t => t.name)
-export const NUTRITION_INSTRUCTIONS = 'It also keeps their diet: food with kcal and macros plus the nutrients they track (caffeine, micronutrients, whatever they added), water, and supplements such as creatine (get_nutrition first; log_meal for a breakfast, lunch, dinner or snack of several foods, log_food for single foods, log_water, log_supplement; get_meal_photos to look at the photos they took of a meal and log what is on the plate; copy_meal to repeat one; save_supplement and remove_supplement to manage their supplement list; save_nutrient and remove_nutrient for what they track; set_nutrition_targets for daily goals).'
+export const NUTRITION_INSTRUCTIONS = 'It also keeps their diet: food with kcal and macros plus the nutrients they track (caffeine, micronutrients, whatever they added), water, and supplements such as creatine (get_nutrition first; log_meal for a breakfast, lunch, dinner or snack of several foods, log_food for single foods, log_water, log_supplement; get_meal_photos to look at the photos they took of a meal and log what is on the plate; copy_meal to repeat one; search_foods to look up real numbers by name or barcode rather than estimate; save_supplement and remove_supplement to manage their supplement list; save_nutrient and remove_nutrient for what they track; set_nutrition_targets for daily goals).'
