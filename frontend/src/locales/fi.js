@@ -6421,5 +6421,20 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Kirjaa koko ateria kerralla: aamiainen, lounas, päivällinen tai välipala useilla ruoilla, jokaisella aterialla oma yhteissumma.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Lisää aterialle kuvia lautasestasi. Tekoälysi voi katsoa niitä ja kirjata, mitä se näkee.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Sama kuin eilen: kirjaa eilinen ateria uudelleen yhdellä napautuksella."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Sama kuin eilen: kirjaa eilinen ateria uudelleen yhdellä napautuksella.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Ruoat",
+  "{0} kcal per {1}": "{0} kcal / {1}",
+  "Type my own numbers": "Syötä omat lukemat",
+  "Scan a barcode": "Skannaa viivakoodi",
+  "That product is not in Open Food Facts yet: type it in instead.": "Tuotetta ei vielä löydy Open Food Factsista: kirjoita se itse.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Factsissa ei ole vielä lukuja tälle.",
+  "Could not look that up": "Hakeminen ei onnistunut",
+  "Videos": "Videot",
+  "How to set up Liftboard": "Näin otat Liftboardin käyttöön",
+  "From first visit to logging with Claude · YouTube": "Ensikäynnistä kirjaamiseen Clauden kanssa · YouTube",
+  "Liftboard on YouTube": "Liftboard YouTubessa",
+  "Watch it done step by step": "Katso vaihe vaiheelta",
+  "Video on YouTube": "Video YouTubessa",
+  "Watch the setup video": "Katso käyttöönottovideo"
 }

@@ -6518,5 +6518,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Записывай весь приём пищи сразу: завтрак, обед, ужин или перекус из нескольких продуктов, у каждого приёма пищи свой итог.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Добавляй к приёму пищи фото своей тарелки. Твой ИИ может посмотреть на них и записать то, что видит.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Как вчера: запиши вчерашний приём пищи ещё раз одним касанием."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Как вчера: запиши вчерашний приём пищи ещё раз одним касанием.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Продукты",
+  "{0} kcal per {1}": "{0} kcal на {1}",
+  "Type my own numbers": "Ввести свои значения",
+  "Scan a barcode": "Сканировать штрихкод",
+  "That product is not in Open Food Facts yet: type it in instead.": "Этого продукта пока нет в Open Food Facts: введи его вручную.",
+  "Open Food Facts has no numbers for this one yet.": "В Open Food Facts пока нет данных для этого продукта.",
+  "Could not look that up": "Не удалось найти",
+  "Videos": "Видео",
+  "How to set up Liftboard": "Как настроить Liftboard",
+  "From first visit to logging with Claude · YouTube": "От первого визита до записи с Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard на YouTube",
+  "Watch it done step by step": "Посмотри, как это сделать шаг за шагом",
+  "Video on YouTube": "Видео на YouTube",
+  "Watch the setup video": "Смотреть видео о настройке",
+  "Camera permission is needed to scan. Enable it in Settings.": "Для сканирования нужен доступ к камере. Включи его в Настройках.",
+  "Scanning is not available on this device.": "Сканирование недоступно на этом устройстве.",
+  "Could not start the scanner": "Не удалось запустить сканер"
 }

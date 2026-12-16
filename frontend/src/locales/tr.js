@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Bütün bir öğünü tek seferde kaydet: birden fazla yiyecekle kahvaltı, öğle yemeği, akşam yemeği veya atıştırmalık, her öğünün kendi toplamıyla.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Öğüne tabağının fotoğraflarını ekle. Yapay zekân onlara bakıp gördüğünü kaydedebilir.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Dünküyle aynı: dünkü öğünü tek dokunuşla yeniden kaydet."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Dünküyle aynı: dünkü öğünü tek dokunuşla yeniden kaydet.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Yiyecekler",
+  "{0} kcal per {1}": "{1} başına {0} kcal",
+  "Type my own numbers": "Kendi değerlerimi gireyim",
+  "Scan a barcode": "Barkod tara",
+  "That product is not in Open Food Facts yet: type it in instead.": "Bu ürün henüz Open Food Facts'te yok: onun yerine kendin gir.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts'te bunun için henüz değer yok.",
+  "Could not look that up": "Aranamadı",
+  "Videos": "Videolar",
+  "How to set up Liftboard": "Liftboard nasıl kurulur",
+  "From first visit to logging with Claude · YouTube": "İlk ziyaretten Claude ile kayda kadar · YouTube",
+  "Liftboard on YouTube": "YouTube'da Liftboard",
+  "Watch it done step by step": "Adım adım nasıl yapıldığını izle",
+  "Video on YouTube": "YouTube'da video",
+  "Watch the setup video": "Kurulum videosunu izle",
+  "Camera permission is needed to scan. Enable it in Settings.": "Taramak için kamera izni gerekiyor. Ayarlar'dan aç.",
+  "Scanning is not available on this device.": "Bu cihazda tarama kullanılamıyor.",
+  "Could not start the scanner": "Tarayıcı başlatılamadı"
 }

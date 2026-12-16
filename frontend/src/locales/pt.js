@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Regista uma refeição inteira de uma vez: pequeno-almoço, almoço, jantar ou lanche com vários alimentos, cada refeição com o seu próprio total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adiciona fotografias do teu prato a uma refeição. A tua IA pode vê-las e registar o que vê.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Igual a ontem: regista novamente a refeição de ontem com um toque."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual a ontem: regista novamente a refeição de ontem com um toque.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Alimentos",
+  "{0} kcal per {1}": "{0} kcal por {1}",
+  "Type my own numbers": "Escrever os meus próprios valores",
+  "Scan a barcode": "Ler um código de barras",
+  "That product is not in Open Food Facts yet: type it in instead.": "Esse produto ainda não está no Open Food Facts: escreve-o tu.",
+  "Open Food Facts has no numbers for this one yet.": "O Open Food Facts ainda não tem valores para este.",
+  "Could not look that up": "Não foi possível pesquisar",
+  "Videos": "Vídeos",
+  "How to set up Liftboard": "Como configurar o Liftboard",
+  "From first visit to logging with Claude · YouTube": "Da primeira visita ao registo com o Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard no YouTube",
+  "Watch it done step by step": "Vê como se faz passo a passo",
+  "Video on YouTube": "Vídeo no YouTube",
+  "Watch the setup video": "Ver o vídeo de configuração",
+  "Camera permission is needed to scan. Enable it in Settings.": "É preciso permissão da câmara para ler. Ativa-a nas Definições.",
+  "Scanning is not available on this device.": "A leitura não está disponível neste dispositivo.",
+  "Could not start the scanner": "Não foi possível iniciar o leitor"
 }

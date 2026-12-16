@@ -6543,5 +6543,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registra un àpat sencer de cop: esmorzar, dinar, sopar o berenar amb diversos aliments, cada àpat amb el seu total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Afegeix fotos del teu plat a un àpat. La teva IA les pot mirar i registrar el que hi veu.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Igual que ahir: torna a registrar l'àpat d'ahir amb un toc."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual que ahir: torna a registrar l'àpat d'ahir amb un toc.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Aliments",
+  "{0} kcal per {1}": "{0} kcal per {1}",
+  "Type my own numbers": "Escriure els meus números",
+  "Scan a barcode": "Escaneja un codi de barres",
+  "That product is not in Open Food Facts yet: type it in instead.": "Aquest producte encara no és a Open Food Facts: escriu-lo tu.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts encara no té dades d'aquest producte.",
+  "Could not look that up": "No s'ha pogut cercar",
+  "Videos": "Vídeos",
+  "How to set up Liftboard": "Com configurar Liftboard",
+  "From first visit to logging with Claude · YouTube": "De la primera visita a registrar amb Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard a YouTube",
+  "Watch it done step by step": "Mira-ho fet pas a pas",
+  "Video on YouTube": "Vídeo a YouTube",
+  "Watch the setup video": "Mira el vídeo de configuració",
+  "Camera permission is needed to scan. Enable it in Settings.": "Cal permís de càmera per escanejar. Activa'l a Configuració.",
+  "Scanning is not available on this device.": "L'escaneig no està disponible en aquest dispositiu.",
+  "Could not start the scanner": "No s'ha pogut iniciar l'escàner"
 }

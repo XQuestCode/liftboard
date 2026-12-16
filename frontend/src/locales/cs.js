@@ -6480,5 +6480,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Zapiš celé jídlo najednou: snídani, oběd, večeři nebo svačinu s více potravinami, každé jídlo s vlastním součtem.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Přidej k jídlu fotky svého talíře. Tvoje AI se na ně může podívat a zapsat, co na nich vidí.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Stejně jako včera: zapiš včerejší jídlo znovu jedním klepnutím."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Stejně jako včera: zapiš včerejší jídlo znovu jedním klepnutím.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Potraviny",
+  "{0} kcal per {1}": "{0} kcal na {1}",
+  "Type my own numbers": "Zadat vlastní čísla",
+  "Scan a barcode": "Naskenovat čárový kód",
+  "That product is not in Open Food Facts yet: type it in instead.": "Tento produkt zatím v Open Food Facts není: zadej ho ručně.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts pro tenhle zatím nemá žádná čísla.",
+  "Could not look that up": "Nepodařilo se to vyhledat",
+  "Videos": "Videa",
+  "How to set up Liftboard": "Jak nastavit Liftboard",
+  "From first visit to logging with Claude · YouTube": "Od první návštěvy po zapisování s Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard na YouTube",
+  "Watch it done step by step": "Podívej se, jak se to dělá krok za krokem",
+  "Video on YouTube": "Video na YouTube",
+  "Watch the setup video": "Podívej se na video o nastavení",
+  "Camera permission is needed to scan. Enable it in Settings.": "Ke skenování je potřeba přístup ke kameře. Povol ho v Nastavení.",
+  "Scanning is not available on this device.": "Skenování není na tomto zařízení dostupné.",
+  "Could not start the scanner": "Skener se nepodařilo spustit"
 }

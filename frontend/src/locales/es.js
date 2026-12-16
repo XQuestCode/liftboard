@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registra una comida completa de una vez: desayuno, almuerzo, cena o un tentempié con varios alimentos, cada comida con su propio total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Añade fotos de tu plato a una comida. Tu IA puede verlas y registrar lo que ve.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Igual que ayer: vuelve a registrar la comida de ayer con un toque."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual que ayer: vuelve a registrar la comida de ayer con un toque.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Alimentos",
+  "{0} kcal per {1}": "{0} kcal por {1}",
+  "Type my own numbers": "Escribir mis propios números",
+  "Scan a barcode": "Escanear un código de barras",
+  "That product is not in Open Food Facts yet: type it in instead.": "Ese producto aún no está en Open Food Facts: escríbelo tú.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts aún no tiene datos de este.",
+  "Could not look that up": "No se pudo buscar",
+  "Videos": "Vídeos",
+  "How to set up Liftboard": "Cómo configurar Liftboard",
+  "From first visit to logging with Claude · YouTube": "De la primera visita a registrar con Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard en YouTube",
+  "Watch it done step by step": "Míralo hecho paso a paso",
+  "Video on YouTube": "Vídeo en YouTube",
+  "Watch the setup video": "Ver el vídeo de configuración",
+  "Camera permission is needed to scan. Enable it in Settings.": "Se necesita permiso de cámara para escanear. Actívalo en Ajustes.",
+  "Scanning is not available on this device.": "El escaneo no está disponible en este dispositivo.",
+  "Could not start the scanner": "No se pudo iniciar el escáner"
 }

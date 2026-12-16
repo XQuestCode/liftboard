@@ -6534,5 +6534,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Trag eine ganze Mahlzeit auf einmal ein: Frühstück, Mittagessen, Abendessen oder einen Snack mit mehreren Lebensmitteln, jede Mahlzeit mit eigener Summe.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Füg einer Mahlzeit Fotos deines Tellers hinzu. Deine KI kann sie ansehen und eintragen, was sie sieht.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Wie gestern: Trag die Mahlzeit von gestern mit einem Tipp erneut ein."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Wie gestern: Trag die Mahlzeit von gestern mit einem Tipp erneut ein.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Lebensmittel",
+  "{0} kcal per {1}": "{0} kcal pro {1}",
+  "Type my own numbers": "Eigene Werte eingeben",
+  "Scan a barcode": "Barcode scannen",
+  "That product is not in Open Food Facts yet: type it in instead.": "Dieses Produkt ist noch nicht in Open Food Facts: Gib es stattdessen selbst ein.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts hat für dieses Produkt noch keine Werte.",
+  "Could not look that up": "Konnte nicht nachgeschlagen werden",
+  "Videos": "Videos",
+  "How to set up Liftboard": "So richtest du Liftboard ein",
+  "From first visit to logging with Claude · YouTube": "Vom ersten Besuch bis zum Erfassen mit Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard auf YouTube",
+  "Watch it done step by step": "Schau zu, wie es Schritt für Schritt geht",
+  "Video on YouTube": "Video auf YouTube",
+  "Watch the setup video": "Einrichtungsvideo ansehen",
+  "Camera permission is needed to scan. Enable it in Settings.": "Zum Scannen wird Kamerazugriff benötigt. Aktiviere ihn in den Einstellungen.",
+  "Scanning is not available on this device.": "Scannen ist auf diesem Gerät nicht verfügbar.",
+  "Could not start the scanner": "Scanner konnte nicht gestartet werden"
 }

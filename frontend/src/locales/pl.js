@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Zapisz cały posiłek naraz: śniadanie, obiad, kolację lub przekąskę z kilkoma produktami, każdy posiłek z własną sumą.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Dodaj do posiłku zdjęcia swojego talerza. Twoja AI może je obejrzeć i zapisać to, co widzi.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Tak jak wczoraj: zapisz wczorajszy posiłek ponownie jednym dotknięciem."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Tak jak wczoraj: zapisz wczorajszy posiłek ponownie jednym dotknięciem.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Produkty",
+  "{0} kcal per {1}": "{0} kcal na {1}",
+  "Type my own numbers": "Wpiszę własne wartości",
+  "Scan a barcode": "Zeskanuj kod kreskowy",
+  "That product is not in Open Food Facts yet: type it in instead.": "Tego produktu nie ma jeszcze w Open Food Facts: wpisz go ręcznie.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts nie ma jeszcze wartości dla tego produktu.",
+  "Could not look that up": "Nie udało się tego wyszukać",
+  "Videos": "Filmy",
+  "How to set up Liftboard": "Jak skonfigurować Liftboard",
+  "From first visit to logging with Claude · YouTube": "Od pierwszej wizyty do zapisywania z Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard na YouTube",
+  "Watch it done step by step": "Zobacz, jak to zrobić krok po kroku",
+  "Video on YouTube": "Film na YouTube",
+  "Watch the setup video": "Obejrzyj film o konfiguracji",
+  "Camera permission is needed to scan. Enable it in Settings.": "Do skanowania potrzebny jest dostęp do aparatu. Włącz go w Ustawieniach.",
+  "Scanning is not available on this device.": "Skanowanie nie jest dostępne na tym urządzeniu.",
+  "Could not start the scanner": "Nie udało się uruchomić skanera"
 }

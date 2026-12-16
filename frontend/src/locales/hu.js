@@ -6517,5 +6517,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Rögzíts egy teljes étkezést egyszerre: reggelit, ebédet, vacsorát vagy nassolnivalót több étellel, minden étkezés saját összesítéssel.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adj fotókat a tányérodról egy étkezéshez. Az AI-od megnézheti őket, és rögzítheti, amit lát.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Ugyanaz, mint tegnap: rögzítsd újra a tegnapi étkezést egyetlen koppintással."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Ugyanaz, mint tegnap: rögzítsd újra a tegnapi étkezést egyetlen koppintással.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Ételek",
+  "{0} kcal per {1}": "{0} kcal / {1}",
+  "Type my own numbers": "Saját értékek megadása",
+  "Scan a barcode": "Vonalkód beolvasása",
+  "That product is not in Open Food Facts yet: type it in instead.": "Ez a termék még nincs az Open Food Factsben: írd be inkább kézzel.",
+  "Open Food Facts has no numbers for this one yet.": "Az Open Food Factsben még nincsenek adatok ehhez.",
+  "Could not look that up": "Nem sikerült utánanézni",
+  "Videos": "Videók",
+  "How to set up Liftboard": "Így állítsd be a Liftboardot",
+  "From first visit to logging with Claude · YouTube": "Az első látogatástól a Claude-dal való naplózásig · YouTube",
+  "Liftboard on YouTube": "Liftboard a YouTube-on",
+  "Watch it done step by step": "Nézd meg lépésről lépésre",
+  "Video on YouTube": "Videó a YouTube-on",
+  "Watch the setup video": "Nézd meg a beállítási videót",
+  "Camera permission is needed to scan. Enable it in Settings.": "A beolvasáshoz kamera-hozzáférés kell. Engedélyezd a Beállításokban.",
+  "Scanning is not available on this device.": "A beolvasás nem érhető el ezen az eszközön.",
+  "Could not start the scanner": "Nem sikerült elindítani a szkennert"
 }

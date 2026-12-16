@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "식사 전체를 한 번에 기록하세요: 아침, 점심, 저녁, 간식을 여러 음식과 함께, 식사마다 합계가 따로 표시돼요.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "식사에 접시 사진을 추가하세요. AI가 사진을 보고 보이는 음식을 기록할 수 있어요.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "어제와 동일: 어제 먹은 식사를 탭 한 번으로 다시 기록하세요."
+  "Same as yesterday: log yesterday's meal again with one tap.": "어제와 동일: 어제 먹은 식사를 탭 한 번으로 다시 기록하세요.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "음식",
+  "{0} kcal per {1}": "{1}당 {0} kcal",
+  "Type my own numbers": "직접 숫자 입력",
+  "Scan a barcode": "바코드 스캔",
+  "That product is not in Open Food Facts yet: type it in instead.": "이 제품은 아직 Open Food Facts에 없어요. 직접 입력해 주세요.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts에 아직 이 제품의 수치가 없어요.",
+  "Could not look that up": "찾아볼 수 없었어요",
+  "Videos": "동영상",
+  "How to set up Liftboard": "Liftboard 설정 방법",
+  "From first visit to logging with Claude · YouTube": "첫 방문부터 Claude로 기록하기까지 · YouTube",
+  "Liftboard on YouTube": "YouTube의 Liftboard",
+  "Watch it done step by step": "단계별로 따라 해 보기",
+  "Video on YouTube": "YouTube 동영상",
+  "Watch the setup video": "설정 동영상 보기",
+  "Camera permission is needed to scan. Enable it in Settings.": "스캔하려면 카메라 권한이 필요해요. 설정에서 허용해 주세요.",
+  "Scanning is not available on this device.": "이 기기에서는 스캔을 사용할 수 없어요.",
+  "Could not start the scanner": "스캐너를 시작할 수 없었어요"
 }

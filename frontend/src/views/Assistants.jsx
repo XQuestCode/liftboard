@@ -21,6 +21,7 @@ import Icon from '../components/Icon.jsx'
 import { Section, Row, Button } from '../components/ui.jsx'
 import { helpPrompt, startPrompt } from '../lib/ai-prompts.js'   // xquest
 import '../components/xquest-cards.css'   // xquest
+import { SETUP_VIDEO, videosShown, openVideo } from '../lib/liftboard-videos.js'   // xquest
 import { AI_PLAN_PROMPTS } from '../components/SplitBuilder.jsx'   // xquest
 import '../components/split-builder.css'   // xquest
 
@@ -102,6 +103,9 @@ export default function Assistants() {
         <li><span className="as-n" aria-hidden="true">2</span><span>{t('Then open Claude, ChatGPT or Gemini in their own app or website, not in Liftboard. Liftboard has no chat box.')}</span></li>
         <li><span className="as-n" aria-hidden="true">3</span><span>{t('Talk to it there like you always do. It writes into Liftboard for you, and you see it here in a few seconds.')}</span></li>
       </ol>
+      {videosShown() && <button type="button" className="xq-video" onClick={() => openVideo(SETUP_VIDEO)}>
+        <Icon name="play" /><span>{t('Watch it done step by step')}<i>{t('Video on YouTube')}</i></span>
+      </button>}
       <div className="as-how-ex"><b>{t('Things to say, tap to copy:')}</b>
         {HOW_EXAMPLES().map((x, i) => <button key={i} type="button" className="sb-ai-p" onClick={() => copyPrompt(x)}><span>“{x}”</span><Icon name="copy" /></button>)}
       </div>

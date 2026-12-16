@@ -6510,5 +6510,20 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Įrašyk visą valgį iš karto: pusryčius, pietus, vakarienę ar užkandį su keliais maisto produktais, kiekvienas valgis su sava suma.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Pridėk prie valgio savo lėkštės nuotraukų. Tavo DI gali jas peržiūrėti ir įrašyti, ką mato.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Kaip vakar: vienu bakstelėjimu vėl įrašyk vakarykštį valgį."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Kaip vakar: vienu bakstelėjimu vėl įrašyk vakarykštį valgį.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Maisto produktai",
+  "{0} kcal per {1}": "{0} kcal / {1}",
+  "Type my own numbers": "Įvesti savo skaičius",
+  "Scan a barcode": "Nuskaityti brūkšninį kodą",
+  "That product is not in Open Food Facts yet: type it in instead.": "Šio produkto dar nėra Open Food Facts: įvesk jį pats.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts dar neturi šio produkto duomenų.",
+  "Could not look that up": "Nepavyko to surasti",
+  "Videos": "Vaizdo įrašai",
+  "How to set up Liftboard": "Kaip nustatyti Liftboard",
+  "From first visit to logging with Claude · YouTube": "Nuo pirmo apsilankymo iki registravimo su Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard YouTube kanale",
+  "Watch it done step by step": "Pažiūrėk, kaip tai daroma žingsnis po žingsnio",
+  "Video on YouTube": "Vaizdo įrašas YouTube",
+  "Watch the setup video": "Žiūrėti nustatymo vaizdo įrašą"
 }

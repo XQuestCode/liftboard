@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "पूरा भोजन एक साथ दर्ज करें: नाश्ता, दोपहर का खाना, रात का खाना या कई चीज़ों वाला स्नैक, हर भोजन का अपना कुल।",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "भोजन में अपनी प्लेट की फ़ोटो जोड़ें। आपका AI उन्हें देखकर जो दिखे उसे दर्ज कर सकता है।",
-  "Same as yesterday: log yesterday's meal again with one tap.": "कल जैसा ही: एक टैप में कल का भोजन फिर से दर्ज करें।"
+  "Same as yesterday: log yesterday's meal again with one tap.": "कल जैसा ही: एक टैप में कल का भोजन फिर से दर्ज करें।",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "खाद्य पदार्थ",
+  "{0} kcal per {1}": "प्रति {1} {0} kcal",
+  "Type my own numbers": "अपनी संख्याएँ खुद लिखें",
+  "Scan a barcode": "बारकोड स्कैन करें",
+  "That product is not in Open Food Facts yet: type it in instead.": "यह प्रोडक्ट अभी Open Food Facts में नहीं है: इसे खुद लिख दो।",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts में अभी इसके लिए कोई संख्या नहीं है।",
+  "Could not look that up": "यह खोजा नहीं जा सका",
+  "Videos": "वीडियो",
+  "How to set up Liftboard": "Liftboard कैसे सेट अप करें",
+  "From first visit to logging with Claude · YouTube": "पहली विज़िट से Claude के साथ लॉग करने तक · YouTube",
+  "Liftboard on YouTube": "YouTube पर Liftboard",
+  "Watch it done step by step": "इसे कदम-दर-कदम होते देखो",
+  "Video on YouTube": "YouTube पर वीडियो",
+  "Watch the setup video": "सेटअप वीडियो देखो",
+  "Camera permission is needed to scan. Enable it in Settings.": "स्कैन करने के लिए कैमरे की अनुमति चाहिए। इसे सेटिंग्स में चालू करो।",
+  "Scanning is not available on this device.": "इस डिवाइस पर स्कैनिंग उपलब्ध नहीं है।",
+  "Could not start the scanner": "स्कैनर शुरू नहीं हो सका"
 }

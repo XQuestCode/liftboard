@@ -6480,5 +6480,20 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "یک وعدهٔ کامل را یک‌جا ثبت کن: صبحانه، ناهار، شام یا میان‌وعده با چند خوراکی، هر وعده با مجموع خودش.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "عکس بشقابت را به وعده اضافه کن. هوش مصنوعی‌ات می‌تواند آن‌ها را ببیند و آنچه می‌بیند را ثبت کند.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "مثل دیروز: وعدهٔ دیروز را با یک ضربه دوباره ثبت کن."
+  "Same as yesterday: log yesterday's meal again with one tap.": "مثل دیروز: وعدهٔ دیروز را با یک ضربه دوباره ثبت کن.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "خوراکی‌ها",
+  "{0} kcal per {1}": "{0} kcal در هر {1}",
+  "Type my own numbers": "عددهای خودم را وارد کنم",
+  "Scan a barcode": "اسکن بارکد",
+  "That product is not in Open Food Facts yet: type it in instead.": "این محصول هنوز در Open Food Facts نیست: خودت واردش کن.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts هنوز عددی برای این ندارد.",
+  "Could not look that up": "جستجو انجام نشد",
+  "Videos": "ویدیوها",
+  "How to set up Liftboard": "چطور Liftboard را راه‌اندازی کنی",
+  "From first visit to logging with Claude · YouTube": "از اولین بازدید تا ثبت با Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard در YouTube",
+  "Watch it done step by step": "ببین چطور قدم‌به‌قدم انجام می‌شود",
+  "Video on YouTube": "ویدیو در YouTube",
+  "Watch the setup video": "ویدیوی راه‌اندازی را ببین"
 }

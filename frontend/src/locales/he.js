@@ -6421,5 +6421,20 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "תעדו ארוחה שלמה בבת אחת: ארוחת בוקר, צהריים, ערב או נשנוש עם כמה מאכלים, ולכל ארוחה סיכום משלה.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "הוסיפו לארוחה תמונות של הצלחת. ה-AI שלכם יכול להסתכל עליהן ולתעד את מה שהוא רואה.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "כמו אתמול: תעדו שוב את הארוחה של אתמול בהקשה אחת."
+  "Same as yesterday: log yesterday's meal again with one tap.": "כמו אתמול: תעדו שוב את הארוחה של אתמול בהקשה אחת.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "מזונות",
+  "{0} kcal per {1}": "{0} kcal ל-{1}",
+  "Type my own numbers": "להזין מספרים בעצמי",
+  "Scan a barcode": "סריקת ברקוד",
+  "That product is not in Open Food Facts yet: type it in instead.": "המוצר הזה עדיין לא נמצא ב-Open Food Facts: הקלד אותו בעצמך.",
+  "Open Food Facts has no numbers for this one yet.": "ל-Open Food Facts עדיין אין נתונים עבור המוצר הזה.",
+  "Could not look that up": "לא הצלחנו לחפש את זה",
+  "Videos": "סרטונים",
+  "How to set up Liftboard": "איך להגדיר את Liftboard",
+  "From first visit to logging with Claude · YouTube": "מהביקור הראשון ועד רישום עם Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard ב-YouTube",
+  "Watch it done step by step": "צפה איך עושים את זה צעד אחר צעד",
+  "Video on YouTube": "סרטון ב-YouTube",
+  "Watch the setup video": "צפה בסרטון ההגדרה"
 }

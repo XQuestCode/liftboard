@@ -6511,5 +6511,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Записуй увесь прийом їжі одразу: сніданок, обід, вечерю чи перекус із кількох продуктів, кожен прийом їжі з власним підсумком.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Додавай до прийому їжі фото своєї тарілки. Твій ШІ може переглянути їх і записати те, що бачить.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Як учора: запиши вчорашній прийом їжі ще раз одним дотиком."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Як учора: запиши вчорашній прийом їжі ще раз одним дотиком.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Продукти",
+  "{0} kcal per {1}": "{0} kcal на {1}",
+  "Type my own numbers": "Ввести свої значення",
+  "Scan a barcode": "Сканувати штрихкод",
+  "That product is not in Open Food Facts yet: type it in instead.": "Цього продукту ще немає в Open Food Facts: введи його вручну.",
+  "Open Food Facts has no numbers for this one yet.": "В Open Food Facts ще немає даних для цього продукту.",
+  "Could not look that up": "Не вдалося знайти",
+  "Videos": "Відео",
+  "How to set up Liftboard": "Як налаштувати Liftboard",
+  "From first visit to logging with Claude · YouTube": "Від першого візиту до записів із Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard на YouTube",
+  "Watch it done step by step": "Подивись, як це зробити крок за кроком",
+  "Video on YouTube": "Відео на YouTube",
+  "Watch the setup video": "Переглянути відео з налаштування",
+  "Camera permission is needed to scan. Enable it in Settings.": "Для сканування потрібен доступ до камери. Увімкни його в Налаштуваннях.",
+  "Scanning is not available on this device.": "Сканування недоступне на цьому пристрої.",
+  "Could not start the scanner": "Не вдалося запустити сканер"
 }

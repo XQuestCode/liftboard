@@ -6446,5 +6446,20 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "食事をまとめて記録：朝食、昼食、夕食、間食を複数の食品で。食事ごとに合計を表示します。",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "食事にお皿の写真を追加できます。AIが写真を見て、写っているものを記録します。",
-  "Same as yesterday: log yesterday's meal again with one tap.": "昨日と同じ：昨日の食事をワンタップでもう一度記録。"
+  "Same as yesterday: log yesterday's meal again with one tap.": "昨日と同じ：昨日の食事をワンタップでもう一度記録。",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "食品",
+  "{0} kcal per {1}": "{1}あたり{0} kcal",
+  "Type my own numbers": "自分で数値を入力",
+  "Scan a barcode": "バーコードをスキャン",
+  "That product is not in Open Food Facts yet: type it in instead.": "この商品はまだOpen Food Factsにありません。代わりに手入力してください。",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Factsにはまだこの商品の数値がありません。",
+  "Could not look that up": "検索できませんでした",
+  "Videos": "動画",
+  "How to set up Liftboard": "Liftboardの設定方法",
+  "From first visit to logging with Claude · YouTube": "初回アクセスからClaudeでの記録まで · YouTube",
+  "Liftboard on YouTube": "YouTubeのLiftboard",
+  "Watch it done step by step": "手順を一つずつ見てみる",
+  "Video on YouTube": "YouTubeの動画",
+  "Watch the setup video": "設定動画を見る"
 }

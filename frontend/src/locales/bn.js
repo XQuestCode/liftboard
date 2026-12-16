@@ -6593,5 +6593,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "একবারে পুরো খাবার লগ করুন: সকালের নাস্তা, দুপুরের খাবার, রাতের খাবার বা কয়েকটি খাবারসহ স্ন্যাক, প্রতিটি খাবারের নিজস্ব মোট হিসাবসহ।",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "খাবারে আপনার প্লেটের ছবি যোগ করুন। আপনার AI সেগুলো দেখে যা দেখে তা লগ করতে পারে।",
-  "Same as yesterday: log yesterday's meal again with one tap.": "গতকালের মতো: এক ট্যাপে গতকালের খাবার আবার লগ করুন।"
+  "Same as yesterday: log yesterday's meal again with one tap.": "গতকালের মতো: এক ট্যাপে গতকালের খাবার আবার লগ করুন।",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "খাবার",
+  "{0} kcal per {1}": "প্রতি {1}-এ {0} kcal",
+  "Type my own numbers": "নিজের সংখ্যা লিখব",
+  "Scan a barcode": "বারকোড স্ক্যান করো",
+  "That product is not in Open Food Facts yet: type it in instead.": "এই পণ্যটি এখনো Open Food Facts-এ নেই: নিজে লিখে দাও।",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts-এ এটির জন্য এখনো কোনো সংখ্যা নেই।",
+  "Could not look that up": "এটা খুঁজে পাওয়া গেল না",
+  "Videos": "ভিডিও",
+  "How to set up Liftboard": "Liftboard কীভাবে সেট আপ করবে",
+  "From first visit to logging with Claude · YouTube": "প্রথম ভিজিট থেকে Claude দিয়ে লগ করা পর্যন্ত · YouTube",
+  "Liftboard on YouTube": "YouTube-এ Liftboard",
+  "Watch it done step by step": "ধাপে ধাপে করে দেখানো দেখো",
+  "Video on YouTube": "YouTube-এ ভিডিও",
+  "Watch the setup video": "সেটআপ ভিডিও দেখো",
+  "Camera permission is needed to scan. Enable it in Settings.": "স্ক্যান করতে ক্যামেরার অনুমতি লাগবে। সেটিংসে চালু করো।",
+  "Scanning is not available on this device.": "এই ডিভাইসে স্ক্যান করা যায় না।",
+  "Could not start the scanner": "স্ক্যানার চালু করা গেল না"
 }

@@ -31,7 +31,8 @@ export function foodFields(food, g, keys = []) {
   const out = { name: foodName(food), amount: `${round(g)} ${food.per === '100ml' ? 'ml' : 'g'}`, ref: { id: food.id, g: round(g) }, n: {} }
   for (const k of MACROS) out[k] = at(food[k], k)
   const all = { ...(food.n || {}), fiber: food.fiber, sugar: food.sugar }
-  for (const k of keys) if (all[k] != null) out.n[k] = at(all[k], k)
+  // A zero (no caffeine in yogurt) is left out: the meal row would list it as "Caffeine 0 mg".
+  for (const k of keys) if (all[k] != null && at(all[k], k) > 0) out.n[k] = at(all[k], k)
   return out
 }
 export const foodName = food => (food.brand && !food.name.toLowerCase().includes(food.brand.toLowerCase()) ? `${food.name} (${food.brand})` : food.name).slice(0, 120)

@@ -4916,7 +4916,25 @@ export const PT_BR_OVERRIDES = {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registre uma refeição inteira de uma vez: café da manhã, almoço, jantar ou lanche com vários alimentos, cada refeição com seu próprio total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adicione fotos do seu prato a uma refeição. Sua IA pode olhar e registrar o que vê.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Igual a ontem: registre de novo a refeição de ontem com um toque."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Igual a ontem: registre de novo a refeição de ontem com um toque.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Alimentos",
+  "{0} kcal per {1}": "{0} kcal por {1}",
+  "Type my own numbers": "Digitar meus próprios números",
+  "Scan a barcode": "Escanear um código de barras",
+  "That product is not in Open Food Facts yet: type it in instead.": "Esse produto ainda não está no Open Food Facts: digite-o você mesmo.",
+  "Open Food Facts has no numbers for this one yet.": "O Open Food Facts ainda não tem números para este.",
+  "Could not look that up": "Não foi possível pesquisar",
+  "Videos": "Vídeos",
+  "How to set up Liftboard": "Como configurar o Liftboard",
+  "From first visit to logging with Claude · YouTube": "Da primeira visita ao registro com o Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard no YouTube",
+  "Watch it done step by step": "Veja o passo a passo",
+  "Video on YouTube": "Vídeo no YouTube",
+  "Watch the setup video": "Assista ao vídeo de configuração",
+  "Camera permission is needed to scan. Enable it in Settings.": "É preciso permissão da câmera para escanear. Ative em Ajustes.",
+  "Scanning is not available on this device.": "A leitura não está disponível neste dispositivo.",
+  "Could not start the scanner": "Não foi possível iniciar o leitor"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -343,6 +343,8 @@ export const SEARCH = [
   { page: 'about', title: 'Check for updates', net: true, icon: 'download', tint: 'var(--green)', kw: 'update apk android version', when: c => c.mobile && c.android },
   { page: 'about', title: 'Privacy policy', icon: 'shield', tint: 'var(--green)', kw: 'privacy policy data gdpr delete', when: () => true },   // xquest
   { page: 'about', title: 'Terms of use', icon: 'note', tint: 'var(--grey)', kw: 'terms conditions rules legal', when: () => true },   // xquest
+  { page: 'about', title: 'How to set up Liftboard', net: true, icon: 'play', tint: 'var(--red)', kw: 'video youtube tutorial setup guide help claude start', when: () => true },   // xquest
+  { page: 'about', title: 'Liftboard on YouTube', net: true, icon: 'play', tint: 'var(--red)', kw: 'youtube channel videos tutorials', when: () => true },   // xquest
   { page: 'about', title: 'Join the Liftboard Discord', icon: 'brandDiscord', tint: '#5865F2', kw: 'discord community chat server compare friends help', when: () => true },   // xquest
   // xquest: no "Get the Android app" on Liftboard (Settings.jsx); kept out of the search too.
   //   { page: 'about', title: 'Get the Android app', icon: 'download', tint: 'var(--green)', kw: 'apk android download app', when: c => !c.mobile },

@@ -6454,5 +6454,20 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registrer et helt måltid på én gang: morgenmad, frokost, aftensmad eller et mellemmåltid med flere fødevarer, hvert måltid med sin egen total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Tilføj billeder af din tallerken til et måltid. Din AI kan se på dem og registrere det, den ser.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Samme som i går: registrer gårsdagens måltid igen med ét tryk."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Samme som i går: registrer gårsdagens måltid igen med ét tryk.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Fødevarer",
+  "{0} kcal per {1}": "{0} kcal pr. {1}",
+  "Type my own numbers": "Indtast mine egne tal",
+  "Scan a barcode": "Scan en stregkode",
+  "That product is not in Open Food Facts yet: type it in instead.": "Det produkt findes ikke i Open Food Facts endnu: skriv det ind selv.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts har ingen tal for denne endnu.",
+  "Could not look that up": "Kunne ikke slå det op",
+  "Videos": "Videoer",
+  "How to set up Liftboard": "Sådan sætter du Liftboard op",
+  "From first visit to logging with Claude · YouTube": "Fra første besøg til logning med Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard på YouTube",
+  "Watch it done step by step": "Se det gjort trin for trin",
+  "Video on YouTube": "Video på YouTube",
+  "Watch the setup video": "Se opsætningsvideoen"
 }

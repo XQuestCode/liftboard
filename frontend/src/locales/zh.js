@@ -6514,5 +6514,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "一次记录整餐：早餐、午餐、晚餐或加餐，可含多种食物，每餐单独计算总计。",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "为一餐添加餐盘照片。你的 AI 可以查看照片，并记录看到的内容。",
-  "Same as yesterday: log yesterday's meal again with one tap.": "和昨天一样：轻点一下，再次记录昨天的那一餐。"
+  "Same as yesterday: log yesterday's meal again with one tap.": "和昨天一样：轻点一下，再次记录昨天的那一餐。",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "食物",
+  "{0} kcal per {1}": "每 {1} {0} kcal",
+  "Type my own numbers": "自己输入数值",
+  "Scan a barcode": "扫描条形码",
+  "That product is not in Open Food Facts yet: type it in instead.": "Open Food Facts 还没有这个产品：请改为手动输入。",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts 还没有这项的数值。",
+  "Could not look that up": "无法查询",
+  "Videos": "视频",
+  "How to set up Liftboard": "如何设置 Liftboard",
+  "From first visit to logging with Claude · YouTube": "从首次访问到用 Claude 记录 · YouTube",
+  "Liftboard on YouTube": "YouTube 上的 Liftboard",
+  "Watch it done step by step": "一步步看怎么做",
+  "Video on YouTube": "YouTube 视频",
+  "Watch the setup video": "观看设置视频",
+  "Camera permission is needed to scan. Enable it in Settings.": "需要相机权限才能扫描。请在设置中开启。",
+  "Scanning is not available on this device.": "此设备无法使用扫描功能。",
+  "Could not start the scanner": "无法启动扫描器"
 }

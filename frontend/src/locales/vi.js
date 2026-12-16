@@ -6480,5 +6480,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Ghi cả bữa ăn cùng lúc: bữa sáng, bữa trưa, bữa tối hoặc bữa phụ với nhiều món, mỗi bữa có tổng riêng.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Thêm ảnh đĩa ăn của bạn vào bữa ăn. AI của bạn có thể xem ảnh và ghi lại những gì nó thấy.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Giống hôm qua: ghi lại bữa ăn hôm qua chỉ với một chạm."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Giống hôm qua: ghi lại bữa ăn hôm qua chỉ với một chạm.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Thực phẩm",
+  "{0} kcal per {1}": "{0} kcal mỗi {1}",
+  "Type my own numbers": "Tự nhập số liệu",
+  "Scan a barcode": "Quét mã vạch",
+  "That product is not in Open Food Facts yet: type it in instead.": "Sản phẩm này chưa có trên Open Food Facts: hãy tự nhập nhé.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts chưa có số liệu cho món này.",
+  "Could not look that up": "Không tra cứu được",
+  "Videos": "Video",
+  "How to set up Liftboard": "Cách thiết lập Liftboard",
+  "From first visit to logging with Claude · YouTube": "Từ lần truy cập đầu tiên đến ghi nhật ký với Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard trên YouTube",
+  "Watch it done step by step": "Xem làm từng bước",
+  "Video on YouTube": "Video trên YouTube",
+  "Watch the setup video": "Xem video thiết lập",
+  "Camera permission is needed to scan. Enable it in Settings.": "Cần quyền truy cập camera để quét. Bật trong Cài đặt.",
+  "Scanning is not available on this device.": "Thiết bị này không hỗ trợ quét.",
+  "Could not start the scanner": "Không khởi động được trình quét"
 };

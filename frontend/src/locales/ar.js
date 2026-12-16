@@ -6569,5 +6569,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "سجّل وجبة كاملة دفعة واحدة: فطور أو غداء أو عشاء أو وجبة خفيفة بعدة أطعمة، ولكل وجبة مجموعها الخاص.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "أضف صورًا لطبقك إلى الوجبة. يمكن للذكاء الاصطناعي الخاص بك رؤيتها وتسجيل ما يراه.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "مثل الأمس: سجّل وجبة الأمس مرة أخرى بنقرة واحدة."
+  "Same as yesterday: log yesterday's meal again with one tap.": "مثل الأمس: سجّل وجبة الأمس مرة أخرى بنقرة واحدة.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "الأطعمة",
+  "{0} kcal per {1}": "{0} kcal لكل {1}",
+  "Type my own numbers": "أدخل أرقامي بنفسي",
+  "Scan a barcode": "امسح رمزًا شريطيًا",
+  "That product is not in Open Food Facts yet: type it in instead.": "هذا المنتج غير موجود في Open Food Facts بعد: أدخله يدويًا.",
+  "Open Food Facts has no numbers for this one yet.": "لا تتوفر أرقام لهذا المنتج في Open Food Facts بعد.",
+  "Could not look that up": "تعذّر البحث عن ذلك",
+  "Videos": "الفيديوهات",
+  "How to set up Liftboard": "كيفية إعداد Liftboard",
+  "From first visit to logging with Claude · YouTube": "من الزيارة الأولى إلى التسجيل مع Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard على YouTube",
+  "Watch it done step by step": "شاهد الخطوات واحدة تلو الأخرى",
+  "Video on YouTube": "فيديو على YouTube",
+  "Watch the setup video": "شاهد فيديو الإعداد",
+  "Camera permission is needed to scan. Enable it in Settings.": "يلزم إذن الكاميرا للمسح. فعّله من الإعدادات.",
+  "Scanning is not available on this device.": "المسح غير متاح على هذا الجهاز.",
+  "Could not start the scanner": "تعذّر تشغيل الماسح"
 }

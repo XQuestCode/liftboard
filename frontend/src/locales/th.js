@@ -6525,5 +6525,23 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "บันทึกมื้ออาหารทั้งมื้อได้ในครั้งเดียว: มื้อเช้า มื้อกลางวัน มื้อเย็น หรือของว่างที่มีหลายรายการ แต่ละมื้อมียอดรวมของตัวเอง",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "เพิ่มรูปจานอาหารของคุณลงในมื้ออาหาร AI ของคุณดูรูปและบันทึกสิ่งที่เห็นได้",
-  "Same as yesterday: log yesterday's meal again with one tap.": "เหมือนเมื่อวาน: บันทึกมื้ออาหารของเมื่อวานอีกครั้งได้ในแตะเดียว"
+  "Same as yesterday: log yesterday's meal again with one tap.": "เหมือนเมื่อวาน: บันทึกมื้ออาหารของเมื่อวานอีกครั้งได้ในแตะเดียว",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "อาหาร",
+  "{0} kcal per {1}": "{0} kcal ต่อ {1}",
+  "Type my own numbers": "พิมพ์ตัวเลขเอง",
+  "Scan a barcode": "สแกนบาร์โค้ด",
+  "That product is not in Open Food Facts yet: type it in instead.": "ยังไม่มีสินค้านี้ใน Open Food Facts: พิมพ์ข้อมูลเองแทนนะ",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts ยังไม่มีตัวเลขของรายการนี้",
+  "Could not look that up": "ค้นหาไม่ได้",
+  "Videos": "วิดีโอ",
+  "How to set up Liftboard": "วิธีตั้งค่า Liftboard",
+  "From first visit to logging with Claude · YouTube": "ตั้งแต่เข้าครั้งแรกจนถึงบันทึกด้วย Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard บน YouTube",
+  "Watch it done step by step": "ดูวิธีทำทีละขั้นตอน",
+  "Video on YouTube": "วิดีโอบน YouTube",
+  "Watch the setup video": "ดูวิดีโอการตั้งค่า",
+  "Camera permission is needed to scan. Enable it in Settings.": "ต้องอนุญาตให้ใช้กล้องเพื่อสแกน เปิดได้ในการตั้งค่า",
+  "Scanning is not available on this device.": "อุปกรณ์นี้สแกนไม่ได้",
+  "Could not start the scanner": "เริ่มเครื่องสแกนไม่ได้"
 }
