@@ -470,21 +470,13 @@ describe('the calendar', () => {
     expect(host.querySelector('[data-present="icon"]').textContent).toContain('Christmas 2026')
   })
 
-  it('the 5th: openNutrition, with a way to have a look', async () => {
+  // xquest: Liftboard has no openNutrition door: the 5th opens to its usual door.
+  it('the 5th: no openNutrition present in Liftboard', async () => {
     vi.setSystemTime(new Date(2026, 11, 5, 9))
     await openDay(5)
-    expect(host.querySelector('[data-present="nutrition"]').textContent).toContain('openNutrition')
-    const open = vi.spyOn(window, 'open').mockImplementation(() => null)
-    act(() => button('Have a look').click())
-    expect(open).toHaveBeenCalledWith('https://opennutrition.ch', '_blank', 'noopener,noreferrer')
-    expect(store.S.advent.done).toEqual([5])
-    expect(host.querySelector('[data-present="nutrition"]').textContent).toContain('#announcements')
-    act(() => button('Join the Discord').click())
-    expect(open).toHaveBeenLastCalledWith('https://discord.gg/e62jY6fwVb', '_blank', 'noopener,noreferrer')
-    expect(store.S.advent.done).toEqual([5])
-    open.mockRestore()
+    expect(host.querySelector('[data-present="nutrition"]')).toBeNull()
+    expect(host.textContent).not.toContain('openNutrition')
   })
-
 
   it('not before 1 December 2026: open() refuses and nothing is drawn on Home', async () => {
     vi.setSystemTime(new Date(2026, 10, 30, 23, 59))

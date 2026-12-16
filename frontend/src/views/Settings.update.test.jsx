@@ -198,24 +198,28 @@ describe('Settings → About: which APK this is', () => {
 // registered charity, so the Play build has no coffee links, only its own rating row.
 describe('Settings: support links', () => {
   const row = text => [...host.querySelectorAll('.lrow')].find(r => r.textContent.includes(text))
-  it('the APK keeps the donation links and has no Play rating row', async () => {
+  // xquest: Liftboard's own donation pages; no GitHub Sponsors or store rating rows (those were openGym's).
+  it('the APK has Liftboard\'s donation links and no rating or GitHub Sponsors rows', async () => {
     mocks.MOBILE = true
     mocks.android = true
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null)
     await mount()
-    expect(row('Buy me a coffee')).toBeTruthy()
-    expect(row('Ko-fi')).toBeTruthy()
-    expect(row('GitHub Sponsors')).toBeTruthy()
+    act(() => { row('Buy me a coffee').click() })
+    expect(open).toHaveBeenLastCalledWith('https://buymeacoffee.com/xquestcodes', '_blank', 'noopener')
+    act(() => { row('Ko-fi').click() })
+    expect(open).toHaveBeenLastCalledWith('https://ko-fi.com/W0F72CE6HB', '_blank', 'noopener')
+    expect(row('GitHub Sponsors')).toBeUndefined()
     expect(row('Rate openGym on Google Play')).toBeUndefined()
+    open.mockRestore()
   })
-  it('the Google Play build shows only the rating row', async () => {
+  it('the Google Play build shows no donation links (Play payments policy) and no rating row', async () => {
     mocks.MOBILE = true
     mocks.android = true
     mocks.channel = 'play'
     await mount()
     expect(row('Buy me a coffee')).toBeUndefined()
     expect(row('Ko-fi')).toBeUndefined()
-    expect(row('GitHub Sponsors')).toBeUndefined()
-    expect(row('Rate openGym on Google Play')).toBeTruthy()
+    expect(row('Rate openGym on Google Play')).toBeUndefined()
     expect(host.textContent).not.toContain('A coffee keeps it that way')
   })
   it('the web keeps the donation links', async () => {

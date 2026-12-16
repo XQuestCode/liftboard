@@ -54,7 +54,8 @@ export const SPECIAL = { kind: 'special' }
      flame      the festive flame for the streak
    Door 24 is the thank-you (SPECIAL). Later years keep the flame on the 19th; the icon was 2026's
    and openNutrition only needs introducing once. */
-export const PRESENTS = { 2026: { 5: 'nutrition', 12: 'icon', 19: 'flame' } }
+// xquest: no openNutrition door in Liftboard; the 5th opens to its usual door.
+export const PRESENTS = { 2026: { 12: 'icon', 19: 'flame' } }
 const LATER = { 19: 'flame' }
 const PRESENT_DOORS = Object.fromEntries(['nutrition', 'icon', 'flame'].map(p => [p, Object.freeze({ kind: 'present', present: p })]))
 export const presentFor = (day, year) => (PRESENTS[Number(year)] || (Number(year) > 2026 ? LATER : {}))[day] || null

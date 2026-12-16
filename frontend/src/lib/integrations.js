@@ -200,7 +200,8 @@ export const CARD_MODULE = { 'apple-health': 'health', 'health-connect': 'health
 export function directory(ctx) {
   // openGym Offline (lib/build-caps.js): only what works without a network (the health store, files).
   const net = new Set(ctx.offline ? OFFLINE_OFF_CARDS : [])
-  return CATEGORIES.map(cat => ({
+  // xquest: Liftboard does not offer openGym's sister apps (no openNutrition card, no openRunning line).
+  return CATEGORIES.filter(cat => cat.id !== 'sister').map(cat => ({
     ...cat,
     cards: CARDS.filter(c => c.cat === cat.id && !net.has(c.id) && !(CARD_MODULE[c.id] && ctx.mod && !ctx.mod(CARD_MODULE[c.id]))).map(c => ({ ...c, state: cardState(c.id, ctx) })).filter(c => c.state),
   })).filter(cat => cat.cards.length)
