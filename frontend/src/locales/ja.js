@@ -6461,5 +6461,17 @@ export default {
   "Liftboard on YouTube": "YouTubeのLiftboard",
   "Watch it done step by step": "手順を一つずつ見てみる",
   "Video on YouTube": "YouTubeの動画",
-  "Watch the setup video": "設定動画を見る"
+  "Watch the setup video": "設定動画を見る",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "時刻を選ぶ",
+  "That’s still in the future. Try an earlier time.": "まだ未来の時刻です。もっと前の時刻にしてください。",
+  "Set time changed": "セットの時刻を変更しました",
+  "Time done": "完了時刻",
+  "When you finished this set. After midnight counts as the next day.": "このセットを終えた時刻。深夜0時以降は翌日扱いになります。",
+  "Not recorded": "記録なし",
+  "Spread the sets over the workout?": "セットをトレーニング全体に分散しますか？",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "すばやく記録したので、時刻が詰まっています。{0}から{1}まで均等に分散しますか？",
+  "Spread them out": "分散する",
+  "Easier to read back later": "あとで見返しやすくなります",
+  "Keep the times as logged": "記録した時刻のままにする"
 }

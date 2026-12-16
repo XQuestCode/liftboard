@@ -6541,7 +6541,16 @@ export default {
   "Watch it done step by step": "ดูวิธีทำทีละขั้นตอน",
   "Video on YouTube": "วิดีโอบน YouTube",
   "Watch the setup video": "ดูวิดีโอการตั้งค่า",
-  "Camera permission is needed to scan. Enable it in Settings.": "ต้องอนุญาตให้ใช้กล้องเพื่อสแกน เปิดได้ในการตั้งค่า",
-  "Scanning is not available on this device.": "อุปกรณ์นี้สแกนไม่ได้",
-  "Could not start the scanner": "เริ่มเครื่องสแกนไม่ได้"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "เลือกเวลา",
+  "That’s still in the future. Try an earlier time.": "เวลานี้ยังไม่ถึง ลองเวลาที่เร็วกว่านี้",
+  "Set time changed": "เปลี่ยนเวลาของเซ็ตแล้ว",
+  "Time done": "เวลาที่เสร็จ",
+  "When you finished this set. After midnight counts as the next day.": "เวลาที่คุณทำเซ็ตนี้เสร็จ หลังเที่ยงคืนนับเป็นวันถัดไป",
+  "Not recorded": "ไม่ได้บันทึก",
+  "Spread the sets over the workout?": "กระจายเซ็ตให้ทั่วการฝึกไหม?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "คุณบันทึกเร็ว เวลาจึงกระจุกอยู่ด้วยกัน กระจายให้เท่าๆ กันตั้งแต่ {0} ถึง {1} ไหม?",
+  "Spread them out": "กระจายเลย",
+  "Easier to read back later": "ย้อนดูทีหลังได้ง่ายขึ้น",
+  "Keep the times as logged": "ใช้เวลาตามที่บันทึกไว้"
 }

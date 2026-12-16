@@ -6525,5 +6525,17 @@ export default {
   "Liftboard on YouTube": "Liftboard YouTube kanale",
   "Watch it done step by step": "Pažiūrėk, kaip tai daroma žingsnis po žingsnio",
   "Video on YouTube": "Vaizdo įrašas YouTube",
-  "Watch the setup video": "Žiūrėti nustatymo vaizdo įrašą"
+  "Watch the setup video": "Žiūrėti nustatymo vaizdo įrašą",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Pasirink laiką",
+  "That’s still in the future. Try an earlier time.": "Tai dar ateityje. Pabandyk ankstesnį laiką.",
+  "Set time changed": "Serijos laikas pakeistas",
+  "Time done": "Baigta",
+  "When you finished this set. After midnight counts as the next day.": "Kada baigei šią seriją. Po vidurnakčio skaičiuojama kaip kita diena.",
+  "Not recorded": "Neužfiksuota",
+  "Spread the sets over the workout?": "Paskirstyti serijas per visą treniruotę?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Įrašei jas greitai, todėl jų laikai susigrūdę. Paskirstyti tolygiai nuo {0} iki {1}?",
+  "Spread them out": "Paskirstyti",
+  "Easier to read back later": "Vėliau lengviau peržiūrėti",
+  "Keep the times as logged": "Palikti laikus kaip įrašyta"
 }

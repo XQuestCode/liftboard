@@ -4932,9 +4932,18 @@ export const PT_BR_OVERRIDES = {
   "Watch it done step by step": "Veja o passo a passo",
   "Video on YouTube": "Vídeo no YouTube",
   "Watch the setup video": "Assista ao vídeo de configuração",
-  "Camera permission is needed to scan. Enable it in Settings.": "É preciso permissão da câmera para escanear. Ative em Ajustes.",
-  "Scanning is not available on this device.": "A leitura não está disponível neste dispositivo.",
-  "Could not start the scanner": "Não foi possível iniciar o leitor"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Escolha um horário",
+  "That’s still in the future. Try an earlier time.": "Isso ainda está no futuro. Tente um horário anterior.",
+  "Set time changed": "Horário da série alterado",
+  "Time done": "Horário de término",
+  "When you finished this set. After midnight counts as the next day.": "Quando você terminou esta série. Depois da meia-noite conta como o dia seguinte.",
+  "Not recorded": "Não registrado",
+  "Spread the sets over the workout?": "Distribuir as séries ao longo do treino?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Você registrou rápido, então os horários ficaram amontoados. Distribuir de forma igual das {0} às {1}?",
+  "Spread them out": "Distribuir",
+  "Easier to read back later": "Mais fácil de rever depois",
+  "Keep the times as logged": "Manter os horários registrados"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -6534,7 +6534,16 @@ export default {
   "Watch it done step by step": "Посмотри, как это сделать шаг за шагом",
   "Video on YouTube": "Видео на YouTube",
   "Watch the setup video": "Смотреть видео о настройке",
-  "Camera permission is needed to scan. Enable it in Settings.": "Для сканирования нужен доступ к камере. Включи его в Настройках.",
-  "Scanning is not available on this device.": "Сканирование недоступно на этом устройстве.",
-  "Could not start the scanner": "Не удалось запустить сканер"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Выбери время",
+  "That’s still in the future. Try an earlier time.": "Это ещё в будущем. Попробуй время пораньше.",
+  "Set time changed": "Время подхода изменено",
+  "Time done": "Время выполнения",
+  "When you finished this set. After midnight counts as the next day.": "Когда ты закончил этот подход. После полуночи считается следующим днём.",
+  "Not recorded": "Не записано",
+  "Spread the sets over the workout?": "Распределить подходы по тренировке?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Ты записал их быстро, поэтому время у них почти одинаковое. Распределить равномерно с {0} до {1}?",
+  "Spread them out": "Распределить",
+  "Easier to read back later": "Потом проще просматривать",
+  "Keep the times as logged": "Оставить время как есть"
 }

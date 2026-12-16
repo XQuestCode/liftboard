@@ -6496,7 +6496,16 @@ export default {
   "Watch it done step by step": "Xem làm từng bước",
   "Video on YouTube": "Video trên YouTube",
   "Watch the setup video": "Xem video thiết lập",
-  "Camera permission is needed to scan. Enable it in Settings.": "Cần quyền truy cập camera để quét. Bật trong Cài đặt.",
-  "Scanning is not available on this device.": "Thiết bị này không hỗ trợ quét.",
-  "Could not start the scanner": "Không khởi động được trình quét"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Chọn giờ",
+  "That’s still in the future. Try an earlier time.": "Giờ này vẫn ở tương lai. Thử giờ sớm hơn nhé.",
+  "Set time changed": "Đã đổi giờ của hiệp",
+  "Time done": "Giờ xong",
+  "When you finished this set. After midnight counts as the next day.": "Lúc bạn xong hiệp này. Sau nửa đêm được tính là ngày hôm sau.",
+  "Not recorded": "Chưa ghi",
+  "Spread the sets over the workout?": "Rải đều các hiệp trong buổi tập?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Bạn ghi các hiệp này khá nhanh nên giờ bị dồn lại. Rải đều từ {0} đến {1} nhé?",
+  "Spread them out": "Rải đều",
+  "Easier to read back later": "Dễ xem lại sau này",
+  "Keep the times as logged": "Giữ nguyên giờ đã ghi"
 };

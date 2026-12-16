@@ -20,6 +20,7 @@ import { autoGymHere } from './lib/gym-auto.js'
 import { withDayApart } from './lib/day-sessions.js'
 import { isoRun, ltrRun } from './lib/bidi.js'
 import { workoutKcal } from './lib/active-energy.js'
+import { clockOf, atClock } from './lib/set-time.js'   // xquest
 import { fmtDate, fmtClock, fmtDateRange, fmtNum, cleanNum, fmtPlate, exerciseNameText, fmtVol, fmtWeight, fmtDur, durPart, todayISO, isoOf, uid, exCount, routineCount, setsWorkCount, DAYN, DAYS, weekOrder, weekStartOf, weekKey, weekDayOffset, MONTHS_LONG, ACCENTS, fmtAgo, fmtDaysAgo, capFirst } from './lib/format.ts'
 import { fmtSec, lastEntryFor, bestWeightFor, bestWeightForEntry, buildSets, effectiveRoutineIds, dayOverridden, workoutDay, workoutVolume, bandCountOf, sessionVolume, countsWarmups, setsDone, setsDoneActive, setUnitsTotal, lastBW, sessionSections, setLabel, defaultConfig, pickedExerciseConfig, cleanupSg, modeOf, effortOf, EFFORT, capEffort, stepEffort, isBw, isPerSide, sideReps, workSetsDone, applyIntensifierPlan, MAX_PLANNED_WARMUPS, NOTE_MAX, exLine, fmtMetres } from './lib/history.ts'
 import { usesBar, hasBarOverride, isNoBar, barTypeWeight, ownBarDefault, barPicks, withBarDefault, withStandardBars, defaultBarWeight, BAR_TYPES } from './lib/bar.ts'
@@ -130,7 +131,7 @@ import { joinSessionNoProg } from './lib/session-noprog.js'
 import { buildCombinedEntries, deriveSessionName } from './lib/session-merge.js'
 import { dayPicks, setDayPick } from './lib/day-pick.ts'
 import { leadEntries } from './lib/leftovers.js'
-import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, sessionHistory } from './lib/backfill.js'
+import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, sessionHistory, pastSessionEnd, quickEntry, spreadSets } from './lib/backfill.js'
 import { moveWorkout, sameWorkout, startTimeOf, durationMinOf, setWorkoutDuration, rebuildPrHistory, MAX_DURATION_MIN, endsInFuture } from './lib/workout-date.ts'
 import { editCompletedSession, editLeftEmpty, editedRecord, editChangesNothing } from './lib/session-edit.js'
 import { stampWorkout } from './lib/sync-merge.ts'
@@ -4587,7 +4588,8 @@ function beginBackfill({ iso, time, durationMin, routineIds, replaceId }) {
       routineIds: rids,
       name: routines.length ? deriveSessionName(routines.map(r => r.name)) : t('Freestyle'),
       bw: null, cur: 0, entries,
-      backfill: { durationMin, replaceId: replaceId || null },
+      // openedAt: when logging began, so a ticked set is stamped start + time since (lib/backfill.js backfillClock).
+      backfill: { durationMin, replaceId: replaceId || null, openedAt: Date.now() },
       // Same layout snapshot as a live session (see beginWorkout).
       workoutView: st.workoutView || 'cards',
     }
@@ -4757,6 +4759,40 @@ function SetNote({ entryIdx, setIdx, title, close }) {
     {had && <><div style={{ height: 8 }} /><Button variant="ghost" className="dim" icon="trash" onClick={() => save('')}>{t('Remove note')}</Button></>}
   </>
 }
+
+/* xquest: when a set was done, by hand: logged afterwards, ticked late, or a past workout opened
+   long after. The time is read on the day that puts it nearest the set's own time or the
+   session's start (lib/set-time.js), so 00:20 in a session begun at 23:00 is the next morning. */
+function SetTime({ entryIdx, setIdx, title, close }) {
+  const row = useStore(s => s.S.active?.entries?.[entryIdx]?.sets?.[setIdx])
+  const A = useStore(s => s.S.active)
+  const update = useStore(s => s.update)
+  const ref = Number(row?.at) > 0 ? Number(row.at) : Number(A?.start) || Date.now()
+  const [time, setTime] = useState(() => clockOf(ref))
+  useEffect(() => { if (!row) close() }, [!row])
+  if (!row) return null
+  const save = () => {
+    const at = atClock(time, ref)
+    if (at == null) { toast(t('Pick a time of day')); return }
+    if (at > Date.now() + 60000) { toast(t('That’s still in the future. Try an earlier time.')); return }
+    update(s => {
+      const r = s.active?.entries?.[entryIdx]?.sets?.[setIdx]
+      if (r) r.at = at
+    }, true)
+    close()
+    toast(t('Set time changed'))
+  }
+  return <>
+    <h3>{title || t('Time done')}</h3>
+    <div className="muted small" style={{ marginBottom: 12 }}>{t('When you finished this set. After midnight counts as the next day.')}</div>
+    <Row icon="clock" title={t('Time done')}>
+      <input type="time" className="timef" value={time} onChange={e => setTime(e.target.value)} aria-label={t('Time done')} /></Row>
+    <div style={{ height: 18 }} />
+    <Button variant="primary" onClick={save}>{t('Save')}</Button>
+  </>
+}
+export const setTimeSheet = (entryIdx, setIdx, title) =>
+  ui().openSheet(close => <SetTime entryIdx={entryIdx} setIdx={setIdx} title={title} close={close} />)
 
 export const setNoteSheet = (entryIdx, setIdx, title) =>
   ui().openSheet(close => <SetNote entryIdx={entryIdx} setIdx={setIdx} title={title} close={close} />)
@@ -5232,7 +5268,26 @@ export function finishWorkoutSheet({ onDiscard } = {}) {
 // `end` and `auto` (lib/forgotten-workout.js): a workout that ended by itself is saved ending at
 // its last set plus the usual rest, marked as such, and can be reopened for 24 hours.
 export const finishWorkoutNow = (opts) => doFinishWorkout(opts && typeof opts === 'object' && !opts.nativeEvent ? opts : undefined)
-function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
+function doFinishWorkout({ end: endAt, auto, kcal, timesAsked } = {}) {
+  // xquest: a past workout typed in quickly (every set within moments, or all ticked at once)
+  // carries the times it was typed at, a minute for a whole session. Ask once whether to spread
+  // its sets over the session's length instead (lib/backfill.js quickEntry, spreadSets).
+  const pending = S().active
+  if (pending?.backfill && !timesAsked && quickEntry(pending)) {
+    const go = spread => {
+      if (spread) update(s => { if (s.active) s.active.entries = spreadSets(s.active) })
+      doFinishWorkout({ end: endAt, auto, kcal, timesAsked: true })
+    }
+    menuSheet({
+      title: t('Spread the sets over the workout?'),
+      subtitle: t('You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?', fmtClock(pending.start), fmtClock(backfillEnd(pending))),
+      sections: [{ items: [
+        { icon: 'clock', accent: true, label: t('Spread them out'), sub: t('Easier to read back later'), onClick: () => go(true) },
+        { icon: 'check', label: t('Keep the times as logged'), onClick: () => go(false) },
+      ] }],
+    })
+    return
+  }
   // A circuit's clock still running (store/useCircuit.js) stops first, so its result is saved too.
   useCircuit.getState().wrapUp()
   const st = S()
@@ -5251,7 +5306,7 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
   const lastTick = Math.max(0, ...(A.entries || []).flatMap(e => e.sets || []).map(x => (x && x.done && Number.isFinite(x.at) ? x.at : 0)))
   const tappedAt = !past && !auto && Number(endAt) > 0 ? Math.max(Number(A.start) || 0, lastTick, Math.min(Date.now(), Number(endAt))) : null
   const w = buildCompletedWorkout(A, {
-    end: past ? backfillEnd(A) : autoEnd || (tappedAt ? sessionEnd(A, tappedAt) : sessionEnd(A)),
+    end: past ? pastSessionEnd(A) : autoEnd || (tappedAt ? sessionEnd(A, tappedAt) : sessionEnd(A)),
     prs,
     snapshotFor: e => isCustomEx(EXIDX[e.id]) ? exerciseMuscleSnapshot(EXIDX[e.id]) : null,
     brandFor: id => (isGymSplit(st, id) ? brandAt(st, id, A.gym?.id) : ''),

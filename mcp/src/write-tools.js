@@ -14,6 +14,8 @@ import { localUid, invalidate } from './state.js'
 import { apiConfig, apiFetch, profilePaths } from './api-client.js'
 import { buildLoggedWorkout, appendLoggedWorkout, findDuplicate, BODY_PARTS, LOG_LIMITS } from '../../frontend/src/lib/log-workout.ts'
 import { friendlyDuration } from './labels.js'
+import { clockOf, atClock, shiftSetTimes } from '../../frontend/src/lib/set-time.js'   // xquest
+import { stampWorkout } from '../../frontend/src/lib/sync-merge.ts'
 import { toSpeed, speedUnitOf, KMH_PER_MPH } from '../../frontend/src/lib/speed.js'
 
 const localIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
@@ -249,4 +251,74 @@ export const logWorkout = {
   },
 }
 
-export const WRITE_TOOLS = [logWorkout]
+// xquest: correcting when sets were done in a saved workout (Discord: a late session logged after
+// midnight, or a past one whose sets carried the time they were typed in). The app's set menu has
+// the same "Time done" row (sheets.jsx SetTime); both read a clock time on the day nearest the
+// set's own time, so 00:20 in a session begun at 23:00 is the next morning (lib/set-time.js).
+const editSetTimes = {
+  name: 'edit_set_times',
+  description: [
+    'Change when sets of a saved workout were done, e.g. "my sets yesterday were from 18:00, not midnight" or "the last bench set was at 19:05".',
+    'Get the workout first (get_workout or list_workouts): give its id, and per set the exercise (its id from get_workout, or its 1-based position in the workout) and the set\'s 1-based number in that exercise\'s sets list, with the new time as HH:MM (24 h).',
+    'A time after midnight in a late session counts as the next day automatically.',
+    'To move every set by the same amount, pass shift_min instead of sets (e.g. -390 to move them 6.5 hours earlier); with start_too the session\'s start and end move with them.',
+    'Use dry_run: true to preview. Only done sets can be given a time.',
+  ].join(' '),
+  schema: {
+    workout_id: z.string().min(1).max(80),
+    sets: z.array(z.object({
+      exercise: z.union([z.string().min(1).max(120), z.number().int().min(1)]).describe('exercise id from get_workout, or its 1-based position'),
+      set: z.number().int().min(1).describe('1-based number in that exercise\'s sets list (warm-ups included, as get_workout lists them)'),
+      time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM, 24 h'),
+    })).min(1).max(100).optional(),
+    shift_min: z.number().int().min(-2880).max(2880).optional().describe('move every timed set by this many minutes instead'),
+    start_too: z.boolean().optional().describe('with shift_min: move the session\'s start and end as well'),
+    dry_run: z.boolean().optional(),
+  },
+  handler: async (params, { env = process.env, fetchImpl } = {}) => {
+    if (!params.sets === (params.shift_min == null)) throw fail('EINVALID', 'give either sets or shift_min')
+    const cfg = apiConfig(env)
+    const opts = fetchImpl ? { fetchImpl } : {}
+    const paths = profilePaths(cfg)
+    const now = Date.now()
+    let got = await apiFetch(cfg, paths.data, opts)
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      const doc = got.body?.state
+      if (!doc || typeof doc !== 'object') throw fail('ENOSTATE', 'this profile has no synced data on the server yet')
+      const S = structuredClone(doc)
+      const w = (S.workouts || []).find(x => x && x.id === params.workout_id)
+      if (!w) return { saved: false, problem: `no workout with id ${params.workout_id}: list_workouts gives the ids` }
+      const changed = []
+      const problems = []
+      if (params.shift_min != null) {
+        const delta = params.shift_min * 60000
+        w.entries = shiftSetTimes(w.entries, delta)
+        if (params.start_too) { w.start += delta; if (w.end) w.end += delta }
+        changed.push(`every timed set moved ${params.shift_min} min${params.start_too ? ', with the start and end' : ''}`)
+      } else {
+        for (const c of params.sets) {
+          const e = typeof c.exercise === 'number' ? w.entries?.[c.exercise - 1] : (w.entries || []).find(x => x && x.id === c.exercise)
+          const row = e?.sets?.[c.set - 1]
+          if (!e) { problems.push(`exercise ${c.exercise} is not in this workout`); continue }
+          if (!row) { problems.push(`${e.id} has no set ${c.set}`); continue }
+          if (!row.done) { problems.push(`${e.id} set ${c.set} is not done`); continue }
+          const at = atClock(c.time, Number(row.at) > 0 ? Number(row.at) : w.start)
+          if (at > now + 60000) { problems.push(`${e.id} set ${c.set}: ${c.time} would be in the future`); continue }
+          row.at = at
+          changed.push({ exercise: e.id, set: c.set, time: clockOf(at), at })
+        }
+      }
+      if (problems.length) return { saved: false, problems, next: 'Nothing was saved. Fix these (get_workout shows the exercises and sets) and call again.' }
+      if (params.dry_run) return { saved: false, dry_run: true, would_change: changed }
+      stampWorkout(w, now)
+      const put = await apiFetch(cfg, paths.data, { ...opts, method: 'PUT', body: { state: S, baseRev: got.body.rev ?? 0, ...(typeof doc._wid === 'string' ? { baseWid: doc._wid } : {}) } })
+      if (put.status !== 409) { invalidate(); return { saved: true, workout_id: w.id, changed, revision: put.body?.rev ?? null } }
+      if (!put.body?.state || typeof put.body.rev !== 'number') throw fail('EAPI', 'the openGym server answered 409 without the current profile; nothing was saved')
+      got = { status: 200, body: { state: put.body.state, rev: put.body.rev } }
+    }
+    throw fail('ECONFLICT', 'the profile kept changing on the server; nothing was saved, try again in a moment')
+  },
+}
+
+export { editSetTimes }
+export const WRITE_TOOLS = [logWorkout, editSetTimes]

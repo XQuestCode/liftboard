@@ -6436,5 +6436,17 @@ export default {
   "Liftboard on YouTube": "Liftboard YouTubessa",
   "Watch it done step by step": "Katso vaihe vaiheelta",
   "Video on YouTube": "Video YouTubessa",
-  "Watch the setup video": "Katso käyttöönottovideo"
+  "Watch the setup video": "Katso käyttöönottovideo",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Valitse kellonaika",
+  "That’s still in the future. Try an earlier time.": "Se on vielä tulevaisuudessa. Kokeile aiempaa aikaa.",
+  "Set time changed": "Sarjan aika muutettu",
+  "Time done": "Valmis klo",
+  "When you finished this set. After midnight counts as the next day.": "Milloin teit tämän sarjan valmiiksi. Puolenyön jälkeen lasketaan seuraavaksi päiväksi.",
+  "Not recorded": "Ei tallennettu",
+  "Spread the sets over the workout?": "Levitetäänkö sarjat koko treenin ajalle?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Kirjasit nämä nopeasti, joten niiden ajat ovat kasautuneet. Levitetäänkö ne tasaisesti välille {0}–{1}?",
+  "Spread them out": "Levitä ne",
+  "Easier to read back later": "Helpompi lukea myöhemmin",
+  "Keep the times as logged": "Pidä ajat kuten kirjattu"
 }

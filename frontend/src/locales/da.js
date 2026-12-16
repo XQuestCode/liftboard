@@ -6469,5 +6469,17 @@ export default {
   "Liftboard on YouTube": "Liftboard på YouTube",
   "Watch it done step by step": "Se det gjort trin for trin",
   "Video on YouTube": "Video på YouTube",
-  "Watch the setup video": "Se opsætningsvideoen"
+  "Watch the setup video": "Se opsætningsvideoen",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Vælg et tidspunkt",
+  "That’s still in the future. Try an earlier time.": "Det ligger stadig i fremtiden. Prøv et tidligere tidspunkt.",
+  "Set time changed": "Sættets tidspunkt ændret",
+  "Time done": "Færdig kl.",
+  "When you finished this set. After midnight counts as the next day.": "Hvornår du blev færdig med dette sæt. Efter midnat tæller som næste dag.",
+  "Not recorded": "Ikke registreret",
+  "Spread the sets over the workout?": "Fordel sættene over træningen?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Du loggede dem hurtigt, så tidspunkterne ligger klumpet sammen. Fordel dem jævnt fra {0} til {1}?",
+  "Spread them out": "Fordel dem",
+  "Easier to read back later": "Nemmere at kigge tilbage på senere",
+  "Keep the times as logged": "Behold tidspunkterne som logget"
 }

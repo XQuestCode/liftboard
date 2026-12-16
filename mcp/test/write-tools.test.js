@@ -3,7 +3,7 @@
 // with the write is log-workout.e2e.test.js; the arithmetic is frontend/src/lib/log-workout.test.js.
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest'
 import http from 'node:http'
-import { logWorkout, WRITE_LIMIT, _resetWriteWindow } from '../src/write-tools.js'
+import { logWorkout, editSetTimes, WRITE_LIMIT, _resetWriteWindow } from '../src/write-tools.js'
 import { apiBase, apiConfig } from '../src/api-client.js'
 import { _seedStateForTests } from '../src/state.js'
 
@@ -332,5 +332,41 @@ describe('the token has to belong to the profile being read', () => {
     expect(err.message).not.toContain('test-uid')
     expect(api.gets).toBe(0)
     expect(api.puts).toHaveLength(0)
+  })
+})
+
+// xquest: edit_set_times, correcting when the sets of a saved workout were done.
+describe('edit_set_times', () => {
+  const at = (iso, hh, mm) => { const d = new Date(iso + 'T12:00:00'); d.setHours(hh, mm, 0, 0); return d.getTime() }
+  const START = at('2026-12-09', 23, 0)
+  const WDOC = () => ({ ...DOC(), workouts: [{ id: 'w1', d: '2026-12-09', start: START, end: START + 5400000, _ts: 1,
+    entries: [{ id: 'bench', sets: [{ done: true, w: 60, r: 8, at: START + 600000 }, { done: true, w: 60, r: 8, at: START + 900000 }, { done: false, w: 60, r: 8 }] }] }] })
+  const edit = params => editSetTimes.handler(params, { env: api.env })
+  beforeEach(async () => { api = await stubApi(WDOC()) })
+
+  test('a time after midnight in a late session lands on the next day, and the workout is stamped', async () => {
+    const r = await edit({ workout_id: 'w1', sets: [{ exercise: 'bench', set: 2, time: '00:20' }, { exercise: 1, set: 1, time: '23:10' }] })
+    expect(r.saved).toBe(true)
+    const w = api.doc.workouts[0]
+    expect(w.entries[0].sets[1].at).toBe(at('2026-12-10', 0, 20))
+    expect(w.entries[0].sets[0].at).toBe(at('2026-12-09', 23, 10))
+    expect(w._ts).toBeGreaterThan(1)
+    expect(r.changed.map(c => c.time)).toEqual(['00:20', '23:10'])
+  })
+  test('shift_min moves every timed set, and the start and end with start_too', async () => {
+    await edit({ workout_id: 'w1', shift_min: -300, start_too: true })
+    const w = api.doc.workouts[0]
+    expect(w.start).toBe(START - 300 * 60000)
+    expect(w.entries[0].sets[0].at).toBe(START + 600000 - 300 * 60000)
+    expect(w.entries[0].sets[2].at).toBeUndefined()
+  })
+  test('nothing is saved when a set is missing or not done, and a dry run saves nothing', async () => {
+    const r = await edit({ workout_id: 'w1', sets: [{ exercise: 'bench', set: 3, time: '23:30' }, { exercise: 'bench', set: 9, time: '23:30' }] })
+    expect(r.saved).toBe(false)
+    expect(r.problems).toHaveLength(2)
+    const d = await edit({ workout_id: 'w1', sets: [{ exercise: 'bench', set: 1, time: '23:05' }], dry_run: true })
+    expect(d.dry_run).toBe(true)
+    expect(api.puts).toHaveLength(0)
+    expect((await edit({ workout_id: 'nope', shift_min: 5 })).saved).toBe(false)
   })
 })

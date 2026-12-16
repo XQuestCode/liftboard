@@ -6436,5 +6436,17 @@ export default {
   "Liftboard on YouTube": "Liftboard ב-YouTube",
   "Watch it done step by step": "צפה איך עושים את זה צעד אחר צעד",
   "Video on YouTube": "סרטון ב-YouTube",
-  "Watch the setup video": "צפה בסרטון ההגדרה"
+  "Watch the setup video": "צפה בסרטון ההגדרה",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "בחר שעה",
+  "That’s still in the future. Try an earlier time.": "זה עדיין בעתיד. נסה שעה מוקדמת יותר.",
+  "Set time changed": "שעת הסט שונתה",
+  "Time done": "שעת סיום",
+  "When you finished this set. After midnight counts as the next day.": "מתי סיימת את הסט הזה. אחרי חצות נחשב ליום הבא.",
+  "Not recorded": "לא נרשם",
+  "Spread the sets over the workout?": "לפזר את הסטים לאורך האימון?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "רשמת אותם מהר, אז השעות שלהם צפופות. לפזר אותם באופן שווה מ־{0} עד {1}?",
+  "Spread them out": "לפזר אותם",
+  "Easier to read back later": "קל יותר לעבור על זה אחר כך",
+  "Keep the times as logged": "להשאיר את השעות כפי שנרשמו"
 }

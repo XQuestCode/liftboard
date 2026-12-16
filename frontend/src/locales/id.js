@@ -6494,5 +6494,17 @@ export default {
   "Liftboard on YouTube": "Liftboard di YouTube",
   "Watch it done step by step": "Tonton langkah demi langkah",
   "Video on YouTube": "Video di YouTube",
-  "Watch the setup video": "Tonton video penyiapan"
+  "Watch the setup video": "Tonton video penyiapan",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Pilih jam",
+  "That’s still in the future. Try an earlier time.": "Itu masih di masa depan. Coba jam yang lebih awal.",
+  "Set time changed": "Waktu set diubah",
+  "Time done": "Waktu selesai",
+  "When you finished this set. After midnight counts as the next day.": "Kapan kamu menyelesaikan set ini. Lewat tengah malam dihitung hari berikutnya.",
+  "Not recorded": "Tidak dicatat",
+  "Spread the sets over the workout?": "Sebar set di sepanjang latihan?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Kamu mencatatnya dengan cepat, jadi waktunya menumpuk. Sebar merata dari {0} sampai {1}?",
+  "Spread them out": "Sebar",
+  "Easier to read back later": "Lebih mudah dibaca nanti",
+  "Keep the times as logged": "Biarkan waktu seperti yang dicatat"
 };

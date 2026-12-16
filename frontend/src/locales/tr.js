@@ -6530,7 +6530,16 @@ export default {
   "Watch it done step by step": "Adım adım nasıl yapıldığını izle",
   "Video on YouTube": "YouTube'da video",
   "Watch the setup video": "Kurulum videosunu izle",
-  "Camera permission is needed to scan. Enable it in Settings.": "Taramak için kamera izni gerekiyor. Ayarlar'dan aç.",
-  "Scanning is not available on this device.": "Bu cihazda tarama kullanılamıyor.",
-  "Could not start the scanner": "Tarayıcı başlatılamadı"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Saat seç",
+  "That’s still in the future. Try an earlier time.": "Bu hâlâ gelecekte. Daha erken bir saat dene.",
+  "Set time changed": "Set saati değiştirildi",
+  "Time done": "Bitiş saati",
+  "When you finished this set. After midnight counts as the next day.": "Bu seti ne zaman bitirdiğin. Gece yarısından sonrası ertesi gün sayılır.",
+  "Not recorded": "Kaydedilmedi",
+  "Spread the sets over the workout?": "Setler antrenmana yayılsın mı?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Bunları hızlıca girdin, bu yüzden saatleri üst üste yığıldı. {0} ile {1} arasına eşit şekilde yayılsın mı?",
+  "Spread them out": "Yay",
+  "Easier to read back later": "Sonra okuması daha kolay",
+  "Keep the times as logged": "Saatleri girildiği gibi bırak"
 }

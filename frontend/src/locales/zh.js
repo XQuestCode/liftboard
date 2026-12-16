@@ -6530,7 +6530,16 @@ export default {
   "Watch it done step by step": "一步步看怎么做",
   "Video on YouTube": "YouTube 视频",
   "Watch the setup video": "观看设置视频",
-  "Camera permission is needed to scan. Enable it in Settings.": "需要相机权限才能扫描。请在设置中开启。",
-  "Scanning is not available on this device.": "此设备无法使用扫描功能。",
-  "Could not start the scanner": "无法启动扫描器"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "选择时间",
+  "That’s still in the future. Try an earlier time.": "这还在未来，请试试更早的时间。",
+  "Set time changed": "已更改该组时间",
+  "Time done": "完成时间",
+  "When you finished this set. After midnight counts as the next day.": "你完成这组的时间。午夜后算作第二天。",
+  "Not recorded": "未记录",
+  "Spread the sets over the workout?": "要把各组均匀分布在整场训练中吗？",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "你记录得很快，所以时间都挤在一起。要从 {0} 到 {1} 均匀分布吗？",
+  "Spread them out": "均匀分布",
+  "Easier to read back later": "以后回看更清楚",
+  "Keep the times as logged": "保留记录的时间"
 }

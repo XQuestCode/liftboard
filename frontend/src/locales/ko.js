@@ -6530,7 +6530,16 @@ export default {
   "Watch it done step by step": "단계별로 따라 해 보기",
   "Video on YouTube": "YouTube 동영상",
   "Watch the setup video": "설정 동영상 보기",
-  "Camera permission is needed to scan. Enable it in Settings.": "스캔하려면 카메라 권한이 필요해요. 설정에서 허용해 주세요.",
-  "Scanning is not available on this device.": "이 기기에서는 스캔을 사용할 수 없어요.",
-  "Could not start the scanner": "스캐너를 시작할 수 없었어요"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "시간 선택",
+  "That’s still in the future. Try an earlier time.": "아직 미래 시간이에요. 더 이른 시간으로 해 보세요.",
+  "Set time changed": "세트 시간이 변경됐어요",
+  "Time done": "완료 시간",
+  "When you finished this set. After midnight counts as the next day.": "이 세트를 끝낸 시간이에요. 자정 이후는 다음 날로 쳐요.",
+  "Not recorded": "기록 안 됨",
+  "Spread the sets over the workout?": "세트를 운동 시간에 고르게 나눌까요?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "빠르게 기록해서 시간이 몰려 있어요. {0}부터 {1}까지 고르게 나눌까요?",
+  "Spread them out": "고르게 나누기",
+  "Easier to read back later": "나중에 다시 보기 쉬워요",
+  "Keep the times as logged": "기록한 시간 그대로 두기"
 }

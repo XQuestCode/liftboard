@@ -6609,7 +6609,16 @@ export default {
   "Watch it done step by step": "ধাপে ধাপে করে দেখানো দেখো",
   "Video on YouTube": "YouTube-এ ভিডিও",
   "Watch the setup video": "সেটআপ ভিডিও দেখো",
-  "Camera permission is needed to scan. Enable it in Settings.": "স্ক্যান করতে ক্যামেরার অনুমতি লাগবে। সেটিংসে চালু করো।",
-  "Scanning is not available on this device.": "এই ডিভাইসে স্ক্যান করা যায় না।",
-  "Could not start the scanner": "স্ক্যানার চালু করা গেল না"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "একটা সময় বেছে নাও",
+  "That’s still in the future. Try an earlier time.": "এটা এখনও ভবিষ্যতে। আগের কোনো সময় দাও।",
+  "Set time changed": "সেটের সময় বদলানো হয়েছে",
+  "Time done": "শেষের সময়",
+  "When you finished this set. After midnight counts as the next day.": "তুমি কখন এই সেট শেষ করেছ। মধ্যরাতের পরে হলে পরের দিন ধরা হবে।",
+  "Not recorded": "রেকর্ড করা হয়নি",
+  "Spread the sets over the workout?": "সেটগুলো পুরো ওয়ার্কআউটে ছড়িয়ে দেবে?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "তুমি এগুলো দ্রুত লগ করেছ, তাই সময়গুলো একসাথে জমে আছে। {0} থেকে {1} পর্যন্ত সমানভাবে ছড়িয়ে দেবে?",
+  "Spread them out": "ছড়িয়ে দাও",
+  "Easier to read back later": "পরে দেখতে সুবিধা হবে",
+  "Keep the times as logged": "লগ করা সময়ই রাখো"
 }

@@ -6496,7 +6496,16 @@ export default {
   "Watch it done step by step": "Podívej se, jak se to dělá krok za krokem",
   "Video on YouTube": "Video na YouTube",
   "Watch the setup video": "Podívej se na video o nastavení",
-  "Camera permission is needed to scan. Enable it in Settings.": "Ke skenování je potřeba přístup ke kameře. Povol ho v Nastavení.",
-  "Scanning is not available on this device.": "Skenování není na tomto zařízení dostupné.",
-  "Could not start the scanner": "Skener se nepodařilo spustit"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Vyber čas",
+  "That’s still in the future. Try an earlier time.": "To je ještě v budoucnosti. Zkus dřívější čas.",
+  "Set time changed": "Čas série změněn",
+  "Time done": "Čas dokončení",
+  "When you finished this set. After midnight counts as the next day.": "Kdy jsi tuhle sérii dokončil. Po půlnoci se počítá jako další den.",
+  "Not recorded": "Nezaznamenáno",
+  "Spread the sets over the workout?": "Rozložit série přes celý trénink?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Zapsal jsi je rychle, takže jejich časy jsou nahuštěné u sebe. Rozložit je rovnoměrně od {0} do {1}?",
+  "Spread them out": "Rozložit",
+  "Easier to read back later": "Snazší pro pozdější prohlížení",
+  "Keep the times as logged": "Nechat časy, jak jsou"
 }

@@ -2,6 +2,7 @@
    {0}/{1} template the lib returns so the LLM gets final text, not template strings.
    ISO dates are validated on the way in; the handlers never see 'yesterday'. */
 import { z } from 'zod'
+import { clockOf } from '../../frontend/src/lib/set-time.js'   // xquest
 import { getState, getUser } from './state.js'
 import { setNoteOf } from '../../frontend/src/lib/set-notes.js'
 import { setTagCell } from '../../frontend/src/lib/set-tags.js'
@@ -102,7 +103,7 @@ export function entryView(e, S, speedUnit = speedUnitOf(S)) {
       ...(setTagCell(s) ? { color_tag: setTagCell(s) } : {}),
       // When the set was ticked, ms since epoch (#1837): the one timestamp the app keeps per set,
       // which places it inside the session. Absent on sets logged before the app stored it.
-      ...(Number(s.at) > 0 ? { at: Number(s.at) } : {}),
+      ...(Number(s.at) > 0 ? { at: Number(s.at), time: clockOf(s.at) } : {}),   // xquest: time as HH:MM too (edit_set_times takes it)
       // Its heart rate, { avg, max } bpm, from the watch or the phone's health hub, dropped when
       // implausible the way the app's own label drops it (heart-rate.js sanitizeHr).
       ...(sanitizeHr(s.hr) ? { hr: sanitizeHr(s.hr) } : {})

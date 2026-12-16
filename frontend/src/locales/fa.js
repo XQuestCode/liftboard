@@ -6495,5 +6495,17 @@ export default {
   "Liftboard on YouTube": "Liftboard در YouTube",
   "Watch it done step by step": "ببین چطور قدم‌به‌قدم انجام می‌شود",
   "Video on YouTube": "ویدیو در YouTube",
-  "Watch the setup video": "ویدیوی راه‌اندازی را ببین"
+  "Watch the setup video": "ویدیوی راه‌اندازی را ببین",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "یک زمان انتخاب کن",
+  "That’s still in the future. Try an earlier time.": "این هنوز در آینده است. یک زمان زودتر را امتحان کن.",
+  "Set time changed": "زمان ست تغییر کرد",
+  "Time done": "زمان پایان",
+  "When you finished this set. After midnight counts as the next day.": "زمانی که این ست را تمام کردی. بعد از نیمه‌شب، روز بعد حساب می‌شود.",
+  "Not recorded": "ثبت نشده",
+  "Spread the sets over the workout?": "ست‌ها در طول تمرین پخش شوند؟",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "این‌ها را سریع ثبت کردی، برای همین زمان‌هایشان به هم چسبیده‌اند. به‌طور یکنواخت از {0} تا {1} پخش شوند؟",
+  "Spread them out": "پخششان کن",
+  "Easier to read back later": "بعداً راحت‌تر مرور می‌شود",
+  "Keep the times as logged": "زمان‌ها همان‌طور که ثبت شده بمانند"
 }

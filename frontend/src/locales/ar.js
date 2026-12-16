@@ -6585,7 +6585,16 @@ export default {
   "Watch it done step by step": "شاهد الخطوات واحدة تلو الأخرى",
   "Video on YouTube": "فيديو على YouTube",
   "Watch the setup video": "شاهد فيديو الإعداد",
-  "Camera permission is needed to scan. Enable it in Settings.": "يلزم إذن الكاميرا للمسح. فعّله من الإعدادات.",
-  "Scanning is not available on this device.": "المسح غير متاح على هذا الجهاز.",
-  "Could not start the scanner": "تعذّر تشغيل الماسح"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "اختر وقتًا",
+  "That’s still in the future. Try an earlier time.": "هذا الوقت لم يأتِ بعد. جرّب وقتًا أبكر.",
+  "Set time changed": "تم تغيير وقت المجموعة",
+  "Time done": "وقت الإنهاء",
+  "When you finished this set. After midnight counts as the next day.": "متى أنهيت هذه المجموعة. ما بعد منتصف الليل يُحسب لليوم التالي.",
+  "Not recorded": "غير مسجّل",
+  "Spread the sets over the workout?": "هل توزّع المجموعات على مدة التمرين؟",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "سجّلت هذه المجموعات بسرعة، لذا أوقاتها متقاربة جدًا. هل توزّعها بالتساوي من {0} إلى {1}؟",
+  "Spread them out": "وزّعها",
+  "Easier to read back later": "أسهل للمراجعة لاحقًا",
+  "Keep the times as logged": "أبقِ الأوقات كما سُجّلت"
 }

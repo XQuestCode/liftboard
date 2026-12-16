@@ -105,7 +105,7 @@ describe('log a past workout', () => {
     const A = useStore.getState().S.active
     expect(A.d).toBe('2020-01-02')
     expect(new Date(A.start).getHours()).toBe(18)
-    expect(A.backfill).toEqual({ durationMin: 60, replaceId: null })
+    expect(A.backfill).toEqual({ durationMin: 60, replaceId: null, openedAt: expect.any(Number) })
   })
 
   // The same keystroke clamp as the saved workout's duration: a 60 emptied to type 45 read 145.

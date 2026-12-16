@@ -6577,7 +6577,16 @@ export default {
   "Watch it done step by step": "Se hur det görs steg för steg",
   "Video on YouTube": "Video på YouTube",
   "Watch the setup video": "Se konfigurationsvideon",
-  "Camera permission is needed to scan. Enable it in Settings.": "Kameraåtkomst krävs för att skanna. Aktivera det i Inställningar.",
-  "Scanning is not available on this device.": "Skanning är inte tillgänglig på den här enheten.",
-  "Could not start the scanner": "Kunde inte starta skannern"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Välj en tid",
+  "That’s still in the future. Try an earlier time.": "Det är fortfarande i framtiden. Prova en tidigare tid.",
+  "Set time changed": "Setets tid ändrad",
+  "Time done": "Klar kl.",
+  "When you finished this set. After midnight counts as the next day.": "När du blev klar med det här setet. Efter midnatt räknas som nästa dag.",
+  "Not recorded": "Inte registrerad",
+  "Spread the sets over the workout?": "Fördela seten över passet?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Du loggade dem snabbt, så tiderna ligger tätt ihop. Fördela dem jämnt från {0} till {1}?",
+  "Spread them out": "Fördela dem",
+  "Easier to read back later": "Lättare att läsa i efterhand",
+  "Keep the times as logged": "Behåll tiderna som loggade"
 }

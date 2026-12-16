@@ -6533,7 +6533,16 @@ export default {
   "Watch it done step by step": "Nézd meg lépésről lépésre",
   "Video on YouTube": "Videó a YouTube-on",
   "Watch the setup video": "Nézd meg a beállítási videót",
-  "Camera permission is needed to scan. Enable it in Settings.": "A beolvasáshoz kamera-hozzáférés kell. Engedélyezd a Beállításokban.",
-  "Scanning is not available on this device.": "A beolvasás nem érhető el ezen az eszközön.",
-  "Could not start the scanner": "Nem sikerült elindítani a szkennert"
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Válassz időpontot",
+  "That’s still in the future. Try an earlier time.": "Ez még a jövőben van. Próbálj egy korábbi időpontot.",
+  "Set time changed": "Sorozat ideje módosítva",
+  "Time done": "Befejezve",
+  "When you finished this set. After midnight counts as the next day.": "Mikor fejezted be ezt a sorozatot. Éjfél után a következő napnak számít.",
+  "Not recorded": "Nincs rögzítve",
+  "Spread the sets over the workout?": "Szétosszuk a sorozatokat az edzés idejére?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Gyorsan rögzítetted őket, ezért az időpontjaik összetorlódtak. Egyenletesen szétosszuk őket {0} és {1} között?",
+  "Spread them out": "Szétosztás",
+  "Easier to read back later": "Később könnyebb visszanézni",
+  "Keep the times as logged": "Időpontok maradjanak"
 }
