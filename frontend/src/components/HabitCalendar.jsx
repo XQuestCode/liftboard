@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
@@ -29,6 +29,7 @@ export default function HabitCalendar({ initialDay, year, month, offset, days, w
   const update = useStore(s => s.update)
   const [picked, setPicked] = useState(initialDay || today)
   const [name, setName] = useState('')
+  const nameId = useId()
   const [manage, setManage] = useState(false)
   const first = isoOf(new Date(year, month, 1, 12))
   const last = isoOf(new Date(year, month, days, 12))
@@ -86,11 +87,16 @@ export default function HabitCalendar({ initialDay, year, month, offset, days, w
     </div>
     <HabitRows rows={rows} selected={selected} remove={manage && selected === today ? remove : null} />
     <DefaultHabitsButton />
-    <form className="row habit-add" onSubmit={add}>
-      <TextField maxLength={60} placeholder={t('Add daily habit')} aria-label={t('Add daily habit')}
-        value={name} onChange={e => setName(e.target.value)} />
-      <Button size="sm" variant="tinted" disabled={!clean || duplicate}>{t('Add')}</Button>
+    <form className="habit-add" onSubmit={add}>
+      <label className="small muted" htmlFor={nameId}>{t('Add daily habit')}</label>
+      <div className="row">
+        <TextField id={nameId} maxLength={60} aria-describedby={nameId + '-help'} aria-invalid={duplicate}
+          value={name} onChange={e => setName(e.target.value)} />
+        <Button type="submit" size="sm" variant="tinted" disabled={!clean || duplicate}>{t('Add')}</Button>
+      </div>
+      <p id={nameId + '-help'} className="small muted habit-repeat" aria-live="polite">
+        {duplicate ? t('“{0}” already exists', clean) : t('Habits repeat daily from the selected date.')}
+      </p>
     </form>
-    <p className="small muted habit-repeat">{t('Habits repeat daily from the selected date.')}</p>
   </>
 }

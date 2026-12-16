@@ -19,7 +19,7 @@ function renderTop() {
   return host
 }
 
-describe('Calendar canonical workout days', () => {
+describe('Calendar', () => {
   let original
 
   beforeEach(() => {
@@ -32,6 +32,34 @@ describe('Calendar canonical workout days', () => {
   afterEach(() => {
     act(() => { mounted.splice(0).forEach(root => root.unmount()) })
     useStore.setState({ S: original })
+  })
+
+  it('labels daily habits, explains duplicates and adds a new habit from the selected date', () => {
+    const day = '2025-01-04'
+    useStore.setState({ S: { ...original, habits: {}, habitChecks: {} } })
+    calendarSheet(day, { habits: true })
+    const host = renderTop()
+    const form = host.querySelector('.habit-add')
+    const input = form.querySelector('input')
+    const submit = form.querySelector('button')
+    const help = document.getElementById(input.getAttribute('aria-describedby'))
+    const type = value => act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value)
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    expect(form.querySelector('label').htmlFor).toBe(input.id)
+    expect(submit.disabled).toBe(true)
+    type(' shower ')
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    expect(help.textContent).toContain('already exists')
+    expect(submit.disabled).toBe(true)
+    type(' Journal ')
+    expect(help.textContent).toContain('repeat daily')
+    expect(submit.disabled).toBe(false)
+    act(() => submit.click())
+    expect(Object.values(useStore.getState().S.habits)).toEqual([expect.objectContaining({ name: 'Journal', start: day })])
+    expect(input.value).toBe('')
+    expect(submit.disabled).toBe(true)
   })
 
   it('keeps multiple legacy sessions on the heatmap fallback day clickable in Calendar', () => {

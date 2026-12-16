@@ -3182,7 +3182,6 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .habit-grid .cal-d[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
 .habit-grid [aria-pressed=true] small{color:inherit}
 .habit-grid .cal-d:disabled{opacity:.35}
-.habit-repeat{margin:6px 0 0}
 .report-option .lrow-t{font-size:var(--fs-subhead)}
 .report-option + .btn{margin-top:10px}
 .habit-report h2{margin:0}
@@ -3216,7 +3215,8 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .habit-editor .lrow-t,.habit-editor .lrow-v,.habit-editor .datef{font-size:var(--fs-subhead)}
 .habit-editor .lrow+.lrow::before{inset-inline-start:0}
 .habit-editor .stp,.habit-editor .timef{margin-inline-start:auto;background:var(--surface)}
-.habit-editor .stp{width:min(100%,10.5rem)}
+.habit-editor .lrow:has(>.stp) .lrow-m{flex-basis:max-content}
+.habit-editor .stp{width:min(100%,10rem)}
 .habit-editor .btn{flex:1}
 .habit-preview{font-size:var(--fs-caption);padding-top:8px}
 .habit-preview .row{gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -3230,15 +3230,21 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .habit-track .missed{background:var(--label-3)}
 .habit-head{margin:16px 0 4px;font-size:var(--fs-subhead)}
 .habit-row{border-top:1px solid var(--sep)}
-.habit-row button[role=checkbox]{font-size:var(--fs-subhead);min-height:48px;text-align:start;overflow-wrap:anywhere;gap:12px}
+.habit-row button[role=checkbox]{flex:1;min-width:0;font-size:var(--fs-subhead);min-height:48px;text-align:start;overflow-wrap:anywhere;gap:12px}
 .habit-row .chk{flex-shrink:0}
 .habit-defaults{border-top:1px solid var(--sep);color:var(--acc-ink);font-size:var(--fs-footnote);width:100%;min-height:44px;text-align:start}
 .habit-defaults .icn{font-size:var(--fs-subhead)}
+.habit-defaults .grow{flex:1;min-width:0;overflow-wrap:anywhere}
 .habit-options .lrow-t{font-size:var(--fs-subhead)}
 .habit-options .lrow-m{min-width:0;overflow-wrap:anywhere}
 .habit-default-actions .btn{flex:1}
 .habit-add{margin-top:12px}
+.habit-add label{display:block;margin:0 2px 6px}
+.habit-add .row{align-items:stretch;gap:10px}
 .habit-add .field{font-size:var(--fs-callout);min-width:0;flex:1;background:var(--surface-2)}
+.habit-add .btn{border-radius:var(--r)}
+.habit-repeat{margin:6px 0 0;overflow-wrap:anywhere}
+.habit-add:has([aria-invalid=true]) .habit-repeat{color:var(--red-ink)}
 .cal-d:active{background:var(--press-fill)}
 .cal-d.has{background:var(--acc-soft);color:var(--acc-ink)}
 .cal-d.today{box-shadow:inset 0 0 0 1.8px var(--acc)}
