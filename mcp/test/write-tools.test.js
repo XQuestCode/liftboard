@@ -73,6 +73,10 @@ describe('log_workout writes through the server', () => {
   })
 
   test('dry_run shows the PR badge the save gives, and the save gives it (#942)', async () => {
+    // A first time is no record (xquest): curls done before, lighter, give this one something to beat.
+    const doc = DOC()
+    doc.workouts = [...(doc.workouts || []), { id: 'w-old', d: '2026-01-02', start: new Date('2026-01-02T18:00:00').getTime(), end: new Date('2026-01-02T19:00:00').getTime(), prs: [], entries: [{ id: '0294', sets: [{ w: 10, r: 12, done: true }] }] }]
+    api = await stubApi(doc)
     const dry = await call({ ...CURLS, dry_run: true })
     expect(dry.would_log.prs).toEqual(['dumbbell biceps curl'])
     const real = await call(CURLS)

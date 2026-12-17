@@ -135,9 +135,8 @@ describe('logging a missed planned day', () => {
     expect(S().active).toBeNull()
     const [w] = S().workouts
     expect(w).toMatchObject({ d: '2026-09-14', routineIds: ['A', 'B'] })
-    // Nothing logged before it: every loaded lift in it leads, and gets its badge the way Save in
-    // the editor would give it one (QA 1.3.9 — a backfilled finish used to award none).
-    expect(w.prs).toEqual(w.entries.filter(e => e.sets.some(x => x.w > 0)).map(e => e.id))
+    // Nothing logged before it: a first time is no record (xquest), so no badge.
+    expect(w.prs).toEqual([])
     expect(new Date(w.start).getHours()).toBe(18)
     expect(w.entries.map(e => [e.rid, e.sets.every(s => s.done)])).toEqual([['A', true], ['B', true]])
     expect(w.entries[0].planned).toMatchObject({ sets: 2, reps: 10 })
@@ -203,7 +202,7 @@ describe('badges on a workout logged into the past', () => {
     const byDay = Object.fromEntries(S().workouts.map(w => [w.d, w.prs]))
     expect(byDay['2026-09-14']).toContain(BENCH)
     expect(byDay['2026-09-15']).not.toContain(BENCH)   // 52.5 no longer leads what came before it
-    expect(byDay['2026-09-11']).toContain(BENCH)
+    expect(byDay['2026-09-11']).toEqual([])   // the first bench ever is no record (xquest)
     // The summary names it.
     expect(mountTopSheet().textContent).toContain('New PR:')
   })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildCompletedWorkout, sessionEnd, deviceZone, FORGOTTEN_GAP_MS } from './finish-workout.ts'
+import { buildCompletedWorkout, sessionEnd, deviceZone, FORGOTTEN_GAP_MS, sessionPrs } from './finish-workout.ts'
 import { cascadeWeight } from './history.ts'
 import { buildSessionEntries } from './session-start.js'
 import { makeSideSet, setSideField, toggleSide, WEIGHT_ORIGIN_MANUAL } from './workout-model.ts'
@@ -488,5 +488,14 @@ describe('the zone a workout was finished in (#1594)', () => {
   })
   it('reads the device zone', () => {
     expect(deviceZone()).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone)
+  })
+})
+
+describe('an exercise logged for the first time (xquest)', () => {
+  it('is no record: there is nothing before it to beat', () => {
+    const entry = { id: '0025', sets: [{ w: 60, r: 8, done: true }] }
+    expect(sessionPrs({ workouts: [] }, [entry])).toEqual({ prs: [], e1prs: [] })
+    const before = { workouts: [{ d: '2026-12-01', entries: [{ id: '0025', sets: [{ w: 55, r: 8, done: true }] }] }] }
+    expect(sessionPrs(before, [entry]).prs).toEqual(['0025'])
   })
 })

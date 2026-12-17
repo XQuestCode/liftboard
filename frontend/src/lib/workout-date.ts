@@ -81,9 +81,11 @@ export function rebuildPrHistory(workouts: Workout[], exerciseIds: Iterable<stri
       // written, so a session that cannot gain one still raises the bar for the next. "Leads"
       // is the finish sheet's own test (beatsWeight): on an assistance machine the record is the
       // least help, so there a lighter load leads (issue #232).
-      const leads = beatsWeight(e.id, top, best.get(e.id) || 0)
+      const prev = best.get(e.id) || 0
+      const leads = beatsWeight(e.id, top, prev)
       if (leads) best.set(e.id, top)
-      if (leads && (w === moved || had.includes(e.id))) kept.push(e.id)
+      // The first time an exercise was loaded leads nothing: no badge (finish-workout.ts isWeightPr).
+      if (leads && prev > 0 && (w === moved || had.includes(e.id))) kept.push(e.id)
     }
     if (!trains) return w
     const prs = [...new Set([...had.filter(id => !ids.has(id)), ...kept])]

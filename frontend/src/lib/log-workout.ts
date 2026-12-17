@@ -622,7 +622,9 @@ export function appendLoggedWorkout(S: LogProfile, built: BuiltWorkout, { now = 
     w.entries.forEach(e => {
       const loads = e.sets.filter(s => s.done && !isWarmupRow(s)).map(s => s.w).filter((x): x is number => x! > 0)
       const mx = loads.length ? loads.reduce((a, b) => betterWeight(e.id, a, b)) : 0
-      if (beatsWeight(e.id, mx, bestWeightFor(S, e.id, entryDbLoad(e)))) w.prs!.push(e.id)
+      const prev = bestWeightFor(S, e.id, entryDbLoad(e))
+      // A first load is not a record (finish-workout.ts isWeightPr).
+      if (prev > 0 && beatsWeight(e.id, mx, prev)) w.prs!.push(e.id)
     })
     S.exWeights = S.exWeights && typeof S.exWeights === 'object' ? S.exWeights : {}
     w.entries.forEach(e => {

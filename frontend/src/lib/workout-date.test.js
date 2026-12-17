@@ -80,13 +80,12 @@ describe('retimeWorkout', () => {
 })
 
 describe('rebuildPrHistory', () => {
-  it('gives the moved session the badge when it is now the first to hit a weight', () => {
-    // Logged heavy-first, so the 90 kg session never claimed a record.
+  it('a session moved to be the first time an exercise was done gets no badge; the next one leads it', () => {
+    // An exercise's first load is not a record (xquest): there is nothing before it to beat.
     const heavy = w('heavy', '2026-01-05', '18:00', 60, [entry('bench', 100)], ['bench'])
     const light = w('light', '2026-01-09', '18:00', 60, [entry('bench', 90)], [])
-    // The light one is moved to before the heavy one; it is now the first 90 kg ever.
     const out = rebuildPrHistory([light, heavy], ['bench'], light)
-    expect(out.map(x => x.prs)).toEqual([['bench'], ['bench']])
+    expect(out.map(x => x.prs)).toEqual([[], ['bench']])
   })
   it('takes the badge away from a session that no longer leads', () => {
     const stale = w('b', '2026-01-05', '18:00', 60, [entry('bench', 90)], ['bench'])
@@ -94,7 +93,7 @@ describe('rebuildPrHistory', () => {
       w('a', '2026-01-01', '18:00', 60, [entry('bench', 100)], ['bench']),
       stale,
     ], ['bench'])
-    expect(out.map(x => x.prs)).toEqual([['bench'], []])
+    expect(out.map(x => x.prs)).toEqual([[], []])
   })
   it('takes it away from the moved session too when it no longer leads', () => {
     const moved = w('moved', '2026-01-05', '18:00', 60, [entry('bench', 80)], ['bench'])
@@ -102,7 +101,7 @@ describe('rebuildPrHistory', () => {
       w('a', '2026-01-01', '18:00', 60, [entry('bench', 100)], ['bench']),
       moved,
     ], ['bench'], moved)
-    expect(out.map(x => x.prs)).toEqual([['bench'], []])
+    expect(out.map(x => x.prs)).toEqual([[], []])
   })
   // Imports and backfilled sessions are filed with no badges on purpose. Rebuilding by pure
   // chronology would hand a year of imported history trophies it never had.
@@ -129,7 +128,7 @@ describe('rebuildPrHistory', () => {
       w('a', '2026-01-01', '18:00', 60, [entry('bench', 100), entry('squat', 140)], ['bench', 'squat']),
       later,
     ], ['bench'], later)
-    expect(out[0].prs).toEqual(['squat', 'bench'])
+    expect(out[0].prs).toEqual(['squat'])
     expect(out[1].prs).toEqual(['squat'])
   })
   it('leaves a session that does not train the exercise untouched', () => {
@@ -137,7 +136,7 @@ describe('rebuildPrHistory', () => {
     const list = [w('a', '2026-01-01', '18:00', 60, [entry('squat', 140)], ['squat']), moved]
     const out = rebuildPrHistory(list, ['bench'], moved)
     expect(out[0]).toBe(list[0])
-    expect(out[1].prs).toEqual(['bench'])
+    expect(out[1].prs).toEqual([])
   })
   it('an unloaded or cardio entry is never a record', () => {
     const moved = w('b', '2026-01-05', '18:00', 60, [entry('pullup', 0)], [])
@@ -153,7 +152,7 @@ describe('rebuildPrHistory', () => {
       w('a', '2026-01-01', '18:00', 60, [entry('bench', 100)], ['bench']),
       moved,
     ], ['bench'], moved)
-    expect(out.map(x => x.prs)).toEqual([['bench'], []])
+    expect(out.map(x => x.prs)).toEqual([[], []])
   })
   it('a session that cannot gain a badge still raises the bar for the next', () => {
     // The imported 100 kg carries no badge, and must still stop the mover claiming 90 kg.
@@ -170,10 +169,10 @@ describe('rebuildPrHistory', () => {
     const assisted = '0017'
     const moved = w('moved', '2026-01-01', '18:00', 60, [entry(assisted, 20)], [])
     const out = rebuildPrHistory([
-      moved,
       w('later', '2026-01-08', '18:00', 60, [entry(assisted, 30)], [assisted]),
-    ], [assisted], moved)
-    expect(out.map(x => x.prs)).toEqual([[assisted], []])
+      w('moved', '2026-01-15', '18:00', 60, [entry(assisted, 20)], []),
+    ].map(x => (x.id === 'moved' ? moved : x)), [assisted], moved)
+    expect(out.map(x => x.prs)).toEqual([[], [assisted]])
   })
   it('does nothing without exercises and never mutates the input', () => {
     const list = [w('a', '2026-01-01', '18:00', 60, [entry('bench', 100)], ['bench'])]
@@ -202,17 +201,17 @@ describe('moveWorkout', () => {
   it('rebuilds the badges of every exercise the session trained', () => {
     // 90 kg on 2026-01-03 beats the 80 kg before it, and the 100 kg session still leads.
     const out = moveWorkout(list(), { id: 'c' }, '2026-01-03', '07:00')
-    expect(out.map(x => [x.id, x.prs])).toEqual([['a', ['bench']], ['c', ['bench']], ['b', ['bench']]])
+    expect(out.map(x => [x.id, x.prs])).toEqual([['a', []], ['c', ['bench']], ['b', ['bench']]])
   })
   it('a session left where it is never gains a badge from someone else moving', () => {
     // 'c' (90 kg, no badge) moves to the front. 'a' (80 kg) now trails it and loses its badge;
     // nothing that stayed put is handed one.
     const out = moveWorkout(list(), { id: 'c' }, '2025-12-31', '07:00')
-    expect(out.map(x => [x.id, x.prs])).toEqual([['c', ['bench']], ['a', []], ['b', ['bench']]])
+    expect(out.map(x => [x.id, x.prs])).toEqual([['c', []], ['a', []], ['b', ['bench']]])
   })
   it('a session moved after a heavier one loses its badge', () => {
     const out = moveWorkout(list(), { id: 'a' }, '2026-01-07', '07:00')
-    expect(out.map(x => [x.id, x.prs])).toEqual([['b', ['bench']], ['a', []], ['c', []]])
+    expect(out.map(x => [x.id, x.prs])).toEqual([['b', []], ['a', []], ['c', []]])
   })
   it('places the session by start time within the day it lands on', () => {
     const out = moveWorkout(list(), { id: 'c' }, '2026-01-05', '07:00')
