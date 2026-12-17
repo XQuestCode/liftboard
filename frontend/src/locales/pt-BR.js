@@ -4968,7 +4968,6 @@ export const PT_BR_OVERRIDES = {
   "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é estreita demais.",
   "In use on this screen.": "Em uso nesta tela.",
   // --- xquest: Liftboard strings (global board), 2026-12-17 ---
-  "{0} wk": "{0} sem",
   "You are on the board": "Você está no ranking",
   "You left the board": "Você saiu do ranking",
   "You are #{0} of {1}": "Você é #{0} de {1}",
