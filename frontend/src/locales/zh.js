@@ -6590,5 +6590,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "过去 120 天内最佳深蹲 + 卧推 + 硬拉的总和，除以你的体重。",
   "Log a workout this week to get on this board.": "本周记录一次训练即可加入这个排行榜。",
   "Finish a week to start a streak.": "完成一周即可开始连续记录。",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "记录一次深蹲、卧推、硬拉和体重测量，即可获得力量分数。"
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "记录一次深蹲、卧推、硬拉和体重测量，即可获得力量分数。",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "好友页面新增全球排行榜:本周、连续记录,以及按你的体重计算的力量。仅在你加入时显示。",
+  "Your AI can log supersets, and sees them in your past workouts.": "你的 AI 可以记录超级组,并在你过去的训练中看到它们。",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "在电脑上,可到设置里试试带侧边栏的桌面布局(Beta)。",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "在 iPhone 上,输入后标签栏不再卡在屏幕中间。"
 }

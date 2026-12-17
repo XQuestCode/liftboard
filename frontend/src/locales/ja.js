@@ -6522,5 +6522,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "直近120日間のベストのスクワット+ベンチプレス+デッドリフトの合計を、体重で割った値です。",
   "Log a workout this week to get on this board.": "今週トレーニングを記録すると、このボードに載ります。",
   "Finish a week to start a streak.": "1週間を終えると、連続記録が始まります。",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "スクワット、ベンチプレス、デッドリフト、体重測定を記録すると、筋力スコアが出ます。"
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "スクワット、ベンチプレス、デッドリフト、体重測定を記録すると、筋力スコアが出ます。",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "フレンドページにグローバルランキングが登場:今週、連続記録、体重あたりの筋力。参加した場合のみ表示されます。",
+  "Your AI can log supersets, and sees them in your past workouts.": "AIがスーパーセットを記録でき、過去のワークアウトでも確認できます。",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "パソコンでは、設定でサイドバー付きのデスクトップレイアウト(ベータ)をお試しください。",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhoneで、入力後にタブバーが画面の途中で固まる問題を修正しました。"
 }

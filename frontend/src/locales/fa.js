@@ -6556,5 +6556,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "بهترین مجموع اسکوات + پرس سینه + ددلیفت در ۱۲۰ روز گذشته، تقسیم بر وزن بدنت.",
   "Log a workout this week to get on this board.": "برای ورود به این جدول، این هفته یک تمرین ثبت کن.",
   "Finish a week to start a streak.": "یک هفته را تمام کن تا استریک شروع شود.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "اسکوات، پرس سینه، ددلیفت و یک وزن‌کشی ثبت کن تا امتیاز قدرتت حساب شود."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "اسکوات، پرس سینه، ددلیفت و یک وزن‌کشی ثبت کن تا امتیاز قدرتت حساب شود.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "یک جدول رده‌بندی جهانی در صفحه دوستان: این هفته، زنجیره و قدرت نسبت به وزن بدن شما. فقط اگر بپیوندید.",
+  "Your AI can log supersets, and sees them in your past workouts.": "هوش مصنوعی شما می‌تواند سوپرست‌ها را ثبت کند و آن‌ها را در تمرین‌های قبلی شما می‌بیند.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "روی رایانه، چیدمان دسکتاپ با نوار کناری (بتا) را در تنظیمات امتحان کنید.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "در iPhone، نوار تب‌ها دیگر بعد از تایپ وسط صفحه گیر نمی‌کند."
 }

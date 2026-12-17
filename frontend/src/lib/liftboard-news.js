@@ -9,6 +9,12 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.9.0': () => [
+    { icon: 'globe', text: t('A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.') },
+    { icon: 'repeat', text: t('Your AI can log supersets, and sees them in your past workouts.') },
+    { icon: 'layout', text: t('On a computer, try the desktop layout with a sidebar (Beta) in Settings.') },
+    { icon: 'phoneScreen', text: t('On iPhone, the tab bar no longer gets stuck mid-screen after typing.') },
+  ],
   '1.8.0': () => [
     { icon: 'barcode', text: t('Search foods by name or scan a barcode, and they come with their nutrients.') },
     { icon: 'timer', text: t('A dotted line shows the time between your sets and between exercises.') },

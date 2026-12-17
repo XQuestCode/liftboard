@@ -6610,5 +6610,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Beste Kniebeuge + Bankdrücken + Kreuzheben der letzten 120 Tage, geteilt durch dein Körpergewicht.",
   "Log a workout this week to get on this board.": "Logge diese Woche ein Workout, um auf diese Rangliste zu kommen.",
   "Finish a week to start a streak.": "Schließe eine Woche ab, um eine Serie zu starten.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Logge Kniebeuge, Bankdrücken, Kreuzheben und ein Wiegen, um einen Kraftwert zu bekommen."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Logge Kniebeuge, Bankdrücken, Kreuzheben und ein Wiegen, um einen Kraftwert zu bekommen.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Eine globale Rangliste auf der Freunde-Seite: diese Woche, Serie und Stärke bezogen auf dein Körpergewicht. Nur wenn du mitmachst.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Deine KI kann Supersätze loggen und sieht sie in deinen früheren Workouts.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Am Computer kannst du in den Einstellungen das Desktop-Layout mit Seitenleiste (Beta) ausprobieren.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Auf dem iPhone bleibt die Tab-Leiste nach dem Tippen nicht mehr mitten auf dem Bildschirm hängen."
 }

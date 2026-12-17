@@ -6590,5 +6590,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Najlepszy przysiad + wyciskanie + martwy ciąg z ostatnich 120 dni, podzielone przez twoją wagę ciała.",
   "Log a workout this week to get on this board.": "Zapisz trening w tym tygodniu, aby trafić do tego rankingu.",
   "Finish a week to start a streak.": "Zakończ tydzień, aby zacząć serię.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zapisz przysiad, wyciskanie, martwy ciąg i ważenie, aby zobaczyć wynik siły."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zapisz przysiad, wyciskanie, martwy ciąg i ważenie, aby zobaczyć wynik siły.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globalny ranking na stronie Znajomi: ten tydzień, seria i siła w stosunku do wagi ciała. Tylko jeśli dołączysz.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Twoja AI może zapisywać superserie i widzi je w Twoich poprzednich treningach.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Na komputerze wypróbuj układ na komputer z panelem bocznym (Beta) w Ustawieniach.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Na iPhonie pasek kart nie zawiesza się już w połowie ekranu po wpisaniu tekstu."
 }

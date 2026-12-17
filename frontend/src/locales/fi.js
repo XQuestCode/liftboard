@@ -6497,5 +6497,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Paras kyykky + penkki + maastaveto viimeisen 120 päivän ajalta jaettuna kehonpainollasi.",
   "Log a workout this week to get on this board.": "Kirjaa treeni tällä viikolla päästäksesi tälle taululle.",
   "Finish a week to start a streak.": "Viimeistele viikko aloittaaksesi putken.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Kirjaa kyykky, penkkipunnerrus, maastaveto ja punnitus saadaksesi voimapisteet."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Kirjaa kyykky, penkkipunnerrus, maastaveto ja punnitus saadaksesi voimapisteet.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Maailmanlaajuinen tulostaulu Kaverit-sivulla: tämä viikko, putki ja voima suhteessa kehonpainoosi. Vain jos liityt mukaan.",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI-avustajasi osaa kirjata supersarjoja ja näkee ne aiemmissa treeneissäsi.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Tietokoneella voit kokeilla Asetuksissa työpöytäasettelua sivupalkilla (Beta).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhonessa välilehtipalkki ei enää jää jumiin keskelle näyttöä kirjoittamisen jälkeen."
 }

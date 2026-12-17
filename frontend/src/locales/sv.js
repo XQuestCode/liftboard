@@ -6637,5 +6637,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Bästa knäböj + bänkpress + marklyft de senaste 120 dagarna, delat med din kroppsvikt.",
   "Log a workout this week to get on this board.": "Logga ett pass den här veckan för att komma med på den här listan.",
   "Finish a week to start a streak.": "Avsluta en vecka för att starta en svit.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Logga en knäböj, en bänkpress, ett marklyft och en invägning för att få ett styrkepoäng."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Logga en knäböj, en bänkpress, ett marklyft och en invägning för att få ett styrkepoäng.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "En global topplista på sidan Vänner: den här veckan, svit och styrka i förhållande till din kroppsvikt. Bara om du går med.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Din AI kan logga supersets och ser dem i dina tidigare pass.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "På dator kan du prova datorlayouten med sidofält (Beta) i Inställningar.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "På iPhone fastnar flikfältet inte längre mitt på skärmen efter att du har skrivit."
 }

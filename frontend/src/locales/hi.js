@@ -6590,5 +6590,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "पिछले 120 दिनों का सबसे अच्छा स्क्वाट + बेंच + डेडलिफ्ट, आपके शरीर के वज़न से भाग देकर।",
   "Log a workout this week to get on this board.": "इस बोर्ड पर आने के लिए इस हफ़्ते एक वर्कआउट दर्ज करें।",
   "Finish a week to start a streak.": "स्ट्रीक शुरू करने के लिए एक हफ़्ता पूरा करें।",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "स्ट्रेंथ स्कोर पाने के लिए स्क्वाट, बेंच प्रेस, डेडलिफ्ट और वज़न की एक एंट्री दर्ज करें।"
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "स्ट्रेंथ स्कोर पाने के लिए स्क्वाट, बेंच प्रेस, डेडलिफ्ट और वज़न की एक एंट्री दर्ज करें।",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "दोस्त पेज पर एक ग्लोबल लीडरबोर्ड: इस हफ़्ते, स्ट्रीक और आपके शरीर के वज़न के हिसाब से ताकत। सिर्फ़ तभी जब आप जुड़ें।",
+  "Your AI can log supersets, and sees them in your past workouts.": "आपका AI सुपरसेट लॉग कर सकता है और उन्हें आपके पिछले वर्कआउट में देख सकता है।",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "कंप्यूटर पर, सेटिंग्स में साइडबार वाला डेस्कटॉप लेआउट (बीटा) आज़माएँ।",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone पर, टाइप करने के बाद टैब बार अब स्क्रीन के बीच में अटकता नहीं है।"
 }

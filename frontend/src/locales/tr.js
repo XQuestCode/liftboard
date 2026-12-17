@@ -6590,5 +6590,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Son 120 gündeki en iyi squat + bench press + deadlift toplamının vücut ağırlığına bölümü.",
   "Log a workout this week to get on this board.": "Bu sıralamaya girmek için bu hafta bir antrenman kaydet.",
   "Finish a week to start a streak.": "Seri başlatmak için bir haftayı tamamla.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Güç puanı almak için bir squat, bir bench press, bir deadlift ve bir tartılma kaydet."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Güç puanı almak için bir squat, bir bench press, bir deadlift ve bir tartılma kaydet.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Arkadaşlar sayfasında global bir sıralama: bu hafta, seri ve vücut ağırlığına göre güç. Yalnızca katılırsan.",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI'n süpersetleri kaydedebilir ve geçmiş antrenmanlarında görebilir.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Bilgisayarda, Ayarlar'da kenar çubuklu masaüstü düzenini (Beta) dene.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone'da yazı yazdıktan sonra sekme çubuğu artık ekranın ortasında takılı kalmıyor."
 }

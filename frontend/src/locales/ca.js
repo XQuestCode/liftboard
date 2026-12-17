@@ -6619,5 +6619,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Millor esquat + press de banc + pes mort dels últims 120 dies, dividit pel teu pes corporal.",
   "Log a workout this week to get on this board.": "Registra un entrenament aquesta setmana per entrar en aquest tauler.",
   "Finish a week to start a streak.": "Acaba una setmana per començar una ratxa.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registra un esquat, un press de banc, un pes mort i un pesatge per obtenir una puntuació de força."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registra un esquat, un press de banc, un pes mort i un pesatge per obtenir una puntuació de força.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Una classificació global a la pàgina d'Amics: aquesta setmana, ratxa i força segons el teu pes corporal. Només si t'hi uneixes.",
+  "Your AI can log supersets, and sees them in your past workouts.": "La teva IA pot registrar supersèries i les veu als teus entrenaments anteriors.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "A l'ordinador, prova el disseny d'escriptori amb barra lateral (Beta) a Configuració.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "A l'iPhone, la barra de pestanyes ja no es queda enganxada a mig de la pantalla després d'escriure."
 }

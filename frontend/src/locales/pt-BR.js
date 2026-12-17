@@ -4985,7 +4985,12 @@ export const PT_BR_OVERRIDES = {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Melhor agachamento + supino + levantamento terra nos últimos 120 dias, dividido pelo seu peso corporal.",
   "Log a workout this week to get on this board.": "Registre um treino esta semana para entrar neste ranking.",
   "Finish a week to start a streak.": "Complete uma semana para começar uma sequência.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registre um agachamento, um supino, um levantamento terra e uma pesagem para ter uma pontuação de força."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registre um agachamento, um supino, um levantamento terra e uma pesagem para ter uma pontuação de força.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Um ranking global na página Amigos: esta semana, sequência e força para o seu peso corporal. Só se você participar.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Sua AI pode registrar supersets e os vê nos seus treinos anteriores.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "No computador, experimente o layout para computador com barra lateral (Beta) em Configurações.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "No iPhone, a barra de abas não fica mais travada no meio da tela depois de digitar."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

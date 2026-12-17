@@ -6593,5 +6593,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "A legjobb guggolás + fekvenyomás + felhúzás az utolsó 120 napban, elosztva a testsúlyoddal.",
   "Log a workout this week to get on this board.": "Rögzíts egy edzést ezen a héten, hogy felkerülj erre a listára.",
   "Finish a week to start a streak.": "Fejezz be egy hetet, hogy elinduljon a sorozat.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Rögzíts egy guggolást, fekvenyomást, felhúzást és egy mérlegelést az erőpontszámhoz."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Rögzíts egy guggolást, fekvenyomást, felhúzást és egy mérlegelést az erőpontszámhoz.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globális ranglista a Barátok oldalon: ezen a héten, sorozat és erő a testsúlyodhoz viszonyítva. Csak ha csatlakozol.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Az MI-d tud szuperszetteket naplózni, és látja őket a korábbi edzéseidben.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Számítógépen próbáld ki a Beállításokban az oldalsávos asztali elrendezést (Béta).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-on a fülsáv gépelés után már nem ragad be a képernyő közepén."
 }

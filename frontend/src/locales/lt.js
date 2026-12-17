@@ -6586,5 +6586,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Geriausias prisitūpimas + spaudimas gulint + trauka per pastaruosius 120 dienų, padalytas iš tavo kūno svorio.",
   "Log a workout this week to get on this board.": "Įrašyk treniruotę šią savaitę, kad patektum į šią lentelę.",
   "Finish a week to start a streak.": "Užbaik savaitę, kad pradėtum seriją.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Įrašyk prisitūpimą, spaudimą gulint, trauką ir svėrimąsi, kad gautum jėgos rezultatą."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Įrašyk prisitūpimą, spaudimą gulint, trauką ir svėrimąsi, kad gautum jėgos rezultatą.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Pasaulinė lyderių lentelė Draugų puslapyje: šią savaitę, serija ir jėga pagal tavo kūno svorį. Tik jei prisijungsi.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Tavo AI gali registruoti supersetus ir mato juos tavo ankstesnėse treniruotėse.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Kompiuteryje išbandyk kompiuterio išdėstymą su šonine juosta (Beta) skiltyje Nustatymai.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone telefone skirtukų juosta nebelieka įstrigusi ekrano viduryje po teksto įvedimo."
 }

@@ -6590,5 +6590,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "최근 120일간 최고 스쿼트 + 벤치 + 데드리프트 합계를 체중으로 나눈 값이에요.",
   "Log a workout this week to get on this board.": "이번 주 운동을 기록하면 이 보드에 올라가요.",
   "Finish a week to start a streak.": "한 주를 마치면 연속 기록이 시작돼요.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "스쿼트, 벤치프레스, 데드리프트, 체중을 기록하면 근력 점수가 나와요."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "스쿼트, 벤치프레스, 데드리프트, 체중을 기록하면 근력 점수가 나와요.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "친구 페이지에 글로벌 리더보드가 생겼어요: 이번 주, 연속 기록, 체중 대비 근력. 참여하는 경우에만 표시돼요.",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI가 슈퍼세트를 기록할 수 있고, 지난 운동에서도 확인할 수 있어요.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "컴퓨터에서는 설정에서 사이드바가 있는 데스크톱 레이아웃(베타)을 사용해 보세요.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone에서 입력한 후 탭 바가 화면 중간에 멈추는 문제를 해결했어요."
 }

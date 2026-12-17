@@ -6497,5 +6497,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "סקוואט + לחיצת חזה + דדליפט הכי טובים ב-120 הימים האחרונים, חלקי משקל הגוף שלכם.",
   "Log a workout this week to get on this board.": "רשמו אימון השבוע כדי להצטרף לטבלה הזו.",
   "Finish a week to start a streak.": "סיימו שבוע כדי להתחיל רצף.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "רשמו סקוואט, לחיצת חזה, דדליפט ושקילה כדי לקבל ציון כוח."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "רשמו סקוואט, לחיצת חזה, דדליפט ושקילה כדי לקבל ציון כוח.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "לוח מובילים גלובלי בעמוד חברים: השבוע, רצף וכוח ביחס למשקל הגוף שלך. רק אם תצטרף.",
+  "Your AI can log supersets, and sees them in your past workouts.": "ה-AI שלך יכול לתעד סופרסטים ורואה אותם באימונים הקודמים שלך.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "במחשב, אפשר לנסות בהגדרות את פריסת המחשב עם סרגל צד (בטא).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "ב-iPhone, סרגל הלשוניות כבר לא נתקע באמצע המסך אחרי הקלדה."
 }

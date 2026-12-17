@@ -6555,5 +6555,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Squat + bench + deadlift terbaik dalam 120 hari terakhir, dibagi berat badanmu.",
   "Log a workout this week to get on this board.": "Catat satu latihan minggu ini untuk masuk papan ini.",
   "Finish a week to start a streak.": "Selesaikan satu minggu untuk memulai streak.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Catat squat, bench press, deadlift, dan timbang badan untuk mendapat skor kekuatan."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Catat squat, bench press, deadlift, dan timbang badan untuk mendapat skor kekuatan.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Papan peringkat global di halaman Teman: minggu ini, beruntun, dan kekuatan berdasarkan berat badanmu. Hanya jika kamu bergabung.",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI-mu bisa mencatat superset dan melihatnya di latihan-latihan sebelumnya.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Di komputer, coba tata letak desktop dengan bilah samping (Beta) di Pengaturan.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Di iPhone, bilah tab tidak lagi macet di tengah layar setelah mengetik."
 };

@@ -6530,5 +6530,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Bedste squat + bænkpres + dødløft de seneste 120 dage, divideret med din kropsvægt.",
   "Log a workout this week to get on this board.": "Log en træning denne uge for at komme på listen.",
   "Finish a week to start a streak.": "Afslut en uge for at starte en streak.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Log en squat, et bænkpres, et dødløft og en vejning for at få en styrkescore."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Log en squat, et bænkpres, et dødløft og en vejning for at få en styrkescore.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "En global rangliste på Venner-siden: denne uge, streak og styrke i forhold til din kropsvægt. Kun hvis du deltager.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Din AI kan logge supersæt og kan se dem i dine tidligere træninger.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "På en computer kan du prøve computerlayoutet med sidebjælke (Beta) i Indstillinger.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "På iPhone sidder fanelinjen ikke længere fast midt på skærmen efter indtastning."
 }

@@ -6594,5 +6594,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Лучшие присед + жим лёжа + становая тяга за последние 120 дней, делённые на ваш вес.",
   "Log a workout this week to get on this board.": "Запишите тренировку на этой неделе, чтобы попасть в этот рейтинг.",
   "Finish a week to start a streak.": "Завершите неделю, чтобы начать серию.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Запишите присед, жим лёжа, становую тягу и взвешивание, чтобы получить показатель силы."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Запишите присед, жим лёжа, становую тягу и взвешивание, чтобы получить показатель силы.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Глобальный рейтинг на странице «Друзья»: эта неделя, серия и сила с учётом вашего веса. Только если вы участвуете.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Ваш AI может записывать суперсеты и видит их в ваших прошлых тренировках.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "На компьютере попробуйте компьютерный макет с боковой панелью (Бета) в Настройках.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "На iPhone панель вкладок больше не застревает посреди экрана после ввода текста."
 }

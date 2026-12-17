@@ -6556,5 +6556,10 @@ export default {
   "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Nejlepší dřep + bench press + mrtvý tah za posledních 120 dní, děleno tvou tělesnou hmotností.",
   "Log a workout this week to get on this board.": "Zaznamenej tento týden trénink a dostaneš se do tohoto žebříčku.",
   "Finish a week to start a streak.": "Dokonči týden a začni sérii.",
-  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zaznamenej dřep, bench press, mrtvý tah a vážení a získáš skóre síly."
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zaznamenej dřep, bench press, mrtvý tah a vážení a získáš skóre síly.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globální žebříček na stránce Přátelé: tento týden, série a síla vzhledem k vaší tělesné hmotnosti. Jen pokud se připojíte.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Vaše AI umí zaznamenávat superséria a vidí je ve vašich dřívějších trénincích.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Na počítači vyzkoušejte v Nastavení rozvržení pro počítač s postranním panelem (Beta).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Na iPhonu se lišta karet po psaní už nezasekává uprostřed obrazovky."
 }
