@@ -6566,5 +6566,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "점선이 세트 사이와 운동 사이의 시간을 보여 줍니다.",
   "A past workout keeps its own clock, and you can change when a set was done.": "지난 운동은 자체 시계를 유지하며, 세트를 한 시간을 바꿀 수 있습니다.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "체중을 잴 때마다 스마트 체중계의 체지방, 근육량 등을 기록하세요.",
-  "An exercise done for the first time no longer counts as a record.": "처음 한 운동은 더 이상 기록으로 치지 않습니다."
+  "An exercise done for the first time no longer counts as a record.": "처음 한 운동은 더 이상 기록으로 치지 않습니다.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "데스크톱 레이아웃",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "넓은 화면에서 사이드바와 나란히 놓인 페이지를 씁니다. 데스크톱, 폴더블 폰, 태블릿 전용이며 휴대폰 화면은 평소 레이아웃을 그대로 씁니다.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "휴대폰 화면에서는 쓰이지 않아요. 폴더블 폰은 펼치면 바뀌어요.",
+  "Not in use here: this window is too narrow.": "여기서는 쓰이지 않아요: 창이 너무 좁아요.",
+  "In use on this screen.": "이 화면에서 쓰이고 있어요.",
 }

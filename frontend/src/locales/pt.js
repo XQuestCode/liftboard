@@ -6566,5 +6566,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Uma linha pontilhada mostra o tempo entre as séries e entre os exercícios.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Um treino passado mantém o seu próprio relógio, e pode mudar a hora de uma série.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Registe gordura corporal, massa muscular e mais de uma balança inteligente em cada pesagem.",
-  "An exercise done for the first time no longer counts as a record.": "Um exercício feito pela primeira vez já não conta como recorde."
+  "An exercise done for the first time no longer counts as a record.": "Um exercício feito pela primeira vez já não conta como recorde.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Disposição para computador",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Barra lateral e páginas lado a lado em ecrãs largos. Só para computador, telemóveis dobráveis e tablets: o ecrã de um telemóvel mantém a disposição de sempre.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Não está em uso num ecrã de telemóvel. Um telemóvel dobrável muda quando o abres.",
+  "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é demasiado estreita.",
+  "In use on this screen.": "Em uso neste ecrã.",
 }

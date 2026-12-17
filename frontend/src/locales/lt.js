@@ -6562,5 +6562,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Taškuota linija rodo laiką tarp priėjimų ir tarp pratimų.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Ankstesnė treniruotė turi savo laikrodį, o priėjimo laiką galite pakeisti.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kiekvieną kartą sverdamiesi įrašykite riebalus, raumenų masę ir kita iš išmaniųjų svarstyklių.",
-  "An exercise done for the first time no longer counts as a record.": "Pirmą kartą atliktas pratimas nebeskaičiuojamas kaip rekordas."
+  "An exercise done for the first time no longer counts as a record.": "Pirmą kartą atliktas pratimas nebeskaičiuojamas kaip rekordas.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Kompiuterio išdėstymas",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Šoninė juosta ir puslapiai greta plačiuose ekranuose. Tik kompiuteriams, sulankstomiems telefonams ir planšetėms: telefono ekranas išlaiko įprastą išdėstymą.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Telefono ekrane nenaudojama. Sulankstomas telefonas persijungia, kai jį atlenki.",
+  "Not in use here: this window is too narrow.": "Čia nenaudojama: šis langas per siauras.",
+  "In use on this screen.": "Naudojama šiame ekrane.",
 }

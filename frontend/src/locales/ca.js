@@ -6595,5 +6595,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Una línia de punts mostra el temps entre les sèries i entre els exercicis.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Un entrenament passat manté el seu propi rellotge, i pots canviar quan es va fer una sèrie.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Registra el greix corporal, la massa muscular i més d'una bàscula intel·ligent amb cada pesada.",
-  "An exercise done for the first time no longer counts as a record.": "Un exercici fet per primera vegada ja no compta com a rècord."
+  "An exercise done for the first time no longer counts as a record.": "Un exercici fet per primera vegada ja no compta com a rècord.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Disseny d’escriptori",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Barra lateral i pàgines una al costat de l’altra en pantalles amples. Només per a ordinador, mòbils plegables i tauletes: la pantalla d’un mòbil manté el disseny de sempre.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "No s’usa en una pantalla de mòbil. Un mòbil plegable canvia quan l’obres.",
+  "Not in use here: this window is too narrow.": "No s’usa aquí: aquesta finestra és massa estreta.",
+  "In use on this screen.": "En ús en aquesta pantalla.",
 }

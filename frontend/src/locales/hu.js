@@ -6569,5 +6569,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Pontozott vonal mutatja az időt a sorozatok és a gyakorlatok között.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Egy korábbi edzés megtartja a saját óráját, és módosíthatod, mikor volt egy sorozat.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Minden méréshez rögzítsd a testzsírt, izomtömeget és mást az okosmérlegről.",
-  "An exercise done for the first time no longer counts as a record.": "Az először végzett gyakorlat már nem számít rekordnak."
+  "An exercise done for the first time no longer counts as a record.": "Az először végzett gyakorlat már nem számít rekordnak.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Asztali elrendezés",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Oldalsáv és egymás melletti oldalak széles kijelzőn. Csak számítógépre, összehajtható telefonra és tabletre: a telefon kijelzője megtartja a megszokott elrendezést.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Telefon kijelzőjén nincs használatban. Az összehajtható telefon kinyitáskor vált.",
+  "Not in use here: this window is too narrow.": "Itt nincs használatban: ez az ablak túl keskeny.",
+  "In use on this screen.": "Ezen a kijelzőn használatban.",
 }

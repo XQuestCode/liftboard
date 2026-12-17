@@ -6532,5 +6532,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Một đường chấm cho thấy thời gian giữa các hiệp và giữa các bài tập.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Buổi tập đã qua giữ đồng hồ riêng, và bạn có thể đổi giờ của một hiệp.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Ghi mỡ cơ thể, khối cơ và hơn thế từ cân thông minh mỗi lần cân.",
-  "An exercise done for the first time no longer counts as a record.": "Bài tập làm lần đầu không còn được tính là kỷ lục."
+  "An exercise done for the first time no longer counts as a record.": "Bài tập làm lần đầu không còn được tính là kỷ lục.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Bố cục máy tính",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Thanh bên và các trang đặt cạnh nhau trên màn hình rộng. Chỉ dành cho máy tính, điện thoại gập và máy tính bảng: màn hình điện thoại giữ bố cục quen thuộc.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Không dùng trên màn hình điện thoại. Điện thoại gập sẽ chuyển khi bạn mở ra.",
+  "Not in use here: this window is too narrow.": "Không dùng ở đây: cửa sổ này quá hẹp.",
+  "In use on this screen.": "Đang dùng trên màn hình này.",
 };

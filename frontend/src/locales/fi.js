@@ -6473,5 +6473,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Pisteviiva näyttää ajan sarjojen ja liikkeiden välillä.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Mennyt treeni pitää oman kellonsa, ja voit muuttaa, milloin sarja tehtiin.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kirjaa rasvaprosentti, lihasmassa ja muuta älyvaa'asta jokaisen punnituksen kanssa.",
-  "An exercise done for the first time no longer counts as a record.": "Ensimmäistä kertaa tehty liike ei enää ole ennätys."
+  "An exercise done for the first time no longer counts as a record.": "Ensimmäistä kertaa tehty liike ei enää ole ennätys.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Työpöytäasettelu",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Sivupalkki ja sivut rinnakkain leveillä näytöillä. Vain tietokoneille, taittuville puhelimille ja tableteille: puhelimen näyttö pitää tavallisen asettelunsa.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Ei käytössä puhelimen näytöllä. Taittuva puhelin vaihtaa, kun avaat sen.",
+  "Not in use here: this window is too narrow.": "Ei käytössä tässä: ikkuna on liian kapea.",
+  "In use on this screen.": "Käytössä tällä näytöllä.",
 }

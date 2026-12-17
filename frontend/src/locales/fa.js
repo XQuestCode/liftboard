@@ -6532,5 +6532,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "یک خط نقطه‌چین زمان بین ست‌ها و بین تمرین‌ها را نشان می‌دهد.",
   "A past workout keeps its own clock, and you can change when a set was done.": "تمرین گذشته ساعت خودش را نگه می‌دارد و می‌توانید زمان انجام هر ست را تغییر دهید.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "با هر وزن‌کشی، درصد چربی، توده عضلانی و موارد دیگر را از ترازوی هوشمند ثبت کنید.",
-  "An exercise done for the first time no longer counts as a record.": "تمرینی که برای اولین بار انجام می‌شود دیگر رکورد حساب نمی‌شود."
+  "An exercise done for the first time no longer counts as a record.": "تمرینی که برای اولین بار انجام می‌شود دیگر رکورد حساب نمی‌شود.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "چیدمان دسکتاپ",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "نوار کناری و صفحه‌های کنار هم روی صفحه‌نمایش‌های عریض. فقط برای دسکتاپ، گوشی‌های تاشو و تبلت: صفحهٔ گوشی همان چیدمان همیشگی را نگه می‌دارد.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "روی صفحهٔ گوشی فعال نیست. گوشی تاشو با باز کردنش عوض می‌شود.",
+  "Not in use here: this window is too narrow.": "اینجا فعال نیست: این پنجره خیلی باریک است.",
+  "In use on this screen.": "روی این صفحه فعال است.",
 }

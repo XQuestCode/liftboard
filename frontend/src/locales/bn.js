@@ -6645,5 +6645,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "একটি ডটেড লাইন আপনার সেট ও ব্যায়ামের মাঝের সময় দেখায়।",
   "A past workout keeps its own clock, and you can change when a set was done.": "পুরোনো ওয়ার্কআউট নিজের ঘড়ি রাখে, আর কোনো সেট কখন হয়েছে তা বদলাতে পারেন।",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "প্রতিটি ওজন মাপার সাথে স্মার্ট স্কেল থেকে বডি ফ্যাট, পেশির ভর ও আরও লগ করুন।",
-  "An exercise done for the first time no longer counts as a record.": "প্রথমবার করা ব্যায়াম আর রেকর্ড হিসেবে গণ্য হয় না।"
+  "An exercise done for the first time no longer counts as a record.": "প্রথমবার করা ব্যায়াম আর রেকর্ড হিসেবে গণ্য হয় না।",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "ডেস্কটপ লেআউট",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "চওড়া স্ক্রিনে সাইডবার আর পাশাপাশি পেজ। শুধু ডেস্কটপ, ফোল্ডিং ফোন আর ট্যাবলেটের জন্য: ফোনের স্ক্রিনে আগের লেআউটই থাকে।",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "ফোনের স্ক্রিনে চালু নেই। ফোল্ডিং ফোন খুললে বদলে যায়।",
+  "Not in use here: this window is too narrow.": "এখানে চালু নেই: এই উইন্ডোটা খুব সরু।",
+  "In use on this screen.": "এই স্ক্রিনে চালু আছে।",
 }

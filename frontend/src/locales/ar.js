@@ -6621,5 +6621,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "خط منقط يُظهر الوقت بين مجموعاتك وبين التمارين.",
   "A past workout keeps its own clock, and you can change when a set was done.": "التمرين السابق يحتفظ بساعته الخاصة، ويمكنك تغيير وقت إنجاز أي مجموعة.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "سجّل نسبة الدهون وكتلة العضلات والمزيد من الميزان الذكي مع كل وزن.",
-  "An exercise done for the first time no longer counts as a record.": "التمرين الذي تؤديه لأول مرة لم يعد يُحتسب رقمًا قياسيًا."
+  "An exercise done for the first time no longer counts as a record.": "التمرين الذي تؤديه لأول مرة لم يعد يُحتسب رقمًا قياسيًا.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "تخطيط سطح المكتب",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "شريط جانبي وصفحات متجاورة على الشاشات العريضة. لسطح المكتب والهواتف القابلة للطي والأجهزة اللوحية فقط: شاشة الهاتف تحتفظ بتخطيطها المعتاد.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "غير مستخدم على شاشة هاتف. الهاتف القابل للطي يتحول عند فتحه.",
+  "Not in use here: this window is too narrow.": "غير مستخدم هنا: هذه النافذة ضيقة جدًا.",
+  "In use on this screen.": "مستخدم على هذه الشاشة.",
 }

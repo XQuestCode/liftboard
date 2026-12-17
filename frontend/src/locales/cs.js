@@ -6532,5 +6532,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Tečkovaná čára ukazuje čas mezi sériemi a mezi cviky.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Minulý trénink má vlastní hodiny a můžete změnit, kdy byla série hotová.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "S každým vážením zapište tuk, svalovou hmotu a další údaje z chytré váhy.",
-  "An exercise done for the first time no longer counts as a record.": "Cvik provedený poprvé se už nepočítá jako rekord."
+  "An exercise done for the first time no longer counts as a record.": "Cvik provedený poprvé se už nepočítá jako rekord.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Rozvržení pro počítač",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Postranní panel a stránky vedle sebe na širokých obrazovkách. Jen pro počítače, skládací telefony a tablety: obrazovka telefonu si nechá obvyklé rozvržení.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Na obrazovce telefonu se nepoužívá. Skládací telefon se přepne, když ho otevřeš.",
+  "Not in use here: this window is too narrow.": "Tady se nepoužívá: okno je příliš úzké.",
+  "In use on this screen.": "Používá se na této obrazovce.",
 }

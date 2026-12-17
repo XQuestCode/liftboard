@@ -6531,5 +6531,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Garis titik-titik menunjukkan waktu antar set dan antar latihan.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Latihan lampau menyimpan jamnya sendiri, dan kamu bisa mengubah kapan set dilakukan.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Catat lemak tubuh, massa otot, dan lainnya dari timbangan pintar di setiap penimbangan.",
-  "An exercise done for the first time no longer counts as a record.": "Latihan yang dilakukan pertama kali tidak lagi dihitung sebagai rekor."
+  "An exercise done for the first time no longer counts as a record.": "Latihan yang dilakukan pertama kali tidak lagi dihitung sebagai rekor.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Tata letak desktop",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Bilah samping dan halaman berdampingan di layar lebar. Hanya untuk desktop, ponsel lipat, dan tablet: layar ponsel tetap memakai tata letak biasanya.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Tidak dipakai di layar ponsel. Ponsel lipat beralih saat kamu membukanya.",
+  "Not in use here: this window is too narrow.": "Tidak dipakai di sini: jendela ini terlalu sempit.",
+  "In use on this screen.": "Dipakai di layar ini.",
 };

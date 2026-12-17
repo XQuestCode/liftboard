@@ -6577,5 +6577,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "เส้นประแสดงเวลาระหว่างเซ็ตและระหว่างท่า",
   "A past workout keeps its own clock, and you can change when a set was done.": "การออกกำลังกายที่ผ่านมามีเวลาของตัวเอง และเปลี่ยนเวลาที่ทำแต่ละเซ็ตได้",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "บันทึกไขมันในร่างกาย มวลกล้ามเนื้อ และอื่น ๆ จากเครื่องชั่งอัจฉริยะทุกครั้งที่ชั่ง",
-  "An exercise done for the first time no longer counts as a record.": "ท่าที่ทำครั้งแรกจะไม่นับเป็นสถิติอีกต่อไป"
+  "An exercise done for the first time no longer counts as a record.": "ท่าที่ทำครั้งแรกจะไม่นับเป็นสถิติอีกต่อไป",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "เลย์เอาต์เดสก์ท็อป",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "แถบด้านข้างและหน้าเรียงคู่กันบนหน้าจอกว้าง ใช้ได้เฉพาะคอมพิวเตอร์ โทรศัพท์พับได้ และแท็บเล็ต: หน้าจอโทรศัพท์ยังคงใช้เลย์เอาต์เดิม",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "ไม่ได้ใช้บนหน้าจอโทรศัพท์ โทรศัพท์พับได้จะเปลี่ยนเมื่อกางออก",
+  "Not in use here: this window is too narrow.": "ไม่ได้ใช้ที่นี่: หน้าต่างนี้แคบเกินไป",
+  "In use on this screen.": "กำลังใช้บนหน้าจอนี้",
 }

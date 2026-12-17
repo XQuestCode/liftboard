@@ -6506,5 +6506,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "En prikket linje viser tiden mellem dine sæt og mellem øvelser.",
   "A past workout keeps its own clock, and you can change when a set was done.": "En tidligere træning beholder sit eget ur, og du kan ændre, hvornår et sæt blev lavet.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Log fedtprocent, muskelmasse og mere fra en smart vægt ved hver vejning.",
-  "An exercise done for the first time no longer counts as a record.": "En øvelse lavet for første gang tæller ikke længere som rekord."
+  "An exercise done for the first time no longer counts as a record.": "En øvelse lavet for første gang tæller ikke længere som rekord.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Computerlayout",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Sidebjælke og sider side om side på brede skærme. Kun til computer, foldbare telefoner og tablets: en telefonskærm beholder sit sædvanlige layout.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Ikke i brug på en telefonskærm. En foldbar telefon skifter, når du folder den ud.",
+  "Not in use here: this window is too narrow.": "Ikke i brug her: vinduet er for smalt.",
+  "In use on this screen.": "I brug på denne skærm.",
 }

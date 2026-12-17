@@ -6498,5 +6498,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "点線でセット間と種目間の時間を表示します。",
   "A past workout keeps its own clock, and you can change when a set was done.": "過去のワークアウトは独自の時刻を保ち、セットの実施時刻も変更できます。",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "体重を記録するたびに、スマート体重計の体脂肪率や筋肉量なども記録できます。",
-  "An exercise done for the first time no longer counts as a record.": "初めて行った種目は記録扱いになりません。"
+  "An exercise done for the first time no longer counts as a record.": "初めて行った種目は記録扱いになりません。",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "デスクトップレイアウト",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "広い画面でサイドバーとページの横並び表示を使います。デスクトップ、折りたたみスマホ、タブレット専用です。スマホの画面はいつものレイアウトのままです。",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "スマホの画面では使われません。折りたたみスマホは開くと切り替わります。",
+  "Not in use here: this window is too narrow.": "ここでは使われていません。ウィンドウの幅が狭すぎます。",
+  "In use on this screen.": "この画面で使われています。",
 }

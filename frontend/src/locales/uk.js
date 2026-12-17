@@ -6563,5 +6563,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Пунктирна лінія показує час між підходами та між вправами.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Минуле тренування має власний годинник, і час підходу можна змінити.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Записуйте відсоток жиру, м'язову масу та інше з розумних ваг під час кожного зважування.",
-  "An exercise done for the first time no longer counts as a record.": "Вправа, виконана вперше, більше не вважається рекордом."
+  "An exercise done for the first time no longer counts as a record.": "Вправа, виконана вперше, більше не вважається рекордом.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Комп’ютерний макет",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Бічна панель і сторінки поруч на широких екранах. Лише для комп’ютера, складаних телефонів і планшетів: екран телефона зберігає звичний макет.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Не використовується на екрані телефона. Складаний телефон перемкнеться, коли ти його розкриєш.",
+  "Not in use here: this window is too narrow.": "Тут не використовується: це вікно надто вузьке.",
+  "In use on this screen.": "Використовується на цьому екрані.",
 }

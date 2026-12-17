@@ -6559,5 +6559,11 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "虛線顯示組與組之間、動作與動作之間的時間。",
   "A past workout keeps its own clock, and you can change when a set was done.": "過去的訓練保有自己的時間，也能更改某一組的完成時間。",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "每次量體重時，記錄智慧體重計的體脂、肌肉量等數據。",
-  "An exercise done for the first time no longer counts as a record.": "第一次做的動作不再算作紀錄。"
+  "An exercise done for the first time no longer counts as a record.": "第一次做的動作不再算作紀錄。",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "桌面版面",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "在寬螢幕上使用側邊欄和並排頁面。僅適用於電腦、摺疊手機和平板：手機螢幕維持原本的版面。",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "在手機螢幕上不會使用。摺疊手機打開後就會切換。",
+  "Not in use here: this window is too narrow.": "這裡沒有使用：視窗太窄。",
+  "In use on this screen.": "正在這個螢幕上使用。",
 }
