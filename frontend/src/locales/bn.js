@@ -6652,4 +6652,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "ফোনের স্ক্রিনে চালু নেই। ফোল্ডিং ফোন খুললে বদলে যায়।",
   "Not in use here: this window is too narrow.": "এখানে চালু নেই: এই উইন্ডোটা খুব সরু।",
   "In use on this screen.": "এই স্ক্রিনে চালু আছে।",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "আপনি বোর্ডে আছেন",
+  "You left the board": "আপনি বোর্ড ছেড়েছেন",
+  "You are #{0} of {1}": "আপনি {1} জনের মধ্যে #{0}",
+  "You would be #{0} of {1}": "আপনি {1} জনের মধ্যে #{0} হতেন",
+  "See where you stand": "দেখুন আপনি কোথায় আছেন",
+  "Everyone on Liftboard": "Liftboard-এর সবাই",
+  "Nobody is on this board yet.": "এই বোর্ডে এখনও কেউ নেই।",
+  "You (hidden)": "আপনি (লুকানো)",
+  "Show top {0}": "সেরা {0} দেখান",
+  "Show me on the board": "আমাকে বোর্ডে দেখান",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "শুধু আপনার নাম আর এই তিনটি সংখ্যা। আপনার ওজন, শরীরের ওজন বা ওয়ার্কআউট কখনোই নয়।",
+  "Workouts this week. Ties go to the longer streak.": "এই সপ্তাহের ওয়ার্কআউট। সমান হলে লম্বা স্ট্রিকওয়ালা এগিয়ে।",
+  "Weeks in a row you hit your plan.": "পরপর যত সপ্তাহ আপনি পরিকল্পনা পূরণ করেছেন।",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "গত ১২০ দিনের সেরা স্কোয়াট + বেঞ্চ + ডেডলিফট, আপনার শরীরের ওজন দিয়ে ভাগ করা।",
+  "Log a workout this week to get on this board.": "এই বোর্ডে আসতে এই সপ্তাহে একটি ওয়ার্কআউট লগ করুন।",
+  "Finish a week to start a streak.": "স্ট্রিক শুরু করতে একটি সপ্তাহ শেষ করুন।",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "স্ট্রেংথ স্কোর পেতে একটি স্কোয়াট, একটি বেঞ্চ প্রেস, একটি ডেডলিফট ও একটি ওজন মাপা লগ করুন।"
 }

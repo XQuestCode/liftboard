@@ -6249,6 +6249,26 @@ paths:
       responses:
         '200': { description: Done., content: { application/json: { schema: { type: object } } } }
         '401': { description: Not signed in. }
+  /api/board:
+    get:
+      tags: [data]
+      operationId: boardGet
+      summary: The global leaderboard (opt-in) - this week, streak, strength over bodyweight - and my place on each
+      parameters:
+        - { name: today, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: The boards., content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in. }
+  /api/board/join:
+    post:
+      tags: [data]
+      operationId: boardJoin
+      summary: Join or leave the global leaderboard ({ on })
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Done., content: { application/json: { schema: { type: object } } } }
+        '400': { description: on is not true or false. }
+        '401': { description: Not signed in. }
   /api/token/friends:
     get:
       tags: [tokens]

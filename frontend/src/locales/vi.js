@@ -6539,4 +6539,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Không dùng trên màn hình điện thoại. Điện thoại gập sẽ chuyển khi bạn mở ra.",
   "Not in use here: this window is too narrow.": "Không dùng ở đây: cửa sổ này quá hẹp.",
   "In use on this screen.": "Đang dùng trên màn hình này.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Bạn đang trên bảng xếp hạng",
+  "You left the board": "Bạn đã rời bảng xếp hạng",
+  "You are #{0} of {1}": "Bạn đứng thứ #{0} trong {1}",
+  "You would be #{0} of {1}": "Bạn sẽ đứng thứ #{0} trong {1}",
+  "See where you stand": "Xem bạn đang ở đâu",
+  "Everyone on Liftboard": "Mọi người trên Liftboard",
+  "Nobody is on this board yet.": "Chưa có ai trên bảng này.",
+  "You (hidden)": "Bạn (ẩn)",
+  "Show top {0}": "Hiện top {0}",
+  "Show me on the board": "Hiện tôi trên bảng xếp hạng",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Chỉ tên của bạn và ba con số này. Không bao giờ hiện mức tạ, cân nặng hay buổi tập của bạn.",
+  "Workouts this week. Ties go to the longer streak.": "Số buổi tập trong tuần này. Nếu bằng nhau, ai có chuỗi dài hơn sẽ xếp trên.",
+  "Weeks in a row you hit your plan.": "Số tuần liên tiếp bạn hoàn thành kế hoạch.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Tổng squat + bench press + deadlift tốt nhất trong 120 ngày qua, chia cho cân nặng của bạn.",
+  "Log a workout this week to get on this board.": "Ghi một buổi tập trong tuần này để lên bảng này.",
+  "Finish a week to start a streak.": "Hoàn thành một tuần để bắt đầu chuỗi.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Ghi một buổi squat, bench press, deadlift và một lần cân để có điểm sức mạnh."
 };

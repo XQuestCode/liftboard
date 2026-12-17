@@ -6628,4 +6628,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "غير مستخدم على شاشة هاتف. الهاتف القابل للطي يتحول عند فتحه.",
   "Not in use here: this window is too narrow.": "غير مستخدم هنا: هذه النافذة ضيقة جدًا.",
   "In use on this screen.": "مستخدم على هذه الشاشة.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "أنت على اللوحة",
+  "You left the board": "غادرت اللوحة",
+  "You are #{0} of {1}": "أنت رقم #{0} من {1}",
+  "You would be #{0} of {1}": "ستكون رقم #{0} من {1}",
+  "See where you stand": "اعرف مكانك",
+  "Everyone on Liftboard": "الجميع على Liftboard",
+  "Nobody is on this board yet.": "لا أحد على هذه اللوحة بعد.",
+  "You (hidden)": "أنت (مخفي)",
+  "Show top {0}": "عرض أفضل {0}",
+  "Show me on the board": "أظهرني على اللوحة",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "اسمك وهذه الأرقام الثلاثة فقط. أبدًا أوزانك أو وزن جسمك أو تمارينك.",
+  "Workouts this week. Ties go to the longer streak.": "التمارين هذا الأسبوع. التعادل لصاحب السلسلة الأطول.",
+  "Weeks in a row you hit your plan.": "عدد الأسابيع المتتالية التي أنجزت فيها خطتك.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "أفضل سكوات + بنش + ديدليفت خلال آخر 120 يومًا، مقسومًا على وزن جسمك.",
+  "Log a workout this week to get on this board.": "سجّل تمرينًا هذا الأسبوع لتدخل هذه اللوحة.",
+  "Finish a week to start a streak.": "أكمل أسبوعًا لتبدأ سلسلة.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "سجّل سكوات وبنش وديدليفت ووزنًا للجسم لتحصل على درجة القوة."
 }

@@ -6480,4 +6480,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Ei käytössä puhelimen näytöllä. Taittuva puhelin vaihtaa, kun avaat sen.",
   "Not in use here: this window is too narrow.": "Ei käytössä tässä: ikkuna on liian kapea.",
   "In use on this screen.": "Käytössä tällä näytöllä.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Olet taulukossa",
+  "You left the board": "Poistuit taulukosta",
+  "You are #{0} of {1}": "Olet sijalla #{0}/{1}",
+  "You would be #{0} of {1}": "Olisit sijalla #{0}/{1}",
+  "See where you stand": "Katso missä sijaitset",
+  "Everyone on Liftboard": "Kaikki Liftboardissa",
+  "Nobody is on this board yet.": "Tällä taululla ei ole vielä ketään.",
+  "You (hidden)": "Sinä (piilossa)",
+  "Show top {0}": "Näytä top {0}",
+  "Show me on the board": "Näytä minut taulukossa",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Vain nimesi ja nämä kolme lukua. Ei koskaan painojasi, kehonpainoasi tai treenejäsi.",
+  "Workouts this week. Ties go to the longer streak.": "Treenit tällä viikolla. Tasatilanteessa pidempi putki voittaa.",
+  "Weeks in a row you hit your plan.": "Peräkkäiset viikot, jolloin saavutit suunnitelmasi.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Paras kyykky + penkki + maastaveto viimeisen 120 päivän ajalta jaettuna kehonpainollasi.",
+  "Log a workout this week to get on this board.": "Kirjaa treeni tällä viikolla päästäksesi tälle taululle.",
+  "Finish a week to start a streak.": "Viimeistele viikko aloittaaksesi putken.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Kirjaa kyykky, penkkipunnerrus, maastaveto ja punnitus saadaksesi voimapisteet."
 }

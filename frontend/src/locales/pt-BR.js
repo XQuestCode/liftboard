@@ -4967,6 +4967,25 @@ export const PT_BR_OVERRIDES = {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Não está em uso numa tela de celular. Um celular dobrável muda quando você abre.",
   "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é estreita demais.",
   "In use on this screen.": "Em uso nesta tela.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "{0} wk": "{0} sem",
+  "You are on the board": "Você está no ranking",
+  "You left the board": "Você saiu do ranking",
+  "You are #{0} of {1}": "Você é #{0} de {1}",
+  "You would be #{0} of {1}": "Você seria #{0} de {1}",
+  "See where you stand": "Veja onde você está",
+  "Everyone on Liftboard": "Todo mundo no Liftboard",
+  "Nobody is on this board yet.": "Ninguém está neste ranking ainda.",
+  "You (hidden)": "Você (oculto)",
+  "Show top {0}": "Mostrar top {0}",
+  "Show me on the board": "Me mostrar no ranking",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Só o seu nome e estes três números. Nunca seus pesos, peso corporal ou treinos.",
+  "Workouts this week. Ties go to the longer streak.": "Treinos esta semana. Em caso de empate, vence a sequência mais longa.",
+  "Weeks in a row you hit your plan.": "Semanas seguidas cumprindo o seu plano.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Melhor agachamento + supino + levantamento terra nos últimos 120 dias, dividido pelo seu peso corporal.",
+  "Log a workout this week to get on this board.": "Registre um treino esta semana para entrar neste ranking.",
+  "Finish a week to start a streak.": "Complete uma semana para começar uma sequência.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registre um agachamento, um supino, um levantamento terra e uma pesagem para ter uma pontuação de força."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

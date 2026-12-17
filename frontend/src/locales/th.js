@@ -6584,4 +6584,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "ไม่ได้ใช้บนหน้าจอโทรศัพท์ โทรศัพท์พับได้จะเปลี่ยนเมื่อกางออก",
   "Not in use here: this window is too narrow.": "ไม่ได้ใช้ที่นี่: หน้าต่างนี้แคบเกินไป",
   "In use on this screen.": "กำลังใช้บนหน้าจอนี้",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "คุณอยู่ในอันดับ",
+  "You left the board": "คุณออกจากอันดับแล้ว",
+  "You are #{0} of {1}": "คุณอยู่ที่ #{0} จาก {1}",
+  "You would be #{0} of {1}": "คุณจะอยู่ที่ #{0} จาก {1}",
+  "See where you stand": "ดูว่าคุณอยู่ตรงไหน",
+  "Everyone on Liftboard": "ทุกคนใน Liftboard",
+  "Nobody is on this board yet.": "ยังไม่มีใครในอันดับนี้",
+  "You (hidden)": "คุณ (ซ่อนอยู่)",
+  "Show top {0}": "แสดงท็อป {0}",
+  "Show me on the board": "แสดงฉันในอันดับ",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "แสดงเฉพาะชื่อของคุณและตัวเลขสามตัวนี้ จะไม่แสดงน้ำหนักที่ยก น้ำหนักตัว หรือการออกกำลังกายของคุณ",
+  "Workouts this week. Ties go to the longer streak.": "จำนวนการออกกำลังกายสัปดาห์นี้ หากเสมอกัน คนที่มีสตรีคนานกว่าจะอยู่สูงกว่า",
+  "Weeks in a row you hit your plan.": "จำนวนสัปดาห์ติดต่อกันที่คุณทำตามแผนได้",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "ท่าสควอต + เบนช์เพรส + เดดลิฟต์ที่ดีที่สุดใน 120 วันล่าสุด หารด้วยน้ำหนักตัวของคุณ",
+  "Log a workout this week to get on this board.": "บันทึกการออกกำลังกายสัปดาห์นี้เพื่อเข้าสู่อันดับนี้",
+  "Finish a week to start a streak.": "จบหนึ่งสัปดาห์เพื่อเริ่มสตรีค",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "บันทึกสควอต เบนช์เพรส เดดลิฟต์ และการชั่งน้ำหนักเพื่อรับคะแนนความแข็งแรง"
 }

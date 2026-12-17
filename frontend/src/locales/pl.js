@@ -6573,4 +6573,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Nieużywany na ekranie telefonu. Składany telefon przełącza się, gdy go otworzysz.",
   "Not in use here: this window is too narrow.": "Nieużywany tutaj: to okno jest za wąskie.",
   "In use on this screen.": "Używany na tym ekranie.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Jesteś w rankingu",
+  "You left the board": "Opuściłeś ranking",
+  "You are #{0} of {1}": "Jesteś #{0} z {1}",
+  "You would be #{0} of {1}": "Byłbyś #{0} z {1}",
+  "See where you stand": "Zobacz, gdzie jesteś",
+  "Everyone on Liftboard": "Wszyscy na Liftboard",
+  "Nobody is on this board yet.": "Nikogo jeszcze nie ma w tym rankingu.",
+  "You (hidden)": "Ty (ukryty)",
+  "Show top {0}": "Pokaż top {0}",
+  "Show me on the board": "Pokaż mnie w rankingu",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Tylko twoje imię i te trzy liczby. Nigdy twoje ciężary, waga ciała ani treningi.",
+  "Workouts this week. Ties go to the longer streak.": "Treningi w tym tygodniu. Remisy rozstrzyga dłuższa seria.",
+  "Weeks in a row you hit your plan.": "Tygodnie z rzędu, w których zrealizowałeś swój plan.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Najlepszy przysiad + wyciskanie + martwy ciąg z ostatnich 120 dni, podzielone przez twoją wagę ciała.",
+  "Log a workout this week to get on this board.": "Zapisz trening w tym tygodniu, aby trafić do tego rankingu.",
+  "Finish a week to start a streak.": "Zakończ tydzień, aby zacząć serię.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zapisz przysiad, wyciskanie, martwy ciąg i ważenie, aby zobaczyć wynik siły."
 }

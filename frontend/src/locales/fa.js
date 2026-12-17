@@ -6539,4 +6539,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "روی صفحهٔ گوشی فعال نیست. گوشی تاشو با باز کردنش عوض می‌شود.",
   "Not in use here: this window is too narrow.": "اینجا فعال نیست: این پنجره خیلی باریک است.",
   "In use on this screen.": "روی این صفحه فعال است.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "تو در جدول هستی",
+  "You left the board": "از جدول بیرون رفتی",
+  "You are #{0} of {1}": "تو رتبهٔ #{0} از {1} هستی",
+  "You would be #{0} of {1}": "رتبهٔ تو #{0} از {1} می‌شد",
+  "See where you stand": "ببین کجای کار هستی",
+  "Everyone on Liftboard": "همهٔ کاربران Liftboard",
+  "Nobody is on this board yet.": "هنوز کسی در این جدول نیست.",
+  "You (hidden)": "تو (پنهان)",
+  "Show top {0}": "نمایش {0} نفر اول",
+  "Show me on the board": "من را در جدول نشان بده",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "فقط نامت و این سه عدد. هرگز وزنه‌ها، وزن بدنت یا تمرین‌هایت.",
+  "Workouts this week. Ties go to the longer streak.": "تمرین‌های این هفته. در تساوی، استریک بلندتر برنده است.",
+  "Weeks in a row you hit your plan.": "هفته‌های پیاپی که به برنامه‌ات رسیدی.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "بهترین مجموع اسکوات + پرس سینه + ددلیفت در ۱۲۰ روز گذشته، تقسیم بر وزن بدنت.",
+  "Log a workout this week to get on this board.": "برای ورود به این جدول، این هفته یک تمرین ثبت کن.",
+  "Finish a week to start a streak.": "یک هفته را تمام کن تا استریک شروع شود.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "اسکوات، پرس سینه، ددلیفت و یک وزن‌کشی ثبت کن تا امتیاز قدرتت حساب شود."
 }

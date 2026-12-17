@@ -6569,4 +6569,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Telefono ekrane nenaudojama. Sulankstomas telefonas persijungia, kai jį atlenki.",
   "Not in use here: this window is too narrow.": "Čia nenaudojama: šis langas per siauras.",
   "In use on this screen.": "Naudojama šiame ekrane.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Esi lentelėje",
+  "You left the board": "Palikai lentelę",
+  "You are #{0} of {1}": "Esi #{0} iš {1}",
+  "You would be #{0} of {1}": "Būtum #{0} iš {1}",
+  "See where you stand": "Pažiūrėk, kur esi",
+  "Everyone on Liftboard": "Visi Liftboard naudotojai",
+  "Nobody is on this board yet.": "Šioje lentelėje dar nieko nėra.",
+  "You (hidden)": "Tu (paslėptas)",
+  "Show top {0}": "Rodyti pirmus {0}",
+  "Show me on the board": "Parodyti mane lentelėje",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Tik tavo vardas ir šie trys skaičiai. Niekada ne tavo svoriai, kūno svoris ar treniruotės.",
+  "Workouts this week. Ties go to the longer streak.": "Treniruotės šią savaitę. Lygiosioms nulemia ilgesnė serija.",
+  "Weeks in a row you hit your plan.": "Savaičių iš eilės, kai vykdei savo planą.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Geriausias prisitūpimas + spaudimas gulint + trauka per pastaruosius 120 dienų, padalytas iš tavo kūno svorio.",
+  "Log a workout this week to get on this board.": "Įrašyk treniruotę šią savaitę, kad patektum į šią lentelę.",
+  "Finish a week to start a streak.": "Užbaik savaitę, kad pradėtum seriją.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Įrašyk prisitūpimą, spaudimą gulint, trauką ir svėrimąsi, kad gautum jėgos rezultatą."
 }

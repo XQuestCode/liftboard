@@ -6602,4 +6602,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "No s’usa en una pantalla de mòbil. Un mòbil plegable canvia quan l’obres.",
   "Not in use here: this window is too narrow.": "No s’usa aquí: aquesta finestra és massa estreta.",
   "In use on this screen.": "En ús en aquesta pantalla.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Ets al tauler",
+  "You left the board": "Has deixat el tauler",
+  "You are #{0} of {1}": "Ets el #{0} de {1}",
+  "You would be #{0} of {1}": "Series el #{0} de {1}",
+  "See where you stand": "Mira on ets",
+  "Everyone on Liftboard": "Tothom a Liftboard",
+  "Nobody is on this board yet.": "Encara no hi ha ningú en aquest tauler.",
+  "You (hidden)": "Tu (ocult)",
+  "Show top {0}": "Mostra els {0} primers",
+  "Show me on the board": "Mostra'm al tauler",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Només el teu nom i aquests tres números. Mai els teus pesos, el teu pes corporal ni els teus entrenaments.",
+  "Workouts this week. Ties go to the longer streak.": "Entrenaments aquesta setmana. Els empats els guanya la ratxa més llarga.",
+  "Weeks in a row you hit your plan.": "Setmanes seguides que has complert el teu pla.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Millor esquat + press de banc + pes mort dels últims 120 dies, dividit pel teu pes corporal.",
+  "Log a workout this week to get on this board.": "Registra un entrenament aquesta setmana per entrar en aquest tauler.",
+  "Finish a week to start a streak.": "Acaba una setmana per començar una ratxa.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registra un esquat, un press de banc, un pes mort i un pesatge per obtenir una puntuació de força."
 }

@@ -63,6 +63,7 @@ COPY sources ./sources
 # xquest: diet, water, supplements
 COPY nutrition ./nutrition
 COPY friends ./friends
+COPY board ./board
 COPY analytics ./analytics
 COPY xquest ./xquest
 ENV NODE_ENV=production

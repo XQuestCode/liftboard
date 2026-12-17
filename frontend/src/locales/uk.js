@@ -6570,4 +6570,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Не використовується на екрані телефона. Складаний телефон перемкнеться, коли ти його розкриєш.",
   "Not in use here: this window is too narrow.": "Тут не використовується: це вікно надто вузьке.",
   "In use on this screen.": "Використовується на цьому екрані.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Ви в рейтингу",
+  "You left the board": "Ви залишили рейтинг",
+  "You are #{0} of {1}": "Ви на місці #{0} з {1}",
+  "You would be #{0} of {1}": "Ви були б на місці #{0} з {1}",
+  "See where you stand": "Дізнайтеся, на якому ви місці",
+  "Everyone on Liftboard": "Усі в Liftboard",
+  "Nobody is on this board yet.": "У цьому рейтингу поки нікого немає.",
+  "You (hidden)": "Ви (приховано)",
+  "Show top {0}": "Показати топ {0}",
+  "Show me on the board": "Показати мене в рейтингу",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Лише ваше ім'я та ці три числа. Ніколи не ваші ваги, вага тіла чи тренування.",
+  "Workouts this week. Ties go to the longer streak.": "Тренування цього тижня. За рівності вище той, у кого серія довша.",
+  "Weeks in a row you hit your plan.": "Тижнів поспіль, коли ви виконували свій план.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Найкращі присідання + жим лежачи + станова тяга за останні 120 днів, поділені на вашу вагу тіла.",
+  "Log a workout this week to get on this board.": "Запишіть тренування цього тижня, щоб потрапити в цей рейтинг.",
+  "Finish a week to start a streak.": "Завершіть тиждень, щоб почати серію.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Запишіть присідання, жим лежачи, станову тягу та зважування, щоб отримати показник сили."
 }

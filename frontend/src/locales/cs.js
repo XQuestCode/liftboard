@@ -6539,4 +6539,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Na obrazovce telefonu se nepoužívá. Skládací telefon se přepne, když ho otevřeš.",
   "Not in use here: this window is too narrow.": "Tady se nepoužívá: okno je příliš úzké.",
   "In use on this screen.": "Používá se na této obrazovce.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Jsi v žebříčku",
+  "You left the board": "Opustil/a jsi žebříček",
+  "You are #{0} of {1}": "Jsi #{0} z {1}",
+  "You would be #{0} of {1}": "Byl/a bys #{0} z {1}",
+  "See where you stand": "Zjisti, kde stojíš",
+  "Everyone on Liftboard": "Všichni na Liftboard",
+  "Nobody is on this board yet.": "V tomto žebříčku zatím nikdo není.",
+  "You (hidden)": "Ty (skrytý)",
+  "Show top {0}": "Zobrazit top {0}",
+  "Show me on the board": "Ukázat mě v žebříčku",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Jen tvoje jméno a tato tři čísla. Nikdy ne tvoje váhy, tělesná hmotnost ani tréninky.",
+  "Workouts this week. Ties go to the longer streak.": "Tréninky tento týden. Při shodě vyhrává delší série.",
+  "Weeks in a row you hit your plan.": "Týdny v řadě, kdy jsi splnil/a svůj plán.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Nejlepší dřep + bench press + mrtvý tah za posledních 120 dní, děleno tvou tělesnou hmotností.",
+  "Log a workout this week to get on this board.": "Zaznamenej tento týden trénink a dostaneš se do tohoto žebříčku.",
+  "Finish a week to start a streak.": "Dokonči týden a začni sérii.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zaznamenej dřep, bench press, mrtvý tah a vážení a získáš skóre síly."
 }

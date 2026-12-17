@@ -6573,4 +6573,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Telefon ekranında kullanılmıyor. Katlanabilir telefon açtığında geçiş yapar.",
   "Not in use here: this window is too narrow.": "Burada kullanılmıyor: bu pencere çok dar.",
   "In use on this screen.": "Bu ekranda kullanılıyor.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Sıralamadasın",
+  "You left the board": "Sıralamadan ayrıldın",
+  "You are #{0} of {1}": "{1} kişi içinde #{0}. sıradasın",
+  "You would be #{0} of {1}": "{1} kişi içinde #{0}. sırada olurdun",
+  "See where you stand": "Neredesin gör",
+  "Everyone on Liftboard": "Liftboard'daki herkes",
+  "Nobody is on this board yet.": "Bu sıralamada henüz kimse yok.",
+  "You (hidden)": "Sen (gizli)",
+  "Show top {0}": "İlk {0}'u göster",
+  "Show me on the board": "Beni sıralamada göster",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Yalnızca adın ve bu üç sayı. Ağırlıkların, vücut ağırlığın veya antrenmanların asla paylaşılmaz.",
+  "Workouts this week. Ties go to the longer streak.": "Bu haftaki antrenmanlar. Eşitlikte serisi uzun olan öne geçer.",
+  "Weeks in a row you hit your plan.": "Planına art arda uyduğun hafta sayısı.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Son 120 gündeki en iyi squat + bench press + deadlift toplamının vücut ağırlığına bölümü.",
+  "Log a workout this week to get on this board.": "Bu sıralamaya girmek için bu hafta bir antrenman kaydet.",
+  "Finish a week to start a streak.": "Seri başlatmak için bir haftayı tamamla.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Güç puanı almak için bir squat, bir bench press, bir deadlift ve bir tartılma kaydet."
 }

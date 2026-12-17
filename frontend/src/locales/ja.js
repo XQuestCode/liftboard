@@ -6505,4 +6505,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "スマホの画面では使われません。折りたたみスマホは開くと切り替わります。",
   "Not in use here: this window is too narrow.": "ここでは使われていません。ウィンドウの幅が狭すぎます。",
   "In use on this screen.": "この画面で使われています。",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "ボードに参加中",
+  "You left the board": "ボードから退出しました",
+  "You are #{0} of {1}": "{1}人中{0}位です",
+  "You would be #{0} of {1}": "参加すると{1}人中{0}位です",
+  "See where you stand": "自分の順位を見てみよう",
+  "Everyone on Liftboard": "Liftboardの全員",
+  "Nobody is on this board yet.": "このボードにはまだ誰もいません。",
+  "You (hidden)": "あなた(非公開)",
+  "Show top {0}": "上位{0}人を表示",
+  "Show me on the board": "ボードに自分を表示",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "表示されるのは名前とこの3つの数字だけ。重量、体重、トレーニングは一切公開されません。",
+  "Workouts this week. Ties go to the longer streak.": "今週のトレーニング回数。同数の場合は連続週数が長い方が上位です。",
+  "Weeks in a row you hit your plan.": "プラン通りに達成した連続週数です。",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "直近120日間のベストのスクワット+ベンチプレス+デッドリフトの合計を、体重で割った値です。",
+  "Log a workout this week to get on this board.": "今週トレーニングを記録すると、このボードに載ります。",
+  "Finish a week to start a streak.": "1週間を終えると、連続記録が始まります。",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "スクワット、ベンチプレス、デッドリフト、体重測定を記録すると、筋力スコアが出ます。"
 }

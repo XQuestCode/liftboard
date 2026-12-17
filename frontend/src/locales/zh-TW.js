@@ -6566,4 +6566,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "在手機螢幕上不會使用。摺疊手機打開後就會切換。",
   "Not in use here: this window is too narrow.": "這裡沒有使用：視窗太窄。",
   "In use on this screen.": "正在這個螢幕上使用。",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "你在排行榜上",
+  "You left the board": "你已離開排行榜",
+  "You are #{0} of {1}": "你在 {1} 人中排第 #{0}",
+  "You would be #{0} of {1}": "你將在 {1} 人中排第 #{0}",
+  "See where you stand": "看看你的排名",
+  "Everyone on Liftboard": "Liftboard 上的所有人",
+  "Nobody is on this board yet.": "這個排行榜還沒有人。",
+  "You (hidden)": "你（已隱藏）",
+  "Show top {0}": "顯示前 {0} 名",
+  "Show me on the board": "在排行榜上顯示我",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "只會顯示你的名字和這三個數字，絕不會顯示你的重量、體重或訓練紀錄。",
+  "Workouts this week. Ties go to the longer streak.": "本週的訓練次數。次數相同時，連續週數較長者排名較前。",
+  "Weeks in a row you hit your plan.": "你連續達成計畫的週數。",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "過去 120 天內最佳深蹲 + 臥推 + 硬舉的總和，除以你的體重。",
+  "Log a workout this week to get on this board.": "本週記錄一次訓練即可加入這個排行榜。",
+  "Finish a week to start a streak.": "完成一週即可開始連續紀錄。",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "記錄一次深蹲、臥推、硬舉和體重測量，即可獲得力量分數。"
 }

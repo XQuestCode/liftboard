@@ -6538,4 +6538,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Tidak dipakai di layar ponsel. Ponsel lipat beralih saat kamu membukanya.",
   "Not in use here: this window is too narrow.": "Tidak dipakai di sini: jendela ini terlalu sempit.",
   "In use on this screen.": "Dipakai di layar ini.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Kamu ada di papan",
+  "You left the board": "Kamu keluar dari papan",
+  "You are #{0} of {1}": "Kamu peringkat #{0} dari {1}",
+  "You would be #{0} of {1}": "Kamu akan di peringkat #{0} dari {1}",
+  "See where you stand": "Lihat posisimu",
+  "Everyone on Liftboard": "Semua orang di Liftboard",
+  "Nobody is on this board yet.": "Belum ada siapa pun di papan ini.",
+  "You (hidden)": "Kamu (tersembunyi)",
+  "Show top {0}": "Tampilkan {0} teratas",
+  "Show me on the board": "Tampilkan aku di papan",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Hanya namamu dan tiga angka ini. Tidak pernah beban angkatan, berat badan, atau latihanmu.",
+  "Workouts this week. Ties go to the longer streak.": "Latihan minggu ini. Jika seri, streak yang lebih panjang menang.",
+  "Weeks in a row you hit your plan.": "Minggu berturut-turut kamu memenuhi rencanamu.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Squat + bench + deadlift terbaik dalam 120 hari terakhir, dibagi berat badanmu.",
+  "Log a workout this week to get on this board.": "Catat satu latihan minggu ini untuk masuk papan ini.",
+  "Finish a week to start a streak.": "Selesaikan satu minggu untuk memulai streak.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Catat squat, bench press, deadlift, dan timbang badan untuk mendapat skor kekuatan."
 };

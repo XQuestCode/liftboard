@@ -6573,4 +6573,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "휴대폰 화면에서는 쓰이지 않아요. 폴더블 폰은 펼치면 바뀌어요.",
   "Not in use here: this window is too narrow.": "여기서는 쓰이지 않아요: 창이 너무 좁아요.",
   "In use on this screen.": "이 화면에서 쓰이고 있어요.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "보드에 참여 중",
+  "You left the board": "보드에서 나갔어요",
+  "You are #{0} of {1}": "{1}명 중 {0}위예요",
+  "You would be #{0} of {1}": "참여하면 {1}명 중 {0}위예요",
+  "See where you stand": "내 순위 확인하기",
+  "Everyone on Liftboard": "Liftboard 모두",
+  "Nobody is on this board yet.": "아직 이 보드에 아무도 없어요.",
+  "You (hidden)": "나 (비공개)",
+  "Show top {0}": "상위 {0}명 보기",
+  "Show me on the board": "보드에 나 표시하기",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "이름과 이 세 가지 숫자만 공개돼요. 무게, 체중, 운동 기록은 절대 공개되지 않아요.",
+  "Workouts this week. Ties go to the longer streak.": "이번 주 운동 횟수. 동점이면 연속 기록이 더 긴 쪽이 앞서요.",
+  "Weeks in a row you hit your plan.": "계획을 달성한 연속 주 수예요.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "최근 120일간 최고 스쿼트 + 벤치 + 데드리프트 합계를 체중으로 나눈 값이에요.",
+  "Log a workout this week to get on this board.": "이번 주 운동을 기록하면 이 보드에 올라가요.",
+  "Finish a week to start a streak.": "한 주를 마치면 연속 기록이 시작돼요.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "스쿼트, 벤치프레스, 데드리프트, 체중을 기록하면 근력 점수가 나와요."
 }

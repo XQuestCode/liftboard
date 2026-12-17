@@ -6577,4 +6577,22 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Не используется на экране телефона. Складной телефон переключится, когда ты его раскроешь.",
   "Not in use here: this window is too narrow.": "Здесь не используется: окно слишком узкое.",
   "In use on this screen.": "Используется на этом экране.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Вы в рейтинге",
+  "You left the board": "Вы покинули рейтинг",
+  "You are #{0} of {1}": "Вы на месте #{0} из {1}",
+  "You would be #{0} of {1}": "Вы были бы на месте #{0} из {1}",
+  "See where you stand": "Узнайте, на каком вы месте",
+  "Everyone on Liftboard": "Все в Liftboard",
+  "Nobody is on this board yet.": "В этом рейтинге пока никого нет.",
+  "You (hidden)": "Вы (скрыто)",
+  "Show top {0}": "Показать топ {0}",
+  "Show me on the board": "Показать меня в рейтинге",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Только ваше имя и эти три числа. Никаких весов, веса тела или тренировок.",
+  "Workouts this week. Ties go to the longer streak.": "Тренировки за эту неделю. При равенстве выше тот, у кого серия длиннее.",
+  "Weeks in a row you hit your plan.": "Недель подряд, когда вы выполняли свой план.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Лучшие присед + жим лёжа + становая тяга за последние 120 дней, делённые на ваш вес.",
+  "Log a workout this week to get on this board.": "Запишите тренировку на этой неделе, чтобы попасть в этот рейтинг.",
+  "Finish a week to start a streak.": "Завершите неделю, чтобы начать серию.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Запишите присед, жим лёжа, становую тягу и взвешивание, чтобы получить показатель силы."
 }
