@@ -360,13 +360,13 @@ if (Array.isArray(db.subs)) {
 
 // `deviceId` narrows the send to the subscriptions one browser registered (the rest-timer alert
 // belongs to the device that started the rest, #348); a subscription stored without one (an
-// older client) still gets everything, as before. A resting device with no subscription of its
-// own gets nothing: the phone in the bag must not ring for a rest timed on the desktop. The
-// client re-sends its subscription with its id on every boot, so an id that changed heals there.
+// older client) still gets everything, as before, until that client's next boot re-sends it with
+// its id. A resting device with no subscription of its own gets nothing: the phone in the bag must
+// not ring for a rest timed on the desktop. Returns how many subscriptions it tried.
 async function sendPush(userId, payload, deviceId) {
   let subs = db.subs.filter(s => s.userId === userId);
   if (deviceId) subs = subs.filter(s => !s.deviceId || s.deviceId === deviceId);
-  if (!subs.length) return;
+  if (!subs.length) return 0;
   const body = JSON.stringify(payload);
   let dirty = false;
   let next = 0;
@@ -409,6 +409,7 @@ async function sendPush(userId, payload, deviceId) {
   // memory, so only the copy on disk lags: the next saveDb() that succeeds, from any route,
   // writes it out, and a restart re-reads the old file and prunes it again on the next send.
   if (dirty) { try { saveDb(); } catch (e) { console.error('push: could not save db.json', e.message); } }
+  return subs.length;
 }
 
 // Rest-timer alerts: client schedules on start/extend, cancels on skip or on-screen completion —
@@ -434,7 +435,10 @@ function scheduleRestTimer(userId, deviceId, sec, lang, next = null) {
   }
   restTimers.set(k, setTimeout(() => {
     restTimers.delete(k);
-    sendPush(userId, restTimerPush(lang, next), deviceId);
+    // One line per rest that ran out unseen: how many subscriptions it went to (0 = this device
+    // has none, so nothing could ring), for "I never get rest notifications".
+    sendPush(userId, restTimerPush(lang, next), deviceId)
+      .then(n => console.log(`push: rest over for ${userId}, ${n} device(s)`), () => {});
   }, sec * 1000));
 }
 function cancelRestTimer(userId, deviceId) {
@@ -3400,7 +3404,9 @@ const routes = {
     const user = readSession(req);
     if (!user) return json(res, 401, { error: 'not signed in' });
     if (pushThrottled(res, PUSH_TESTS, user)) return;
-    await sendPush(user.id, testPush(readStateCached(user.id)?.lang));
+    // The test rings the device that asked for it, not every phone and laptop on the account.
+    const body = await readBody(req).catch(() => ({}));
+    await sendPush(user.id, testPush(readStateCached(user.id)?.lang), deviceIdOf(body?.deviceId));
     json(res, 200, { ok: true });
   },
 

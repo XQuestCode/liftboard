@@ -65,3 +65,14 @@ test('a rest on a subscribed device rings that device and nobody else', async t 
   const h = await startServer(t, [sub('https://10.0.0.2/phone', 'phoneBBBBBB'), sub('https://10.0.0.4/desk', 'desktopAAAA')]);
   assert.deepEqual(await restOn(h, 'desktopAAAA'), ['https://10.0.0.2/phone']);
 });
+
+test('the test notification rings the device that asked for it, not the whole account', async t => {
+  const h = await startServer(t, [sub('https://10.0.0.2/phone', 'phoneBBBBBB'), sub('https://10.0.0.4/desk', 'desktopAAAA')]);
+  const r = await fetch(`${h.api}/api/push/test`, {
+    method: 'POST', headers: { ...cookie, 'Content-Type': 'application/json', Origin: 'http://localhost:8080' },
+    body: JSON.stringify({ deviceId: 'desktopAAAA' })
+  });
+  assert.equal(r.status, 200);
+  const left = JSON.parse(fs.readFileSync(path.join(h.dataDir, 'db.json'), 'utf8')).subs.map(s => s.endpoint).sort();
+  assert.deepEqual(left, ['https://10.0.0.2/phone']);
+});
