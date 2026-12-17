@@ -6520,5 +6520,16 @@ export default {
   "Visceral": "Viseral",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Dari timbangan pintar: isi hanya yang ditampilkannya. Kolom kosong tetap kosong.",
   "{0} should be between {1} and {2}.": "{0} harus antara {1} dan {2}.",
-  "+{0} more": "+{0} lagi"
+  "+{0} more": "+{0} lagi",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} setelah {1}",
+  "{0} since the set before": "{0} sejak set sebelumnya",
+  "Time between sets": "Waktu antar set",
+  "A dotted line with the time between ticked sets and between exercises": "Garis titik-titik dengan waktu antar set yang dicentang dan antar latihan",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Cari makanan dengan nama atau pindai barcode, lengkap dengan nutrisinya.",
+  "A dotted line shows the time between your sets and between exercises.": "Garis titik-titik menunjukkan waktu antar set dan antar latihan.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Latihan lampau menyimpan jamnya sendiri, dan kamu bisa mengubah kapan set dilakukan.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Catat lemak tubuh, massa otot, dan lainnya dari timbangan pintar di setiap penimbangan.",
+  "An exercise done for the first time no longer counts as a record.": "Latihan yang dilakukan pertama kali tidak lagi dihitung sebagai rekor."
 };

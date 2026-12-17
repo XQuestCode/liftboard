@@ -6610,5 +6610,16 @@ export default {
   "Visceral": "الحشوية",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "من ميزان ذكي: املأ فقط ما أظهره. الحقول الفارغة تبقى فارغة.",
   "{0} should be between {1} and {2}.": "يجب أن تكون قيمة {0} بين {1} و{2}.",
-  "+{0} more": "+{0} أخرى"
+  "+{0} more": "+{0} أخرى",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} بعد {1}",
+  "{0} since the set before": "{0} منذ المجموعة السابقة",
+  "Time between sets": "الوقت بين المجموعات",
+  "A dotted line with the time between ticked sets and between exercises": "خط منقط يُظهر الوقت بين المجموعات المنجزة وبين التمارين",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "ابحث عن الأطعمة بالاسم أو امسح الباركود، وستأتي مع عناصرها الغذائية.",
+  "A dotted line shows the time between your sets and between exercises.": "خط منقط يُظهر الوقت بين مجموعاتك وبين التمارين.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "التمرين السابق يحتفظ بساعته الخاصة، ويمكنك تغيير وقت إنجاز أي مجموعة.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "سجّل نسبة الدهون وكتلة العضلات والمزيد من الميزان الذكي مع كل وزن.",
+  "An exercise done for the first time no longer counts as a record.": "التمرين الذي تؤديه لأول مرة لم يعد يُحتسب رقمًا قياسيًا."
 }

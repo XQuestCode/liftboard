@@ -6551,5 +6551,16 @@ export default {
   "Visceral": "Visceriniai",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Iš išmaniųjų svarstyklių: įrašykite tik tai, ką jos parodė. Tušti laukai lieka tušti.",
   "{0} should be between {1} and {2}.": "{0} turėtų būti tarp {1} ir {2}.",
-  "+{0} more": "+dar {0}"
+  "+{0} more": "+dar {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} po {1}",
+  "{0} since the set before": "{0} nuo ankstesnio priėjimo",
+  "Time between sets": "Laikas tarp priėjimų",
+  "A dotted line with the time between ticked sets and between exercises": "Taškuota linija su laiku tarp pažymėtų priėjimų ir tarp pratimų",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Ieškokite maisto pagal pavadinimą arba nuskaitykite brūkšninį kodą – su maistinėmis medžiagomis.",
+  "A dotted line shows the time between your sets and between exercises.": "Taškuota linija rodo laiką tarp priėjimų ir tarp pratimų.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Ankstesnė treniruotė turi savo laikrodį, o priėjimo laiką galite pakeisti.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kiekvieną kartą sverdamiesi įrašykite riebalus, raumenų masę ir kita iš išmaniųjų svarstyklių.",
+  "An exercise done for the first time no longer counts as a record.": "Pirmą kartą atliktas pratimas nebeskaičiuojamas kaip rekordas."
 }

@@ -6552,5 +6552,16 @@ export default {
   "Visceral": "Вісцеральний",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "З розумних ваг: заповніть лише те, що вони показали. Порожні поля залишаться порожніми.",
   "{0} should be between {1} and {2}.": "{0}: значення має бути від {1} до {2}.",
-  "+{0} more": "+ще {0}"
+  "+{0} more": "+ще {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} після «{1}»",
+  "{0} since the set before": "{0} від попереднього підходу",
+  "Time between sets": "Час між підходами",
+  "A dotted line with the time between ticked sets and between exercises": "Пунктирна лінія з часом між позначеними підходами та між вправами",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Шукайте продукти за назвою або скануйте штрихкод — разом із поживними речовинами.",
+  "A dotted line shows the time between your sets and between exercises.": "Пунктирна лінія показує час між підходами та між вправами.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Минуле тренування має власний годинник, і час підходу можна змінити.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Записуйте відсоток жиру, м'язову масу та інше з розумних ваг під час кожного зважування.",
+  "An exercise done for the first time no longer counts as a record.": "Вправа, виконана вперше, більше не вважається рекордом."
 }

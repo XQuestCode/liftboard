@@ -6555,5 +6555,16 @@ export default {
   "Visceral": "विसरल",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "स्मार्ट स्केल से: सिर्फ़ वही भरें जो उसने दिखाया। खाली फ़ील्ड खाली रहेंगे।",
   "{0} should be between {1} and {2}.": "{0} {1} और {2} के बीच होना चाहिए।",
-  "+{0} more": "+{0} और"
+  "+{0} more": "+{0} और",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} के {0} बाद",
+  "{0} since the set before": "पिछले सेट से {0}",
+  "Time between sets": "सेटों के बीच का समय",
+  "A dotted line with the time between ticked sets and between exercises": "टिक किए गए सेटों और एक्सरसाइज़ के बीच का समय दिखाने वाली बिंदुदार रेखा",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "नाम से खाना खोजें या बारकोड स्कैन करें, पोषक तत्वों के साथ मिलेगा।",
+  "A dotted line shows the time between your sets and between exercises.": "एक बिंदुदार रेखा आपके सेटों और एक्सरसाइज़ के बीच का समय दिखाती है।",
+  "A past workout keeps its own clock, and you can change when a set was done.": "पिछला वर्कआउट अपनी घड़ी रखता है, और आप बदल सकते हैं कि सेट कब हुआ।",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "हर वज़न के साथ स्मार्ट स्केल से बॉडी फ़ैट, मसल मास और बहुत कुछ लॉग करें।",
+  "An exercise done for the first time no longer counts as a record.": "पहली बार की गई एक्सरसाइज़ अब रिकॉर्ड नहीं गिनी जाती।"
 }

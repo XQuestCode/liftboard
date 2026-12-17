@@ -6521,5 +6521,16 @@ export default {
   "Visceral": "احشایی",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "از ترازوی هوشمند: فقط چیزی را که نشان داد وارد کنید. فیلدهای خالی خالی می‌مانند.",
   "{0} should be between {1} and {2}.": "{0} باید بین {1} و {2} باشد.",
-  "+{0} more": "+{0} مورد دیگر"
+  "+{0} more": "+{0} مورد دیگر",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} پس از {1}",
+  "{0} since the set before": "{0} از ست قبلی",
+  "Time between sets": "زمان بین ست‌ها",
+  "A dotted line with the time between ticked sets and between exercises": "خط نقطه‌چین با زمان بین ست‌های تیک‌خورده و بین تمرین‌ها",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "غذاها را با نام جستجو کنید یا بارکد را اسکن کنید؛ با مواد مغذی‌شان می‌آیند.",
+  "A dotted line shows the time between your sets and between exercises.": "یک خط نقطه‌چین زمان بین ست‌ها و بین تمرین‌ها را نشان می‌دهد.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "تمرین گذشته ساعت خودش را نگه می‌دارد و می‌توانید زمان انجام هر ست را تغییر دهید.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "با هر وزن‌کشی، درصد چربی، توده عضلانی و موارد دیگر را از ترازوی هوشمند ثبت کنید.",
+  "An exercise done for the first time no longer counts as a record.": "تمرینی که برای اولین بار انجام می‌شود دیگر رکورد حساب نمی‌شود."
 }

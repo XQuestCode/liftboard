@@ -6487,5 +6487,16 @@ export default {
   "Visceral": "内臓脂肪",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "スマート体重計から：表示された項目だけ入力してください。空欄は空欄のままです。",
   "{0} should be between {1} and {2}.": "{0}は{1}〜{2}の範囲で入力してください。",
-  "+{0} more": "+{0}件"
+  "+{0} more": "+{0}件",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1}の{0}後",
+  "{0} since the set before": "前のセットから{0}",
+  "Time between sets": "セット間の時間",
+  "A dotted line with the time between ticked sets and between exercises": "チェックしたセット間と種目間の時間を示す点線",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "名前で食品を検索するか、バーコードをスキャンすると栄養素も入ります。",
+  "A dotted line shows the time between your sets and between exercises.": "点線でセット間と種目間の時間を表示します。",
+  "A past workout keeps its own clock, and you can change when a set was done.": "過去のワークアウトは独自の時刻を保ち、セットの実施時刻も変更できます。",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "体重を記録するたびに、スマート体重計の体脂肪率や筋肉量なども記録できます。",
+  "An exercise done for the first time no longer counts as a record.": "初めて行った種目は記録扱いになりません。"
 }

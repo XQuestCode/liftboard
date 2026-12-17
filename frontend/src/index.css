@@ -4992,3 +4992,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 }
 .rec-note{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--label-2)}
 .rec-note .icn{color:var(--green);flex:none}
+
+/* xquest: the workout's timeline (lib/set-timeline.js). A dotted column in the accent under the
+   set numbers, with the time between two ticked sets beside it; the same above an exercise for
+   the time since the one before. Quiet: caption size, the secondary label colour. */
+.tl-dots{flex:none;width:24px;align-self:stretch;opacity:.75;
+  background:radial-gradient(circle,var(--acc) 1.3px,transparent 1.7px) center top/4px 5px repeat-y}
+.set-gap{display:flex;align-items:center;gap:8px;height:20px;margin:-4px 0;font-size:var(--fs-caption2);
+  color:var(--label-3);font-variant-numeric:tabular-nums}
+.ex-gap{display:flex;align-items:center;gap:8px;height:26px;margin:10px 0 -6px;padding-inline-start:14px;
+  font-size:var(--fs-caption2);color:var(--label-2)}

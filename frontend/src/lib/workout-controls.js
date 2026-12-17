@@ -14,6 +14,7 @@ export const WC_DEFAULT = Object.freeze({
                           // no taller than the header's buttons, so it costs no height
   swipeSets: true,        // swipe actions: a set row (start deletes with Undo, end copies) and, despite the
                           // name, Plan's routines, loop and routine exercises too (Settings: "Swipe actions")
+  timeline: true,         // xquest: a dotted line with the time between ticked sets, and between exercises
 })
 
 export function workoutControls(S) {

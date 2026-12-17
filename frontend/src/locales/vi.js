@@ -6521,5 +6521,16 @@ export default {
   "Visceral": "Nội tạng",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Từ cân thông minh: chỉ điền những gì cân hiển thị. Ô trống vẫn để trống.",
   "{0} should be between {1} and {2}.": "{0} nên nằm trong khoảng {1} đến {2}.",
-  "+{0} more": "+{0} mục khác"
+  "+{0} more": "+{0} mục khác",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} sau {1}",
+  "{0} since the set before": "{0} kể từ hiệp trước",
+  "Time between sets": "Thời gian giữa các hiệp",
+  "A dotted line with the time between ticked sets and between exercises": "Một đường chấm cho thấy thời gian giữa các hiệp đã đánh dấu và giữa các bài tập",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Tìm thực phẩm theo tên hoặc quét mã vạch, kèm theo chất dinh dưỡng.",
+  "A dotted line shows the time between your sets and between exercises.": "Một đường chấm cho thấy thời gian giữa các hiệp và giữa các bài tập.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Buổi tập đã qua giữ đồng hồ riêng, và bạn có thể đổi giờ của một hiệp.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Ghi mỡ cơ thể, khối cơ và hơn thế từ cân thông minh mỗi lần cân.",
+  "An exercise done for the first time no longer counts as a record.": "Bài tập làm lần đầu không còn được tính là kỷ lục."
 };

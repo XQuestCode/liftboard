@@ -6462,5 +6462,16 @@ export default {
   "Visceral": "Viskeraalinen",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Älyvaa'asta: täytä vain se, mitä se näytti. Tyhjät kentät jäävät tyhjiksi.",
   "{0} should be between {1} and {2}.": "Arvon {0} pitäisi olla välillä {1}–{2}.",
-  "+{0} more": "+{0} lisää"
+  "+{0} more": "+{0} lisää",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} liikkeen {1} jälkeen",
+  "{0} since the set before": "{0} edellisestä sarjasta",
+  "Time between sets": "Aika sarjojen välillä",
+  "A dotted line with the time between ticked sets and between exercises": "Pisteviiva, joka näyttää ajan merkittyjen sarjojen ja liikkeiden välillä",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Hae ruokia nimellä tai skannaa viivakoodi, niin ravintoarvot tulevat mukana.",
+  "A dotted line shows the time between your sets and between exercises.": "Pisteviiva näyttää ajan sarjojen ja liikkeiden välillä.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Mennyt treeni pitää oman kellonsa, ja voit muuttaa, milloin sarja tehtiin.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kirjaa rasvaprosentti, lihasmassa ja muuta älyvaa'asta jokaisen punnituksen kanssa.",
+  "An exercise done for the first time no longer counts as a record.": "Ensimmäistä kertaa tehty liike ei enää ole ennätys."
 }

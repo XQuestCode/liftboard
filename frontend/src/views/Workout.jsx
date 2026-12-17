@@ -16,7 +16,8 @@ import { usesBar } from '../lib/bar.ts'
 import { loadKindFor, baseWeightFor, inventoryFor, rowLoad, sameLoad, plateDelta, dropGrid } from '../lib/plates.ts'
 import { plateText } from '../lib/plate-text.js'
 import { effectiveRoutines, effectiveRoutineIds, dayOverridden, lastEntryFor, bestWeightFor, bestWeightForEntry, freestyleConfig, pickedExerciseConfig, setsDoneActive, setUnitsTotal, supersetUnits, unitOf, setLabel, modeOf, isBw, isPerSide, repStep, EFFORT, effortOf, warmupEffortOn, stepEffort, capEffort, cascadeWeight, liveReramp, insertWarmupRow, barFloor, makeWarmupAt, canBeWarmup, makeWorkAt, removeRowAt, removeLastSet, setSpanAt, copyRowAt, copySpanAt, insertRowAt, pairAdjacent, unpairSuperset, cleanupSg, applyIntensifierPlan, pinnedNoteFor, exNoteFor, setsRepsOf, entryPlan, sessionVolume } from '../lib/history.ts'
-import { cleanNum, fmtNum, fmtPlate, fmtVol, fmtWeight, exerciseNameText, fmtDate, fmtClock, fmtDaysAgo, todayISO, exCount, DAYN, capFirst } from '../lib/format.ts'
+import { cleanNum, fmtNum, fmtPlate, fmtVol, fmtWeight, exerciseNameText, fmtDate, fmtClock, fmtDaysAgo, todayISO, exCount, DAYN, capFirst, fmtDur } from '../lib/format.ts'
+import { setGap, exerciseGap, fmtGap } from '../lib/set-timeline.js'   // xquest
 import { speedUnitOf, toSpeed, fromSpeed } from '../lib/speed.js'
 import { byDistance, withCardioBy, distUnitOf, distLabel, toDist, fromDist, distanceKmOf, settleSpeed } from '../lib/distance.js'
 import { clampIncline, inclineFrom, INCLINE_STEP, clampLevel, levelFrom, cardioCol } from '../lib/incline.js'
@@ -341,6 +342,9 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     return { ...setClusterAt(row, ci, { r: v }), r: Math.max(0, (row.r || 0) + delta) }
   })
   const ex = exOr(entry.id)
+  // The workout's timeline (Settings → Buttons on the workout screen → Time between sets).
+  const timeline = workoutControls(live).timeline !== false
+  const exGap = timeline ? exerciseGap(S.active.entries, entryIdx) : null
   // The compact layout gets the small still too (Discord 11-02), unless animations are off: a
   // glance at which machine it is, with How to do it a tap away.
   const thumb = (dense ? S.gifSize !== 'off' : S.gifSize === 'mini') && hasWorkoutMedia(ex)
@@ -1057,6 +1061,11 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* The skill ladder (lib/ladders.js): the next rung, and one tap to put it in the routine. */}
     {plan?.kind === 'ladder' && plan.next && EXIDX[plan.next] && <LadderNext entry={entry} next={plan.next} />}
     </>}
+    {/* The timeline (lib/set-timeline.js): how long after the last exercise this one started. */}
+    {timeline && exGap && <div className="ex-gap" data-testid="ex-gap">
+      <span className="tl-dots" aria-hidden="true" />
+      <span>{t('{0} after {1}', fmtGap(exGap.ms, fmtDur), exerciseNameText(exOr(S.active.entries[exGap.idx]?.id)))}</span>
+    </div>}
     <div className="card" style={{ marginTop: 12, marginBottom: 0 }}>
       {/* the header carries the same eff3/timed sizing as the rows, or the labels drift off their
           columns; over L/R rows it also has to skip the side badge that sits in front of the weight cell */}
@@ -1076,7 +1085,12 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         const [spanStart, spanCount] = setSpanAt(entry.sets, i)
         const pairHead = spanCount === 2 && spanStart === i
         const pairTail = spanCount === 2 && spanStart !== i
+        // The timeline: the time since the set ticked before this one, on a dotted line between them.
+        const gap = timeline && !pairTail ? setGap(entry.sets, i) : null
         return <div key={i}>
+          {gap != null && <div className="set-gap" data-testid="set-gap" aria-label={t('{0} since the set before', fmtGap(gap, fmtDur))}>
+            <span className="tl-dots" aria-hidden="true" /><span>{fmtGap(gap, fmtDur)}</span>
+          </div>}
           {isFirstWarmup && <div className="setph">{t('Warm-up')}</div>}
           {!warm && warmBefore && <div className="setsep" />}
           {/* A pyramid's Max set: the reps are what you managed, not a number to hit. */}

@@ -6559,5 +6559,16 @@ export default {
   "Visceral": "Висцеральный",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "С умных весов: заполните только то, что они показали. Пустые поля останутся пустыми.",
   "{0} should be between {1} and {2}.": "{0}: значение должно быть от {1} до {2}.",
-  "+{0} more": "+ещё {0}"
+  "+{0} more": "+ещё {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} после «{1}»",
+  "{0} since the set before": "{0} с прошлого подхода",
+  "Time between sets": "Время между подходами",
+  "A dotted line with the time between ticked sets and between exercises": "Пунктирная линия со временем между отмеченными подходами и между упражнениями",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Ищите продукты по названию или сканируйте штрихкод — с пищевой ценностью.",
+  "A dotted line shows the time between your sets and between exercises.": "Пунктирная линия показывает время между подходами и между упражнениями.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Прошлая тренировка хранит своё время, а время подхода можно изменить.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Записывайте процент жира, мышечную массу и другое с умных весов при каждом взвешивании.",
+  "An exercise done for the first time no longer counts as a record.": "Упражнение, сделанное впервые, больше не считается рекордом."
 }

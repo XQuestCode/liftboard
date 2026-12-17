@@ -6555,5 +6555,16 @@ export default {
   "Visceral": "İç yağ",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Akıllı tartıdan: yalnızca gösterdiğini doldurun. Boş alanlar boş kalır.",
   "{0} should be between {1} and {2}.": "{0}, {1} ile {2} arasında olmalı.",
-  "+{0} more": "+{0} daha"
+  "+{0} more": "+{0} daha",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} sonrası {0}",
+  "{0} since the set before": "önceki setten bu yana {0}",
+  "Time between sets": "Setler arası süre",
+  "A dotted line with the time between ticked sets and between exercises": "İşaretlenen setler ve egzersizler arasındaki süreyi gösteren noktalı çizgi",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Yiyecekleri adıyla arayın veya barkod okutun; besin değerleriyle gelir.",
+  "A dotted line shows the time between your sets and between exercises.": "Noktalı çizgi setler ve egzersizler arasındaki süreyi gösterir.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Geçmiş antrenman kendi saatini korur ve bir setin yapıldığı saati değiştirebilirsiniz.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Her tartılmada akıllı tartıdan yağ oranı, kas kütlesi ve dahasını kaydedin.",
+  "An exercise done for the first time no longer counts as a record.": "İlk kez yapılan bir egzersiz artık rekor sayılmıyor."
 }

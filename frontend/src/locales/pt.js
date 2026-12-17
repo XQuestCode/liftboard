@@ -6555,5 +6555,16 @@ export default {
   "Visceral": "Visceral",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "De uma balança inteligente: preencha só o que ela mostrou. Os campos vazios ficam vazios.",
   "{0} should be between {1} and {2}.": "{0} deve estar entre {1} e {2}.",
-  "+{0} more": "+{0} mais"
+  "+{0} more": "+{0} mais",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} depois de {1}",
+  "{0} since the set before": "{0} desde a série anterior",
+  "Time between sets": "Tempo entre séries",
+  "A dotted line with the time between ticked sets and between exercises": "Uma linha pontilhada com o tempo entre séries marcadas e entre exercícios",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Pesquise alimentos pelo nome ou leia um código de barras, e eles chegam com os nutrientes.",
+  "A dotted line shows the time between your sets and between exercises.": "Uma linha pontilhada mostra o tempo entre as séries e entre os exercícios.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Um treino passado mantém o seu próprio relógio, e pode mudar a hora de uma série.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Registe gordura corporal, massa muscular e mais de uma balança inteligente em cada pesagem.",
+  "An exercise done for the first time no longer counts as a record.": "Um exercício feito pela primeira vez já não conta como recorde."
 }

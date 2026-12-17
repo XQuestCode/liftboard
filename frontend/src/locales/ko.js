@@ -6555,5 +6555,16 @@ export default {
   "Visceral": "내장지방",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "스마트 체중계에서: 표시된 값만 입력하세요. 빈 칸은 비워 둡니다.",
   "{0} should be between {1} and {2}.": "{0}은(는) {1}에서 {2} 사이여야 합니다.",
-  "+{0} more": "+{0}개 더"
+  "+{0} more": "+{0}개 더",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} 후 {0}",
+  "{0} since the set before": "이전 세트 후 {0}",
+  "Time between sets": "세트 사이 시간",
+  "A dotted line with the time between ticked sets and between exercises": "체크한 세트 사이와 운동 사이의 시간을 보여 주는 점선",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "이름으로 음식을 검색하거나 바코드를 스캔하면 영양 성분이 함께 들어옵니다.",
+  "A dotted line shows the time between your sets and between exercises.": "점선이 세트 사이와 운동 사이의 시간을 보여 줍니다.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "지난 운동은 자체 시계를 유지하며, 세트를 한 시간을 바꿀 수 있습니다.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "체중을 잴 때마다 스마트 체중계의 체지방, 근육량 등을 기록하세요.",
+  "An exercise done for the first time no longer counts as a record.": "처음 한 운동은 더 이상 기록으로 치지 않습니다."
 }

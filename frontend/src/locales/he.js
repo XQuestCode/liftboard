@@ -6462,5 +6462,16 @@ export default {
   "Visceral": "ויסצרלי",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "ממשקל חכם: מלאו רק את מה שהוא הציג. שדות ריקים יישארו ריקים.",
   "{0} should be between {1} and {2}.": "{0} צריך להיות בין {1} ל-{2}.",
-  "+{0} more": "+{0} נוספים"
+  "+{0} more": "+{0} נוספים",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} אחרי {1}",
+  "{0} since the set before": "{0} מאז הסט הקודם",
+  "Time between sets": "זמן בין סטים",
+  "A dotted line with the time between ticked sets and between exercises": "קו מנוקד עם הזמן בין סטים שסומנו ובין תרגילים",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "חפשו מזונות לפי שם או סרקו ברקוד, והם יגיעו עם הערכים התזונתיים.",
+  "A dotted line shows the time between your sets and between exercises.": "קו מנוקד מציג את הזמן בין הסטים ובין התרגילים.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "אימון קודם שומר על השעון שלו, ואפשר לשנות מתי בוצע סט.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "רשמו אחוז שומן, מסת שריר ועוד ממשקל חכם בכל שקילה.",
+  "An exercise done for the first time no longer counts as a record.": "תרגיל שבוצע בפעם הראשונה כבר לא נחשב לשיא."
 }

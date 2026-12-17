@@ -859,6 +859,10 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Row icon="figureStrength" iconTint="var(--orange)" title={t('Muscle map at the top')} subtitle={t('A tiny body that lights up as you tick sets. Tap it for the details.')}>
             <Switch aria-label={t('Muscle map at the top')} checked={wc.muscleMap} onChange={v => setWc('muscleMap', v)} />
           </Row>
+          {/* xquest: the timeline (lib/set-timeline.js), the time between ticked sets and exercises. */}
+          <Row icon="clock" iconTint="var(--teal)" title={t('Time between sets')} subtitle={t('A dotted line with the time between ticked sets and between exercises')}>
+            <Switch aria-label={t('Time between sets')} checked={wc.timeline} onChange={v => setWc('timeline', v)} />
+          </Row>
           <Row icon="link" iconTint="var(--blue)" title={t('Superset buttons in the exercise header')}>
             <Switch checked={wc.pairButtons} onChange={v => setWc('pairButtons', v)} />
           </Row>

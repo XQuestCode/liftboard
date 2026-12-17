@@ -6548,5 +6548,16 @@ export default {
   "Visceral": "內臟脂肪",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "來自智慧體重計：只填寫它顯示的數值。空白欄位會保持空白。",
   "{0} should be between {1} and {2}.": "{0}應介於 {1} 到 {2} 之間。",
-  "+{0} more": "+另外 {0} 項"
+  "+{0} more": "+另外 {0} 項",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} 之後 {0}",
+  "{0} since the set before": "距上一組 {0}",
+  "Time between sets": "組間時間",
+  "A dotted line with the time between ticked sets and between exercises": "以虛線顯示已勾選組數之間與動作之間的時間",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "依名稱搜尋食物或掃描條碼，營養成分一併帶入。",
+  "A dotted line shows the time between your sets and between exercises.": "虛線顯示組與組之間、動作與動作之間的時間。",
+  "A past workout keeps its own clock, and you can change when a set was done.": "過去的訓練保有自己的時間，也能更改某一組的完成時間。",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "每次量體重時，記錄智慧體重計的體脂、肌肉量等數據。",
+  "An exercise done for the first time no longer counts as a record.": "第一次做的動作不再算作紀錄。"
 }

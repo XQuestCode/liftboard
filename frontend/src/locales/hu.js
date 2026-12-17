@@ -6558,5 +6558,16 @@ export default {
   "Visceral": "Zsigeri",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Okosmérlegről: csak azt töltsd ki, amit mutatott. Az üres mezők üresek maradnak.",
   "{0} should be between {1} and {2}.": "{0} értéke {1} és {2} között legyen.",
-  "+{0} more": "+{0} további"
+  "+{0} more": "+{0} további",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} ezután: {1}",
+  "{0} since the set before": "{0} az előző sorozat óta",
+  "Time between sets": "Idő a sorozatok között",
+  "A dotted line with the time between ticked sets and between exercises": "Pontozott vonal a kipipált sorozatok és a gyakorlatok közötti idővel",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Keress ételt név szerint vagy olvass be vonalkódot, és a tápanyagokkal együtt érkezik.",
+  "A dotted line shows the time between your sets and between exercises.": "Pontozott vonal mutatja az időt a sorozatok és a gyakorlatok között.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Egy korábbi edzés megtartja a saját óráját, és módosíthatod, mikor volt egy sorozat.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Minden méréshez rögzítsd a testzsírt, izomtömeget és mást az okosmérlegről.",
+  "An exercise done for the first time no longer counts as a record.": "Az először végzett gyakorlat már nem számít rekordnak."
 }

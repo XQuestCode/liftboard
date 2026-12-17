@@ -6584,5 +6584,16 @@ export default {
   "Visceral": "Visceral",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "D'una bàscula intel·ligent: omple només el que ha mostrat. Els camps buits es queden buits.",
   "{0} should be between {1} and {2}.": "{0} ha d'estar entre {1} i {2}.",
-  "+{0} more": "+{0} més"
+  "+{0} more": "+{0} més",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} després de {1}",
+  "{0} since the set before": "{0} des de la sèrie anterior",
+  "Time between sets": "Temps entre sèries",
+  "A dotted line with the time between ticked sets and between exercises": "Una línia de punts amb el temps entre sèries marcades i entre exercicis",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Cerca aliments pel nom o escaneja un codi de barres, i arriben amb els seus nutrients.",
+  "A dotted line shows the time between your sets and between exercises.": "Una línia de punts mostra el temps entre les sèries i entre els exercicis.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Un entrenament passat manté el seu propi rellotge, i pots canviar quan es va fer una sèrie.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Registra el greix corporal, la massa muscular i més d'una bàscula intel·ligent amb cada pesada.",
+  "An exercise done for the first time no longer counts as a record.": "Un exercici fet per primera vegada ja no compta com a rècord."
 }

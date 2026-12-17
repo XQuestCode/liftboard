@@ -6521,5 +6521,16 @@ export default {
   "Visceral": "Viscerální",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Z chytré váhy: vyplňte jen to, co ukázala. Prázdná pole zůstanou prázdná.",
   "{0} should be between {1} and {2}.": "{0} by měl být mezi {1} a {2}.",
-  "+{0} more": "+{0} další"
+  "+{0} more": "+{0} další",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} po {1}",
+  "{0} since the set before": "{0} od předchozí série",
+  "Time between sets": "Čas mezi sériemi",
+  "A dotted line with the time between ticked sets and between exercises": "Tečkovaná čára s časem mezi odškrtnutými sériemi a mezi cviky",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Hledejte potraviny podle názvu nebo naskenujte čárový kód, přijdou i s živinami.",
+  "A dotted line shows the time between your sets and between exercises.": "Tečkovaná čára ukazuje čas mezi sériemi a mezi cviky.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Minulý trénink má vlastní hodiny a můžete změnit, kdy byla série hotová.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "S každým vážením zapište tuk, svalovou hmotu a další údaje z chytré váhy.",
+  "An exercise done for the first time no longer counts as a record.": "Cvik provedený poprvé se už nepočítá jako rekord."
 }

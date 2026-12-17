@@ -6602,5 +6602,16 @@ export default {
   "Visceral": "Visceralt",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "Från en smart våg: fyll bara i det den visade. Tomma fält förblir tomma.",
   "{0} should be between {1} and {2}.": "{0} ska vara mellan {1} och {2}.",
-  "+{0} more": "+{0} till"
+  "+{0} more": "+{0} till",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} efter {1}",
+  "{0} since the set before": "{0} sedan setet innan",
+  "Time between sets": "Tid mellan set",
+  "A dotted line with the time between ticked sets and between exercises": "En prickad linje med tiden mellan avbockade set och mellan övningar",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Sök livsmedel efter namn eller skanna en streckkod, med näringsinnehållet.",
+  "A dotted line shows the time between your sets and between exercises.": "En prickad linje visar tiden mellan dina set och mellan övningar.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Ett tidigare pass behåller sin egen klocka, och du kan ändra när ett set gjordes.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Logga fettprocent, muskelmassa och mer från en smart våg vid varje vägning.",
+  "An exercise done for the first time no longer counts as a record.": "En övning som görs för första gången räknas inte längre som rekord."
 }

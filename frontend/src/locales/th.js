@@ -6566,5 +6566,16 @@ export default {
   "Visceral": "ไขมันช่องท้อง",
   "From a smart scale: fill only what it showed. Empty fields stay empty.": "จากเครื่องชั่งอัจฉริยะ: กรอกเฉพาะค่าที่แสดง ช่องว่างจะยังว่างอยู่",
   "{0} should be between {1} and {2}.": "{0} ควรอยู่ระหว่าง {1} ถึง {2}",
-  "+{0} more": "+อีก {0}"
+  "+{0} more": "+อีก {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} หลัง {1}",
+  "{0} since the set before": "{0} นับจากเซ็ตก่อนหน้า",
+  "Time between sets": "เวลาระหว่างเซ็ต",
+  "A dotted line with the time between ticked sets and between exercises": "เส้นประแสดงเวลาระหว่างเซ็ตที่ติ๊กแล้วและระหว่างท่า",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "ค้นหาอาหารตามชื่อหรือสแกนบาร์โค้ด พร้อมข้อมูลโภชนาการ",
+  "A dotted line shows the time between your sets and between exercises.": "เส้นประแสดงเวลาระหว่างเซ็ตและระหว่างท่า",
+  "A past workout keeps its own clock, and you can change when a set was done.": "การออกกำลังกายที่ผ่านมามีเวลาของตัวเอง และเปลี่ยนเวลาที่ทำแต่ละเซ็ตได้",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "บันทึกไขมันในร่างกาย มวลกล้ามเนื้อ และอื่น ๆ จากเครื่องชั่งอัจฉริยะทุกครั้งที่ชั่ง",
+  "An exercise done for the first time no longer counts as a record.": "ท่าที่ทำครั้งแรกจะไม่นับเป็นสถิติอีกต่อไป"
 }
