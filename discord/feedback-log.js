@@ -10,6 +10,7 @@
 //
 // FEEDBACK_CHANNEL=bugs files the item as its own post in the #bugs forum instead (one post per
 // bug, as the server's rules ask), and FEEDBACK_IMAGE=<path> attaches a screenshot to it.
+// FEEDBACK_CHANNEL=premium logs it in the private channel instead (owner, bot and one member).
 import fs from 'node:fs'
 import path from 'node:path'
 import { REST } from 'discord.js'
@@ -24,8 +25,10 @@ const log = read()
 if (cmd === 'list') { for (const [k, v] of Object.entries(log)) console.log(`${v.done ? '✅' : '⬜'} ${k}  ${v.title}${v.status ? '  (' + v.status + ')' : ''}`); process.exit(0) }
 if (!['add', 'status', 'done'].includes(cmd) || !key) { console.error('usage: node feedback-log.js add|status|done <key> ...  |  list'); process.exit(2) }
 
-const where = process.env.FEEDBACK_CHANNEL === 'bugs' ? 'bugs' : 'ideas'
-const channel = loadState().channels?.[where]
+const where = ['bugs', 'premium'].includes(process.env.FEEDBACK_CHANNEL) ? process.env.FEEDBACK_CHANNEL : 'ideas'
+// The private channel's id is kept beside the state, never in the repo (premium-channel.json).
+const privateChannel = () => { try { return JSON.parse(fs.readFileSync(path.join(path.dirname(CFG.stateFile), 'premium-channel.json'), 'utf8')).channel } catch { return null } }
+const channel = where === 'premium' ? privateChannel() : loadState().channels?.[where]
 if (!channel) { console.error(`no #${where} channel in state.json`); process.exit(1) }
 const rest = new REST().setToken(CFG.token)
 
@@ -34,14 +37,14 @@ const embed = v => ({
   title: (v.done ? '✅ ~~' + v.title + '~~' : (v.where === 'bugs' ? '🐞 ' : '💡 ') + v.title).slice(0, 256),
   description: (v.done ? '~~' + v.details + '~~' : v.details).slice(0, 3500),
   fields: [{ name: v.done ? 'Done' : 'Status', value: (v.done ? v.done : v.status || 'To do').slice(0, 1000) }],
-  footer: { text: (v.where === 'bugs' ? 'Bug · ' : 'Feedback · ') + key },
+  footer: { text: (v.where === 'bugs' ? 'Bug · ' : v.where === 'premium' ? 'Premium · ' : 'Feedback · ') + key },
   timestamp: new Date(v.at).toISOString(),
 })
 
 if (cmd === 'add') {
   if (log[key]) { console.error('already logged:', key); process.exit(1) }
   if (!a) { console.error('a title is needed'); process.exit(2) }
-  const v = { title: a, details: b || '', at: Date.now(), status: null, done: null, ...(where === 'bugs' ? { where } : {}) }
+  const v = { title: a, details: b || '', at: Date.now(), status: null, done: null, ...(where !== 'ideas' ? { where } : {}) }
   const img = process.env.FEEDBACK_IMAGE
   const files = img ? [{ name: 'screenshot' + (path.extname(img) || '.png'), data: fs.readFileSync(img) }] : undefined
   if (where === 'bugs') {
@@ -57,7 +60,7 @@ if (cmd === 'add') {
   if (!v) { console.error('unknown key', key); process.exit(1) }
   if (cmd === 'status') v.status = a || null
   else v.done = a || 'Done'
-  await rest.patch(`/channels/${v.thread || channel}/messages/${v.id}`, { body: { embeds: [embed(v)] } })
+  await rest.patch(`/channels/${v.thread || (v.where === 'premium' ? privateChannel() : channel)}/messages/${v.id}`, { body: { embeds: [embed(v)] } })
 }
 write(log)
 console.log(cmd, key, 'ok')
