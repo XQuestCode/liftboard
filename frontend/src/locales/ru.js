@@ -6570,5 +6570,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Пунктирная линия показывает время между подходами и между упражнениями.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Прошлая тренировка хранит своё время, а время подхода можно изменить.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Записывайте процент жира, мышечную массу и другое с умных весов при каждом взвешивании.",
-  "An exercise done for the first time no longer counts as a record.": "Упражнение, сделанное впервые, больше не считается рекордом."
+  "An exercise done for the first time no longer counts as a record.": "Упражнение, сделанное впервые, больше не считается рекордом.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Компьютерный макет",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Боковая панель и страницы рядом на широких экранах. Только для компьютера, складных телефонов и планшетов: экран телефона сохраняет привычный макет.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Не используется на экране телефона. Складной телефон переключится, когда ты его раскроешь.",
+  "Not in use here: this window is too narrow.": "Здесь не используется: окно слишком узкое.",
+  "In use on this screen.": "Используется на этом экране.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Вы в рейтинге",
+  "You left the board": "Вы покинули рейтинг",
+  "You are #{0} of {1}": "Вы на месте #{0} из {1}",
+  "You would be #{0} of {1}": "Вы были бы на месте #{0} из {1}",
+  "See where you stand": "Узнайте, на каком вы месте",
+  "Everyone on Liftboard": "Все в Liftboard",
+  "Nobody is on this board yet.": "В этом рейтинге пока никого нет.",
+  "You (hidden)": "Вы (скрыто)",
+  "Show top {0}": "Показать топ {0}",
+  "Show me on the board": "Показать меня в рейтинге",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Только ваше имя и эти три числа. Никаких весов, веса тела или тренировок.",
+  "Workouts this week. Ties go to the longer streak.": "Тренировки за эту неделю. При равенстве выше тот, у кого серия длиннее.",
+  "Weeks in a row you hit your plan.": "Недель подряд, когда вы выполняли свой план.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Лучшие присед + жим лёжа + становая тяга за последние 120 дней, делённые на ваш вес.",
+  "Log a workout this week to get on this board.": "Запишите тренировку на этой неделе, чтобы попасть в этот рейтинг.",
+  "Finish a week to start a streak.": "Завершите неделю, чтобы начать серию.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Запишите присед, жим лёжа, становую тягу и взвешивание, чтобы получить показатель силы.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Глобальный рейтинг на странице «Друзья»: эта неделя, серия и сила с учётом вашего веса. Только если вы участвуете.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Ваш AI может записывать суперсеты и видит их в ваших прошлых тренировках.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "На компьютере попробуйте компьютерный макет с боковой панелью (Бета) в Настройках.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "На iPhone панель вкладок больше не застревает посреди экрана после ввода текста."
 }

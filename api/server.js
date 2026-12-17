@@ -78,6 +78,7 @@ import { createActivityStore } from './analytics/store.js';   // xquest
 import { analyticsRoutes, analyticsNow } from './analytics/routes.js';   // xquest
 import { createFeedbackStore, feedbackRoutes } from './xquest/feedback.js';   // xquest: Send feedback
 import { createFriendsStore } from './friends/store.js';
+import { boardRoutes, createBoardStore } from './board/routes.js';   // xquest: the global leaderboard
 
 const PORT = +(process.env.PORT || 3000);
 const DATA = process.env.DATA_DIR || '/data';
@@ -1356,6 +1357,7 @@ const foodCatalogLazy = { search: (q, o) => (foodCatalog ||= createFoodCatalog()
 const barcodeLookup = process.env.FOOD_BARCODES === '0' ? null
   : createBarcodeLookup({ db: xquestDb, userAgent: `Liftboard (${ORIGIN})` });
 const friendsStore = createFriendsStore(xquestDb);   // xquest
+const boardStore = createBoardStore(xquestDb);   // xquest: who joined the global leaderboard
 const activityStore = createActivityStore(xquestDb);   // xquest: usage counts for Analytics
 const feedbackStore = createFeedbackStore(xquestDb);   // xquest: Send feedback
 const tokenActor = row => ({ kind: 'token', id: row.id, name: row.name });
@@ -1662,6 +1664,7 @@ function removeAccount(u) {
   try { fs.unlinkSync(watchFile(u.id)); } catch { /* never had a watch */ }
   nutritionStore.remove(u.id);   // xquest
   friendsStore.removeUser(u.id);   // xquest
+  boardStore.removeUser(u.id);   // xquest
   activityStore.removeUser(u.id);   // xquest
   feedbackStore.removeUser(u.id);   // xquest
   try { coachConfig.clearProfileAuth(u.id); } catch { /* nothing stored */ }
@@ -3724,6 +3727,8 @@ const routes = {
     users: () => db.users, stateOf: uid => readState(uid), tokens: () => db.apiTokens || [], subs: () => db.subs || [] }),
   ...friendsRoutes({ json, readBody, readSession, tokenAuth, store: friendsStore, audit, origin: ORIGIN, codeGuard, addressOf: limitAddress,
     userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid), notify: (uid, p) => sendPush(uid, p), changed: uid => liveEvents.emit(uid, 'friends') }),
+  ...boardRoutes({ json, readBody, readSession, store: boardStore,   // xquest: the global leaderboard
+    userById: id => db.users.find(u => u.id === id) || null, readState: uid => readStateCached(uid) }),
 
   /* ---------- trainers, gym leads, studios ---------- */
   // trainers/routes.js. Every decision about another profile is permissions.js; with TRAINERS

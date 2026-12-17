@@ -6566,5 +6566,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "虚线显示组与组之间、动作与动作之间的时间。",
   "A past workout keeps its own clock, and you can change when a set was done.": "过去的训练保留自己的时间，也能更改某一组的完成时间。",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "每次称重时，记录智能体重秤的体脂、肌肉量等数据。",
-  "An exercise done for the first time no longer counts as a record.": "第一次做的动作不再算作纪录。"
+  "An exercise done for the first time no longer counts as a record.": "第一次做的动作不再算作纪录。",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "桌面布局",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "在宽屏上使用侧边栏和并排页面。仅适用于电脑、折叠屏手机和平板：手机屏幕保持原来的布局。",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "在手机屏幕上不使用。折叠屏手机展开后就会切换。",
+  "Not in use here: this window is too narrow.": "这里没有使用：窗口太窄。",
+  "In use on this screen.": "正在这个屏幕上使用。",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "你在排行榜上",
+  "You left the board": "你已退出排行榜",
+  "You are #{0} of {1}": "你在 {1} 人中排第 #{0}",
+  "You would be #{0} of {1}": "你将在 {1} 人中排第 #{0}",
+  "See where you stand": "看看你的排名",
+  "Everyone on Liftboard": "Liftboard 上的所有人",
+  "Nobody is on this board yet.": "这个排行榜还没有人。",
+  "You (hidden)": "你（已隐藏）",
+  "Show top {0}": "显示前 {0} 名",
+  "Show me on the board": "在排行榜上显示我",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "只会显示你的名字和这三个数字，绝不会显示你的重量、体重或训练记录。",
+  "Workouts this week. Ties go to the longer streak.": "本周的训练次数。次数相同时，连续周数更长者排名靠前。",
+  "Weeks in a row you hit your plan.": "你连续完成计划的周数。",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "过去 120 天内最佳深蹲 + 卧推 + 硬拉的总和，除以你的体重。",
+  "Log a workout this week to get on this board.": "本周记录一次训练即可加入这个排行榜。",
+  "Finish a week to start a streak.": "完成一周即可开始连续记录。",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "记录一次深蹲、卧推、硬拉和体重测量，即可获得力量分数。",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "好友页面新增全球排行榜:本周、连续记录,以及按你的体重计算的力量。仅在你加入时显示。",
+  "Your AI can log supersets, and sees them in your past workouts.": "你的 AI 可以记录超级组,并在你过去的训练中看到它们。",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "在电脑上,可到设置里试试带侧边栏的桌面布局(Beta)。",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "在 iPhone 上,输入后标签栏不再卡在屏幕中间。"
 }

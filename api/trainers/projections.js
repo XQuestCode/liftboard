@@ -74,6 +74,44 @@ function weekCount(S, today) {
   return { done, planned };
 }
 
+/* ---------- the global leaderboard (xquest, board/routes.js) ---------- */
+// The three barbell lifts the strength board adds up; a variant counts as its lift (the same
+// squat filmed from the side is still the squat). Ids from the exercise catalogue.
+export const BIG_THREE = {
+  squat: ['0043', '0878', '1435', '1436', '1461', '1462'],
+  bench: ['0025'],
+  deadlift: ['0032', '0117', '0966', '0967'],
+};
+/** The numbers one profile puts on the global board, and nothing else: this week's workouts, the
+ *  streak, and (when there is a bodyweight and all three lifts in the last 120 days) the best
+ *  squat + bench + deadlift estimate (sets of 12 or fewer) over the latest bodyweight. Both are in the profile's unit,
+ *  so the ratio is the same in kg and lb. */
+export function boardNumbers(S, today) {
+  if (!S || typeof S !== 'object') return null;
+  const out = { week: weekCount(S, today).done, streak: streakWeeks(S, today), strength: null };
+  const bw = records(S.bodyweight).filter(e => isISO(e.d) && e.d <= today && num(e.w) > 0).sort((a, b) => (a.d < b.d ? -1 : 1));
+  const body = bw.length ? num(bw[bw.length - 1].w) : 0;
+  if (body > 0) {
+    const cut = addDays(today, -120);
+    const best = { squat: 0, bench: 0, deadlift: 0 };
+    const liftOf = new Map(Object.entries(BIG_THREE).flatMap(([k, ids]) => ids.map(id => [id, k])));
+    for (const w of dated(S)) {
+      if (w.d < cut || w.d > today) continue;
+      for (const e of entriesOf(w)) {
+        const k = liftOf.get(String(e.id));
+        if (!k) continue;
+        for (const s of e.sets) if (!isWarm(s) && s.done && num(s.r) <= 12) best[k] = Math.max(best[k], e1rm(num(s.w), num(s.r)));
+      }
+    }
+    if (best.squat > 0 && best.bench > 0 && best.deadlift > 0) {
+      const ratio = Math.round((best.squat + best.bench + best.deadlift) / body * 100) / 100;
+      // Past any lifter's total: a typo (1000 for 100), kept off the board rather than on top.
+      if (ratio <= 15) out.strength = ratio;
+    }
+  }
+  return out;
+}
+
 function weightTrend(S, today, days = 14) {
   const bw = records(S?.bodyweight).filter(e => isISO(e.d) && num(e.w) > 0).sort((a, b) => (a.d < b.d ? -1 : 1));
   if (!bw.length) return null;

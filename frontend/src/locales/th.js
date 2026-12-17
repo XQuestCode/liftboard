@@ -6577,5 +6577,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "เส้นประแสดงเวลาระหว่างเซ็ตและระหว่างท่า",
   "A past workout keeps its own clock, and you can change when a set was done.": "การออกกำลังกายที่ผ่านมามีเวลาของตัวเอง และเปลี่ยนเวลาที่ทำแต่ละเซ็ตได้",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "บันทึกไขมันในร่างกาย มวลกล้ามเนื้อ และอื่น ๆ จากเครื่องชั่งอัจฉริยะทุกครั้งที่ชั่ง",
-  "An exercise done for the first time no longer counts as a record.": "ท่าที่ทำครั้งแรกจะไม่นับเป็นสถิติอีกต่อไป"
+  "An exercise done for the first time no longer counts as a record.": "ท่าที่ทำครั้งแรกจะไม่นับเป็นสถิติอีกต่อไป",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "เลย์เอาต์เดสก์ท็อป",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "แถบด้านข้างและหน้าเรียงคู่กันบนหน้าจอกว้าง ใช้ได้เฉพาะคอมพิวเตอร์ โทรศัพท์พับได้ และแท็บเล็ต: หน้าจอโทรศัพท์ยังคงใช้เลย์เอาต์เดิม",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "ไม่ได้ใช้บนหน้าจอโทรศัพท์ โทรศัพท์พับได้จะเปลี่ยนเมื่อกางออก",
+  "Not in use here: this window is too narrow.": "ไม่ได้ใช้ที่นี่: หน้าต่างนี้แคบเกินไป",
+  "In use on this screen.": "กำลังใช้บนหน้าจอนี้",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "คุณอยู่ในอันดับ",
+  "You left the board": "คุณออกจากอันดับแล้ว",
+  "You are #{0} of {1}": "คุณอยู่ที่ #{0} จาก {1}",
+  "You would be #{0} of {1}": "คุณจะอยู่ที่ #{0} จาก {1}",
+  "See where you stand": "ดูว่าคุณอยู่ตรงไหน",
+  "Everyone on Liftboard": "ทุกคนใน Liftboard",
+  "Nobody is on this board yet.": "ยังไม่มีใครในอันดับนี้",
+  "You (hidden)": "คุณ (ซ่อนอยู่)",
+  "Show top {0}": "แสดงท็อป {0}",
+  "Show me on the board": "แสดงฉันในอันดับ",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "แสดงเฉพาะชื่อของคุณและตัวเลขสามตัวนี้ จะไม่แสดงน้ำหนักที่ยก น้ำหนักตัว หรือการออกกำลังกายของคุณ",
+  "Workouts this week. Ties go to the longer streak.": "จำนวนการออกกำลังกายสัปดาห์นี้ หากเสมอกัน คนที่มีสตรีคนานกว่าจะอยู่สูงกว่า",
+  "Weeks in a row you hit your plan.": "จำนวนสัปดาห์ติดต่อกันที่คุณทำตามแผนได้",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "ท่าสควอต + เบนช์เพรส + เดดลิฟต์ที่ดีที่สุดใน 120 วันล่าสุด หารด้วยน้ำหนักตัวของคุณ",
+  "Log a workout this week to get on this board.": "บันทึกการออกกำลังกายสัปดาห์นี้เพื่อเข้าสู่อันดับนี้",
+  "Finish a week to start a streak.": "จบหนึ่งสัปดาห์เพื่อเริ่มสตรีค",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "บันทึกสควอต เบนช์เพรส เดดลิฟต์ และการชั่งน้ำหนักเพื่อรับคะแนนความแข็งแรง",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "อันดับทั่วโลกในหน้าเพื่อน: สัปดาห์นี้ สถิติต่อเนื่อง และความแข็งแรงเทียบกับน้ำหนักตัวของคุณ เฉพาะเมื่อคุณเข้าร่วมเท่านั้น",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI ของคุณบันทึกซูเปอร์เซ็ตได้ และเห็นซูเปอร์เซ็ตในการเทรนครั้งก่อน ๆ ของคุณ",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "บนคอมพิวเตอร์ ลองใช้เลย์เอาต์เดสก์ท็อปแบบมีแถบด้านข้าง (เบต้า) ได้ในตั้งค่า",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "บน iPhone แถบแท็บจะไม่ค้างอยู่กลางหน้าจอหลังพิมพ์อีกต่อไป"
 }

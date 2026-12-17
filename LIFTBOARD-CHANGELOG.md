@@ -11,6 +11,18 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.9.0 (2026-12-17), built on openGym 1.4.7
+
+- **Global leaderboard** on the Friends page, for everyone who joins: workouts this week, streak
+  in weeks, and strength (best squat + bench + deadlift of the last 120 days over your
+  bodyweight). Opt-in, off by default; only your name and those three numbers are shown. Before
+  joining you can see where you would stand.
+- **Supersets through your AI** (openGym #2084 by George Harris): `log_workout` logs supersets
+  and tri-sets with a label per exercise, and `get_workout` shows them.
+- **Desktop layout (Beta)** (openGym #2056 by @triplebrocode): a sidebar for wide screens, off by
+  default, in Settings → Desktop layout.
+- **iPhone:** the tab bar no longer stays stuck mid-screen after the keyboard closes.
+
 ## v1.8.0 (2026-12-17), built on openGym 1.4.7
 
 - **Food search and barcodes** (from openNutrition): search 13,500 foods by name, in your

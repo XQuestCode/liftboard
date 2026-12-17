@@ -77,26 +77,41 @@ export function realignPinned(win = window) {
 export function installViewportGuard(win = window) {
   const vv = win.visualViewport
   if (!vv) return () => {}
-  let wasOpen = keyboardOpen(win)
+  // xquest: a keyboard is only up while a text field has focus. Without that, the last resize of a
+  // closing keyboard (which can land mid-animation on iOS, while both heights still move) left
+  // `wasOpen` stuck at true: every scroll after it was ignored and the tab bar stayed mid-screen
+  // however far the page was scrolled (Discord bug 'tabbar-midscreen').
+  const isOpen = () => keyboardOpen(win) && isText(win.document.activeElement)
+  let wasOpen = isOpen()
   const timers = new Set()
   const later = (fn, ms) => { const t = win.setTimeout(() => { timers.delete(t); fn() }, ms); timers.add(t) }
   const settle = () => { realign(win); later(() => realign(win), SETTLE_MS) }
 
   const onResize = () => {
-    const open = keyboardOpen(win)
+    const open = isOpen()
     if (wasOpen && !open) settle()
     wasOpen = open
   }
-  const onScroll = () => { if (!wasOpen) realign(win) }
+  // Read afresh on every scroll, never trusted from the last resize: see isOpen above.
+  const onScroll = () => {
+    const open = isOpen()
+    if (wasOpen && !open) settle()
+    else if (!open) realign(win)
+    wasOpen = open
+  }
+  // Back from another app or the lock screen: iOS may have left the page displaced meanwhile.
+  const onVisible = () => { if (win.document.visibilityState === 'visible') settle() }
   const onFocusOut = e => { if (isText(e.target)) settle() }
 
   vv.addEventListener('resize', onResize)
   vv.addEventListener('scroll', onScroll)
   win.document.addEventListener('focusout', onFocusOut)
+  win.document.addEventListener('visibilitychange', onVisible)
   return () => {
     vv.removeEventListener('resize', onResize)
     vv.removeEventListener('scroll', onScroll)
     win.document.removeEventListener('focusout', onFocusOut)
+    win.document.removeEventListener('visibilitychange', onVisible)
     timers.forEach(t => win.clearTimeout(t))
   }
 }

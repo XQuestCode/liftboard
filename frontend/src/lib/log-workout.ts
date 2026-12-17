@@ -17,6 +17,7 @@ import { mergedInto } from './exercise-merge.js'
 import { exerciseCandidates, importId, bpFromName } from './import-csv.js'
 import { bestWeightFor, bestWeightForEntry, workoutVolume, EFFORT } from './history.ts'
 import { buildCompletedWorkout } from './finish-workout.ts'
+import { supersetLabel, supersetUnits, misplacedLabels } from './history/supersets.ts'
 import { withMeaning, entryDbLoad } from './dumbbells.ts'
 import { isWarmupRow } from './workout-model.ts'
 import { insertChronological, backfillStart } from './backfill.js'
@@ -74,6 +75,8 @@ export interface LoggedExerciseInput {
   note?: string | null
   /** Rest after each of its sets, seconds (xquest). */
   restSec?: number | null
+  /** A superset label ("A"): neighbours with the same one were done as one superset. */
+  superset?: string | null
   sets: LoggedSetInput[]
 }
 
@@ -96,6 +99,8 @@ export interface LogProblem {
   problem: string
   exercise?: unknown
   candidates?: unknown[]
+  /** The value refused, when echoing it helps the caller find it (a misplaced superset label). */
+  input?: unknown
 }
 
 export interface ResolvedExercise {
@@ -455,7 +460,9 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
     entries.push({ id: hit.id!, sets: rows, target, ...(note ? { note } : {}) })
     resolved.push({ input: ex.exercise, id: hit.id!, name: hit.name!, mode, ...(target.dbLoad ? { weightMeans: target.dbLoad } : {}), ...(hit.created ? { created: true } : {}) })
   })
+  checkSupersets(exercises.slice(0, LOG_LIMITS.maxExercises), problems)
   if (problems.length) return { problems }
+  numberSupersets(exercises, entries)
 
   const past = (date as string) < today
   // The minutes of cardio and holds are logged facts: a length nobody gave covers them, and a
@@ -465,12 +472,17 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
   // xquest: each set placed in time. Without a set's own time it follows the one before after
   // that set's rest (the set's, else its exercise's, else the session's, else two minutes); its
   // tick (`at`) is when it ended, as when it is ticked on the phone.
+  // A superset (#2082) is done round by round: set 1 of each of its exercises, then set 2, with
+  // only a switch between its exercises and the rest after the round. Everything else in order.
+  const order = setOrder(exercises, entries)
   const plan: { len: number; rest: number; time: string | null }[] = []
-  entries.forEach((e, i) => e.sets.forEach((row, j) => {
+  order.forEach(({ i, j, run }, k) => {
     const si = exercises[i]!.sets[j]!
-    const rest = si.restSec ?? exercises[i]!.restSec ?? input!.restSec ?? DEFAULT_REST_SEC
-    plan.push({ len: setLengthMs(row), rest: Number(rest) * 1000, time: si.time != null ? String(si.time) : null })
-  }))
+    const next = order[k + 1]
+    const switching = run != null && next?.run === run && next.j === j && si.restSec == null
+    const rest = switching ? SUPERSET_SWITCH_SEC : si.restSec ?? exercises[i]!.restSec ?? input!.restSec ?? DEFAULT_REST_SEC
+    plan.push({ len: setLengthMs(entries[i]!.sets[j]!), rest: Number(rest) * 1000, time: si.time != null ? String(si.time) : null })
+  })
   const rel: number[] = []
   plan.forEach((p, k) => { rel.push(k === 0 ? p.len : rel[k - 1]! + plan[k - 1]!.rest + p.len) })
   const spanMs = rel.length ? rel[rel.length - 1]! : 0
@@ -534,8 +546,7 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
     const base = input!.start == null && !past && dur == null ? end - spanMs * k : start
     rel.forEach((r, i) => { ats[i] = Math.round(Math.max(start, base + r * k)) })
   }
-  let n = 0
-  entries.forEach(e => e.sets.forEach(row => { const t = ats[n++]; if (t != null) row.at = t }))
+  order.forEach(({ i, j }, k) => { const t = ats[k]; if (t != null) entries[i]!.sets[j]!.at = t })
   if (start > now) return { problems: [{ field: 'start', problem: 'is later than now' }] }
   // As the app's own backfill refuses one (sheets.jsx endsInFuture): a finished session that has
   // not finished yet would count its whole length into the stats now.
@@ -548,6 +559,8 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
   // Only what the caller sent goes in, never the start filled in from `now` or a converted weight.
   const id = importId('mw', JSON.stringify([
     date, input!.start ?? null, dur ?? null, input!.name ?? null, input!.note ?? null, input!.unit ?? null,
+    // Superset labels stay out: the same sets grouped another way are the same session, and an MCP
+    // from before labels names a retry of a labelled call as this one does.
     exercises.map(ex => [ex.exercise, ex.createCustom === true, ex.note ?? null,
       ex.sets.map(s => {
         const row = [s.reps ?? null, s.seconds ?? null, s.weight ?? null, s.warmup === true, s.failure === true, s.rir ?? null, s.rpe ?? null]
@@ -577,8 +590,55 @@ export function buildLoggedWorkout(S: LogProfile, input: LoggedWorkoutInput | nu
 
 // xquest: the sets without their tick times, which only say when they were done.
 const timeless = (sets: SetRow[] | undefined) => (sets || []).map(r => { if (!r || r.at == null) return r; const { at: _at, ...o } = r; return o })
+const labelOf = (ex: LoggedExerciseInput | null | undefined): string => supersetLabel(ex?.superset)
+
+// Each superset named by where it starts ("sg-0", "sg-3"), not by its label: the label is the
+// caller's text, and a workout goes to a trainer who may not see the notes. Its place is the same
+// on every attempt, the dry run included. Runs only: checkSupersets has refused a label that comes
+// back, and an entry is made for every exercise, in order.
+// xquest: the order the sets were done in, as { i: exercise, j: set, run: the superset's first
+// exercise or null }. A superset's exercises take turns, round by round; a shorter one drops out.
+const SUPERSET_SWITCH_SEC = 15
+function setOrder(exercises: LoggedExerciseInput[], entries: Entry[]): { i: number; j: number; run: number | null }[] {
+  const labels = exercises.map(labelOf)
+  const out: { i: number; j: number; run: number | null }[] = []
+  for (let i = 0; i < entries.length;) {
+    let k = i + 1
+    if (labels[i]) while (k < entries.length && labels[k] === labels[i]) k++
+    if (k - i > 1) {
+      const rounds = Math.max(...entries.slice(i, k).map(e => e.sets.length))
+      for (let j = 0; j < rounds; j++) for (let x = i; x < k; x++) if (j < entries[x]!.sets.length) out.push({ i: x, j, run: i })
+    } else entries[i]!.sets.forEach((_r, j) => out.push({ i, j, run: null }))
+    i = k
+  }
+  return out
+}
+
+function numberSupersets(exercises: LoggedExerciseInput[], entries: Entry[]): void {
+  const labels = exercises.map(labelOf)
+  let start = 0
+  labels.forEach((label, i) => {
+    if (!label) return
+    if (labels[i - 1] !== label) start = i
+    entries[i]!.sg = 'sg-' + start
+  })
+}
+
+// A label that comes back further down is a mistake to ask about, by the rule the routine tools
+// use (misplacedLabels). A label on one exercise alone is no superset, there as here: Finish
+// drops it (cleanupSg).
+function checkSupersets(exercises: LoggedExerciseInput[], problems: LogProblem[]): void {
+  for (const i of misplacedLabels(exercises.map(labelOf))) {
+    problems.push({ field: `exercises[${i}].superset`, input: exercises[i]!.superset, problem: 'the exercises of one superset go next to each other' })
+  }
+}
+
 const sameEntries = (a: Entry[] | null | undefined, b: Entry[] | null | undefined): boolean =>
   JSON.stringify((a || []).map(e => [e.id, timeless(e.sets)])) === JSON.stringify((b || []).map(e => [e.id, timeless(e.sets)]))
+
+/** Whether two sessions group their exercises into the same supersets, whatever the ids are called. */
+export const sameSupersets = (a: Entry[] | null | undefined, b: Entry[] | null | undefined): boolean =>
+  JSON.stringify(supersetUnits(a || [])) === JSON.stringify(supersetUnits(b || []))
 
 /**
  * The workout already in `S` this one repeats: the same request (its id) first, else the same day

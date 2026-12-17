@@ -31,6 +31,18 @@
 .fr-brow.me .fr-bbar i{background:var(--acc)}
 .fr-bn{text-align:end;font-weight:700}
 
+/* xquest: the global board (components/GlobalBoard.jsx): the week's board rows, a segmented pick
+   above, the join switch below. A row for me that is not on the board yet is drawn faint. */
+.fr-gseg{margin:0 0 8px}
+.fr-ghint{margin:0 0 10px;line-height:1.4}
+.fr-global .fr-brow{grid-template-columns:22px 28px minmax(0,7.5em) 1fr auto}
+.fr-global .fr-bn{min-width:3ch}
+.fr-brow.ghost{opacity:.6}
+.fr-brow.ghost .fr-bbar i{background:repeating-linear-gradient(135deg,var(--acc) 0 4px,transparent 4px 7px)}
+.fr-board+.fr-ghint{margin-top:10px}
+.fr-gmore{margin-top:8px;width:100%}
+.fr-gjoin{margin-top:10px;box-shadow:inset 0 .5px 0 var(--sep,rgba(127,127,127,.2))}
+
 /* Your code. */
 .fr-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;font-size:1.25rem}
 .fr-code-a{display:grid;grid-template-columns:1fr 1fr;gap:8px}

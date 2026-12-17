@@ -6569,5 +6569,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Pontozott vonal mutatja az időt a sorozatok és a gyakorlatok között.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Egy korábbi edzés megtartja a saját óráját, és módosíthatod, mikor volt egy sorozat.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Minden méréshez rögzítsd a testzsírt, izomtömeget és mást az okosmérlegről.",
-  "An exercise done for the first time no longer counts as a record.": "Az először végzett gyakorlat már nem számít rekordnak."
+  "An exercise done for the first time no longer counts as a record.": "Az először végzett gyakorlat már nem számít rekordnak.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Asztali elrendezés",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Oldalsáv és egymás melletti oldalak széles kijelzőn. Csak számítógépre, összehajtható telefonra és tabletre: a telefon kijelzője megtartja a megszokott elrendezést.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Telefon kijelzőjén nincs használatban. Az összehajtható telefon kinyitáskor vált.",
+  "Not in use here: this window is too narrow.": "Itt nincs használatban: ez az ablak túl keskeny.",
+  "In use on this screen.": "Ezen a kijelzőn használatban.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Rajta vagy a listán",
+  "You left the board": "Kiléptél a listáról",
+  "You are #{0} of {1}": "Te vagy a #{0}. a(z) {1} közül",
+  "You would be #{0} of {1}": "A #{0}. lennél a(z) {1} közül",
+  "See where you stand": "Nézd meg, hol állsz",
+  "Everyone on Liftboard": "Mindenki a Liftboardon",
+  "Nobody is on this board yet.": "Még senki sincs ezen a listán.",
+  "You (hidden)": "Te (rejtve)",
+  "Show top {0}": "Top {0} mutatása",
+  "Show me on the board": "Mutass engem a listán",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Csak a neved és ez a három szám. Soha a súlyaid, a testsúlyod vagy az edzéseid.",
+  "Workouts this week. Ties go to the longer streak.": "Edzések ezen a héten. Egyenlőség esetén a hosszabb sorozat nyer.",
+  "Weeks in a row you hit your plan.": "Egymást követő hetek, amikor teljesítetted a tervedet.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "A legjobb guggolás + fekvenyomás + felhúzás az utolsó 120 napban, elosztva a testsúlyoddal.",
+  "Log a workout this week to get on this board.": "Rögzíts egy edzést ezen a héten, hogy felkerülj erre a listára.",
+  "Finish a week to start a streak.": "Fejezz be egy hetet, hogy elinduljon a sorozat.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Rögzíts egy guggolást, fekvenyomást, felhúzást és egy mérlegelést az erőpontszámhoz.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globális ranglista a Barátok oldalon: ezen a héten, sorozat és erő a testsúlyodhoz viszonyítva. Csak ha csatlakozol.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Az MI-d tud szuperszetteket naplózni, és látja őket a korábbi edzéseidben.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Számítógépen próbáld ki a Beállításokban az oldalsávos asztali elrendezést (Béta).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-on a fülsáv gépelés után már nem ragad be a képernyő közepén."
 }

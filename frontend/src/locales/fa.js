@@ -6532,5 +6532,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "یک خط نقطه‌چین زمان بین ست‌ها و بین تمرین‌ها را نشان می‌دهد.",
   "A past workout keeps its own clock, and you can change when a set was done.": "تمرین گذشته ساعت خودش را نگه می‌دارد و می‌توانید زمان انجام هر ست را تغییر دهید.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "با هر وزن‌کشی، درصد چربی، توده عضلانی و موارد دیگر را از ترازوی هوشمند ثبت کنید.",
-  "An exercise done for the first time no longer counts as a record.": "تمرینی که برای اولین بار انجام می‌شود دیگر رکورد حساب نمی‌شود."
+  "An exercise done for the first time no longer counts as a record.": "تمرینی که برای اولین بار انجام می‌شود دیگر رکورد حساب نمی‌شود.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "چیدمان دسکتاپ",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "نوار کناری و صفحه‌های کنار هم روی صفحه‌نمایش‌های عریض. فقط برای دسکتاپ، گوشی‌های تاشو و تبلت: صفحهٔ گوشی همان چیدمان همیشگی را نگه می‌دارد.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "روی صفحهٔ گوشی فعال نیست. گوشی تاشو با باز کردنش عوض می‌شود.",
+  "Not in use here: this window is too narrow.": "اینجا فعال نیست: این پنجره خیلی باریک است.",
+  "In use on this screen.": "روی این صفحه فعال است.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "تو در جدول هستی",
+  "You left the board": "از جدول بیرون رفتی",
+  "You are #{0} of {1}": "تو رتبهٔ #{0} از {1} هستی",
+  "You would be #{0} of {1}": "رتبهٔ تو #{0} از {1} می‌شد",
+  "See where you stand": "ببین کجای کار هستی",
+  "Everyone on Liftboard": "همهٔ کاربران Liftboard",
+  "Nobody is on this board yet.": "هنوز کسی در این جدول نیست.",
+  "You (hidden)": "تو (پنهان)",
+  "Show top {0}": "نمایش {0} نفر اول",
+  "Show me on the board": "من را در جدول نشان بده",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "فقط نامت و این سه عدد. هرگز وزنه‌ها، وزن بدنت یا تمرین‌هایت.",
+  "Workouts this week. Ties go to the longer streak.": "تمرین‌های این هفته. در تساوی، استریک بلندتر برنده است.",
+  "Weeks in a row you hit your plan.": "هفته‌های پیاپی که به برنامه‌ات رسیدی.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "بهترین مجموع اسکوات + پرس سینه + ددلیفت در ۱۲۰ روز گذشته، تقسیم بر وزن بدنت.",
+  "Log a workout this week to get on this board.": "برای ورود به این جدول، این هفته یک تمرین ثبت کن.",
+  "Finish a week to start a streak.": "یک هفته را تمام کن تا استریک شروع شود.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "اسکوات، پرس سینه، ددلیفت و یک وزن‌کشی ثبت کن تا امتیاز قدرتت حساب شود.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "یک جدول رده‌بندی جهانی در صفحه دوستان: این هفته، زنجیره و قدرت نسبت به وزن بدن شما. فقط اگر بپیوندید.",
+  "Your AI can log supersets, and sees them in your past workouts.": "هوش مصنوعی شما می‌تواند سوپرست‌ها را ثبت کند و آن‌ها را در تمرین‌های قبلی شما می‌بیند.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "روی رایانه، چیدمان دسکتاپ با نوار کناری (بتا) را در تنظیمات امتحان کنید.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "در iPhone، نوار تب‌ها دیگر بعد از تایپ وسط صفحه گیر نمی‌کند."
 }

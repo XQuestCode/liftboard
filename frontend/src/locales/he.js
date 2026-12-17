@@ -6473,5 +6473,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "קו מנוקד מציג את הזמן בין הסטים ובין התרגילים.",
   "A past workout keeps its own clock, and you can change when a set was done.": "אימון קודם שומר על השעון שלו, ואפשר לשנות מתי בוצע סט.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "רשמו אחוז שומן, מסת שריר ועוד ממשקל חכם בכל שקילה.",
-  "An exercise done for the first time no longer counts as a record.": "תרגיל שבוצע בפעם הראשונה כבר לא נחשב לשיא."
+  "An exercise done for the first time no longer counts as a record.": "תרגיל שבוצע בפעם הראשונה כבר לא נחשב לשיא.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "פריסת מחשב",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "סרגל צד ועמודים זה לצד זה במסכים רחבים. רק למחשב, לטלפונים מתקפלים ולטאבלטים: מסך של טלפון שומר על הפריסה הרגילה.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "לא בשימוש במסך של טלפון. טלפון מתקפל עובר כשפותחים אותו.",
+  "Not in use here: this window is too narrow.": "לא בשימוש כאן: החלון צר מדי.",
+  "In use on this screen.": "בשימוש במסך הזה.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "אתם בטבלה",
+  "You left the board": "יצאתם מהטבלה",
+  "You are #{0} of {1}": "אתם במקום #{0} מתוך {1}",
+  "You would be #{0} of {1}": "הייתם במקום #{0} מתוך {1}",
+  "See where you stand": "בואו לראות איפה אתם עומדים",
+  "Everyone on Liftboard": "כל המשתמשים ב-Liftboard",
+  "Nobody is on this board yet.": "עדיין אין אף אחד בטבלה הזו.",
+  "You (hidden)": "אתם (מוסתר)",
+  "Show top {0}": "הצג את {0} המובילים",
+  "Show me on the board": "הצגו אותי בטבלה",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "רק השם שלכם ושלושת המספרים האלה. אף פעם לא המשקלים, משקל הגוף או האימונים.",
+  "Workouts this week. Ties go to the longer streak.": "אימונים השבוע. בתיקו, הרצף הארוך יותר מנצח.",
+  "Weeks in a row you hit your plan.": "שבועות ברצף שבהם עמדתם בתוכנית.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "סקוואט + לחיצת חזה + דדליפט הכי טובים ב-120 הימים האחרונים, חלקי משקל הגוף שלכם.",
+  "Log a workout this week to get on this board.": "רשמו אימון השבוע כדי להצטרף לטבלה הזו.",
+  "Finish a week to start a streak.": "סיימו שבוע כדי להתחיל רצף.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "רשמו סקוואט, לחיצת חזה, דדליפט ושקילה כדי לקבל ציון כוח.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "לוח מובילים גלובלי בעמוד חברים: השבוע, רצף וכוח ביחס למשקל הגוף שלך. רק אם תצטרף.",
+  "Your AI can log supersets, and sees them in your past workouts.": "ה-AI שלך יכול לתעד סופרסטים ורואה אותם באימונים הקודמים שלך.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "במחשב, אפשר לנסות בהגדרות את פריסת המחשב עם סרגל צד (בטא).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "ב-iPhone, סרגל הלשוניות כבר לא נתקע באמצע המסך אחרי הקלדה."
 }

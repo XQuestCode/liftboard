@@ -6532,5 +6532,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Một đường chấm cho thấy thời gian giữa các hiệp và giữa các bài tập.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Buổi tập đã qua giữ đồng hồ riêng, và bạn có thể đổi giờ của một hiệp.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Ghi mỡ cơ thể, khối cơ và hơn thế từ cân thông minh mỗi lần cân.",
-  "An exercise done for the first time no longer counts as a record.": "Bài tập làm lần đầu không còn được tính là kỷ lục."
+  "An exercise done for the first time no longer counts as a record.": "Bài tập làm lần đầu không còn được tính là kỷ lục.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Bố cục máy tính",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Thanh bên và các trang đặt cạnh nhau trên màn hình rộng. Chỉ dành cho máy tính, điện thoại gập và máy tính bảng: màn hình điện thoại giữ bố cục quen thuộc.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Không dùng trên màn hình điện thoại. Điện thoại gập sẽ chuyển khi bạn mở ra.",
+  "Not in use here: this window is too narrow.": "Không dùng ở đây: cửa sổ này quá hẹp.",
+  "In use on this screen.": "Đang dùng trên màn hình này.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Bạn đang trên bảng xếp hạng",
+  "You left the board": "Bạn đã rời bảng xếp hạng",
+  "You are #{0} of {1}": "Bạn đứng thứ #{0} trong {1}",
+  "You would be #{0} of {1}": "Bạn sẽ đứng thứ #{0} trong {1}",
+  "See where you stand": "Xem bạn đang ở đâu",
+  "Everyone on Liftboard": "Mọi người trên Liftboard",
+  "Nobody is on this board yet.": "Chưa có ai trên bảng này.",
+  "You (hidden)": "Bạn (ẩn)",
+  "Show top {0}": "Hiện top {0}",
+  "Show me on the board": "Hiện tôi trên bảng xếp hạng",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Chỉ tên của bạn và ba con số này. Không bao giờ hiện mức tạ, cân nặng hay buổi tập của bạn.",
+  "Workouts this week. Ties go to the longer streak.": "Số buổi tập trong tuần này. Nếu bằng nhau, ai có chuỗi dài hơn sẽ xếp trên.",
+  "Weeks in a row you hit your plan.": "Số tuần liên tiếp bạn hoàn thành kế hoạch.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Tổng squat + bench press + deadlift tốt nhất trong 120 ngày qua, chia cho cân nặng của bạn.",
+  "Log a workout this week to get on this board.": "Ghi một buổi tập trong tuần này để lên bảng này.",
+  "Finish a week to start a streak.": "Hoàn thành một tuần để bắt đầu chuỗi.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Ghi một buổi squat, bench press, deadlift và một lần cân để có điểm sức mạnh.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Bảng xếp hạng toàn cầu trên trang Bạn bè: tuần này, chuỗi và sức mạnh theo cân nặng của bạn. Chỉ khi bạn tham gia.",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI của bạn có thể ghi lại superset và xem chúng trong các buổi tập trước đây.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Trên máy tính, hãy thử bố cục máy tính có thanh bên (Beta) trong Cài đặt.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Trên iPhone, thanh tab không còn bị kẹt giữa màn hình sau khi nhập nữa."
 };

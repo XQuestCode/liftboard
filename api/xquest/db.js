@@ -39,6 +39,8 @@ const MIGRATIONS = [
    CREATE INDEX feedback_uid ON feedback (uid, at);`,
   // 4: Open Food Facts answers by barcode (nutrition/barcode.js); food is null for "no such product".
   `CREATE TABLE food_barcodes (code TEXT PRIMARY KEY, at INTEGER NOT NULL, food TEXT);`,
+  // 5: who is on the global leaderboard (board/routes.js): opt-in, a row per profile that joined.
+  `CREATE TABLE board_optin (uid TEXT PRIMARY KEY, at INTEGER NOT NULL);`,
 ];
 
 export function openXquestDb(dataDir, { file = path.join(dataDir, 'xquest.db') } = {}) {

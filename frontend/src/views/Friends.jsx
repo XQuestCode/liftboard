@@ -11,6 +11,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
+import GlobalBoard from '../components/GlobalBoard.jsx'   // xquest: the global leaderboard
 import TrainerMember, { Avatar } from '../components/TrainerMember.jsx'
 import { Button, Switch, TextField } from '../components/ui.jsx'
 import { confirmSheet } from '../sheets.jsx'
@@ -219,6 +220,8 @@ export default function Friends() {
           </button>)}
         </div>
       </div>
+
+      <GlobalBoard />
 
       <div className="card fr-code-card">
         <CardHead icon="qr" tint="var(--indigo)" eyebrow={t('Your friend code')} title={<span className="fr-code nu-num">{data.code}</span>}

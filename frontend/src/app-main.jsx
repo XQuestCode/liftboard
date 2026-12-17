@@ -11,11 +11,14 @@ import { registerDailyFormSource } from './lib/daily-form.js'
 import './admin.css'
 import './coach.css'
 import './index.css'
+// Settings → Look & Home → Desktop layout (Beta), openGym #2056: every rule there waits for html.desktop-layout.
+import './desktop.css'
 import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
 import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
+import { applyLayout } from './lib/desktop-layout.ts'
 import { _setBrand } from './lib/i18n-core.js'   // xquest
 import './lib/install.js'   // xquest: catch the browser's install prompt before React starts
 import { BRAND_SHOWN } from './lib/brand.js'   // xquest
@@ -41,6 +44,8 @@ if (!MOBILE) guardFocusZoom()
 
 // Settings → Look & Home → Motion and Text size, before anything draws.
 applyDisplay()
+// Desktop layout (Beta), off unless switched on on this device: before anything draws, too.
+applyLayout()
 
 // Settings → About → Network log (lib/net-log.js): from the very first request on.
 if (MOBILE) startNetLog()

@@ -6506,5 +6506,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "En prikket linje viser tiden mellem dine sæt og mellem øvelser.",
   "A past workout keeps its own clock, and you can change when a set was done.": "En tidligere træning beholder sit eget ur, og du kan ændre, hvornår et sæt blev lavet.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Log fedtprocent, muskelmasse og mere fra en smart vægt ved hver vejning.",
-  "An exercise done for the first time no longer counts as a record.": "En øvelse lavet for første gang tæller ikke længere som rekord."
+  "An exercise done for the first time no longer counts as a record.": "En øvelse lavet for første gang tæller ikke længere som rekord.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Computerlayout",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Sidebjælke og sider side om side på brede skærme. Kun til computer, foldbare telefoner og tablets: en telefonskærm beholder sit sædvanlige layout.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Ikke i brug på en telefonskærm. En foldbar telefon skifter, når du folder den ud.",
+  "Not in use here: this window is too narrow.": "Ikke i brug her: vinduet er for smalt.",
+  "In use on this screen.": "I brug på denne skærm.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Du er på listen",
+  "You left the board": "Du har forladt listen",
+  "You are #{0} of {1}": "Du er #{0} af {1}",
+  "You would be #{0} of {1}": "Du ville være #{0} af {1}",
+  "See where you stand": "Se hvor du står",
+  "Everyone on Liftboard": "Alle på Liftboard",
+  "Nobody is on this board yet.": "Der er ingen på denne liste endnu.",
+  "You (hidden)": "Dig (skjult)",
+  "Show top {0}": "Vis top {0}",
+  "Show me on the board": "Vis mig på listen",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Kun dit navn og disse tre tal. Aldrig dine vægte, kropsvægt eller træninger.",
+  "Workouts this week. Ties go to the longer streak.": "Træninger denne uge. Ved uafgjort vinder den længste streak.",
+  "Weeks in a row you hit your plan.": "Uger i træk, hvor du har fulgt din plan.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Bedste squat + bænkpres + dødløft de seneste 120 dage, divideret med din kropsvægt.",
+  "Log a workout this week to get on this board.": "Log en træning denne uge for at komme på listen.",
+  "Finish a week to start a streak.": "Afslut en uge for at starte en streak.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Log en squat, et bænkpres, et dødløft og en vejning for at få en styrkescore.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "En global rangliste på Venner-siden: denne uge, streak og styrke i forhold til din kropsvægt. Kun hvis du deltager.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Din AI kan logge supersæt og kan se dem i dine tidligere træninger.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "På en computer kan du prøve computerlayoutet med sidebjælke (Beta) i Indstillinger.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "På iPhone sidder fanelinjen ikke længere fast midt på skærmen efter indtastning."
 }

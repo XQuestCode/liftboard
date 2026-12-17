@@ -6473,5 +6473,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Pisteviiva näyttää ajan sarjojen ja liikkeiden välillä.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Mennyt treeni pitää oman kellonsa, ja voit muuttaa, milloin sarja tehtiin.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kirjaa rasvaprosentti, lihasmassa ja muuta älyvaa'asta jokaisen punnituksen kanssa.",
-  "An exercise done for the first time no longer counts as a record.": "Ensimmäistä kertaa tehty liike ei enää ole ennätys."
+  "An exercise done for the first time no longer counts as a record.": "Ensimmäistä kertaa tehty liike ei enää ole ennätys.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Työpöytäasettelu",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Sivupalkki ja sivut rinnakkain leveillä näytöillä. Vain tietokoneille, taittuville puhelimille ja tableteille: puhelimen näyttö pitää tavallisen asettelunsa.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Ei käytössä puhelimen näytöllä. Taittuva puhelin vaihtaa, kun avaat sen.",
+  "Not in use here: this window is too narrow.": "Ei käytössä tässä: ikkuna on liian kapea.",
+  "In use on this screen.": "Käytössä tällä näytöllä.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Olet taulukossa",
+  "You left the board": "Poistuit taulukosta",
+  "You are #{0} of {1}": "Olet sijalla #{0}/{1}",
+  "You would be #{0} of {1}": "Olisit sijalla #{0}/{1}",
+  "See where you stand": "Katso missä sijaitset",
+  "Everyone on Liftboard": "Kaikki Liftboardissa",
+  "Nobody is on this board yet.": "Tällä taululla ei ole vielä ketään.",
+  "You (hidden)": "Sinä (piilossa)",
+  "Show top {0}": "Näytä top {0}",
+  "Show me on the board": "Näytä minut taulukossa",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Vain nimesi ja nämä kolme lukua. Ei koskaan painojasi, kehonpainoasi tai treenejäsi.",
+  "Workouts this week. Ties go to the longer streak.": "Treenit tällä viikolla. Tasatilanteessa pidempi putki voittaa.",
+  "Weeks in a row you hit your plan.": "Peräkkäiset viikot, jolloin saavutit suunnitelmasi.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Paras kyykky + penkki + maastaveto viimeisen 120 päivän ajalta jaettuna kehonpainollasi.",
+  "Log a workout this week to get on this board.": "Kirjaa treeni tällä viikolla päästäksesi tälle taululle.",
+  "Finish a week to start a streak.": "Viimeistele viikko aloittaaksesi putken.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Kirjaa kyykky, penkkipunnerrus, maastaveto ja punnitus saadaksesi voimapisteet.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Maailmanlaajuinen tulostaulu Kaverit-sivulla: tämä viikko, putki ja voima suhteessa kehonpainoosi. Vain jos liityt mukaan.",
+  "Your AI can log supersets, and sees them in your past workouts.": "AI-avustajasi osaa kirjata supersarjoja ja näkee ne aiemmissa treeneissäsi.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Tietokoneella voit kokeilla Asetuksissa työpöytäasettelua sivupalkilla (Beta).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhonessa välilehtipalkki ei enää jää jumiin keskelle näyttöä kirjoittamisen jälkeen."
 }

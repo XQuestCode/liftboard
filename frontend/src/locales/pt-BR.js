@@ -4960,7 +4960,37 @@ export const PT_BR_OVERRIDES = {
   "A dotted line shows the time between your sets and between exercises.": "Uma linha pontilhada mostra o tempo entre as séries e entre os exercícios.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Um treino passado mantém o próprio relógio, e você pode mudar a hora de uma série.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Registre gordura corporal, massa muscular e mais de uma balança inteligente em cada pesagem.",
-  "An exercise done for the first time no longer counts as a record.": "Um exercício feito pela primeira vez não conta mais como recorde."
+  "An exercise done for the first time no longer counts as a record.": "Um exercício feito pela primeira vez não conta mais como recorde.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Layout para computador",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Barra lateral e páginas lado a lado em telas largas. Só para computador, celulares dobráveis e tablets: a tela de um celular mantém o layout de sempre.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Não está em uso numa tela de celular. Um celular dobrável muda quando você abre.",
+  "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é estreita demais.",
+  "In use on this screen.": "Em uso nesta tela.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "{0} wk": "{0} sem",
+  "You are on the board": "Você está no ranking",
+  "You left the board": "Você saiu do ranking",
+  "You are #{0} of {1}": "Você é #{0} de {1}",
+  "You would be #{0} of {1}": "Você seria #{0} de {1}",
+  "See where you stand": "Veja onde você está",
+  "Everyone on Liftboard": "Todo mundo no Liftboard",
+  "Nobody is on this board yet.": "Ninguém está neste ranking ainda.",
+  "You (hidden)": "Você (oculto)",
+  "Show top {0}": "Mostrar top {0}",
+  "Show me on the board": "Me mostrar no ranking",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Só o seu nome e estes três números. Nunca seus pesos, peso corporal ou treinos.",
+  "Workouts this week. Ties go to the longer streak.": "Treinos esta semana. Em caso de empate, vence a sequência mais longa.",
+  "Weeks in a row you hit your plan.": "Semanas seguidas cumprindo o seu plano.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Melhor agachamento + supino + levantamento terra nos últimos 120 dias, dividido pelo seu peso corporal.",
+  "Log a workout this week to get on this board.": "Registre um treino esta semana para entrar neste ranking.",
+  "Finish a week to start a streak.": "Complete uma semana para começar uma sequência.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registre um agachamento, um supino, um levantamento terra e uma pesagem para ter uma pontuação de força.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Um ranking global na página Amigos: esta semana, sequência e força para o seu peso corporal. Só se você participar.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Sua AI pode registrar supersets e os vê nos seus treinos anteriores.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "No computador, experimente o layout para computador com barra lateral (Beta) em Configurações.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "No iPhone, a barra de abas não fica mais travada no meio da tela depois de digitar."
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

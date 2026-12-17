@@ -6532,5 +6532,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Tečkovaná čára ukazuje čas mezi sériemi a mezi cviky.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Minulý trénink má vlastní hodiny a můžete změnit, kdy byla série hotová.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "S každým vážením zapište tuk, svalovou hmotu a další údaje z chytré váhy.",
-  "An exercise done for the first time no longer counts as a record.": "Cvik provedený poprvé se už nepočítá jako rekord."
+  "An exercise done for the first time no longer counts as a record.": "Cvik provedený poprvé se už nepočítá jako rekord.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Rozvržení pro počítač",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Postranní panel a stránky vedle sebe na širokých obrazovkách. Jen pro počítače, skládací telefony a tablety: obrazovka telefonu si nechá obvyklé rozvržení.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Na obrazovce telefonu se nepoužívá. Skládací telefon se přepne, když ho otevřeš.",
+  "Not in use here: this window is too narrow.": "Tady se nepoužívá: okno je příliš úzké.",
+  "In use on this screen.": "Používá se na této obrazovce.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Jsi v žebříčku",
+  "You left the board": "Opustil/a jsi žebříček",
+  "You are #{0} of {1}": "Jsi #{0} z {1}",
+  "You would be #{0} of {1}": "Byl/a bys #{0} z {1}",
+  "See where you stand": "Zjisti, kde stojíš",
+  "Everyone on Liftboard": "Všichni na Liftboard",
+  "Nobody is on this board yet.": "V tomto žebříčku zatím nikdo není.",
+  "You (hidden)": "Ty (skrytý)",
+  "Show top {0}": "Zobrazit top {0}",
+  "Show me on the board": "Ukázat mě v žebříčku",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Jen tvoje jméno a tato tři čísla. Nikdy ne tvoje váhy, tělesná hmotnost ani tréninky.",
+  "Workouts this week. Ties go to the longer streak.": "Tréninky tento týden. Při shodě vyhrává delší série.",
+  "Weeks in a row you hit your plan.": "Týdny v řadě, kdy jsi splnil/a svůj plán.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Nejlepší dřep + bench press + mrtvý tah za posledních 120 dní, děleno tvou tělesnou hmotností.",
+  "Log a workout this week to get on this board.": "Zaznamenej tento týden trénink a dostaneš se do tohoto žebříčku.",
+  "Finish a week to start a streak.": "Dokonči týden a začni sérii.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Zaznamenej dřep, bench press, mrtvý tah a vážení a získáš skóre síly.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globální žebříček na stránce Přátelé: tento týden, série a síla vzhledem k vaší tělesné hmotnosti. Jen pokud se připojíte.",
+  "Your AI can log supersets, and sees them in your past workouts.": "Vaše AI umí zaznamenávat superséria a vidí je ve vašich dřívějších trénincích.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Na počítači vyzkoušejte v Nastavení rozvržení pro počítač s postranním panelem (Beta).",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Na iPhonu se lišta karet po psaní už nezasekává uprostřed obrazovky."
 }

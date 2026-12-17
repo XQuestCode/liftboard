@@ -6576,5 +6576,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "Una linea tratteggiata mostra il tempo tra le serie e tra gli esercizi.",
   "A past workout keeps its own clock, and you can change when a set was done.": "Un allenamento passato mantiene il suo orologio, e puoi cambiare quando è stata fatta una serie.",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Registra massa grassa, massa muscolare e altro da una bilancia smart a ogni pesata.",
-  "An exercise done for the first time no longer counts as a record.": "Un esercizio fatto per la prima volta non conta più come record."
+  "An exercise done for the first time no longer counts as a record.": "Un esercizio fatto per la prima volta non conta più come record.",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Layout per computer",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Barra laterale e pagine affiancate sugli schermi larghi. Solo per computer, telefoni pieghevoli e tablet: lo schermo di un telefono mantiene il layout di sempre.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Non in uso sullo schermo di un telefono. Un telefono pieghevole cambia quando lo apri.",
+  "Not in use here: this window is too narrow.": "Non in uso qui: questa finestra è troppo stretta.",
+  "In use on this screen.": "In uso su questo schermo.",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "Sei in classifica",
+  "You left the board": "Hai lasciato la classifica",
+  "You are #{0} of {1}": "Sei #{0} su {1}",
+  "You would be #{0} of {1}": "Saresti #{0} su {1}",
+  "See where you stand": "Scopri a che punto sei",
+  "Everyone on Liftboard": "Tutti su Liftboard",
+  "Nobody is on this board yet.": "Nessuno è ancora in questa classifica.",
+  "You (hidden)": "Tu (nascosto)",
+  "Show top {0}": "Mostra i primi {0}",
+  "Show me on the board": "Mostrami in classifica",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "Solo il tuo nome e questi tre numeri. Mai i tuoi pesi, il peso corporeo o gli allenamenti.",
+  "Workouts this week. Ties go to the longer streak.": "Allenamenti questa settimana. A parità vince la serie più lunga.",
+  "Weeks in a row you hit your plan.": "Settimane di fila in cui hai rispettato il tuo piano.",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "Miglior squat + panca + stacco negli ultimi 120 giorni, diviso per il tuo peso corporeo.",
+  "Log a workout this week to get on this board.": "Registra un allenamento questa settimana per entrare in questa classifica.",
+  "Finish a week to start a streak.": "Completa una settimana per iniziare una serie.",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "Registra uno squat, una panca, uno stacco e una pesata per ottenere un punteggio di forza.",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Una classifica globale nella pagina Amici: questa settimana, serie e forza in base al tuo peso corporeo. Solo se partecipi.",
+  "Your AI can log supersets, and sees them in your past workouts.": "La tua AI può registrare i superset e li vede nei tuoi allenamenti passati.",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Su computer, prova il layout per computer con barra laterale (Beta) in Impostazioni.",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Su iPhone, la barra delle schede non rimane più bloccata a metà schermo dopo aver digitato."
 }

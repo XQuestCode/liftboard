@@ -6645,5 +6645,34 @@ export default {
   "A dotted line shows the time between your sets and between exercises.": "একটি ডটেড লাইন আপনার সেট ও ব্যায়ামের মাঝের সময় দেখায়।",
   "A past workout keeps its own clock, and you can change when a set was done.": "পুরোনো ওয়ার্কআউট নিজের ঘড়ি রাখে, আর কোনো সেট কখন হয়েছে তা বদলাতে পারেন।",
   "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "প্রতিটি ওজন মাপার সাথে স্মার্ট স্কেল থেকে বডি ফ্যাট, পেশির ভর ও আরও লগ করুন।",
-  "An exercise done for the first time no longer counts as a record.": "প্রথমবার করা ব্যায়াম আর রেকর্ড হিসেবে গণ্য হয় না।"
+  "An exercise done for the first time no longer counts as a record.": "প্রথমবার করা ব্যায়াম আর রেকর্ড হিসেবে গণ্য হয় না।",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "ডেস্কটপ লেআউট",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "চওড়া স্ক্রিনে সাইডবার আর পাশাপাশি পেজ। শুধু ডেস্কটপ, ফোল্ডিং ফোন আর ট্যাবলেটের জন্য: ফোনের স্ক্রিনে আগের লেআউটই থাকে।",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "ফোনের স্ক্রিনে চালু নেই। ফোল্ডিং ফোন খুললে বদলে যায়।",
+  "Not in use here: this window is too narrow.": "এখানে চালু নেই: এই উইন্ডোটা খুব সরু।",
+  "In use on this screen.": "এই স্ক্রিনে চালু আছে।",
+  // --- xquest: Liftboard strings (global board), 2026-12-17 ---
+  "You are on the board": "আপনি বোর্ডে আছেন",
+  "You left the board": "আপনি বোর্ড ছেড়েছেন",
+  "You are #{0} of {1}": "আপনি {1} জনের মধ্যে #{0}",
+  "You would be #{0} of {1}": "আপনি {1} জনের মধ্যে #{0} হতেন",
+  "See where you stand": "দেখুন আপনি কোথায় আছেন",
+  "Everyone on Liftboard": "Liftboard-এর সবাই",
+  "Nobody is on this board yet.": "এই বোর্ডে এখনও কেউ নেই।",
+  "You (hidden)": "আপনি (লুকানো)",
+  "Show top {0}": "সেরা {0} দেখান",
+  "Show me on the board": "আমাকে বোর্ডে দেখান",
+  "Only your name and these three numbers. Never your weights, bodyweight or workouts.": "শুধু আপনার নাম আর এই তিনটি সংখ্যা। আপনার ওজন, শরীরের ওজন বা ওয়ার্কআউট কখনোই নয়।",
+  "Workouts this week. Ties go to the longer streak.": "এই সপ্তাহের ওয়ার্কআউট। সমান হলে লম্বা স্ট্রিকওয়ালা এগিয়ে।",
+  "Weeks in a row you hit your plan.": "পরপর যত সপ্তাহ আপনি পরিকল্পনা পূরণ করেছেন।",
+  "Best squat + bench + deadlift in the last 120 days, divided by your bodyweight.": "গত ১২০ দিনের সেরা স্কোয়াট + বেঞ্চ + ডেডলিফট, আপনার শরীরের ওজন দিয়ে ভাগ করা।",
+  "Log a workout this week to get on this board.": "এই বোর্ডে আসতে এই সপ্তাহে একটি ওয়ার্কআউট লগ করুন।",
+  "Finish a week to start a streak.": "স্ট্রিক শুরু করতে একটি সপ্তাহ শেষ করুন।",
+  "Log a squat, a bench press, a deadlift and a weigh-in to get a strength score.": "স্ট্রেংথ স্কোর পেতে একটি স্কোয়াট, একটি বেঞ্চ প্রেস, একটি ডেডলিফট ও একটি ওজন মাপা লগ করুন।",
+  // --- xquest: Liftboard strings (v1.9.0 news), 2026-12-17 ---
+  "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "বন্ধুরা পেজে একটি গ্লোবাল লিডারবোর্ড: এই সপ্তাহ, স্ট্রিক এবং আপনার শরীরের ওজন অনুযায়ী শক্তি। শুধু যোগ দিলে।",
+  "Your AI can log supersets, and sees them in your past workouts.": "আপনার AI সুপারসেট লগ করতে পারে এবং আপনার আগের ওয়ার্কআউটে সেগুলো দেখতে পায়।",
+  "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "কম্পিউটারে সেটিংসে সাইডবার সহ ডেস্কটপ লেআউট (বিটা) চেষ্টা করুন।",
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-এ টাইপ করার পর ট্যাব বার আর স্ক্রিনের মাঝখানে আটকে যায় না।"
 }
