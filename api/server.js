@@ -69,6 +69,9 @@ import { oidcRoutes } from './oidc/routes.js';
 import { nutritionRoutes } from './nutrition/routes.js';   // xquest: diet, water, supplements
 import { createLiveEvents } from './xquest/live-events.js';   // xquest: the open app hears what changed
 import { createNutritionStore } from './nutrition/store.js';
+import { foodRoutes } from './nutrition/foods-routes.js';      // xquest: food search + barcodes (from openNutrition)
+import { createFoodCatalog } from './nutrition/catalog.js';
+import { createBarcodeLookup } from './nutrition/barcode.js';
 import { openXquestDb } from './xquest/db.js';                // xquest: SQLite for the fork's own data
 import { friendsRoutes } from './friends/routes.js';         // xquest: friends see each other's lifts
 import { createActivityStore } from './analytics/store.js';   // xquest
@@ -357,13 +360,13 @@ if (Array.isArray(db.subs)) {
 
 // `deviceId` narrows the send to the subscriptions one browser registered (the rest-timer alert
 // belongs to the device that started the rest, #348); a subscription stored without one (an
-// older client) still gets everything, as before. A resting device with no subscription of its
-// own gets nothing: the phone in the bag must not ring for a rest timed on the desktop. The
-// client re-sends its subscription with its id on every boot, so an id that changed heals there.
+// older client) still gets everything, as before, until that client's next boot re-sends it with
+// its id. A resting device with no subscription of its own gets nothing: the phone in the bag must
+// not ring for a rest timed on the desktop. Returns how many subscriptions it tried.
 async function sendPush(userId, payload, deviceId) {
   let subs = db.subs.filter(s => s.userId === userId);
   if (deviceId) subs = subs.filter(s => !s.deviceId || s.deviceId === deviceId);
-  if (!subs.length) return;
+  if (!subs.length) return 0;
   const body = JSON.stringify(payload);
   let dirty = false;
   let next = 0;
@@ -406,6 +409,7 @@ async function sendPush(userId, payload, deviceId) {
   // memory, so only the copy on disk lags: the next saveDb() that succeeds, from any route,
   // writes it out, and a restart re-reads the old file and prunes it again on the next send.
   if (dirty) { try { saveDb(); } catch (e) { console.error('push: could not save db.json', e.message); } }
+  return subs.length;
 }
 
 // Rest-timer alerts: client schedules on start/extend, cancels on skip or on-screen completion —
@@ -431,7 +435,10 @@ function scheduleRestTimer(userId, deviceId, sec, lang, next = null) {
   }
   restTimers.set(k, setTimeout(() => {
     restTimers.delete(k);
-    sendPush(userId, restTimerPush(lang, next), deviceId);
+    // One line per rest that ran out unseen: how many subscriptions it went to (0 = this device
+    // has none, so nothing could ring), for "I never get rest notifications".
+    sendPush(userId, restTimerPush(lang, next), deviceId)
+      .then(n => console.log(`push: rest over for ${userId}, ${n} device(s)`), () => {});
   }, sec * 1000));
 }
 function cancelRestTimer(userId, deviceId) {
@@ -1342,6 +1349,12 @@ const TOKEN_WRITES = createWindow({ max: Math.max(1, +(process.env.TOKEN_WRITES_
 setInterval(() => { TOKEN_READS.sweep(); TOKEN_WRITES.sweep(); }, 60000).unref();
 const xquestDb = openXquestDb(DATA);   // xquest: data/xquest.db
 const nutritionStore = createNutritionStore(xquestDb, { dataDir: DATA });   // xquest
+// xquest: the USDA catalogue loads on first search (a few MB in memory); barcodes go to Open Food
+// Facts with a User-Agent naming the app, never a person. FOOD_BARCODES=0 turns lookups off.
+let foodCatalog = null;
+const foodCatalogLazy = { search: (q, o) => (foodCatalog ||= createFoodCatalog()).search(q, o), get: id => (foodCatalog ||= createFoodCatalog()).get(id) };
+const barcodeLookup = process.env.FOOD_BARCODES === '0' ? null
+  : createBarcodeLookup({ db: xquestDb, userAgent: `Liftboard (${ORIGIN})` });
 const friendsStore = createFriendsStore(xquestDb);   // xquest
 const activityStore = createActivityStore(xquestDb);   // xquest: usage counts for Analytics
 const feedbackStore = createFeedbackStore(xquestDb);   // xquest: Send feedback
@@ -3391,7 +3404,9 @@ const routes = {
     const user = readSession(req);
     if (!user) return json(res, 401, { error: 'not signed in' });
     if (pushThrottled(res, PUSH_TESTS, user)) return;
-    await sendPush(user.id, testPush(readStateCached(user.id)?.lang));
+    // The test rings the device that asked for it, not every phone and laptop on the account.
+    const body = await readBody(req).catch(() => ({}));
+    await sendPush(user.id, testPush(readStateCached(user.id)?.lang), deviceIdOf(body?.deviceId));
     json(res, 200, { ok: true });
   },
 
@@ -3702,6 +3717,7 @@ const routes = {
   /* ---------- nutrition (xquest addition, nutrition/routes.js) ---------- */
   ...nutritionRoutes({ json, readBody, readSession, tokenAuth, takeWrite: id => TOKEN_WRITES.take(id), store: nutritionStore, audit, changed: uid => liveEvents.emit(uid, 'nutrition'),
     photoFile: (uid, hash) => (HASH_RE.test(hash) ? MEDIA.file(uid, hash) : null), sendPhoto: sendMediaFile }),
+  ...foodRoutes({ json, readSession, tokenAuth, catalog: foodCatalogLazy, barcodes: barcodeLookup, usage: uid => nutritionStore.usage(uid) }),   // xquest
   ...feedbackRoutes({ json, readBody, readSession, store: feedbackStore }),   // xquest: Send feedback
   /* ---------- friends (xquest addition, friends/routes.js) ---------- */
   ...analyticsRoutes({ json, readBody, readSession, requireAdmin, audit, activity: activityStore, xdb: xquestDb,   // xquest

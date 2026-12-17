@@ -1,5 +1,13 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "उन्नत माप",
+  "Muscle mass": "मांसपेशियों का द्रव्यमान",
+  "Visceral fat": "आंतरिक अंगों की चर्बी",
+  "Subcutaneous fat": "त्वचा के नीचे की चर्बी",
+  "Skeletal muscle mass": "कंकालीय मांसपेशियों का द्रव्यमान",
+  "Body protein": "शरीर में प्रोटीन",
+  "Metabolic age": "चयापचय आयु",
+  "years": "वर्ष",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "इसे कम्युनिटी के किसी व्यक्ति ने बनाया है, किसी कोच ने नहीं। अपनी सीमा में रहकर ट्रेन करें।",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6514,5 +6522,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "पूरा भोजन एक साथ दर्ज करें: नाश्ता, दोपहर का खाना, रात का खाना या कई चीज़ों वाला स्नैक, हर भोजन का अपना कुल।",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "भोजन में अपनी प्लेट की फ़ोटो जोड़ें। आपका AI उन्हें देखकर जो दिखे उसे दर्ज कर सकता है।",
-  "Same as yesterday: log yesterday's meal again with one tap.": "कल जैसा ही: एक टैप में कल का भोजन फिर से दर्ज करें।"
+  "Same as yesterday: log yesterday's meal again with one tap.": "कल जैसा ही: एक टैप में कल का भोजन फिर से दर्ज करें।",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "खाद्य पदार्थ",
+  "{0} kcal per {1}": "प्रति {1} {0} kcal",
+  "Type my own numbers": "अपनी संख्याएँ खुद लिखें",
+  "Scan a barcode": "बारकोड स्कैन करें",
+  "That product is not in Open Food Facts yet: type it in instead.": "यह प्रोडक्ट अभी Open Food Facts में नहीं है: इसे खुद लिख दो।",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts में अभी इसके लिए कोई संख्या नहीं है।",
+  "Could not look that up": "यह खोजा नहीं जा सका",
+  "Videos": "वीडियो",
+  "How to set up Liftboard": "Liftboard कैसे सेट अप करें",
+  "From first visit to logging with Claude · YouTube": "पहली विज़िट से Claude के साथ लॉग करने तक · YouTube",
+  "Liftboard on YouTube": "YouTube पर Liftboard",
+  "Watch it done step by step": "इसे कदम-दर-कदम होते देखो",
+  "Video on YouTube": "YouTube पर वीडियो",
+  "Watch the setup video": "सेटअप वीडियो देखो",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "समय चुनो",
+  "That’s still in the future. Try an earlier time.": "यह अभी भविष्य में है। कोई पहले का समय चुनो।",
+  "Set time changed": "सेट का समय बदल गया",
+  "Time done": "पूरा होने का समय",
+  "When you finished this set. After midnight counts as the next day.": "तुमने यह सेट कब पूरा किया। आधी रात के बाद अगला दिन गिना जाता है।",
+  "Not recorded": "दर्ज नहीं",
+  "Spread the sets over the workout?": "सेट को पूरे वर्कआउट में फैला दें?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "तुमने इन्हें जल्दी-जल्दी दर्ज किया, इसलिए इनके समय एक साथ सिमट गए हैं। इन्हें {0} से {1} तक बराबर फैला दें?",
+  "Spread them out": "फैला दो",
+  "Easier to read back later": "बाद में देखना आसान",
+  "Keep the times as logged": "समय वैसे ही रखो",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "मांसपेशी",
+  "Visceral": "विसरल",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "स्मार्ट स्केल से: सिर्फ़ वही भरें जो उसने दिखाया। खाली फ़ील्ड खाली रहेंगे।",
+  "{0} should be between {1} and {2}.": "{0} {1} और {2} के बीच होना चाहिए।",
+  "+{0} more": "+{0} और",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} के {0} बाद",
+  "{0} since the set before": "पिछले सेट से {0}",
+  "Time between sets": "सेटों के बीच का समय",
+  "A dotted line with the time between ticked sets and between exercises": "टिक किए गए सेटों और एक्सरसाइज़ के बीच का समय दिखाने वाली बिंदुदार रेखा",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "नाम से खाना खोजें या बारकोड स्कैन करें, पोषक तत्वों के साथ मिलेगा।",
+  "A dotted line shows the time between your sets and between exercises.": "एक बिंदुदार रेखा आपके सेटों और एक्सरसाइज़ के बीच का समय दिखाती है।",
+  "A past workout keeps its own clock, and you can change when a set was done.": "पिछला वर्कआउट अपनी घड़ी रखता है, और आप बदल सकते हैं कि सेट कब हुआ।",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "हर वज़न के साथ स्मार्ट स्केल से बॉडी फ़ैट, मसल मास और बहुत कुछ लॉग करें।",
+  "An exercise done for the first time no longer counts as a record.": "पहली बार की गई एक्सरसाइज़ अब रिकॉर्ड नहीं गिनी जाती।"
 }

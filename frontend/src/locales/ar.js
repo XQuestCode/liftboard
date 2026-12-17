@@ -1,5 +1,13 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "قياسات متقدمة",
+  "Muscle mass": "كتلة العضلات",
+  "Visceral fat": "الدهون الحشوية",
+  "Subcutaneous fat": "الدهون تحت الجلد",
+  "Skeletal muscle mass": "كتلة العضلات الهيكلية",
+  "Body protein": "بروتين الجسم",
+  "Metabolic age": "العمر الأيضي",
+  "years": "سنوات",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "صنعه شخص من المجتمع، وليس مدربًا. تمرّن في حدود قدرتك.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6569,5 +6577,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "سجّل وجبة كاملة دفعة واحدة: فطور أو غداء أو عشاء أو وجبة خفيفة بعدة أطعمة، ولكل وجبة مجموعها الخاص.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "أضف صورًا لطبقك إلى الوجبة. يمكن للذكاء الاصطناعي الخاص بك رؤيتها وتسجيل ما يراه.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "مثل الأمس: سجّل وجبة الأمس مرة أخرى بنقرة واحدة."
+  "Same as yesterday: log yesterday's meal again with one tap.": "مثل الأمس: سجّل وجبة الأمس مرة أخرى بنقرة واحدة.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "الأطعمة",
+  "{0} kcal per {1}": "{0} kcal لكل {1}",
+  "Type my own numbers": "أدخل أرقامي بنفسي",
+  "Scan a barcode": "امسح رمزًا شريطيًا",
+  "That product is not in Open Food Facts yet: type it in instead.": "هذا المنتج غير موجود في Open Food Facts بعد: أدخله يدويًا.",
+  "Open Food Facts has no numbers for this one yet.": "لا تتوفر أرقام لهذا المنتج في Open Food Facts بعد.",
+  "Could not look that up": "تعذّر البحث عن ذلك",
+  "Videos": "الفيديوهات",
+  "How to set up Liftboard": "كيفية إعداد Liftboard",
+  "From first visit to logging with Claude · YouTube": "من الزيارة الأولى إلى التسجيل مع Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard على YouTube",
+  "Watch it done step by step": "شاهد الخطوات واحدة تلو الأخرى",
+  "Video on YouTube": "فيديو على YouTube",
+  "Watch the setup video": "شاهد فيديو الإعداد",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "اختر وقتًا",
+  "That’s still in the future. Try an earlier time.": "هذا الوقت لم يأتِ بعد. جرّب وقتًا أبكر.",
+  "Set time changed": "تم تغيير وقت المجموعة",
+  "Time done": "وقت الإنهاء",
+  "When you finished this set. After midnight counts as the next day.": "متى أنهيت هذه المجموعة. ما بعد منتصف الليل يُحسب لليوم التالي.",
+  "Not recorded": "غير مسجّل",
+  "Spread the sets over the workout?": "هل توزّع المجموعات على مدة التمرين؟",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "سجّلت هذه المجموعات بسرعة، لذا أوقاتها متقاربة جدًا. هل توزّعها بالتساوي من {0} إلى {1}؟",
+  "Spread them out": "وزّعها",
+  "Easier to read back later": "أسهل للمراجعة لاحقًا",
+  "Keep the times as logged": "أبقِ الأوقات كما سُجّلت",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "العضلات",
+  "Visceral": "الحشوية",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "من ميزان ذكي: املأ فقط ما أظهره. الحقول الفارغة تبقى فارغة.",
+  "{0} should be between {1} and {2}.": "يجب أن تكون قيمة {0} بين {1} و{2}.",
+  "+{0} more": "+{0} أخرى",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} بعد {1}",
+  "{0} since the set before": "{0} منذ المجموعة السابقة",
+  "Time between sets": "الوقت بين المجموعات",
+  "A dotted line with the time between ticked sets and between exercises": "خط منقط يُظهر الوقت بين المجموعات المنجزة وبين التمارين",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "ابحث عن الأطعمة بالاسم أو امسح الباركود، وستأتي مع عناصرها الغذائية.",
+  "A dotted line shows the time between your sets and between exercises.": "خط منقط يُظهر الوقت بين مجموعاتك وبين التمارين.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "التمرين السابق يحتفظ بساعته الخاصة، ويمكنك تغيير وقت إنجاز أي مجموعة.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "سجّل نسبة الدهون وكتلة العضلات والمزيد من الميزان الذكي مع كل وزن.",
+  "An exercise done for the first time no longer counts as a record.": "التمرين الذي تؤديه لأول مرة لم يعد يُحتسب رقمًا قياسيًا."
 }

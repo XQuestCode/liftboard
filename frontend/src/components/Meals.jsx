@@ -10,13 +10,15 @@
 //
 // Photos go through the app's own picker (re-encoded on the device, metadata gone) and up to the
 // server before the meal names them (lib/meal-photos.js).
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { t } from '../lib/i18n.js'
 import { todayISO, fmtDate } from '../lib/format.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { MEALS, changeNutrition, readNutrition, round } from '../lib/nutrition.js'
 import { MEAL_PHOTOS_MAX, isMealPhoto, photoRef, uploadMealPhoto, mealForTime } from '../lib/meal-photos.js'
+import { searchFoods, lookupBarcode, foodFields, defaultGrams, sourceLabel } from '../lib/foods.js'
+import { scanBarcode } from '../lib/food-scan.jsx'
 import { useMediaPicker } from './CustomMediaField.jsx'
 import { MediaView, openPhotoZoom, useMediaUrl } from './CustomMedia.jsx'
 import { Button, NumberField, Segmented, TextField } from './ui.jsx'
@@ -70,13 +72,60 @@ const sumOf = (items, k) => round(items.reduce((n, f) => n + (Number(f[k]) || 0)
 /* ------------------------------------------------------------ the meal sheet -- */
 
 let rowKey = 0
-const blankItem = () => ({ key: ++rowKey, name: '', amount: '', kcal: null, protein: null, carbs: null, fat: null, n: {} })
+const blankItem = () => ({ key: ++rowKey, name: '', amount: '', kcal: null, protein: null, carbs: null, fat: null, n: {}, food: null, g: null })
 
 function Mini({ label, unit, value, onChange, decimal = true }) {
   return <label className="measure-field">
     <span>{label}</span>
     <span className="measure-input"><NumberField nullable decimal={decimal} value={value} onChange={onChange} />{unit && <i>{unit}</i>}</span>
   </label>
+}
+
+/** Foods from the catalogue whose name matches what is typed (after a pause; the newest answer wins). */
+function useFoodSearch(q, on) {
+  const [found, setFound] = useState([])
+  const seq = useRef(0)
+  useEffect(() => {
+    const n = ++seq.current
+    if (!on || q.trim().length < 2) { setFound([]); return }
+    const timer = setTimeout(() => {
+      searchFoods(q, { limit: 6 }).then(list => { if (n === seq.current) setFound(list) }).catch(() => { if (n === seq.current) setFound([]) })
+    }, 250)
+    return () => clearTimeout(timer)
+  }, [q, on])
+  return found
+}
+
+const per = food => (food.per === '100ml' ? '100 ml' : '100 g')
+
+function FoodSuggestions({ q, on, onPick }) {
+  const found = useFoodSearch(q, on)
+  if (!on || !found.length) return null
+  return <ul className="ml-found" role="listbox" aria-label={t('Foods')}>
+    {found.map(f => <li key={f.id}><button type="button" role="option" aria-selected="false" onMouseDown={e => e.preventDefault()} onClick={() => onPick(f)}>
+      <span className="ml-found-name">{f.name}{f.brand ? <i> · {f.brand}</i> : null}</span>
+      <span className="ml-found-meta">{f.kcal != null ? t('{0} kcal per {1}', Math.round(f.kcal), per(f)) : per(f)} · {sourceLabel(f)}</span>
+    </button></li>)}
+  </ul>
+}
+
+/** A food picked from the catalogue: how much was eaten; the numbers below follow it. */
+function PickedFood({ x, onGrams, onUnlink }) {
+  const unit = x.food.per === '100ml' ? 'ml' : 'g'
+  return <div className="ml-picked">
+    <div className="ml-picked-h muted small">
+      <span>{x.food.kcal != null ? t('{0} kcal per {1}', Math.round(x.food.kcal), per(x.food)) : per(x.food)} · {sourceLabel(x.food)}</span>
+      <button type="button" className="ml-unlink" onClick={onUnlink}>{t('Type my own numbers')}</button>
+    </div>
+    <div className="ml-picked-g">
+      <label className="measure-field"><span>{t('Amount')}</span>
+        <span className="measure-input"><NumberField decimal value={x.g} onChange={v => onGrams(v)} />{<i>{unit}</i>}</span></label>
+      <div className="ml-portions">
+        {(x.food.portions || []).slice(0, 4).map(p => <button key={p.label + p.g} type="button" className={'chip' + (x.g === p.g ? ' on' : '')} onClick={() => onGrams(p.g)}>{p.label}</button>)}
+        {!(x.food.portions || []).some(p => p.g === 100) && <button type="button" className={'chip' + (x.g === 100 ? ' on' : '')} onClick={() => onGrams(100)}>{'100 ' + unit}</button>}
+      </div>
+    </div>
+  </div>
 }
 
 /** Log a meal: which one, its photos, its foods (as many as were eaten), a note. */
@@ -92,6 +141,25 @@ export function MealSheet({ close, date, meal: start, reload, nutrients = [] }) 
   const setItem = (key, k) => v => setItems(list => list.map(x => (x.key === key ? { ...x, [k]: v } : x)))
   const setN = (key, nk) => v => setItems(list => list.map(x => (x.key === key ? { ...x, n: { ...x.n, [nk]: v } } : x)))
   const removeItem = key => setItems(list => (list.length > 1 ? list.filter(x => x.key !== key) : [blankItem()]))
+  // A catalogue food fills the item: its name, the grams eaten and every tracked number scaled to them.
+  const keys = nutrients.filter(n => n.active).map(n => n.key)
+  const pick = (key, food, g = defaultGrams(food)) => setItems(list => list.map(x => (x.key === key ? { ...x, ...foodFields(food, g, keys), food, g } : x)))
+  const setGrams = key => g => setItems(list => list.map(x => (x.key === key && x.food ? { ...x, ...foodFields(x.food, g || 0, keys), food: x.food, g } : x)))
+  const unlink = key => setItems(list => list.map(x => (x.key === key ? { ...x, food: null, g: null, ref: undefined } : x)))
+  const [typing, setTyping] = useState(null)   // the item whose name is being typed: it gets suggestions
+  const [scanning, setScanning] = useState(false)
+  const scan = async key => {
+    const code = await scanBarcode()
+    if (!code) return
+    setScanning(true)
+    try {
+      const food = await lookupBarcode(code)
+      if (!food) { toast(t('That product is not in Open Food Facts yet: type it in instead.')); return }
+      if (food.kcal == null && food.protein == null) toast(t('Open Food Facts has no numbers for this one yet.'))
+      pick(key, food)
+    } catch (e) { toast(e?.message || t('Could not look that up')) }
+    finally { setScanning(false) }
+  }
 
   const onFiles = async ev => {
     const files = [...(ev.target.files || [])]
@@ -117,7 +185,7 @@ export function MealSheet({ close, date, meal: start, reload, nutrients = [] }) 
       op: 'logMeal', date, meal,
       foods: foods.map(x => {
         const n = Object.fromEntries(Object.entries(x.n).filter(([, v]) => v != null))
-        return { name: x.name.trim(), amount: x.amount.trim(), kcal: x.kcal, protein: x.protein, carbs: x.carbs, fat: x.fat, ...(Object.keys(n).length ? { nutrients: n } : {}) }
+        return { name: x.name.trim(), amount: x.amount.trim(), kcal: x.kcal, protein: x.protein, carbs: x.carbs, fat: x.fat, ...(Object.keys(n).length ? { nutrients: n } : {}), ...(x.food && x.ref ? { ref: x.ref } : {}) }
       }),
       photos: ready.map(p => p.photo),
       ...(note.trim() ? { note: note.trim() } : {}),
@@ -148,10 +216,15 @@ export function MealSheet({ close, date, meal: start, reload, nutrients = [] }) 
       {items.map((x, i) => <div key={x.key} className="ml-item">
         <div className="ml-item-h">
           <TextField placeholder={i ? t('Another food') : t('What did you eat?')} aria-label={t('Food')} value={x.name}
-            onChange={e => setItem(x.key, 'name')(e.target.value)} maxLength={120} />
+            onChange={e => { setTyping(x.key); setItems(list => list.map(y => (y.key === x.key ? { ...y, name: e.target.value, food: null, g: null } : y))) }}
+            onBlur={() => setTyping(k => (k === x.key ? null : k))} maxLength={120} />
+          <button type="button" className="iconbtn ml-item-scan" aria-label={t('Scan a barcode')} disabled={scanning} onClick={() => scan(x.key)}><Icon name="barcode" /></button>
           {(items.length > 1 || x.name) && <button type="button" className="iconbtn ml-item-x" aria-label={t('Remove {0}', x.name || t('Food'))} onClick={() => removeItem(x.key)}><Icon name="trash" /></button>}
         </div>
-        <TextField placeholder={t('Amount, e.g. 200 g or 2 slices')} aria-label={t('Amount')} value={x.amount} onChange={e => setItem(x.key, 'amount')(e.target.value)} maxLength={40} />
+        <FoodSuggestions q={x.name} on={typing === x.key && !x.food} onPick={f => { setTyping(null); pick(x.key, f) }} />
+        {x.food
+          ? <PickedFood x={x} onGrams={setGrams(x.key)} onUnlink={() => unlink(x.key)} />
+          : <TextField placeholder={t('Amount, e.g. 200 g or 2 slices')} aria-label={t('Amount')} value={x.amount} onChange={e => setItem(x.key, 'amount')(e.target.value)} maxLength={40} />}
         <div className="measure-form ml-nums">
           <Mini label={t('Energy')} unit="kcal" value={x.kcal} onChange={setItem(x.key, 'kcal')} decimal={false} />
           <Mini label={t('Protein')} unit="g" value={x.protein} onChange={setItem(x.key, 'protein')} />

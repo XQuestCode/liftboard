@@ -1,5 +1,13 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Pokročilé metriky",
+  "Muscle mass": "Svalová hmota",
+  "Visceral fat": "Viscerální tuk",
+  "Subcutaneous fat": "Podkožní tuk",
+  "Skeletal muscle mass": "Hmotnost kosterního svalstva",
+  "Body protein": "Bílkoviny v těle",
+  "Metabolic age": "Metabolický věk",
+  "years": "let",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Vytvořil to někdo z komunity, ne trenér. Cvič v rámci svých možností.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6480,5 +6488,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Zapiš celé jídlo najednou: snídani, oběd, večeři nebo svačinu s více potravinami, každé jídlo s vlastním součtem.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Přidej k jídlu fotky svého talíře. Tvoje AI se na ně může podívat a zapsat, co na nich vidí.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Stejně jako včera: zapiš včerejší jídlo znovu jedním klepnutím."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Stejně jako včera: zapiš včerejší jídlo znovu jedním klepnutím.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Potraviny",
+  "{0} kcal per {1}": "{0} kcal na {1}",
+  "Type my own numbers": "Zadat vlastní čísla",
+  "Scan a barcode": "Naskenovat čárový kód",
+  "That product is not in Open Food Facts yet: type it in instead.": "Tento produkt zatím v Open Food Facts není: zadej ho ručně.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts pro tenhle zatím nemá žádná čísla.",
+  "Could not look that up": "Nepodařilo se to vyhledat",
+  "Videos": "Videa",
+  "How to set up Liftboard": "Jak nastavit Liftboard",
+  "From first visit to logging with Claude · YouTube": "Od první návštěvy po zapisování s Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard na YouTube",
+  "Watch it done step by step": "Podívej se, jak se to dělá krok za krokem",
+  "Video on YouTube": "Video na YouTube",
+  "Watch the setup video": "Podívej se na video o nastavení",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Vyber čas",
+  "That’s still in the future. Try an earlier time.": "To je ještě v budoucnosti. Zkus dřívější čas.",
+  "Set time changed": "Čas série změněn",
+  "Time done": "Čas dokončení",
+  "When you finished this set. After midnight counts as the next day.": "Kdy jsi tuhle sérii dokončil. Po půlnoci se počítá jako další den.",
+  "Not recorded": "Nezaznamenáno",
+  "Spread the sets over the workout?": "Rozložit série přes celý trénink?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Zapsal jsi je rychle, takže jejich časy jsou nahuštěné u sebe. Rozložit je rovnoměrně od {0} do {1}?",
+  "Spread them out": "Rozložit",
+  "Easier to read back later": "Snazší pro pozdější prohlížení",
+  "Keep the times as logged": "Nechat časy, jak jsou",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Svaly",
+  "Visceral": "Viscerální",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Z chytré váhy: vyplňte jen to, co ukázala. Prázdná pole zůstanou prázdná.",
+  "{0} should be between {1} and {2}.": "{0} by měl být mezi {1} a {2}.",
+  "+{0} more": "+{0} další",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} po {1}",
+  "{0} since the set before": "{0} od předchozí série",
+  "Time between sets": "Čas mezi sériemi",
+  "A dotted line with the time between ticked sets and between exercises": "Tečkovaná čára s časem mezi odškrtnutými sériemi a mezi cviky",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Hledejte potraviny podle názvu nebo naskenujte čárový kód, přijdou i s živinami.",
+  "A dotted line shows the time between your sets and between exercises.": "Tečkovaná čára ukazuje čas mezi sériemi a mezi cviky.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Minulý trénink má vlastní hodiny a můžete změnit, kdy byla série hotová.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "S každým vážením zapište tuk, svalovou hmotu a další údaje z chytré váhy.",
+  "An exercise done for the first time no longer counts as a record.": "Cvik provedený poprvé se už nepočítá jako rekord."
 }

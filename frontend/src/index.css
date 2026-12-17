@@ -1086,7 +1086,14 @@ body.chips-dragging *{cursor:inherit}
 .bw-src.mute{color:inherit}
 /* where a weigh-in came from and how long ago (#1647): one muted line under its date */
 .bw-src-line{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-caption2);color:var(--label-2)}
+.bw-metric-line{display:block;font-size:var(--fs-caption2);color:var(--label-2);font-variant-numeric:tabular-nums}
 .bw-day{padding:10px 2px 2px}
+.bw-metrics summary{min-height:44px;color:var(--acc);cursor:pointer}
+.bw-metrics summary::-webkit-details-marker{display:none}
+.bw-metrics[open] summary svg{transform:rotate(180deg)}
+.bw-metrics p{margin:0 0 12px}
+.bw-metrics .measure-field{display:flex;flex-direction:column;justify-content:flex-end;overflow-wrap:anywhere}
+.bw-metrics .measure-input i{white-space:nowrap}
 .measure-form{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}
 .measure-field{min-width:0}
 .measure-input{height:47px;background:var(--surface-2);border-radius:var(--r);display:flex;align-items:center;padding:0 12px;gap:6px}
@@ -4985,3 +4992,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 }
 .rec-note{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--label-2)}
 .rec-note .icn{color:var(--green);flex:none}
+
+/* xquest: the workout's timeline (lib/set-timeline.js). A dotted column in the accent under the
+   set numbers, with the time between two ticked sets beside it; the same above an exercise for
+   the time since the one before. Quiet: caption size, the secondary label colour. */
+.tl-dots{flex:none;width:24px;align-self:stretch;opacity:.75;
+  background:radial-gradient(circle,var(--acc) 1.3px,transparent 1.7px) center top/4px 5px repeat-y}
+.set-gap{display:flex;align-items:center;gap:8px;height:20px;margin:-4px 0;font-size:var(--fs-caption2);
+  color:var(--label-3);font-variant-numeric:tabular-nums}
+.ex-gap{display:flex;align-items:center;gap:8px;height:26px;margin:10px 0 -6px;padding-inline-start:14px;
+  font-size:var(--fs-caption2);color:var(--label-2)}

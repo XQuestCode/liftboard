@@ -81,6 +81,7 @@ import { coachAvailable } from '../lib/coach.js'
 import { REST_MAX, REST_PAUSE_MIN, REST_PAUSE_MAX, fmtRest, fmtDuration } from '../lib/duration.js'
 import { starterPlanSheet, confirmSheet, importFromApp, importFromHevy, equipmentProfileSheet, plateInventorySheet, dumbbellInventorySheet, barDefaultsSheet, menuSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
+import { LIFTBOARD_CHANNEL, SETUP_VIDEO, videosShown, openVideo } from '../lib/liftboard-videos.js'   // xquest
 import { durationSheet } from '../components/DurationWheel.jsx'
 import { showsConnection, showsLocalLine } from '../components/SyncBanner.jsx'
 import BackupFolderRow, { useBackupFolder, autoBackupSubtitle } from '../components/BackupFolderRow.jsx'
@@ -858,6 +859,10 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Row icon="figureStrength" iconTint="var(--orange)" title={t('Muscle map at the top')} subtitle={t('A tiny body that lights up as you tick sets. Tap it for the details.')}>
             <Switch aria-label={t('Muscle map at the top')} checked={wc.muscleMap} onChange={v => setWc('muscleMap', v)} />
           </Row>
+          {/* xquest: the timeline (lib/set-timeline.js), the time between ticked sets and exercises. */}
+          <Row icon="clock" iconTint="var(--teal)" title={t('Time between sets')} subtitle={t('A dotted line with the time between ticked sets and between exercises')}>
+            <Switch aria-label={t('Time between sets')} checked={wc.timeline} onChange={v => setWc('timeline', v)} />
+          </Row>
           <Row icon="link" iconTint="var(--blue)" title={t('Superset buttons in the exercise header')}>
             <Switch checked={wc.pairButtons} onChange={v => setWc('pairButtons', v)} />
           </Row>
@@ -1391,6 +1396,13 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           coffee links stay on the APK, the iPhone and the web (docs/APP_STORES.md). */}
       {/* xquest: Liftboard's own donation pages (the same as its landing page), not openGym's; and
           no store rating rows, which pointed at openGym's apps. */}
+      {/* xquest: Liftboard's videos (youtube.com/@Liftboard): the setup walkthrough and the channel. */}
+      {videosShown() && <Section title={t('Videos')}>
+        <Row icon="play" iconTint="var(--red)" title={t('How to set up Liftboard')} subtitle={t('From first visit to logging with Claude · YouTube')} accessory="chevron"
+          onClick={() => openVideo(SETUP_VIDEO)} />
+        <Row icon="play" iconTint="var(--red)" title={t('Liftboard on YouTube')} subtitle="@Liftboard" accessory="chevron"
+          onClick={() => openVideo(LIFTBOARD_CHANNEL)} />
+      </Section>}
       {!play && <Section title={t('Support openGym')} footer={t('openGym is free: no ads, no subscriptions, no tracking. A coffee keeps it that way.')}>
         <Row icon="heart" iconTint="var(--pink)" title={t('Buy me a coffee')} subtitle="Buy Me a Coffee" accessory="chevron"
           onClick={() => window.open('https://buymeacoffee.com/xquestcodes', '_blank', 'noopener')} />

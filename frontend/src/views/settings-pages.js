@@ -204,6 +204,7 @@ export const SEARCH = [
   { page: 'advanced', title: 'Swipe actions', icon: 'swap', tint: 'var(--indigo)', kw: 'swipe gesture slide delete remove copy duplicate set routine loop plan workout controls', tkw: () => t('swipe gesture') },
   { page: 'advanced', title: 'Exercise chips at the top', icon: 'more', tint: 'var(--mint)', kw: 'chips dots overview progress jump navigate exercise list workout controls' },
   { page: 'advanced', title: 'Muscle map at the top', icon: 'figureStrength', tint: 'var(--orange)', kw: 'muscle map body figure diagram workout header lights up workout controls' },
+  { page: 'advanced', title: 'Time between sets', icon: 'clock', tint: 'var(--teal)', kw: 'timeline dotted line rest gap time between sets exercises workout controls' },
   { page: 'advanced', title: 'Superset buttons in the exercise header', icon: 'link', tint: 'var(--blue)', kw: 'superset pair workout controls' },
   { page: 'advanced', title: 'Move, swap and remove buttons below the exercise', icon: 'swap', tint: 'var(--teal)', kw: 'move swap remove replace workout controls' },
   // Timer alerts
@@ -343,6 +344,8 @@ export const SEARCH = [
   { page: 'about', title: 'Check for updates', net: true, icon: 'download', tint: 'var(--green)', kw: 'update apk android version', when: c => c.mobile && c.android },
   { page: 'about', title: 'Privacy policy', icon: 'shield', tint: 'var(--green)', kw: 'privacy policy data gdpr delete', when: () => true },   // xquest
   { page: 'about', title: 'Terms of use', icon: 'note', tint: 'var(--grey)', kw: 'terms conditions rules legal', when: () => true },   // xquest
+  { page: 'about', title: 'How to set up Liftboard', net: true, icon: 'play', tint: 'var(--red)', kw: 'video youtube tutorial setup guide help claude start', when: () => true },   // xquest
+  { page: 'about', title: 'Liftboard on YouTube', net: true, icon: 'play', tint: 'var(--red)', kw: 'youtube channel videos tutorials', when: () => true },   // xquest
   { page: 'about', title: 'Join the Liftboard Discord', icon: 'brandDiscord', tint: '#5865F2', kw: 'discord community chat server compare friends help', when: () => true },   // xquest
   // xquest: no "Get the Android app" on Liftboard (Settings.jsx); kept out of the search too.
   //   { page: 'about', title: 'Get the Android app', icon: 'download', tint: 'var(--green)', kw: 'apk android download app', when: c => !c.mobile },

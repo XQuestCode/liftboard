@@ -1,6 +1,14 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "Advanced metrics": "Avancerede målinger",
+  "Muscle mass": "Muskelmasse",
+  "Visceral fat": "Visceralt fedt",
+  "Subcutaneous fat": "Underhudsfedt",
+  "Skeletal muscle mass": "Skeletmuskelmasse",
+  "Body protein": "Protein i kroppen",
+  "Metabolic age": "Metabolisk alder",
+  "years": "år",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lavet af en fra fællesskabet, ikke af en træner. Træn inden for dine grænser.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6454,5 +6462,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Registrer et helt måltid på én gang: morgenmad, frokost, aftensmad eller et mellemmåltid med flere fødevarer, hvert måltid med sin egen total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Tilføj billeder af din tallerken til et måltid. Din AI kan se på dem og registrere det, den ser.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Samme som i går: registrer gårsdagens måltid igen med ét tryk."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Samme som i går: registrer gårsdagens måltid igen med ét tryk.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Fødevarer",
+  "{0} kcal per {1}": "{0} kcal pr. {1}",
+  "Type my own numbers": "Indtast mine egne tal",
+  "Scan a barcode": "Scan en stregkode",
+  "That product is not in Open Food Facts yet: type it in instead.": "Det produkt findes ikke i Open Food Facts endnu: skriv det ind selv.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts har ingen tal for denne endnu.",
+  "Could not look that up": "Kunne ikke slå det op",
+  "Videos": "Videoer",
+  "How to set up Liftboard": "Sådan sætter du Liftboard op",
+  "From first visit to logging with Claude · YouTube": "Fra første besøg til logning med Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard på YouTube",
+  "Watch it done step by step": "Se det gjort trin for trin",
+  "Video on YouTube": "Video på YouTube",
+  "Watch the setup video": "Se opsætningsvideoen",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Vælg et tidspunkt",
+  "That’s still in the future. Try an earlier time.": "Det ligger stadig i fremtiden. Prøv et tidligere tidspunkt.",
+  "Set time changed": "Sættets tidspunkt ændret",
+  "Time done": "Færdig kl.",
+  "When you finished this set. After midnight counts as the next day.": "Hvornår du blev færdig med dette sæt. Efter midnat tæller som næste dag.",
+  "Not recorded": "Ikke registreret",
+  "Spread the sets over the workout?": "Fordel sættene over træningen?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Du loggede dem hurtigt, så tidspunkterne ligger klumpet sammen. Fordel dem jævnt fra {0} til {1}?",
+  "Spread them out": "Fordel dem",
+  "Easier to read back later": "Nemmere at kigge tilbage på senere",
+  "Keep the times as logged": "Behold tidspunkterne som logget",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Muskler",
+  "Visceral": "Visceralt",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Fra en smart vægt: udfyld kun det, den viste. Tomme felter forbliver tomme.",
+  "{0} should be between {1} and {2}.": "{0} skal være mellem {1} og {2}.",
+  "+{0} more": "+{0} mere",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} efter {1}",
+  "{0} since the set before": "{0} siden sættet før",
+  "Time between sets": "Tid mellem sæt",
+  "A dotted line with the time between ticked sets and between exercises": "En prikket linje med tiden mellem afkrydsede sæt og mellem øvelser",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Søg madvarer efter navn eller scan en stregkode, så følger næringsindholdet med.",
+  "A dotted line shows the time between your sets and between exercises.": "En prikket linje viser tiden mellem dine sæt og mellem øvelser.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "En tidligere træning beholder sit eget ur, og du kan ændre, hvornår et sæt blev lavet.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Log fedtprocent, muskelmasse og mere fra en smart vægt ved hver vejning.",
+  "An exercise done for the first time no longer counts as a record.": "En øvelse lavet for første gang tæller ikke længere som rekord."
 }

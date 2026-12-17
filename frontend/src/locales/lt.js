@@ -1,5 +1,13 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Išplėstiniai rodikliai",
+  "Muscle mass": "Raumenų masė",
+  "Visceral fat": "Visceraliniai riebalai",
+  "Subcutaneous fat": "Poodiniai riebalai",
+  "Skeletal muscle mass": "Skeleto raumenų masė",
+  "Body protein": "Kūno baltymai",
+  "Metabolic age": "Metabolinis amžius",
+  "years": "m.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6510,5 +6518,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Įrašyk visą valgį iš karto: pusryčius, pietus, vakarienę ar užkandį su keliais maisto produktais, kiekvienas valgis su sava suma.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Pridėk prie valgio savo lėkštės nuotraukų. Tavo DI gali jas peržiūrėti ir įrašyti, ką mato.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Kaip vakar: vienu bakstelėjimu vėl įrašyk vakarykštį valgį."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Kaip vakar: vienu bakstelėjimu vėl įrašyk vakarykštį valgį.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Maisto produktai",
+  "{0} kcal per {1}": "{0} kcal / {1}",
+  "Type my own numbers": "Įvesti savo skaičius",
+  "Scan a barcode": "Nuskaityti brūkšninį kodą",
+  "That product is not in Open Food Facts yet: type it in instead.": "Šio produkto dar nėra Open Food Facts: įvesk jį pats.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts dar neturi šio produkto duomenų.",
+  "Could not look that up": "Nepavyko to surasti",
+  "Videos": "Vaizdo įrašai",
+  "How to set up Liftboard": "Kaip nustatyti Liftboard",
+  "From first visit to logging with Claude · YouTube": "Nuo pirmo apsilankymo iki registravimo su Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard YouTube kanale",
+  "Watch it done step by step": "Pažiūrėk, kaip tai daroma žingsnis po žingsnio",
+  "Video on YouTube": "Vaizdo įrašas YouTube",
+  "Watch the setup video": "Žiūrėti nustatymo vaizdo įrašą",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Pasirink laiką",
+  "That’s still in the future. Try an earlier time.": "Tai dar ateityje. Pabandyk ankstesnį laiką.",
+  "Set time changed": "Serijos laikas pakeistas",
+  "Time done": "Baigta",
+  "When you finished this set. After midnight counts as the next day.": "Kada baigei šią seriją. Po vidurnakčio skaičiuojama kaip kita diena.",
+  "Not recorded": "Neužfiksuota",
+  "Spread the sets over the workout?": "Paskirstyti serijas per visą treniruotę?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Įrašei jas greitai, todėl jų laikai susigrūdę. Paskirstyti tolygiai nuo {0} iki {1}?",
+  "Spread them out": "Paskirstyti",
+  "Easier to read back later": "Vėliau lengviau peržiūrėti",
+  "Keep the times as logged": "Palikti laikus kaip įrašyta",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Raumenys",
+  "Visceral": "Visceriniai",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Iš išmaniųjų svarstyklių: įrašykite tik tai, ką jos parodė. Tušti laukai lieka tušti.",
+  "{0} should be between {1} and {2}.": "{0} turėtų būti tarp {1} ir {2}.",
+  "+{0} more": "+dar {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} po {1}",
+  "{0} since the set before": "{0} nuo ankstesnio priėjimo",
+  "Time between sets": "Laikas tarp priėjimų",
+  "A dotted line with the time between ticked sets and between exercises": "Taškuota linija su laiku tarp pažymėtų priėjimų ir tarp pratimų",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Ieškokite maisto pagal pavadinimą arba nuskaitykite brūkšninį kodą – su maistinėmis medžiagomis.",
+  "A dotted line shows the time between your sets and between exercises.": "Taškuota linija rodo laiką tarp priėjimų ir tarp pratimų.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Ankstesnė treniruotė turi savo laikrodį, o priėjimo laiką galite pakeisti.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kiekvieną kartą sverdamiesi įrašykite riebalus, raumenų masę ir kita iš išmaniųjų svarstyklių.",
+  "An exercise done for the first time no longer counts as a record.": "Pirmą kartą atliktas pratimas nebeskaičiuojamas kaip rekordas."
 }

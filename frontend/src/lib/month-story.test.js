@@ -32,8 +32,8 @@ describe('the month in numbers', () => {
   })
   it('takes the saved records, and asks sessionPrs for a workout that came without them', () => {
     const st = monthStats(S(), '2026-10')
-    // The curl's first time counts, as it does when a workout is finished (sessionPrs).
-    expect(st.records.map(r => r.id).sort()).toEqual([BENCH, SQUAT, CURL].sort())
+    // The curl's first time is no record, as it is not when a workout is finished (sessionPrs).
+    expect(st.records.map(r => r.id).sort()).toEqual([BENCH, SQUAT].sort())
     const bench = st.records.find(r => r.id === BENCH)
     expect(bench).toMatchObject({ w: 90, gain: 10 })
   })
@@ -70,7 +70,7 @@ describe('the cards', () => {
     expect(ids.at(-1)).toBe('summary')
     expect(ids).toEqual(expect.arrayContaining(['workouts', 'time', 'volume', 'streak', 'records', 'top', 'new']))
     const records = cards.find(c => c.id === 'records')
-    expect(records.big).toBe('3')
+    expect(records.big).toBe('2')
     expect(cards.find(c => c.id === 'top').map).toBeTruthy()
     for (const c of cards) for (const line of [c.title, ...(c.lines || [])]) expect(line).not.toMatch(/—/)
   })

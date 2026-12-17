@@ -21,3 +21,10 @@
 .as-how li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
 .as-how .as-n{flex:none}
 .as-how-ex{display:flex;flex-direction:column;gap:6px}
+/* xquest: a link to one of Liftboard's YouTube videos (lib/liftboard-videos.js) */
+.xq-video{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0;padding:8px 12px;border:0;border-radius:12px;
+  background:var(--fill,rgba(127,127,127,.1));color:inherit;font:inherit;text-align:start;cursor:pointer}
+.xq-video>svg{flex:none;width:28px;height:28px;padding:6px;border-radius:50%;background:var(--red,#ff3b30);color:#fff}
+.xq-video>span{display:flex;flex-direction:column;min-width:0;font-weight:600;font-size:var(--fs-subhead,15px)}
+.xq-video>span i{font-style:normal;font-weight:400;font-size:var(--fs-caption,12px);color:var(--label-2)}
+.xq-video:hover,.xq-video:focus-visible{background:var(--fill-2,rgba(127,127,127,.16))}

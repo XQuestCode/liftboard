@@ -1,5 +1,13 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "উন্নত পরিমাপ",
+  "Muscle mass": "পেশির ভর",
+  "Visceral fat": "অঙ্গের চারপাশের চর্বি",
+  "Subcutaneous fat": "ত্বকের নিচের চর্বি",
+  "Skeletal muscle mass": "কঙ্কালপেশির ভর",
+  "Body protein": "শরীরের প্রোটিন",
+  "Metabolic age": "বিপাকীয় বয়স",
+  "years": "বছর",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6593,5 +6601,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "একবারে পুরো খাবার লগ করুন: সকালের নাস্তা, দুপুরের খাবার, রাতের খাবার বা কয়েকটি খাবারসহ স্ন্যাক, প্রতিটি খাবারের নিজস্ব মোট হিসাবসহ।",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "খাবারে আপনার প্লেটের ছবি যোগ করুন। আপনার AI সেগুলো দেখে যা দেখে তা লগ করতে পারে।",
-  "Same as yesterday: log yesterday's meal again with one tap.": "গতকালের মতো: এক ট্যাপে গতকালের খাবার আবার লগ করুন।"
+  "Same as yesterday: log yesterday's meal again with one tap.": "গতকালের মতো: এক ট্যাপে গতকালের খাবার আবার লগ করুন।",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "খাবার",
+  "{0} kcal per {1}": "প্রতি {1}-এ {0} kcal",
+  "Type my own numbers": "নিজের সংখ্যা লিখব",
+  "Scan a barcode": "বারকোড স্ক্যান করো",
+  "That product is not in Open Food Facts yet: type it in instead.": "এই পণ্যটি এখনো Open Food Facts-এ নেই: নিজে লিখে দাও।",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts-এ এটির জন্য এখনো কোনো সংখ্যা নেই।",
+  "Could not look that up": "এটা খুঁজে পাওয়া গেল না",
+  "Videos": "ভিডিও",
+  "How to set up Liftboard": "Liftboard কীভাবে সেট আপ করবে",
+  "From first visit to logging with Claude · YouTube": "প্রথম ভিজিট থেকে Claude দিয়ে লগ করা পর্যন্ত · YouTube",
+  "Liftboard on YouTube": "YouTube-এ Liftboard",
+  "Watch it done step by step": "ধাপে ধাপে করে দেখানো দেখো",
+  "Video on YouTube": "YouTube-এ ভিডিও",
+  "Watch the setup video": "সেটআপ ভিডিও দেখো",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "একটা সময় বেছে নাও",
+  "That’s still in the future. Try an earlier time.": "এটা এখনও ভবিষ্যতে। আগের কোনো সময় দাও।",
+  "Set time changed": "সেটের সময় বদলানো হয়েছে",
+  "Time done": "শেষের সময়",
+  "When you finished this set. After midnight counts as the next day.": "তুমি কখন এই সেট শেষ করেছ। মধ্যরাতের পরে হলে পরের দিন ধরা হবে।",
+  "Not recorded": "রেকর্ড করা হয়নি",
+  "Spread the sets over the workout?": "সেটগুলো পুরো ওয়ার্কআউটে ছড়িয়ে দেবে?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "তুমি এগুলো দ্রুত লগ করেছ, তাই সময়গুলো একসাথে জমে আছে। {0} থেকে {1} পর্যন্ত সমানভাবে ছড়িয়ে দেবে?",
+  "Spread them out": "ছড়িয়ে দাও",
+  "Easier to read back later": "পরে দেখতে সুবিধা হবে",
+  "Keep the times as logged": "লগ করা সময়ই রাখো",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "পেশি",
+  "Visceral": "ভিসেরাল",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "স্মার্ট স্কেল থেকে: শুধু যা দেখিয়েছে তা-ই পূরণ করুন। খালি ঘর খালিই থাকবে।",
+  "{0} should be between {1} and {2}.": "{0} {1} থেকে {2}-এর মধ্যে হওয়া উচিত।",
+  "+{0} more": "+আরও {0}টি",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1}-এর {0} পরে",
+  "{0} since the set before": "আগের সেটের পর {0}",
+  "Time between sets": "সেটের মাঝের সময়",
+  "A dotted line with the time between ticked sets and between exercises": "টিক দেওয়া সেট ও ব্যায়ামের মাঝের সময় দেখানো একটি ডটেড লাইন",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "নাম দিয়ে খাবার খুঁজুন বা বারকোড স্ক্যান করুন, পুষ্টি উপাদান সহই আসবে।",
+  "A dotted line shows the time between your sets and between exercises.": "একটি ডটেড লাইন আপনার সেট ও ব্যায়ামের মাঝের সময় দেখায়।",
+  "A past workout keeps its own clock, and you can change when a set was done.": "পুরোনো ওয়ার্কআউট নিজের ঘড়ি রাখে, আর কোনো সেট কখন হয়েছে তা বদলাতে পারেন।",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "প্রতিটি ওজন মাপার সাথে স্মার্ট স্কেল থেকে বডি ফ্যাট, পেশির ভর ও আরও লগ করুন।",
+  "An exercise done for the first time no longer counts as a record.": "প্রথমবার করা ব্যায়াম আর রেকর্ড হিসেবে গণ্য হয় না।"
 }

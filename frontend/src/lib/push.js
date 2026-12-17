@@ -137,4 +137,4 @@ export async function syncPushSubscription() {
   return true
 }
 
-export const sendTestPush = () => api('/api/push/test', { method: 'POST', body: '{}' })
+export const sendTestPush = () => api('/api/push/test', { method: 'POST', body: JSON.stringify({ deviceId: deviceId() }) })

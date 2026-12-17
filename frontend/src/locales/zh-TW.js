@@ -1,4 +1,12 @@
 export default {
+  "Advanced metrics": "進階指標",
+  "Muscle mass": "肌肉量",
+  "Visceral fat": "內臟脂肪",
+  "Subcutaneous fat": "皮下脂肪",
+  "Skeletal muscle mass": "骨骼肌量",
+  "Body protein": "身體蛋白質",
+  "Metabolic age": "代謝年齡",
+  "years": "歲",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社群中的某位使用者製作，而非教練。請在自己的能力範圍內訓練。",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6507,5 +6515,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "一次記錄整餐：早餐、午餐、晚餐或點心，可含多種食物，每餐各自計算總計。",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "為一餐加入餐盤照片。你的 AI 可以查看照片，並記錄看到的內容。",
-  "Same as yesterday: log yesterday's meal again with one tap.": "和昨天一樣：輕觸一下，再次記錄昨天的那一餐。"
+  "Same as yesterday: log yesterday's meal again with one tap.": "和昨天一樣：輕觸一下，再次記錄昨天的那一餐。",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "食物",
+  "{0} kcal per {1}": "每 {1} {0} kcal",
+  "Type my own numbers": "自己輸入數值",
+  "Scan a barcode": "掃描條碼",
+  "That product is not in Open Food Facts yet: type it in instead.": "Open Food Facts 還沒有這個產品：請改為手動輸入。",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts 還沒有這項的數值。",
+  "Could not look that up": "無法查詢",
+  "Videos": "影片",
+  "How to set up Liftboard": "如何設定 Liftboard",
+  "From first visit to logging with Claude · YouTube": "從第一次造訪到用 Claude 記錄 · YouTube",
+  "Liftboard on YouTube": "YouTube 上的 Liftboard",
+  "Watch it done step by step": "一步步看怎麼做",
+  "Video on YouTube": "YouTube 影片",
+  "Watch the setup video": "觀看設定影片",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "選擇時間",
+  "That’s still in the future. Try an earlier time.": "這還在未來，請試試更早的時間。",
+  "Set time changed": "已變更該組時間",
+  "Time done": "完成時間",
+  "When you finished this set. After midnight counts as the next day.": "你完成這組的時間。午夜後算作隔天。",
+  "Not recorded": "未記錄",
+  "Spread the sets over the workout?": "要把各組平均分布在整場訓練嗎？",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "你記錄得很快，所以時間都擠在一起。要從 {0} 到 {1} 平均分布嗎？",
+  "Spread them out": "平均分布",
+  "Easier to read back later": "之後回顧更清楚",
+  "Keep the times as logged": "保留記錄的時間",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "肌肉",
+  "Visceral": "內臟脂肪",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "來自智慧體重計：只填寫它顯示的數值。空白欄位會保持空白。",
+  "{0} should be between {1} and {2}.": "{0}應介於 {1} 到 {2} 之間。",
+  "+{0} more": "+另外 {0} 項",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} 之後 {0}",
+  "{0} since the set before": "距上一組 {0}",
+  "Time between sets": "組間時間",
+  "A dotted line with the time between ticked sets and between exercises": "以虛線顯示已勾選組數之間與動作之間的時間",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "依名稱搜尋食物或掃描條碼，營養成分一併帶入。",
+  "A dotted line shows the time between your sets and between exercises.": "虛線顯示組與組之間、動作與動作之間的時間。",
+  "A past workout keeps its own clock, and you can change when a set was done.": "過去的訓練保有自己的時間，也能更改某一組的完成時間。",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "每次量體重時，記錄智慧體重計的體脂、肌肉量等數據。",
+  "An exercise done for the first time no longer counts as a record.": "第一次做的動作不再算作紀錄。"
 }

@@ -7,6 +7,7 @@
 //
 // Kept pure and separate from backfill.js (which is about logging a session that never
 // existed) so the date arithmetic and the badge surgery are testable without the UI.
+import { shiftSetTimes } from './set-time.js'
 import { insertChronological, backfillStart } from './backfill.js'
 import { bestWeightForEntry } from './history.ts'
 import { beatsWeight } from './exercises.ts'
@@ -45,7 +46,9 @@ export const sameWorkout = (a: WorkoutKeyed, b: WorkoutKeyed): boolean => syncKe
 export function retimeWorkout(w: Workout, iso: ISODate, time?: string): Workout {
   const duration = Math.max(0, (w.end ?? w.start)! - w.start!)
   const start = backfillStart(iso, time)
+  // xquest: the sets move with it; a set time left on the old day reads as hours before the start.
   const moved = { ...w, d: iso, start, end: start + duration }
+  if (Array.isArray(w.entries)) moved.entries = shiftSetTimes(w.entries, start - (w.start || start)) as Workout['entries']
   if (w.id == null) moved.id = legacySyncKey(w)
   return moved
 }
@@ -78,9 +81,11 @@ export function rebuildPrHistory(workouts: Workout[], exerciseIds: Iterable<stri
       // written, so a session that cannot gain one still raises the bar for the next. "Leads"
       // is the finish sheet's own test (beatsWeight): on an assistance machine the record is the
       // least help, so there a lighter load leads (issue #232).
-      const leads = beatsWeight(e.id, top, best.get(e.id) || 0)
+      const prev = best.get(e.id) || 0
+      const leads = beatsWeight(e.id, top, prev)
       if (leads) best.set(e.id, top)
-      if (leads && (w === moved || had.includes(e.id))) kept.push(e.id)
+      // The first time an exercise was loaded leads nothing: no badge (finish-workout.ts isWeightPr).
+      if (leads && prev > 0 && (w === moved || had.includes(e.id))) kept.push(e.id)
     }
     if (!trains) return w
     const prs = [...new Set([...had.filter(id => !ids.has(id)), ...kept])]

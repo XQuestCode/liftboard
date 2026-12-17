@@ -60,6 +60,18 @@ export function createNutritionStore(db, { dataDir = null } = {}) {
       if (!UID_RE.test(String(uid))) return new Set();
       try { return referencedPhotos(read(uid)); } catch { return null; }
     },
+    /** How often each catalogue food (food.ref.id) was logged lately, for the search to rank by. */
+    usage(uid, days = 90, now = Date.now()) {
+      const out = new Map();
+      if (!UID_RE.test(String(uid))) return out;
+      let doc; try { doc = read(uid); } catch { return out; }
+      const since = new Date(now - days * 86400000).toISOString().slice(0, 10);
+      for (const [date, d] of Object.entries(doc.days)) {
+        if (date < since) continue;
+        for (const f of d.food) if (f.ref?.id) out.set(f.ref.id, (out.get(f.ref.id) || 0) + 1);
+      }
+      return out;
+    },
     remove(uid) { if (UID_RE.test(String(uid))) del.run(String(uid)); },
   };
 }

@@ -28,6 +28,7 @@ export const TOOL_NEEDS = {
   // The starred shortlist is picked from the library, for planning and logging alike.
   list_favourites: [['workouts', 'view'], ['plans', 'view']],
   log_workout: ['workouts', 'apply'],
+  edit_set_times: ['workouts', 'apply'],   // xquest
   create_routine: ['plans', 'apply'], update_routine: ['plans', 'apply'], delete_routine: ['plans', 'apply'],
   // One of the user's own exercises, for the plans an assistant builds (the api files customEx under
   // Workouts and Plans alike; this tool asks for Plans, where making exercises belongs).
@@ -37,7 +38,7 @@ export const TOOL_NEEDS = {
   ...FRIENDS_NEEDS,   // xquest
 }
 const RANK = { off: 0, view: 1, apply: 2 }
-const WRITES = new Set(['log_workout', 'create_routine', 'update_routine', 'delete_routine', 'create_exercise', 'log_bodyweight', ...NUTRITION_WRITES])
+const WRITES = new Set(['log_workout', 'edit_set_times', 'create_routine', 'update_routine', 'delete_routine', 'create_exercise', 'log_bodyweight', ...NUTRITION_WRITES])
 
 /** Whether a token holding `scopes` can use tool `name`. No scopes (the data folder, a paired
  *  session): every tool. A tool not in TOOL_NEEDS is never offered to a scoped token. */
@@ -59,6 +60,7 @@ export const INSTRUCTIONS = [
   'For cardio routine targets, put `minutes`, `speed`, and optional `incline` on the exercise object; use `speed_unit` for kmh or mph. A note does not set a numeric duration. Do not apply these fields to slots already in distance mode; change the mode in the app first.',
   'Routines can sit in folders in Plan (a programme, a training block): list_routines has the folders in use and each routine\'s own, and `folder` on create_routine or update_routine files one. Put a new routine beside the ones it belongs with, and ask when it is not clear which folder. A folder named Archive (or that word in the user\'s language) is for routines no longer in use: it stays folded and its routines are left off the watch, so file nothing there the user still trains with.',
   'To log a session the user describes, use log_workout (dry_run first if you had to guess anything); a weigh-in, log_bodyweight.',
+  'To correct when sets of a saved workout were done (a late session after midnight, a past one logged at the wrong times), use edit_set_times.',   // xquest
   'Weights are in the profile\'s unit (kg or lb) unless you say otherwise. Deleting needs the user\'s explicit yes.',
   NUTRITION_INSTRUCTIONS,   // xquest
   FRIENDS_INSTRUCTIONS,   // xquest

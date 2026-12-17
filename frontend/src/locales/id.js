@@ -1,5 +1,13 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Metrik lanjutan",
+  "Muscle mass": "Massa otot",
+  "Visceral fat": "Lemak viseral",
+  "Subcutaneous fat": "Lemak subkutan",
+  "Skeletal muscle mass": "Massa otot rangka",
+  "Body protein": "Protein tubuh",
+  "Metabolic age": "Usia metabolik",
+  "years": "tahun",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Dibuat oleh seseorang dari komunitas, bukan pelatih. Berlatihlah sesuai batas kemampuanmu.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6479,5 +6487,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Catat satu makanan lengkap sekaligus: sarapan, makan siang, makan malam, atau camilan dengan beberapa makanan, masing-masing dengan totalnya sendiri.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Tambahkan foto piringmu ke makanan. AI-mu bisa melihatnya dan mencatat apa yang terlihat.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Sama seperti kemarin: catat lagi makanan kemarin dengan sekali ketuk."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Sama seperti kemarin: catat lagi makanan kemarin dengan sekali ketuk.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Makanan",
+  "{0} kcal per {1}": "{0} kcal per {1}",
+  "Type my own numbers": "Ketik angka sendiri",
+  "Scan a barcode": "Pindai barcode",
+  "That product is not in Open Food Facts yet: type it in instead.": "Produk itu belum ada di Open Food Facts: ketik sendiri saja.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts belum punya angka untuk yang ini.",
+  "Could not look that up": "Tidak bisa mencarinya",
+  "Videos": "Video",
+  "How to set up Liftboard": "Cara menyiapkan Liftboard",
+  "From first visit to logging with Claude · YouTube": "Dari kunjungan pertama sampai mencatat dengan Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard di YouTube",
+  "Watch it done step by step": "Tonton langkah demi langkah",
+  "Video on YouTube": "Video di YouTube",
+  "Watch the setup video": "Tonton video penyiapan",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Pilih jam",
+  "That’s still in the future. Try an earlier time.": "Itu masih di masa depan. Coba jam yang lebih awal.",
+  "Set time changed": "Waktu set diubah",
+  "Time done": "Waktu selesai",
+  "When you finished this set. After midnight counts as the next day.": "Kapan kamu menyelesaikan set ini. Lewat tengah malam dihitung hari berikutnya.",
+  "Not recorded": "Tidak dicatat",
+  "Spread the sets over the workout?": "Sebar set di sepanjang latihan?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Kamu mencatatnya dengan cepat, jadi waktunya menumpuk. Sebar merata dari {0} sampai {1}?",
+  "Spread them out": "Sebar",
+  "Easier to read back later": "Lebih mudah dibaca nanti",
+  "Keep the times as logged": "Biarkan waktu seperti yang dicatat",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Otot",
+  "Visceral": "Viseral",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Dari timbangan pintar: isi hanya yang ditampilkannya. Kolom kosong tetap kosong.",
+  "{0} should be between {1} and {2}.": "{0} harus antara {1} dan {2}.",
+  "+{0} more": "+{0} lagi",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} setelah {1}",
+  "{0} since the set before": "{0} sejak set sebelumnya",
+  "Time between sets": "Waktu antar set",
+  "A dotted line with the time between ticked sets and between exercises": "Garis titik-titik dengan waktu antar set yang dicentang dan antar latihan",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Cari makanan dengan nama atau pindai barcode, lengkap dengan nutrisinya.",
+  "A dotted line shows the time between your sets and between exercises.": "Garis titik-titik menunjukkan waktu antar set dan antar latihan.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Latihan lampau menyimpan jamnya sendiri, dan kamu bisa mengubah kapan set dilakukan.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Catat lemak tubuh, massa otot, dan lainnya dari timbangan pintar di setiap penimbangan.",
+  "An exercise done for the first time no longer counts as a record.": "Latihan yang dilakukan pertama kali tidak lagi dihitung sebagai rekor."
 };

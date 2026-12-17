@@ -1,5 +1,13 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Дополнительные показатели",
+  "Muscle mass": "Мышечная масса",
+  "Visceral fat": "Висцеральный жир",
+  "Subcutaneous fat": "Подкожный жир",
+  "Skeletal muscle mass": "Масса скелетных мышц",
+  "Body protein": "Белок в организме",
+  "Metabolic age": "Метаболический возраст",
+  "years": "лет",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Это сделал кто-то из сообщества, а не тренер. Тренируйся в пределах своих возможностей.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6518,5 +6526,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Записывай весь приём пищи сразу: завтрак, обед, ужин или перекус из нескольких продуктов, у каждого приёма пищи свой итог.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Добавляй к приёму пищи фото своей тарелки. Твой ИИ может посмотреть на них и записать то, что видит.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Как вчера: запиши вчерашний приём пищи ещё раз одним касанием."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Как вчера: запиши вчерашний приём пищи ещё раз одним касанием.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Продукты",
+  "{0} kcal per {1}": "{0} kcal на {1}",
+  "Type my own numbers": "Ввести свои значения",
+  "Scan a barcode": "Сканировать штрихкод",
+  "That product is not in Open Food Facts yet: type it in instead.": "Этого продукта пока нет в Open Food Facts: введи его вручную.",
+  "Open Food Facts has no numbers for this one yet.": "В Open Food Facts пока нет данных для этого продукта.",
+  "Could not look that up": "Не удалось найти",
+  "Videos": "Видео",
+  "How to set up Liftboard": "Как настроить Liftboard",
+  "From first visit to logging with Claude · YouTube": "От первого визита до записи с Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard на YouTube",
+  "Watch it done step by step": "Посмотри, как это сделать шаг за шагом",
+  "Video on YouTube": "Видео на YouTube",
+  "Watch the setup video": "Смотреть видео о настройке",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Выбери время",
+  "That’s still in the future. Try an earlier time.": "Это ещё в будущем. Попробуй время пораньше.",
+  "Set time changed": "Время подхода изменено",
+  "Time done": "Время выполнения",
+  "When you finished this set. After midnight counts as the next day.": "Когда ты закончил этот подход. После полуночи считается следующим днём.",
+  "Not recorded": "Не записано",
+  "Spread the sets over the workout?": "Распределить подходы по тренировке?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Ты записал их быстро, поэтому время у них почти одинаковое. Распределить равномерно с {0} до {1}?",
+  "Spread them out": "Распределить",
+  "Easier to read back later": "Потом проще просматривать",
+  "Keep the times as logged": "Оставить время как есть",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Мышцы",
+  "Visceral": "Висцеральный",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "С умных весов: заполните только то, что они показали. Пустые поля останутся пустыми.",
+  "{0} should be between {1} and {2}.": "{0}: значение должно быть от {1} до {2}.",
+  "+{0} more": "+ещё {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} после «{1}»",
+  "{0} since the set before": "{0} с прошлого подхода",
+  "Time between sets": "Время между подходами",
+  "A dotted line with the time between ticked sets and between exercises": "Пунктирная линия со временем между отмеченными подходами и между упражнениями",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Ищите продукты по названию или сканируйте штрихкод — с пищевой ценностью.",
+  "A dotted line shows the time between your sets and between exercises.": "Пунктирная линия показывает время между подходами и между упражнениями.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Прошлая тренировка хранит своё время, а время подхода можно изменить.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Записывайте процент жира, мышечную массу и другое с умных весов при каждом взвешивании.",
+  "An exercise done for the first time no longer counts as a record.": "Упражнение, сделанное впервые, больше не считается рекордом."
 }

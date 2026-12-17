@@ -1,5 +1,13 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "ค่าการวัดขั้นสูง",
+  "Muscle mass": "มวลกล้ามเนื้อ",
+  "Visceral fat": "ไขมันในช่องท้อง",
+  "Subcutaneous fat": "ไขมันใต้ผิวหนัง",
+  "Skeletal muscle mass": "มวลกล้ามเนื้อโครงร่าง",
+  "Body protein": "โปรตีนในร่างกาย",
+  "Metabolic age": "อายุการเผาผลาญ",
+  "years": "ปี",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "สร้างโดยคนในคอมมูนิตี้ ไม่ใช่โค้ช ฝึกให้อยู่ในขีดจำกัดของตัวเอง",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6525,5 +6533,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "บันทึกมื้ออาหารทั้งมื้อได้ในครั้งเดียว: มื้อเช้า มื้อกลางวัน มื้อเย็น หรือของว่างที่มีหลายรายการ แต่ละมื้อมียอดรวมของตัวเอง",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "เพิ่มรูปจานอาหารของคุณลงในมื้ออาหาร AI ของคุณดูรูปและบันทึกสิ่งที่เห็นได้",
-  "Same as yesterday: log yesterday's meal again with one tap.": "เหมือนเมื่อวาน: บันทึกมื้ออาหารของเมื่อวานอีกครั้งได้ในแตะเดียว"
+  "Same as yesterday: log yesterday's meal again with one tap.": "เหมือนเมื่อวาน: บันทึกมื้ออาหารของเมื่อวานอีกครั้งได้ในแตะเดียว",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "อาหาร",
+  "{0} kcal per {1}": "{0} kcal ต่อ {1}",
+  "Type my own numbers": "พิมพ์ตัวเลขเอง",
+  "Scan a barcode": "สแกนบาร์โค้ด",
+  "That product is not in Open Food Facts yet: type it in instead.": "ยังไม่มีสินค้านี้ใน Open Food Facts: พิมพ์ข้อมูลเองแทนนะ",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts ยังไม่มีตัวเลขของรายการนี้",
+  "Could not look that up": "ค้นหาไม่ได้",
+  "Videos": "วิดีโอ",
+  "How to set up Liftboard": "วิธีตั้งค่า Liftboard",
+  "From first visit to logging with Claude · YouTube": "ตั้งแต่เข้าครั้งแรกจนถึงบันทึกด้วย Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard บน YouTube",
+  "Watch it done step by step": "ดูวิธีทำทีละขั้นตอน",
+  "Video on YouTube": "วิดีโอบน YouTube",
+  "Watch the setup video": "ดูวิดีโอการตั้งค่า",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "เลือกเวลา",
+  "That’s still in the future. Try an earlier time.": "เวลานี้ยังไม่ถึง ลองเวลาที่เร็วกว่านี้",
+  "Set time changed": "เปลี่ยนเวลาของเซ็ตแล้ว",
+  "Time done": "เวลาที่เสร็จ",
+  "When you finished this set. After midnight counts as the next day.": "เวลาที่คุณทำเซ็ตนี้เสร็จ หลังเที่ยงคืนนับเป็นวันถัดไป",
+  "Not recorded": "ไม่ได้บันทึก",
+  "Spread the sets over the workout?": "กระจายเซ็ตให้ทั่วการฝึกไหม?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "คุณบันทึกเร็ว เวลาจึงกระจุกอยู่ด้วยกัน กระจายให้เท่าๆ กันตั้งแต่ {0} ถึง {1} ไหม?",
+  "Spread them out": "กระจายเลย",
+  "Easier to read back later": "ย้อนดูทีหลังได้ง่ายขึ้น",
+  "Keep the times as logged": "ใช้เวลาตามที่บันทึกไว้",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "กล้ามเนื้อ",
+  "Visceral": "ไขมันช่องท้อง",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "จากเครื่องชั่งอัจฉริยะ: กรอกเฉพาะค่าที่แสดง ช่องว่างจะยังว่างอยู่",
+  "{0} should be between {1} and {2}.": "{0} ควรอยู่ระหว่าง {1} ถึง {2}",
+  "+{0} more": "+อีก {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} หลัง {1}",
+  "{0} since the set before": "{0} นับจากเซ็ตก่อนหน้า",
+  "Time between sets": "เวลาระหว่างเซ็ต",
+  "A dotted line with the time between ticked sets and between exercises": "เส้นประแสดงเวลาระหว่างเซ็ตที่ติ๊กแล้วและระหว่างท่า",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "ค้นหาอาหารตามชื่อหรือสแกนบาร์โค้ด พร้อมข้อมูลโภชนาการ",
+  "A dotted line shows the time between your sets and between exercises.": "เส้นประแสดงเวลาระหว่างเซ็ตและระหว่างท่า",
+  "A past workout keeps its own clock, and you can change when a set was done.": "การออกกำลังกายที่ผ่านมามีเวลาของตัวเอง และเปลี่ยนเวลาที่ทำแต่ละเซ็ตได้",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "บันทึกไขมันในร่างกาย มวลกล้ามเนื้อ และอื่น ๆ จากเครื่องชั่งอัจฉริยะทุกครั้งที่ชั่ง",
+  "An exercise done for the first time no longer counts as a record.": "ท่าที่ทำครั้งแรกจะไม่นับเป็นสถิติอีกต่อไป"
 }

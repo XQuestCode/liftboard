@@ -1,5 +1,13 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Lisämittaukset",
+  "Muscle mass": "Lihasmassa",
+  "Visceral fat": "Sisäelinrasva",
+  "Subcutaneous fat": "Ihonalainen rasva",
+  "Skeletal muscle mass": "Luustolihasmassa",
+  "Body protein": "Kehon proteiini",
+  "Metabolic age": "Aineenvaihdunnallinen ikä",
+  "years": "vuotta",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6421,5 +6429,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Kirjaa koko ateria kerralla: aamiainen, lounas, päivällinen tai välipala useilla ruoilla, jokaisella aterialla oma yhteissumma.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Lisää aterialle kuvia lautasestasi. Tekoälysi voi katsoa niitä ja kirjata, mitä se näkee.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Sama kuin eilen: kirjaa eilinen ateria uudelleen yhdellä napautuksella."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Sama kuin eilen: kirjaa eilinen ateria uudelleen yhdellä napautuksella.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Ruoat",
+  "{0} kcal per {1}": "{0} kcal / {1}",
+  "Type my own numbers": "Syötä omat lukemat",
+  "Scan a barcode": "Skannaa viivakoodi",
+  "That product is not in Open Food Facts yet: type it in instead.": "Tuotetta ei vielä löydy Open Food Factsista: kirjoita se itse.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Factsissa ei ole vielä lukuja tälle.",
+  "Could not look that up": "Hakeminen ei onnistunut",
+  "Videos": "Videot",
+  "How to set up Liftboard": "Näin otat Liftboardin käyttöön",
+  "From first visit to logging with Claude · YouTube": "Ensikäynnistä kirjaamiseen Clauden kanssa · YouTube",
+  "Liftboard on YouTube": "Liftboard YouTubessa",
+  "Watch it done step by step": "Katso vaihe vaiheelta",
+  "Video on YouTube": "Video YouTubessa",
+  "Watch the setup video": "Katso käyttöönottovideo",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Valitse kellonaika",
+  "That’s still in the future. Try an earlier time.": "Se on vielä tulevaisuudessa. Kokeile aiempaa aikaa.",
+  "Set time changed": "Sarjan aika muutettu",
+  "Time done": "Valmis klo",
+  "When you finished this set. After midnight counts as the next day.": "Milloin teit tämän sarjan valmiiksi. Puolenyön jälkeen lasketaan seuraavaksi päiväksi.",
+  "Not recorded": "Ei tallennettu",
+  "Spread the sets over the workout?": "Levitetäänkö sarjat koko treenin ajalle?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Kirjasit nämä nopeasti, joten niiden ajat ovat kasautuneet. Levitetäänkö ne tasaisesti välille {0}–{1}?",
+  "Spread them out": "Levitä ne",
+  "Easier to read back later": "Helpompi lukea myöhemmin",
+  "Keep the times as logged": "Pidä ajat kuten kirjattu",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Lihas",
+  "Visceral": "Viskeraalinen",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Älyvaa'asta: täytä vain se, mitä se näytti. Tyhjät kentät jäävät tyhjiksi.",
+  "{0} should be between {1} and {2}.": "Arvon {0} pitäisi olla välillä {1}–{2}.",
+  "+{0} more": "+{0} lisää",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} liikkeen {1} jälkeen",
+  "{0} since the set before": "{0} edellisestä sarjasta",
+  "Time between sets": "Aika sarjojen välillä",
+  "A dotted line with the time between ticked sets and between exercises": "Pisteviiva, joka näyttää ajan merkittyjen sarjojen ja liikkeiden välillä",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Hae ruokia nimellä tai skannaa viivakoodi, niin ravintoarvot tulevat mukana.",
+  "A dotted line shows the time between your sets and between exercises.": "Pisteviiva näyttää ajan sarjojen ja liikkeiden välillä.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Mennyt treeni pitää oman kellonsa, ja voit muuttaa, milloin sarja tehtiin.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Kirjaa rasvaprosentti, lihasmassa ja muuta älyvaa'asta jokaisen punnituksen kanssa.",
+  "An exercise done for the first time no longer counts as a record.": "Ensimmäistä kertaa tehty liike ei enää ole ennätys."
 }

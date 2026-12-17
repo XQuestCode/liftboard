@@ -1,5 +1,13 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Додаткові показники",
+  "Muscle mass": "М’язова маса",
+  "Visceral fat": "Вісцеральний жир",
+  "Subcutaneous fat": "Підшкірний жир",
+  "Skeletal muscle mass": "Маса скелетних м’язів",
+  "Body protein": "Білок в організмі",
+  "Metabolic age": "Метаболічний вік",
+  "years": "років",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Це зробив хтось зі спільноти, а не тренер. Тренуйся в межах своїх можливостей.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6511,5 +6519,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Записуй увесь прийом їжі одразу: сніданок, обід, вечерю чи перекус із кількох продуктів, кожен прийом їжі з власним підсумком.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Додавай до прийому їжі фото своєї тарілки. Твій ШІ може переглянути їх і записати те, що бачить.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Як учора: запиши вчорашній прийом їжі ще раз одним дотиком."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Як учора: запиши вчорашній прийом їжі ще раз одним дотиком.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Продукти",
+  "{0} kcal per {1}": "{0} kcal на {1}",
+  "Type my own numbers": "Ввести свої значення",
+  "Scan a barcode": "Сканувати штрихкод",
+  "That product is not in Open Food Facts yet: type it in instead.": "Цього продукту ще немає в Open Food Facts: введи його вручну.",
+  "Open Food Facts has no numbers for this one yet.": "В Open Food Facts ще немає даних для цього продукту.",
+  "Could not look that up": "Не вдалося знайти",
+  "Videos": "Відео",
+  "How to set up Liftboard": "Як налаштувати Liftboard",
+  "From first visit to logging with Claude · YouTube": "Від першого візиту до записів із Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard на YouTube",
+  "Watch it done step by step": "Подивись, як це зробити крок за кроком",
+  "Video on YouTube": "Відео на YouTube",
+  "Watch the setup video": "Переглянути відео з налаштування",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Вибери час",
+  "That’s still in the future. Try an earlier time.": "Це ще в майбутньому. Спробуй раніший час.",
+  "Set time changed": "Час підходу змінено",
+  "Time done": "Час виконання",
+  "When you finished this set. After midnight counts as the next day.": "Коли ти закінчив цей підхід. Після півночі рахується наступним днем.",
+  "Not recorded": "Не записано",
+  "Spread the sets over the workout?": "Розподілити підходи по тренуванню?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Ти записав їх швидко, тому їхній час майже однаковий. Розподілити рівномірно з {0} до {1}?",
+  "Spread them out": "Розподілити",
+  "Easier to read back later": "Потім легше переглядати",
+  "Keep the times as logged": "Залишити час як є",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "М'язи",
+  "Visceral": "Вісцеральний",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "З розумних ваг: заповніть лише те, що вони показали. Порожні поля залишаться порожніми.",
+  "{0} should be between {1} and {2}.": "{0}: значення має бути від {1} до {2}.",
+  "+{0} more": "+ще {0}",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} після «{1}»",
+  "{0} since the set before": "{0} від попереднього підходу",
+  "Time between sets": "Час між підходами",
+  "A dotted line with the time between ticked sets and between exercises": "Пунктирна лінія з часом між позначеними підходами та між вправами",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Шукайте продукти за назвою або скануйте штрихкод — разом із поживними речовинами.",
+  "A dotted line shows the time between your sets and between exercises.": "Пунктирна лінія показує час між підходами та між вправами.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Минуле тренування має власний годинник, і час підходу можна змінити.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Записуйте відсоток жиру, м'язову масу та інше з розумних ваг під час кожного зважування.",
+  "An exercise done for the first time no longer counts as a record.": "Вправа, виконана вперше, більше не вважається рекордом."
 }

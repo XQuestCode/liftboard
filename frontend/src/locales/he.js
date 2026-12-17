@@ -1,5 +1,13 @@
 // Hebrew UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "מדדים מתקדמים",
+  "Muscle mass": "מסת שריר",
+  "Visceral fat": "שומן ויסצרלי",
+  "Subcutaneous fat": "שומן תת־עורי",
+  "Skeletal muscle mass": "מסת שרירי השלד",
+  "Body protein": "חלבון בגוף",
+  "Metabolic age": "גיל מטבולי",
+  "years": "שנים",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "נוצר על ידי מישהו מהקהילה, לא על ידי מאמן. התאמנו בגבולות היכולת שלכם.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6421,5 +6429,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "תעדו ארוחה שלמה בבת אחת: ארוחת בוקר, צהריים, ערב או נשנוש עם כמה מאכלים, ולכל ארוחה סיכום משלה.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "הוסיפו לארוחה תמונות של הצלחת. ה-AI שלכם יכול להסתכל עליהן ולתעד את מה שהוא רואה.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "כמו אתמול: תעדו שוב את הארוחה של אתמול בהקשה אחת."
+  "Same as yesterday: log yesterday's meal again with one tap.": "כמו אתמול: תעדו שוב את הארוחה של אתמול בהקשה אחת.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "מזונות",
+  "{0} kcal per {1}": "{0} kcal ל-{1}",
+  "Type my own numbers": "להזין מספרים בעצמי",
+  "Scan a barcode": "סריקת ברקוד",
+  "That product is not in Open Food Facts yet: type it in instead.": "המוצר הזה עדיין לא נמצא ב-Open Food Facts: הקלד אותו בעצמך.",
+  "Open Food Facts has no numbers for this one yet.": "ל-Open Food Facts עדיין אין נתונים עבור המוצר הזה.",
+  "Could not look that up": "לא הצלחנו לחפש את זה",
+  "Videos": "סרטונים",
+  "How to set up Liftboard": "איך להגדיר את Liftboard",
+  "From first visit to logging with Claude · YouTube": "מהביקור הראשון ועד רישום עם Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard ב-YouTube",
+  "Watch it done step by step": "צפה איך עושים את זה צעד אחר צעד",
+  "Video on YouTube": "סרטון ב-YouTube",
+  "Watch the setup video": "צפה בסרטון ההגדרה",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "בחר שעה",
+  "That’s still in the future. Try an earlier time.": "זה עדיין בעתיד. נסה שעה מוקדמת יותר.",
+  "Set time changed": "שעת הסט שונתה",
+  "Time done": "שעת סיום",
+  "When you finished this set. After midnight counts as the next day.": "מתי סיימת את הסט הזה. אחרי חצות נחשב ליום הבא.",
+  "Not recorded": "לא נרשם",
+  "Spread the sets over the workout?": "לפזר את הסטים לאורך האימון?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "רשמת אותם מהר, אז השעות שלהם צפופות. לפזר אותם באופן שווה מ־{0} עד {1}?",
+  "Spread them out": "לפזר אותם",
+  "Easier to read back later": "קל יותר לעבור על זה אחר כך",
+  "Keep the times as logged": "להשאיר את השעות כפי שנרשמו",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "שריר",
+  "Visceral": "ויסצרלי",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "ממשקל חכם: מלאו רק את מה שהוא הציג. שדות ריקים יישארו ריקים.",
+  "{0} should be between {1} and {2}.": "{0} צריך להיות בין {1} ל-{2}.",
+  "+{0} more": "+{0} נוספים",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} אחרי {1}",
+  "{0} since the set before": "{0} מאז הסט הקודם",
+  "Time between sets": "זמן בין סטים",
+  "A dotted line with the time between ticked sets and between exercises": "קו מנוקד עם הזמן בין סטים שסומנו ובין תרגילים",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "חפשו מזונות לפי שם או סרקו ברקוד, והם יגיעו עם הערכים התזונתיים.",
+  "A dotted line shows the time between your sets and between exercises.": "קו מנוקד מציג את הזמן בין הסטים ובין התרגילים.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "אימון קודם שומר על השעון שלו, ואפשר לשנות מתי בוצע סט.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "רשמו אחוז שומן, מסת שריר ועוד ממשקל חכם בכל שקילה.",
+  "An exercise done for the first time no longer counts as a record.": "תרגיל שבוצע בפעם הראשונה כבר לא נחשב לשיא."
 }

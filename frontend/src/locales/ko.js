@@ -1,5 +1,13 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "고급 측정 항목",
+  "Muscle mass": "근육량",
+  "Visceral fat": "내장 지방",
+  "Subcutaneous fat": "피하 지방",
+  "Skeletal muscle mass": "골격근량",
+  "Body protein": "체단백질",
+  "Metabolic age": "대사 나이",
+  "years": "세",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6514,5 +6522,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "식사 전체를 한 번에 기록하세요: 아침, 점심, 저녁, 간식을 여러 음식과 함께, 식사마다 합계가 따로 표시돼요.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "식사에 접시 사진을 추가하세요. AI가 사진을 보고 보이는 음식을 기록할 수 있어요.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "어제와 동일: 어제 먹은 식사를 탭 한 번으로 다시 기록하세요."
+  "Same as yesterday: log yesterday's meal again with one tap.": "어제와 동일: 어제 먹은 식사를 탭 한 번으로 다시 기록하세요.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "음식",
+  "{0} kcal per {1}": "{1}당 {0} kcal",
+  "Type my own numbers": "직접 숫자 입력",
+  "Scan a barcode": "바코드 스캔",
+  "That product is not in Open Food Facts yet: type it in instead.": "이 제품은 아직 Open Food Facts에 없어요. 직접 입력해 주세요.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts에 아직 이 제품의 수치가 없어요.",
+  "Could not look that up": "찾아볼 수 없었어요",
+  "Videos": "동영상",
+  "How to set up Liftboard": "Liftboard 설정 방법",
+  "From first visit to logging with Claude · YouTube": "첫 방문부터 Claude로 기록하기까지 · YouTube",
+  "Liftboard on YouTube": "YouTube의 Liftboard",
+  "Watch it done step by step": "단계별로 따라 해 보기",
+  "Video on YouTube": "YouTube 동영상",
+  "Watch the setup video": "설정 동영상 보기",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "시간 선택",
+  "That’s still in the future. Try an earlier time.": "아직 미래 시간이에요. 더 이른 시간으로 해 보세요.",
+  "Set time changed": "세트 시간이 변경됐어요",
+  "Time done": "완료 시간",
+  "When you finished this set. After midnight counts as the next day.": "이 세트를 끝낸 시간이에요. 자정 이후는 다음 날로 쳐요.",
+  "Not recorded": "기록 안 됨",
+  "Spread the sets over the workout?": "세트를 운동 시간에 고르게 나눌까요?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "빠르게 기록해서 시간이 몰려 있어요. {0}부터 {1}까지 고르게 나눌까요?",
+  "Spread them out": "고르게 나누기",
+  "Easier to read back later": "나중에 다시 보기 쉬워요",
+  "Keep the times as logged": "기록한 시간 그대로 두기",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "근육",
+  "Visceral": "내장지방",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "스마트 체중계에서: 표시된 값만 입력하세요. 빈 칸은 비워 둡니다.",
+  "{0} should be between {1} and {2}.": "{0}은(는) {1}에서 {2} 사이여야 합니다.",
+  "+{0} more": "+{0}개 더",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} 후 {0}",
+  "{0} since the set before": "이전 세트 후 {0}",
+  "Time between sets": "세트 사이 시간",
+  "A dotted line with the time between ticked sets and between exercises": "체크한 세트 사이와 운동 사이의 시간을 보여 주는 점선",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "이름으로 음식을 검색하거나 바코드를 스캔하면 영양 성분이 함께 들어옵니다.",
+  "A dotted line shows the time between your sets and between exercises.": "점선이 세트 사이와 운동 사이의 시간을 보여 줍니다.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "지난 운동은 자체 시계를 유지하며, 세트를 한 시간을 바꿀 수 있습니다.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "체중을 잴 때마다 스마트 체중계의 체지방, 근육량 등을 기록하세요.",
+  "An exercise done for the first time no longer counts as a record.": "처음 한 운동은 더 이상 기록으로 치지 않습니다."
 }

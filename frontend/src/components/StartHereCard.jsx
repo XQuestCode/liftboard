@@ -16,6 +16,7 @@ import { useInstall, promptInstall } from '../lib/install.js'
 import { starterPlanSheet } from '../sheets.jsx'
 import { startPickerSheet } from './StartSheets.jsx'
 import Icon from './Icon.jsx'
+import { SETUP_VIDEO, videosShown, openVideo } from '../lib/liftboard-videos.js'
 import CardHead from './CardHead.jsx'
 import { Button } from './ui.jsx'
 import './welcome.css'
@@ -110,6 +111,9 @@ export default function StartHereCard({ sh }) {
       title={doneN ? t('{0} of {1} done', doneN, steps.length) : t('Five minutes to set up')}
       action={<Button size="sm" variant="ghost" className="dim" onClick={() => save({ ...rec, closed: true })}>{t('Hide')}</Button>} />
     <div className="sh-bar" aria-hidden="true"><i style={{ '--p': doneN / steps.length }} /></div>
+    {videosShown() && !doneN && <button type="button" className="xq-video" onClick={() => openVideo(SETUP_VIDEO)}>
+      <Icon name="play" /><span>{t('Watch the setup video')}<i>{t('Video on YouTube')}</i></span>
+    </button>}
     <ul className="sh-list">
       {steps.map(s => {
         const isNext = s === next

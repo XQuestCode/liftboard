@@ -11,6 +11,24 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.8.0 (2026-12-17), built on openGym 1.4.7
+
+- **Food search and barcodes** (from openNutrition): search 13,500 foods by name, in your
+  language, or scan a packet's barcode (Open Food Facts). The food comes with its calories,
+  macros and micronutrients for the amount you pick. Your AI can use `search_foods` too.
+- **Time between sets:** a dotted line in the workout shows how long passed between two ticked
+  sets, and above an exercise how long after the last one it started. Settings → Buttons on the
+  workout screen turns it off.
+- **Past workouts keep their own clock:** logging yesterday's workout late at night times the
+  sets from the start you picked, not from now. Entered too fast, the app offers to spread them
+  out. Any set's time can be changed from its menu, and your AI can do it with `edit_set_times`.
+- **Smart-scale metrics on a weigh-in** (first version by @xOscarCodes): body fat, muscle mass,
+  body water, BMR and more, in your unit, shown in the weigh-in list. Your AI can log them.
+- **Records:** an exercise done for the first time no longer earns a PR.
+- **Notifications:** the test notification goes only to the device that sent it.
+- **Videos:** the setup video and the Liftboard YouTube channel, in Start here, Connect your AI
+  and Settings.
+
 ## v1.7.1 (2026-12-16), built on openGym 1.4.7
 
 - **No more promotions from openGym's family:** the openNutrition door in the advent calendar

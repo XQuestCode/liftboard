@@ -12,6 +12,7 @@ import { isoDate } from './tools.js'
 import { writePlan } from './routine-tools.js'
 import { addWeighIn, cleanTime, dailyModeOf, defaultTimeFor, readingsOf } from '../../frontend/src/lib/weigh-ins.js'
 import { weighInOff, WEIGH_IN_OFF } from '../../frontend/src/lib/weigh-in-check.js'
+import { METRICS, cleanMetrics, metricsOut } from '../../frontend/src/lib/weight-metrics.js'
 
 const LB_TO_KG = 0.45359237
 // The heaviest body weight the app takes (sheets.jsx bwMax): past any person, a slip of a finger.
@@ -19,6 +20,23 @@ const BW_MAX = { kg: 700, lb: 1500 }
 
 const localIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
 const round1 = n => Math.round(n * 10) / 10
+
+// A smart scale's other numbers (lib/weight-metrics.js): masses in the weigh-in's unit, stored in kg.
+const KG_PER = { kg: 1, lb: LB_TO_KG }
+export function metricsIn(raw, unit) {
+  const stored = {}
+  for (const m of METRICS) {
+    const v = raw?.[m.key]
+    if (v == null) continue
+    stored[m.key] = m.kind === 'mass' ? Number(v) * KG_PER[unit] : Number(v)
+  }
+  const { metrics, problem } = cleanMetrics(stored)
+  if (!problem) return { metrics }
+  const m = METRICS.find(x => x.key === problem.key)
+  const k = m.kind === 'mass' ? KG_PER[unit] : 1
+  const u = m.kind === 'percent' ? '%' : m.kind === 'mass' ? ' ' + unit : m.unit ? ' ' + m.unit : ''
+  return { problems: [{ field: 'metrics.' + m.key, problem: `between ${round1(problem.lo / k)}${u} and ${round1(problem.hi / k)}${u}` }] }
+}
 
 /**
  * The weigh-in into `S` (mutated), or { problems }. `p`: { weight, unit?, date?, time?, confirmed? }.
@@ -37,6 +55,8 @@ export function addBodyweight(S, p, now) {
   if (p.time != null && !cleanTime(p.time)) return { problems: [{ field: 'time', problem: 'HH:MM, 24 h' }] }
   // Now for today; another day the time of its first weigh-in, or 08:00, as the sheet starts.
   const at = cleanTime(p.time) || defaultTimeFor(S, d, today, now)
+  const mx = p.metrics ? metricsIn(p.metrics, unit) : { metrics: undefined }
+  if (mx.problems) return mx
   const days = Array.isArray(S.bodyweight) ? S.bodyweight : []
   const last = days.length ? days[days.length - 1] : null
   if (p.confirmed !== true && last && weighInOff(n, last.w)) {
@@ -44,7 +64,7 @@ export function addBodyweight(S, p, now) {
   }
   const before = days.find(b => b && b.d === d)
   const corrected = !!before && readingsOf(before).some(r => r.at === at && !r.src)
-  const reading = addWeighIn(S, { d, at, w: n, t: now })
+  const reading = addWeighIn(S, { d, at, w: n, t: now, ...(mx.metrics ? { metrics: { ...readingsOf(before).find(r => r.at === at && !r.src)?.metrics, ...mx.metrics } } : {}) })
   if (!reading) return { problems: [{ field: 'weight', problem: 'not a weight the log takes' }] }
   return { reading, d, unit: profileUnit, corrected, what: `weigh-in ${d} ${at}` }
 }
@@ -55,6 +75,7 @@ export const logBodyweight = {
     'Log a weigh-in the user tells you ("I weighed 78.4 this morning") into their openGym body-weight log; it syncs to all their devices.',
     'A day can hold several weigh-ins, each at its time: without `time`, one logged for today is at the current time, one for an earlier day at the time of that day\'s first weigh-in (or 08:00). Saving again at the same time of the same day corrects that weigh-in instead of adding a second one.',
     'The day\'s value on the charts (`day.weight`) is the one the profile\'s daily-value setting picks: the first of the day, the average or the last.',
+    'If the user read more off a smart scale (body fat, muscle mass, body water, BMR...), pass it in `metrics`; masses are in `unit`. To add those to a weigh-in already logged, call again with its date, time and weight: the values merge into it.',
     'A weight more than 15% off the last weigh-in is not saved: ask the user, then call again with confirmed: true. Call with dry_run: true when you had to interpret the number.',
   ].join(' '),
   schema: {
@@ -62,6 +83,9 @@ export const logBodyweight = {
     unit: z.enum(['kg', 'lb']).optional().describe('The unit the user said it in; defaults to the profile\'s. Converted when it differs.'),
     date: isoDate().optional().describe('YYYY-MM-DD of the weigh-in; defaults to today. Not in the future.'),
     time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM, 24 h').optional().describe('Local time of the weigh-in, HH:MM, if the user said it.'),
+    metrics: z.object(Object.fromEntries(METRICS.map(m => [m.key, z.number().optional().describe(
+      m.label + (m.kind === 'percent' ? ', %' : m.kind === 'mass' ? ', in `unit`' : m.unit ? ', ' + m.unit : ''))]))).optional()
+      .describe('What else a smart scale showed with this weigh-in. Only what the user read off it.'),
     confirmed: z.boolean().optional().describe('The user confirmed a weight far off their last weigh-in.'),
     dry_run: z.boolean().optional(),
   },
@@ -73,7 +97,7 @@ export const logBodyweight = {
       view: (S, out) => {
         const day = (S.bodyweight || []).find(b => b && b.d === out.d)
         return {
-          weigh_in: { date: out.d, time: out.reading.at, weight: out.reading.w, unit: out.unit, ...(out.corrected ? { corrected: true } : {}) },
+          weigh_in: { date: out.d, time: out.reading.at, weight: out.reading.w, unit: out.unit, ...(out.reading.metrics ? { metrics: metricsOut(out.reading.metrics, out.unit) } : {}), ...(out.corrected ? { corrected: true } : {}) },
           day: { date: out.d, weight: day?.w ?? out.reading.w, daily_value: dailyModeOf(S), readings: readingsOf(day).map(r => ({ time: r.at || null, weight: r.w })) },
         }
       },

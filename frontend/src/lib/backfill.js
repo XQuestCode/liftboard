@@ -19,6 +19,56 @@ export const backfillStart = (iso, time = '18:00') => {
 // A live session ends when you tap finish; a logged one ends when you said it did.
 export const backfillEnd = active => active.start + Math.max(1, active.backfill?.durationMin || 60) * 60000
 
+// When a set ticked now happened, in a workout logged into the past: the start you gave plus the
+// time since you began logging it. Logging Thursday's 6 PM session at 12:30 AM stamped every set
+// 12:30 AM Friday; now bench from 12:30 to 12:32 is 6:00 to 6:02, the way it was done. Logging
+// past the length you gave is not cut off: the session's end follows the last set
+// (pastSessionEnd). A session opened before `openedAt` existed starts its clock at the start.
+export function backfillClock(active, now = Date.now()) {
+  const start = Number(active?.start) || 0
+  const opened = Number(active?.backfill?.openedAt)
+  return start + (Number.isFinite(opened) && opened > 0 ? Math.max(0, now - opened) : 0)
+}
+
+const doneRows = entries => (entries || []).flatMap(e => (e?.sets || []).filter(x => x && x.done))
+
+// The end of a logged past session: the length you gave, or later if its last set was later.
+export function pastSessionEnd(active) {
+  const last = Math.max(0, ...doneRows(active?.entries).map(x => Number(x.at) || 0))
+  return Math.max(backfillEnd(active), last)
+}
+
+// Typed in to remember it rather than lifted along with: every set ticked within moments of the
+// last (under 45 s a set on average), or ticked all at once (Mark all sets done gives no times).
+// Two sets or more; then Finish offers to spread them over the session (spreadSets).
+export const QUICK_SEC_PER_SET = 45
+export function quickEntry(active) {
+  const rows = doneRows(active?.entries)
+  if (rows.length < 2) return false
+  const times = rows.map(x => Number(x.at)).filter(n => n > 0)
+  const span = times.length > 1 ? Math.max(...times) - Math.min(...times) : 0
+  return span < rows.length * QUICK_SEC_PER_SET * 1000
+}
+
+// The done sets spaced evenly from the start to the end you gave, in the order the workout lists
+// them: with 10 sets in an hour, one every 6 minutes, the last at the end. Per-side halves get
+// their set's time. Returns new entries; the caller stores them.
+export function spreadSets(active) {
+  const start = Number(active?.start) || 0
+  const n = doneRows(active?.entries).length
+  if (!n) return active?.entries || []
+  const gap = (backfillEnd(active) - start) / n
+  let k = 0
+  return (active.entries || []).map(e => ({
+    ...e,
+    sets: (e.sets || []).map(x => {
+      if (!x || !x.done) return x
+      const at = Math.round(start + gap * ++k)
+      return x.sides ? { ...x, at, sides: { L: { ...x.sides.L, ...(x.sides.L?.done ? { at } : {}) }, R: { ...x.sides.R, ...(x.sides.R?.done ? { at } : {}) } } } : { ...x, at }
+    }),
+  }))
+}
+
 // The history a session logged into the past is built from (#284): only what came before it.
 // Built from the whole log, "Log this workout" for a missed Monday opened at the weights Friday's
 // session had progressed to and saved them as Monday's — a spike on the chart, and a best set dated

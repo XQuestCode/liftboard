@@ -47,9 +47,9 @@ describe('saved workout editing', () => {
     saveWorkoutEdit(state)
     // The kept 40 came from this very session, and the edit took it away.
     expect(state.exWeights['0025']).toEqual({ w: 30, d: '2026-09-02' })
-    // Still the first 20 ever. The later 30 never had a badge, and a session that was not
-    // edited is never handed one (the rule a date move follows too, lib/workout-date.js).
-    expect(state.workouts[0].prs).toEqual(['0025'])
+    // The first bench ever is no record (xquest). The later 30 never had a badge, and a session
+    // that was not edited is never handed one (the rule a date move follows too, lib/workout-date.js).
+    expect(state.workouts[0].prs).toEqual([])
     expect(state.workouts[1].prs).toEqual([])
   })
 
@@ -61,7 +61,8 @@ describe('saved workout editing', () => {
     editCompletedSession(state, 'workout')
     state.active.entries[0].sets[0].w = 60
     saveWorkoutEdit(state)
-    expect(state.workouts.map(w => w.prs)).toEqual([['0025'], []])
+    // The edited 60 is the first bench ever, no record (xquest); the later 50 no longer leads.
+    expect(state.workouts.map(w => w.prs)).toEqual([[], []])
     expect(state.exWeights['0025']).toEqual({ w: 55, d: '2026-09-03' })
   })
 
@@ -76,7 +77,8 @@ describe('saved workout editing', () => {
     saveWorkoutEdit(state)
     // 20 kg of help is less than the later 25: the edited session leads and the later one no
     // longer does. Less help is a better kept load, so there is nothing to lower.
-    expect(state.workouts.map(w => w.prs)).toEqual([['0017'], []])
+    // The edited session is the first on this machine, so no badge (xquest).
+    expect(state.workouts.map(w => w.prs)).toEqual([[], []])
     expect(state.exWeights['0017']).toEqual({ w: 25, d: '2026-09-02' })
   })
 

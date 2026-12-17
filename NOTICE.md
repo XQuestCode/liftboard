@@ -165,6 +165,29 @@ by the Capawesome Team (Robin Genz), a Capacitor wrapper around Google's ML Kit,
 available at <https://www.apache.org/licenses/LICENSE-2.0> and in the package's own `LICENSE` file.
 The decoded string is what openGym keeps; the photo itself is never stored.
 
+## Food catalogue and barcodes (Liftboard, the Diet tab)
+
+### Code — openNutrition
+
+The food search, the barcode rules (GTIN check digits, UPC-E expansion) and the reading of Open
+Food Facts products are ported from **openNutrition** by Duarte Santos
+(https://github.com/DuarteSantos8/openNutrition), AGPL-3.0, the same licence as this app. The
+port lives in `api/nutrition/catalog.js`, `catalog-terms.js`, `barcode.js` and
+`scripts/xquest-build-foods.mjs`.
+
+### Data — USDA FoodData Central
+
+`api/nutrition/foods-usda.json.gz` is built from USDA FoodData Central (Foundation Foods, SR
+Legacy and FNDDS; https://fdc.nal.usda.gov). U.S. Department of Agriculture, Agricultural
+Research Service. Public domain (CC0 1.0).
+
+### Data — Open Food Facts
+
+Packaged foods found by barcode come from Open Food Facts (https://world.openfoodfacts.org),
+made available under the Open Database License (ODbL 1.0); its contents under the Database
+Contents License. The app names Open Food Facts beside every such food. Answers are cached on the
+server for up to 30 days; that cache is a derivative of the database and is under the ODbL too.
+
 ## Garmin watches: the Connect IQ Mobile SDK
 
 The phone's link to the openGym Garmin watch app (docs/GARMIN.md) uses Garmin's **Connect IQ

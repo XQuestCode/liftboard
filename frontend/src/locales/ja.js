@@ -1,5 +1,13 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "詳細な測定項目",
+  "Muscle mass": "筋肉量",
+  "Visceral fat": "内臓脂肪",
+  "Subcutaneous fat": "皮下脂肪",
+  "Skeletal muscle mass": "骨格筋量",
+  "Body protein": "体タンパク質",
+  "Metabolic age": "代謝年齢",
+  "years": "歳",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6446,5 +6454,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "食事をまとめて記録：朝食、昼食、夕食、間食を複数の食品で。食事ごとに合計を表示します。",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "食事にお皿の写真を追加できます。AIが写真を見て、写っているものを記録します。",
-  "Same as yesterday: log yesterday's meal again with one tap.": "昨日と同じ：昨日の食事をワンタップでもう一度記録。"
+  "Same as yesterday: log yesterday's meal again with one tap.": "昨日と同じ：昨日の食事をワンタップでもう一度記録。",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "食品",
+  "{0} kcal per {1}": "{1}あたり{0} kcal",
+  "Type my own numbers": "自分で数値を入力",
+  "Scan a barcode": "バーコードをスキャン",
+  "That product is not in Open Food Facts yet: type it in instead.": "この商品はまだOpen Food Factsにありません。代わりに手入力してください。",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Factsにはまだこの商品の数値がありません。",
+  "Could not look that up": "検索できませんでした",
+  "Videos": "動画",
+  "How to set up Liftboard": "Liftboardの設定方法",
+  "From first visit to logging with Claude · YouTube": "初回アクセスからClaudeでの記録まで · YouTube",
+  "Liftboard on YouTube": "YouTubeのLiftboard",
+  "Watch it done step by step": "手順を一つずつ見てみる",
+  "Video on YouTube": "YouTubeの動画",
+  "Watch the setup video": "設定動画を見る",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "時刻を選ぶ",
+  "That’s still in the future. Try an earlier time.": "まだ未来の時刻です。もっと前の時刻にしてください。",
+  "Set time changed": "セットの時刻を変更しました",
+  "Time done": "完了時刻",
+  "When you finished this set. After midnight counts as the next day.": "このセットを終えた時刻。深夜0時以降は翌日扱いになります。",
+  "Not recorded": "記録なし",
+  "Spread the sets over the workout?": "セットをトレーニング全体に分散しますか？",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "すばやく記録したので、時刻が詰まっています。{0}から{1}まで均等に分散しますか？",
+  "Spread them out": "分散する",
+  "Easier to read back later": "あとで見返しやすくなります",
+  "Keep the times as logged": "記録した時刻のままにする",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "筋肉",
+  "Visceral": "内臓脂肪",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "スマート体重計から：表示された項目だけ入力してください。空欄は空欄のままです。",
+  "{0} should be between {1} and {2}.": "{0}は{1}〜{2}の範囲で入力してください。",
+  "+{0} more": "+{0}件",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1}の{0}後",
+  "{0} since the set before": "前のセットから{0}",
+  "Time between sets": "セット間の時間",
+  "A dotted line with the time between ticked sets and between exercises": "チェックしたセット間と種目間の時間を示す点線",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "名前で食品を検索するか、バーコードをスキャンすると栄養素も入ります。",
+  "A dotted line shows the time between your sets and between exercises.": "点線でセット間と種目間の時間を表示します。",
+  "A past workout keeps its own clock, and you can change when a set was done.": "過去のワークアウトは独自の時刻を保ち、セットの実施時刻も変更できます。",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "体重を記録するたびに、スマート体重計の体脂肪率や筋肉量なども記録できます。",
+  "An exercise done for the first time no longer counts as a record.": "初めて行った種目は記録扱いになりません。"
 }

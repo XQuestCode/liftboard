@@ -112,7 +112,12 @@ export function sessionEnd(active: { entries?: { sets?: TickedRow[] }[]; start?:
 // load in the history before it (on an assistance machine, less help), read the way this session
 // logs a dumbbell weight (lib/dumbbells.js). Kept here so the live mark and the summary can never
 // disagree about what counts.
-export const isWeightPr = (H: State, exId: string, w: unknown, as: string = 'as'): boolean => beatsWeight(exId, Number(w) || 0, bestWeightFor(H, exId, as))
+// An exercise's first load is not a record (xquest): with nothing before it, every first time would
+// be a PR, which says nothing. The live trophy (lib/set-records.js) has always held this.
+export const isWeightPr = (H: State, exId: string, w: unknown, as: string = 'as'): boolean => {
+  const prev = bestWeightFor(H, exId, as)
+  return prev > 0 && beatsWeight(exId, Number(w) || 0, prev)
+}
 
 // `prs`: the exercises whose top load is a PR. `e1prs`: a heavier estimate without a heavier top
 // set (same weight, more reps), reported apart so it can't be read as a load PR.
@@ -124,7 +129,7 @@ export function sessionPrs(H: State, entries: Entry[] | null | undefined, { form
     const mx = loads.length ? loads.reduce((a, b) => betterWeight(e.id, a, b)) : 0
     if (isWeightPr(H, e.id, mx, entryDbLoad(e))) prs.push(e.id)
     const rec = formula ? is1RMRecord(H, e.id, e, formula) : is1RMRecord(H, e.id, e)
-    if (rec && !prs.includes(e.id)) e1prs.push({ id: e.id, ...rec })
+    if (rec && rec.prev > 0 && !prs.includes(e.id)) e1prs.push({ id: e.id, ...rec })
   })
   return { prs, e1prs }
 }

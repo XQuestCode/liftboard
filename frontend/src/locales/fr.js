@@ -1,5 +1,13 @@
 // French UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Mesures avancées",
+  "Muscle mass": "Masse musculaire",
+  "Visceral fat": "Graisse viscérale",
+  "Subcutaneous fat": "Graisse sous-cutanée",
+  "Skeletal muscle mass": "Masse musculaire squelettique",
+  "Body protein": "Protéines corporelles",
+  "Metabolic age": "Âge métabolique",
+  "years": "ans",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Fait par quelqu’un de la communauté, pas par un coach. Entraîne-toi dans tes limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6514,5 +6522,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Ajoute un repas complet d'un coup : petit-déjeuner, déjeuner, dîner ou en-cas avec plusieurs aliments, chaque repas avec son propre total.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Ajoute des photos de ton assiette à un repas. Ton IA peut les regarder et enregistrer ce qu'elle voit.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Comme hier : ajoute à nouveau le repas d'hier en un seul geste."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Comme hier : ajoute à nouveau le repas d'hier en un seul geste.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Aliments",
+  "{0} kcal per {1}": "{0} kcal pour {1}",
+  "Type my own numbers": "Saisir mes propres valeurs",
+  "Scan a barcode": "Scanner un code-barres",
+  "That product is not in Open Food Facts yet: type it in instead.": "Ce produit n'est pas encore dans Open Food Facts : saisis-le toi-même.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts n'a pas encore de valeurs pour celui-ci.",
+  "Could not look that up": "Recherche impossible",
+  "Videos": "Vidéos",
+  "How to set up Liftboard": "Comment configurer Liftboard",
+  "From first visit to logging with Claude · YouTube": "De la première visite au suivi avec Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard sur YouTube",
+  "Watch it done step by step": "Regarde comment faire étape par étape",
+  "Video on YouTube": "Vidéo sur YouTube",
+  "Watch the setup video": "Voir la vidéo de configuration",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Choisis une heure",
+  "That’s still in the future. Try an earlier time.": "C’est encore dans le futur. Essaie une heure plus tôt.",
+  "Set time changed": "Heure de la série modifiée",
+  "Time done": "Terminée à",
+  "When you finished this set. After midnight counts as the next day.": "Quand tu as fini cette série. Après minuit, ça compte pour le jour suivant.",
+  "Not recorded": "Non enregistrée",
+  "Spread the sets over the workout?": "Répartir les séries sur la séance ?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Tu les as saisies rapidement, donc leurs heures sont regroupées. Les répartir uniformément de {0} à {1} ?",
+  "Spread them out": "Les répartir",
+  "Easier to read back later": "Plus facile à relire plus tard",
+  "Keep the times as logged": "Garder les heures saisies",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Muscle",
+  "Visceral": "Viscéral",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "D'une balance connectée : ne remplissez que ce qu'elle a affiché. Les champs vides restent vides.",
+  "{0} should be between {1} and {2}.": "{0} doit être compris entre {1} et {2}.",
+  "+{0} more": "+{0} de plus",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} après {1}",
+  "{0} since the set before": "{0} depuis la série précédente",
+  "Time between sets": "Temps entre les séries",
+  "A dotted line with the time between ticked sets and between exercises": "Une ligne pointillée avec le temps entre les séries cochées et entre les exercices",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Cherchez un aliment par son nom ou scannez un code-barres : il arrive avec ses nutriments.",
+  "A dotted line shows the time between your sets and between exercises.": "Une ligne pointillée montre le temps entre vos séries et entre les exercices.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Une séance passée garde sa propre horloge, et vous pouvez changer l'heure d'une série.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Notez masse grasse, masse musculaire et plus depuis une balance connectée à chaque pesée.",
+  "An exercise done for the first time no longer counts as a record.": "Un exercice fait pour la première fois ne compte plus comme un record."
 }

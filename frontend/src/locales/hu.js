@@ -1,5 +1,13 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "További mutatók",
+  "Muscle mass": "Izomtömeg",
+  "Visceral fat": "Zsigeri zsír",
+  "Subcutaneous fat": "Bőr alatti zsír",
+  "Skeletal muscle mass": "Vázizomtömeg",
+  "Body protein": "Testfehérje",
+  "Metabolic age": "Metabolikus kor",
+  "years": "év",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "A közösség egyik tagja készítette, nem edző. Edz a saját határaidon belül.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6517,5 +6525,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Rögzíts egy teljes étkezést egyszerre: reggelit, ebédet, vacsorát vagy nassolnivalót több étellel, minden étkezés saját összesítéssel.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Adj fotókat a tányérodról egy étkezéshez. Az AI-od megnézheti őket, és rögzítheti, amit lát.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Ugyanaz, mint tegnap: rögzítsd újra a tegnapi étkezést egyetlen koppintással."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Ugyanaz, mint tegnap: rögzítsd újra a tegnapi étkezést egyetlen koppintással.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Ételek",
+  "{0} kcal per {1}": "{0} kcal / {1}",
+  "Type my own numbers": "Saját értékek megadása",
+  "Scan a barcode": "Vonalkód beolvasása",
+  "That product is not in Open Food Facts yet: type it in instead.": "Ez a termék még nincs az Open Food Factsben: írd be inkább kézzel.",
+  "Open Food Facts has no numbers for this one yet.": "Az Open Food Factsben még nincsenek adatok ehhez.",
+  "Could not look that up": "Nem sikerült utánanézni",
+  "Videos": "Videók",
+  "How to set up Liftboard": "Így állítsd be a Liftboardot",
+  "From first visit to logging with Claude · YouTube": "Az első látogatástól a Claude-dal való naplózásig · YouTube",
+  "Liftboard on YouTube": "Liftboard a YouTube-on",
+  "Watch it done step by step": "Nézd meg lépésről lépésre",
+  "Video on YouTube": "Videó a YouTube-on",
+  "Watch the setup video": "Nézd meg a beállítási videót",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Válassz időpontot",
+  "That’s still in the future. Try an earlier time.": "Ez még a jövőben van. Próbálj egy korábbi időpontot.",
+  "Set time changed": "Sorozat ideje módosítva",
+  "Time done": "Befejezve",
+  "When you finished this set. After midnight counts as the next day.": "Mikor fejezted be ezt a sorozatot. Éjfél után a következő napnak számít.",
+  "Not recorded": "Nincs rögzítve",
+  "Spread the sets over the workout?": "Szétosszuk a sorozatokat az edzés idejére?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Gyorsan rögzítetted őket, ezért az időpontjaik összetorlódtak. Egyenletesen szétosszuk őket {0} és {1} között?",
+  "Spread them out": "Szétosztás",
+  "Easier to read back later": "Később könnyebb visszanézni",
+  "Keep the times as logged": "Időpontok maradjanak",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Izom",
+  "Visceral": "Zsigeri",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Okosmérlegről: csak azt töltsd ki, amit mutatott. Az üres mezők üresek maradnak.",
+  "{0} should be between {1} and {2}.": "{0} értéke {1} és {2} között legyen.",
+  "+{0} more": "+{0} további",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} ezután: {1}",
+  "{0} since the set before": "{0} az előző sorozat óta",
+  "Time between sets": "Idő a sorozatok között",
+  "A dotted line with the time between ticked sets and between exercises": "Pontozott vonal a kipipált sorozatok és a gyakorlatok közötti idővel",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Keress ételt név szerint vagy olvass be vonalkódot, és a tápanyagokkal együtt érkezik.",
+  "A dotted line shows the time between your sets and between exercises.": "Pontozott vonal mutatja az időt a sorozatok és a gyakorlatok között.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Egy korábbi edzés megtartja a saját óráját, és módosíthatod, mikor volt egy sorozat.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Minden méréshez rögzítsd a testzsírt, izomtömeget és mást az okosmérlegről.",
+  "An exercise done for the first time no longer counts as a record.": "Az először végzett gyakorlat már nem számít rekordnak."
 }

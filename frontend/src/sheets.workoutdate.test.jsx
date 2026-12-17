@@ -77,12 +77,12 @@ describe('changing the date of a saved workout', () => {
   })
 
   it('rebuilds the PR badges the new order implies', () => {
-    // 90 kg was logged second, so 80 kg held the badge too. Moved first, the 80 kg session
-    // is no longer a record and the 90 kg one is.
+    // 90 kg was logged second, so 80 kg held the badge too. Moved first, the 90 kg session is the
+    // first bench ever, which is no record (xquest), and the 80 kg one no longer leads.
     const host = render(() => workoutDateSheet(history()[1]))
     pickDate(host.querySelector('[data-datefield]'), '2026-08-18')
     act(() => { button(host, 'Save').click() })
-    expect(history().map(w => [w.id, w.prs])).toEqual([['late', ['bench']], ['early', []]])
+    expect(history().map(w => [w.id, w.prs])).toEqual([['late', []], ['early', []]])
   })
 
   it('does not offer a day in the future and leaves history alone', () => {

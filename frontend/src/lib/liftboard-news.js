@@ -9,6 +9,13 @@ import { NOTES as OPENGYM_NOTES } from './whats-new.js'
 const SEEN_KEY = 'lb_seen_version'
 
 export const LIFTBOARD_NOTES = {
+  '1.8.0': () => [
+    { icon: 'barcode', text: t('Search foods by name or scan a barcode, and they come with their nutrients.') },
+    { icon: 'timer', text: t('A dotted line shows the time between your sets and between exercises.') },
+    { icon: 'clock', text: t('A past workout keeps its own clock, and you can change when a set was done.') },
+    { icon: 'scale', text: t('Log body fat, muscle mass and more from a smart scale with each weigh-in.') },
+    { icon: 'trophy', text: t('An exercise done for the first time no longer counts as a record.') },
+  ],
   '1.7.0': () => [
     { icon: 'apple', text: t('Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.') },
     { icon: 'camera', text: t('Add photos of your plate to a meal. Your AI can look at them and log what it sees.') },

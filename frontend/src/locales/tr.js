@@ -1,5 +1,13 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Advanced metrics": "Gelişmiş ölçümler",
+  "Muscle mass": "Kas kütlesi",
+  "Visceral fat": "İç organ yağları",
+  "Subcutaneous fat": "Deri altı yağ",
+  "Skeletal muscle mass": "İskelet kası kütlesi",
+  "Body protein": "Vücut proteini",
+  "Metabolic age": "Metabolik yaş",
+  "years": "yıl",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6514,5 +6522,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Bütün bir öğünü tek seferde kaydet: birden fazla yiyecekle kahvaltı, öğle yemeği, akşam yemeği veya atıştırmalık, her öğünün kendi toplamıyla.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Öğüne tabağının fotoğraflarını ekle. Yapay zekân onlara bakıp gördüğünü kaydedebilir.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Dünküyle aynı: dünkü öğünü tek dokunuşla yeniden kaydet."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Dünküyle aynı: dünkü öğünü tek dokunuşla yeniden kaydet.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Yiyecekler",
+  "{0} kcal per {1}": "{1} başına {0} kcal",
+  "Type my own numbers": "Kendi değerlerimi gireyim",
+  "Scan a barcode": "Barkod tara",
+  "That product is not in Open Food Facts yet: type it in instead.": "Bu ürün henüz Open Food Facts'te yok: onun yerine kendin gir.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts'te bunun için henüz değer yok.",
+  "Could not look that up": "Aranamadı",
+  "Videos": "Videolar",
+  "How to set up Liftboard": "Liftboard nasıl kurulur",
+  "From first visit to logging with Claude · YouTube": "İlk ziyaretten Claude ile kayda kadar · YouTube",
+  "Liftboard on YouTube": "YouTube'da Liftboard",
+  "Watch it done step by step": "Adım adım nasıl yapıldığını izle",
+  "Video on YouTube": "YouTube'da video",
+  "Watch the setup video": "Kurulum videosunu izle",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Saat seç",
+  "That’s still in the future. Try an earlier time.": "Bu hâlâ gelecekte. Daha erken bir saat dene.",
+  "Set time changed": "Set saati değiştirildi",
+  "Time done": "Bitiş saati",
+  "When you finished this set. After midnight counts as the next day.": "Bu seti ne zaman bitirdiğin. Gece yarısından sonrası ertesi gün sayılır.",
+  "Not recorded": "Kaydedilmedi",
+  "Spread the sets over the workout?": "Setler antrenmana yayılsın mı?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Bunları hızlıca girdin, bu yüzden saatleri üst üste yığıldı. {0} ile {1} arasına eşit şekilde yayılsın mı?",
+  "Spread them out": "Yay",
+  "Easier to read back later": "Sonra okuması daha kolay",
+  "Keep the times as logged": "Saatleri girildiği gibi bırak",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Kas",
+  "Visceral": "İç yağ",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Akıllı tartıdan: yalnızca gösterdiğini doldurun. Boş alanlar boş kalır.",
+  "{0} should be between {1} and {2}.": "{0}, {1} ile {2} arasında olmalı.",
+  "+{0} more": "+{0} daha",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{1} sonrası {0}",
+  "{0} since the set before": "önceki setten bu yana {0}",
+  "Time between sets": "Setler arası süre",
+  "A dotted line with the time between ticked sets and between exercises": "İşaretlenen setler ve egzersizler arasındaki süreyi gösteren noktalı çizgi",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Yiyecekleri adıyla arayın veya barkod okutun; besin değerleriyle gelir.",
+  "A dotted line shows the time between your sets and between exercises.": "Noktalı çizgi setler ve egzersizler arasındaki süreyi gösterir.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Geçmiş antrenman kendi saatini korur ve bir setin yapıldığı saati değiştirebilirsiniz.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Her tartılmada akıllı tartıdan yağ oranı, kas kütlesi ve dahasını kaydedin.",
+  "An exercise done for the first time no longer counts as a record.": "İlk kez yapılan bir egzersiz artık rekor sayılmıyor."
 }

@@ -20,6 +20,7 @@ import { autoGymHere } from './lib/gym-auto.js'
 import { withDayApart } from './lib/day-sessions.js'
 import { isoRun, ltrRun } from './lib/bidi.js'
 import { workoutKcal } from './lib/active-energy.js'
+import { clockOf, atClock } from './lib/set-time.js'   // xquest
 import { fmtDate, fmtClock, fmtDateRange, fmtNum, cleanNum, fmtPlate, exerciseNameText, fmtVol, fmtWeight, fmtDur, durPart, todayISO, isoOf, uid, exCount, routineCount, setsWorkCount, DAYN, DAYS, weekOrder, weekStartOf, weekKey, weekDayOffset, MONTHS_LONG, ACCENTS, fmtAgo, fmtDaysAgo, capFirst } from './lib/format.ts'
 import { fmtSec, lastEntryFor, bestWeightFor, bestWeightForEntry, buildSets, effectiveRoutineIds, dayOverridden, workoutDay, workoutVolume, bandCountOf, sessionVolume, countsWarmups, setsDone, setsDoneActive, setUnitsTotal, lastBW, sessionSections, setLabel, defaultConfig, pickedExerciseConfig, cleanupSg, modeOf, effortOf, EFFORT, capEffort, stepEffort, isBw, isPerSide, sideReps, workSetsDone, applyIntensifierPlan, MAX_PLANNED_WARMUPS, NOTE_MAX, exLine, fmtMetres } from './lib/history.ts'
 import { usesBar, hasBarOverride, isNoBar, barTypeWeight, ownBarDefault, barPicks, withBarDefault, withStandardBars, defaultBarWeight, BAR_TYPES } from './lib/bar.ts'
@@ -73,6 +74,7 @@ import { refusalsFor, markUsed } from './lib/session-targets.js'
 import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX, placesOf, onlyPlace } from './lib/gym-split.js'
 import { exerciseMuscleSnapshot, loadOfWorkouts, rankOf, MUSCLES, MUSCLE_NAME, muscleWeightsOf, muscleGroupsOf, hasExplicitMuscleMetadata, inMuscleOrder, canonicalMuscle, MUSCLE_MODEL } from './lib/muscles.ts'
 import { mergeImport, importHasWeighIn, measurementImportPlan } from './lib/import-csv.js'
+import WeightMetrics, { metricsShown, metricsToSave, metricsLine } from './components/WeightMetrics.jsx'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, weighInSource, readingAt, DEFAULT_TIME } from './lib/weigh-ins.js'
 import { parseImportFile, mergeImportedRoutines, freshRoutines } from './lib/import-apps.js'
 import { importHevyData, parseHevyAccount, HevyApiError, HEVY_DEV_SETTINGS, mergeHevyRoutines, hevySummaryCounts } from './lib/import-hevy.js'
@@ -130,7 +132,7 @@ import { joinSessionNoProg } from './lib/session-noprog.js'
 import { buildCombinedEntries, deriveSessionName } from './lib/session-merge.js'
 import { dayPicks, setDayPick } from './lib/day-pick.ts'
 import { leadEntries } from './lib/leftovers.js'
-import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, sessionHistory } from './lib/backfill.js'
+import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, sessionHistory, pastSessionEnd, quickEntry, spreadSets } from './lib/backfill.js'
 import { moveWorkout, sameWorkout, startTimeOf, durationMinOf, setWorkoutDuration, rebuildPrHistory, MAX_DURATION_MIN, endsInFuture } from './lib/workout-date.ts'
 import { editCompletedSession, editLeftEmpty, editedRecord, editChangesNothing } from './lib/session-edit.js'
 import { stampWorkout } from './lib/sync-merge.ts'
@@ -428,6 +430,7 @@ function BwSheet({ required, onDone, close, initial, edit }) {
   const unit = st.unit
   const bw = lastBW(st)
   const editing = useMemo(() => (edit ? readingsOf(st.bodyweight.find(b => b.d === edit.d)).find(r => r.id === String(edit.id)) || null : null), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const [metrics, setMetrics] = useState(() => metricsShown(editing?.metrics, unit))
   const [v, setV] = useState(editing ? editing.w : Number(initial) > 0 ? Math.round(Number(initial) * 10) / 10 : bw ? bw.w : 70)
   const [date, setDate] = useState(editing ? edit.d : todayISO())
   // Now for today; another day starts on the time of its first weigh-in, or 08:00. Once picked
@@ -440,12 +443,14 @@ function BwSheet({ required, onDone, close, initial, edit }) {
     if (!n || n <= 0) { toast(t('Enter a valid weight')); return }
     if (bwTooHeavy(n, unit)) return
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > todayISO()) { toast(t('Choose a valid date')); return }
+    const { metrics: toStore, problem } = required ? { metrics: undefined } : metricsToSave(metrics, unit)
+    if (problem) { toast(problem); return }
     // The check-in before a workout is now; a weigh-in at the same time of a day corrects it.
     const at = required ? timeOf(Date.now()) : cleanTime(time) || (date === todayISO() ? timeOf(Date.now()) : DEFAULT_TIME)
     const commit = () => {
       update(s => {
-        if (editing) editWeighIn(s, edit.d, edit.id, { d: date, at, w: n })
-        else addWeighIn(s, { d: date, at, w: n })
+        if (editing) editWeighIn(s, edit.d, edit.id, { d: date, at, w: n, metrics: toStore })
+        else addWeighIn(s, { d: date, at, w: n, metrics: toStore })
       })
       close()
       if (onDone) onDone(n); else toast(editing ? t('Weigh-in updated') : t('Weight saved'))
@@ -493,6 +498,7 @@ function BwSheet({ required, onDone, close, initial, edit }) {
           </label>
         </div>}
     <WeightInput value={v} setValue={setV} unit={unit} />
+    {!required && <WeightMetrics values={metrics} setValues={setMetrics} unit={unit} />}
     <div style={{ height: 14 }} />
     <Button variant="primary" onClick={save}>{required ? t('Save & start workout') : t('Save')}</Button>
     {required && <>
@@ -548,10 +554,14 @@ function WeighInRow({ d, r, unit, confirm = false, dayShown = true }) {
     title: t('Delete weigh-in?'), message: `${[fmtDate(d, true), time].filter(Boolean).join(' · ')} · ${fmtNum(r.w)} ${unit}`,
     confirmText: t('Delete'), danger: true, onConfirm: delEntry,
   })
+  // A smart scale's other numbers (#8), the first two of them, so the list says what was measured.
+  const mLine = metricsLine(r.metrics, unit)
+  const detail = mLine ? ' · ' + mLine : ''
   return <div className={'row between bw-row' + (dayShown ? '' : ' bw-sub')} data-reading={r.id}>
-    <button type="button" className="bw-when-btn small muted" onClick={() => bwSheet({ edit: { d, id: r.id } })} aria-label={t('Edit weigh-in') + ', ' + whenSaid + ' · ' + srcLine}>
+    <button type="button" className="bw-when-btn small muted" onClick={() => bwSheet({ edit: { d, id: r.id } })} aria-label={t('Edit weigh-in') + ', ' + whenSaid + ' · ' + srcLine + detail}>
       <span>{when}</span>
       <span className="bw-src-line" data-src={r.src || 'manual'}><Icon name={src.icon} className={'bw-src' + (src.icon === 'heart' ? '' : ' mute')} />{srcLine}</span>
+      {mLine && <span className="bw-metric-line">{mLine}</span>}
     </button>
     <span className="row" style={{ gap: 12 }}><b>{fmtNum(r.w)} {unit}</b>
       <button className="iconbtn" data-tour="weighin-del" style={{ width: 32, height: 30, borderRadius: 8, fontSize: 'var(--fs-subhead)', color: 'var(--red)' }} onClick={confirm ? ask : delEntry} aria-label={t('Delete weigh-in') + ', ' + whenSaid}><Icon name="trash" /></button></span>
@@ -4587,7 +4597,8 @@ function beginBackfill({ iso, time, durationMin, routineIds, replaceId }) {
       routineIds: rids,
       name: routines.length ? deriveSessionName(routines.map(r => r.name)) : t('Freestyle'),
       bw: null, cur: 0, entries,
-      backfill: { durationMin, replaceId: replaceId || null },
+      // openedAt: when logging began, so a ticked set is stamped start + time since (lib/backfill.js backfillClock).
+      backfill: { durationMin, replaceId: replaceId || null, openedAt: Date.now() },
       // Same layout snapshot as a live session (see beginWorkout).
       workoutView: st.workoutView || 'cards',
     }
@@ -4757,6 +4768,40 @@ function SetNote({ entryIdx, setIdx, title, close }) {
     {had && <><div style={{ height: 8 }} /><Button variant="ghost" className="dim" icon="trash" onClick={() => save('')}>{t('Remove note')}</Button></>}
   </>
 }
+
+/* xquest: when a set was done, by hand: logged afterwards, ticked late, or a past workout opened
+   long after. The time is read on the day that puts it nearest the set's own time or the
+   session's start (lib/set-time.js), so 00:20 in a session begun at 23:00 is the next morning. */
+function SetTime({ entryIdx, setIdx, title, close }) {
+  const row = useStore(s => s.S.active?.entries?.[entryIdx]?.sets?.[setIdx])
+  const A = useStore(s => s.S.active)
+  const update = useStore(s => s.update)
+  const ref = Number(row?.at) > 0 ? Number(row.at) : Number(A?.start) || Date.now()
+  const [time, setTime] = useState(() => clockOf(ref))
+  useEffect(() => { if (!row) close() }, [!row])
+  if (!row) return null
+  const save = () => {
+    const at = atClock(time, ref)
+    if (at == null) { toast(t('Pick a time of day')); return }
+    if (at > Date.now() + 60000) { toast(t('That’s still in the future. Try an earlier time.')); return }
+    update(s => {
+      const r = s.active?.entries?.[entryIdx]?.sets?.[setIdx]
+      if (r) r.at = at
+    }, true)
+    close()
+    toast(t('Set time changed'))
+  }
+  return <>
+    <h3>{title || t('Time done')}</h3>
+    <div className="muted small" style={{ marginBottom: 12 }}>{t('When you finished this set. After midnight counts as the next day.')}</div>
+    <Row icon="clock" title={t('Time done')}>
+      <input type="time" className="timef" value={time} onChange={e => setTime(e.target.value)} aria-label={t('Time done')} /></Row>
+    <div style={{ height: 18 }} />
+    <Button variant="primary" onClick={save}>{t('Save')}</Button>
+  </>
+}
+export const setTimeSheet = (entryIdx, setIdx, title) =>
+  ui().openSheet(close => <SetTime entryIdx={entryIdx} setIdx={setIdx} title={title} close={close} />)
 
 export const setNoteSheet = (entryIdx, setIdx, title) =>
   ui().openSheet(close => <SetNote entryIdx={entryIdx} setIdx={setIdx} title={title} close={close} />)
@@ -5232,7 +5277,26 @@ export function finishWorkoutSheet({ onDiscard } = {}) {
 // `end` and `auto` (lib/forgotten-workout.js): a workout that ended by itself is saved ending at
 // its last set plus the usual rest, marked as such, and can be reopened for 24 hours.
 export const finishWorkoutNow = (opts) => doFinishWorkout(opts && typeof opts === 'object' && !opts.nativeEvent ? opts : undefined)
-function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
+function doFinishWorkout({ end: endAt, auto, kcal, timesAsked } = {}) {
+  // xquest: a past workout typed in quickly (every set within moments, or all ticked at once)
+  // carries the times it was typed at, a minute for a whole session. Ask once whether to spread
+  // its sets over the session's length instead (lib/backfill.js quickEntry, spreadSets).
+  const pending = S().active
+  if (pending?.backfill && !timesAsked && quickEntry(pending)) {
+    const go = spread => {
+      if (spread) update(s => { if (s.active) s.active.entries = spreadSets(s.active) })
+      doFinishWorkout({ end: endAt, auto, kcal, timesAsked: true })
+    }
+    menuSheet({
+      title: t('Spread the sets over the workout?'),
+      subtitle: t('You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?', fmtClock(pending.start), fmtClock(backfillEnd(pending))),
+      sections: [{ items: [
+        { icon: 'clock', accent: true, label: t('Spread them out'), sub: t('Easier to read back later'), onClick: () => go(true) },
+        { icon: 'check', label: t('Keep the times as logged'), onClick: () => go(false) },
+      ] }],
+    })
+    return
+  }
   // A circuit's clock still running (store/useCircuit.js) stops first, so its result is saved too.
   useCircuit.getState().wrapUp()
   const st = S()
@@ -5251,7 +5315,7 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
   const lastTick = Math.max(0, ...(A.entries || []).flatMap(e => e.sets || []).map(x => (x && x.done && Number.isFinite(x.at) ? x.at : 0)))
   const tappedAt = !past && !auto && Number(endAt) > 0 ? Math.max(Number(A.start) || 0, lastTick, Math.min(Date.now(), Number(endAt))) : null
   const w = buildCompletedWorkout(A, {
-    end: past ? backfillEnd(A) : autoEnd || (tappedAt ? sessionEnd(A, tappedAt) : sessionEnd(A)),
+    end: past ? pastSessionEnd(A) : autoEnd || (tappedAt ? sessionEnd(A, tappedAt) : sessionEnd(A)),
     prs,
     snapshotFor: e => isCustomEx(EXIDX[e.id]) ? exerciseMuscleSnapshot(EXIDX[e.id]) : null,
     brandFor: id => (isGymSplit(st, id) ? brandAt(st, id, A.gym?.id) : ''),

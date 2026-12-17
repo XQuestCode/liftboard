@@ -1,5 +1,13 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
+  "Advanced metrics": "شاخص‌های پیشرفته",
+  "Muscle mass": "توده عضلانی",
+  "Visceral fat": "چربی احشایی",
+  "Subcutaneous fat": "چربی زیرپوستی",
+  "Skeletal muscle mass": "توده عضلات اسکلتی",
+  "Body protein": "پروتئین بدن",
+  "Metabolic age": "سن متابولیک",
+  "years": "سال",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "این را کسی از جامعه ساخته، نه یک مربی. در حد توانت تمرین کن.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6480,5 +6488,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "یک وعدهٔ کامل را یک‌جا ثبت کن: صبحانه، ناهار، شام یا میان‌وعده با چند خوراکی، هر وعده با مجموع خودش.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "عکس بشقابت را به وعده اضافه کن. هوش مصنوعی‌ات می‌تواند آن‌ها را ببیند و آنچه می‌بیند را ثبت کند.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "مثل دیروز: وعدهٔ دیروز را با یک ضربه دوباره ثبت کن."
+  "Same as yesterday: log yesterday's meal again with one tap.": "مثل دیروز: وعدهٔ دیروز را با یک ضربه دوباره ثبت کن.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "خوراکی‌ها",
+  "{0} kcal per {1}": "{0} kcal در هر {1}",
+  "Type my own numbers": "عددهای خودم را وارد کنم",
+  "Scan a barcode": "اسکن بارکد",
+  "That product is not in Open Food Facts yet: type it in instead.": "این محصول هنوز در Open Food Facts نیست: خودت واردش کن.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts هنوز عددی برای این ندارد.",
+  "Could not look that up": "جستجو انجام نشد",
+  "Videos": "ویدیوها",
+  "How to set up Liftboard": "چطور Liftboard را راه‌اندازی کنی",
+  "From first visit to logging with Claude · YouTube": "از اولین بازدید تا ثبت با Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard در YouTube",
+  "Watch it done step by step": "ببین چطور قدم‌به‌قدم انجام می‌شود",
+  "Video on YouTube": "ویدیو در YouTube",
+  "Watch the setup video": "ویدیوی راه‌اندازی را ببین",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "یک زمان انتخاب کن",
+  "That’s still in the future. Try an earlier time.": "این هنوز در آینده است. یک زمان زودتر را امتحان کن.",
+  "Set time changed": "زمان ست تغییر کرد",
+  "Time done": "زمان پایان",
+  "When you finished this set. After midnight counts as the next day.": "زمانی که این ست را تمام کردی. بعد از نیمه‌شب، روز بعد حساب می‌شود.",
+  "Not recorded": "ثبت نشده",
+  "Spread the sets over the workout?": "ست‌ها در طول تمرین پخش شوند؟",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "این‌ها را سریع ثبت کردی، برای همین زمان‌هایشان به هم چسبیده‌اند. به‌طور یکنواخت از {0} تا {1} پخش شوند؟",
+  "Spread them out": "پخششان کن",
+  "Easier to read back later": "بعداً راحت‌تر مرور می‌شود",
+  "Keep the times as logged": "زمان‌ها همان‌طور که ثبت شده بمانند",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "عضله",
+  "Visceral": "احشایی",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "از ترازوی هوشمند: فقط چیزی را که نشان داد وارد کنید. فیلدهای خالی خالی می‌مانند.",
+  "{0} should be between {1} and {2}.": "{0} باید بین {1} و {2} باشد.",
+  "+{0} more": "+{0} مورد دیگر",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} پس از {1}",
+  "{0} since the set before": "{0} از ست قبلی",
+  "Time between sets": "زمان بین ست‌ها",
+  "A dotted line with the time between ticked sets and between exercises": "خط نقطه‌چین با زمان بین ست‌های تیک‌خورده و بین تمرین‌ها",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "غذاها را با نام جستجو کنید یا بارکد را اسکن کنید؛ با مواد مغذی‌شان می‌آیند.",
+  "A dotted line shows the time between your sets and between exercises.": "یک خط نقطه‌چین زمان بین ست‌ها و بین تمرین‌ها را نشان می‌دهد.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "تمرین گذشته ساعت خودش را نگه می‌دارد و می‌توانید زمان انجام هر ست را تغییر دهید.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "با هر وزن‌کشی، درصد چربی، توده عضلانی و موارد دیگر را از ترازوی هوشمند ثبت کنید.",
+  "An exercise done for the first time no longer counts as a record.": "تمرینی که برای اولین بار انجام می‌شود دیگر رکورد حساب نمی‌شود."
 }

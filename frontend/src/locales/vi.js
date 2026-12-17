@@ -1,5 +1,13 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "Advanced metrics": "Chỉ số nâng cao",
+  "Muscle mass": "Khối lượng cơ",
+  "Visceral fat": "Mỡ nội tạng",
+  "Subcutaneous fat": "Mỡ dưới da",
+  "Skeletal muscle mass": "Khối lượng cơ xương",
+  "Body protein": "Protein cơ thể",
+  "Metabolic age": "Tuổi chuyển hóa",
+  "years": "năm",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6480,5 +6488,49 @@ export default {
   // --- xquest: Liftboard strings (What.s new 1.7.0), 2026-12-15 ---
   "Log a whole meal at once: breakfast, lunch, dinner or a snack with several foods, each meal with its own total.": "Ghi cả bữa ăn cùng lúc: bữa sáng, bữa trưa, bữa tối hoặc bữa phụ với nhiều món, mỗi bữa có tổng riêng.",
   "Add photos of your plate to a meal. Your AI can look at them and log what it sees.": "Thêm ảnh đĩa ăn của bạn vào bữa ăn. AI của bạn có thể xem ảnh và ghi lại những gì nó thấy.",
-  "Same as yesterday: log yesterday's meal again with one tap.": "Giống hôm qua: ghi lại bữa ăn hôm qua chỉ với một chạm."
+  "Same as yesterday: log yesterday's meal again with one tap.": "Giống hôm qua: ghi lại bữa ăn hôm qua chỉ với một chạm.",
+  // --- xquest: Liftboard strings (food search and videos), 2026-12-16 ---
+  "Foods": "Thực phẩm",
+  "{0} kcal per {1}": "{0} kcal mỗi {1}",
+  "Type my own numbers": "Tự nhập số liệu",
+  "Scan a barcode": "Quét mã vạch",
+  "That product is not in Open Food Facts yet: type it in instead.": "Sản phẩm này chưa có trên Open Food Facts: hãy tự nhập nhé.",
+  "Open Food Facts has no numbers for this one yet.": "Open Food Facts chưa có số liệu cho món này.",
+  "Could not look that up": "Không tra cứu được",
+  "Videos": "Video",
+  "How to set up Liftboard": "Cách thiết lập Liftboard",
+  "From first visit to logging with Claude · YouTube": "Từ lần truy cập đầu tiên đến ghi nhật ký với Claude · YouTube",
+  "Liftboard on YouTube": "Liftboard trên YouTube",
+  "Watch it done step by step": "Xem làm từng bước",
+  "Video on YouTube": "Video trên YouTube",
+  "Watch the setup video": "Xem video thiết lập",
+  // --- xquest: Liftboard strings (set times on past workouts), 2026-12-16 ---
+  "Pick a time of day": "Chọn giờ",
+  "That’s still in the future. Try an earlier time.": "Giờ này vẫn ở tương lai. Thử giờ sớm hơn nhé.",
+  "Set time changed": "Đã đổi giờ của hiệp",
+  "Time done": "Giờ xong",
+  "When you finished this set. After midnight counts as the next day.": "Lúc bạn xong hiệp này. Sau nửa đêm được tính là ngày hôm sau.",
+  "Not recorded": "Chưa ghi",
+  "Spread the sets over the workout?": "Rải đều các hiệp trong buổi tập?",
+  "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Bạn ghi các hiệp này khá nhanh nên giờ bị dồn lại. Rải đều từ {0} đến {1} nhé?",
+  "Spread them out": "Rải đều",
+  "Easier to read back later": "Dễ xem lại sau này",
+  "Keep the times as logged": "Giữ nguyên giờ đã ghi",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Cơ",
+  "Visceral": "Nội tạng",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Từ cân thông minh: chỉ điền những gì cân hiển thị. Ô trống vẫn để trống.",
+  "{0} should be between {1} and {2}.": "{0} nên nằm trong khoảng {1} đến {2}.",
+  "+{0} more": "+{0} mục khác",
+  // --- xquest: Liftboard strings (workout timeline), 2026-12-16 ---
+  "{0} after {1}": "{0} sau {1}",
+  "{0} since the set before": "{0} kể từ hiệp trước",
+  "Time between sets": "Thời gian giữa các hiệp",
+  "A dotted line with the time between ticked sets and between exercises": "Một đường chấm cho thấy thời gian giữa các hiệp đã đánh dấu và giữa các bài tập",
+  // --- xquest: Liftboard strings (v1.8.0 news), 2026-12-16 ---
+  "Search foods by name or scan a barcode, and they come with their nutrients.": "Tìm thực phẩm theo tên hoặc quét mã vạch, kèm theo chất dinh dưỡng.",
+  "A dotted line shows the time between your sets and between exercises.": "Một đường chấm cho thấy thời gian giữa các hiệp và giữa các bài tập.",
+  "A past workout keeps its own clock, and you can change when a set was done.": "Buổi tập đã qua giữ đồng hồ riêng, và bạn có thể đổi giờ của một hiệp.",
+  "Log body fat, muscle mass and more from a smart scale with each weigh-in.": "Ghi mỡ cơ thể, khối cơ và hơn thế từ cân thông minh mỗi lần cân.",
+  "An exercise done for the first time no longer counts as a record.": "Bài tập làm lần đầu không còn được tính là kỷ lục."
 };
