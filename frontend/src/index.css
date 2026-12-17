@@ -1086,6 +1086,7 @@ body.chips-dragging *{cursor:inherit}
 .bw-src.mute{color:inherit}
 /* where a weigh-in came from and how long ago (#1647): one muted line under its date */
 .bw-src-line{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-caption2);color:var(--label-2)}
+.bw-metric-line{display:block;font-size:var(--fs-caption2);color:var(--label-2);font-variant-numeric:tabular-nums}
 .bw-day{padding:10px 2px 2px}
 .bw-metrics summary{min-height:44px;color:var(--acc);cursor:pointer}
 .bw-metrics summary::-webkit-details-marker{display:none}

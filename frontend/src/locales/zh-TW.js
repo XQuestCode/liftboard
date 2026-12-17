@@ -6542,5 +6542,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "你記錄得很快，所以時間都擠在一起。要從 {0} 到 {1} 平均分布嗎？",
   "Spread them out": "平均分布",
   "Easier to read back later": "之後回顧更清楚",
-  "Keep the times as logged": "保留記錄的時間"
+  "Keep the times as logged": "保留記錄的時間",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "肌肉",
+  "Visceral": "內臟脂肪",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "來自智慧體重計：只填寫它顯示的數值。空白欄位會保持空白。",
+  "{0} should be between {1} and {2}.": "{0}應介於 {1} 到 {2} 之間。",
+  "+{0} more": "+另外 {0} 項"
 }

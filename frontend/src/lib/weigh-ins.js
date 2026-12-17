@@ -29,6 +29,8 @@
 // that edit is taken as a correction of the reading the daily value came from (absorbLegacyEdit),
 // the way that app's user saw it. Deleting a day there deletes the whole day, as it did.
 
+import { cleanMetrics } from './weight-metrics.js'
+
 export const DAILY_MODES = ['first', 'avg', 'last']
 export const DEFAULT_TIME = '08:00'
 const LEGACY_ID = '0'
@@ -219,7 +221,8 @@ export function addWeighIn(S, { d, at = null, w, t = Date.now(), id = null, src 
   if (!Array.isArray(S.bodyweight)) S.bodyweight = []
   const tm = cleanTime(at)
   const r = { id: String(id || newReadingId()), at: tm, w: n, t: num(t) }
-  if (metrics && Object.keys(metrics).length) r.metrics = { ...metrics }
+  const m = cleanMetrics(metrics).metrics
+  if (Object.keys(m).length) r.metrics = m
   if (src) r.src = src
   if (sid) r.sid = String(sid)
   let day = S.bodyweight.find(b => b && b.d === d)
@@ -308,7 +311,8 @@ export function editWeighIn(S, d, id, { d: to = d, at, w, metrics } = {}, now = 
   toReadings(day, mode)
   const r = day.ins.find(x => String(x.id) === old.id)
   if (metrics !== undefined) {
-    if (Object.keys(metrics).length) r.metrics = { ...metrics }
+    const m = cleanMetrics(metrics).metrics
+    if (Object.keys(m).length) r.metrics = m
     else delete r.metrics
   }
   r.w = round1(next.w)

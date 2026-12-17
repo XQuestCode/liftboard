@@ -6553,5 +6553,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Ты записал их быстро, поэтому время у них почти одинаковое. Распределить равномерно с {0} до {1}?",
   "Spread them out": "Распределить",
   "Easier to read back later": "Потом проще просматривать",
-  "Keep the times as logged": "Оставить время как есть"
+  "Keep the times as logged": "Оставить время как есть",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Мышцы",
+  "Visceral": "Висцеральный",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "С умных весов: заполните только то, что они показали. Пустые поля останутся пустыми.",
+  "{0} should be between {1} and {2}.": "{0}: значение должно быть от {1} до {2}.",
+  "+{0} more": "+ещё {0}"
 }

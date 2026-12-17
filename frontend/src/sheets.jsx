@@ -74,7 +74,7 @@ import { refusalsFor, markUsed } from './lib/session-targets.js'
 import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX, placesOf, onlyPlace } from './lib/gym-split.js'
 import { exerciseMuscleSnapshot, loadOfWorkouts, rankOf, MUSCLES, MUSCLE_NAME, muscleWeightsOf, muscleGroupsOf, hasExplicitMuscleMetadata, inMuscleOrder, canonicalMuscle, MUSCLE_MODEL } from './lib/muscles.ts'
 import { mergeImport, importHasWeighIn, measurementImportPlan } from './lib/import-csv.js'
-import WeightMetrics, { metricProblem } from './components/WeightMetrics.jsx'
+import WeightMetrics, { metricsShown, metricsToSave, metricsLine } from './components/WeightMetrics.jsx'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, weighInSource, readingAt, DEFAULT_TIME } from './lib/weigh-ins.js'
 import { parseImportFile, mergeImportedRoutines, freshRoutines } from './lib/import-apps.js'
 import { importHevyData, parseHevyAccount, HevyApiError, HEVY_DEV_SETTINGS, mergeHevyRoutines, hevySummaryCounts } from './lib/import-hevy.js'
@@ -430,7 +430,7 @@ function BwSheet({ required, onDone, close, initial, edit }) {
   const unit = st.unit
   const bw = lastBW(st)
   const editing = useMemo(() => (edit ? readingsOf(st.bodyweight.find(b => b.d === edit.d)).find(r => r.id === String(edit.id)) || null : null), []) // eslint-disable-line react-hooks/exhaustive-deps
-  const [metrics, setMetrics] = useState(editing?.metrics || {})
+  const [metrics, setMetrics] = useState(() => metricsShown(editing?.metrics, unit))
   const [v, setV] = useState(editing ? editing.w : Number(initial) > 0 ? Math.round(Number(initial) * 10) / 10 : bw ? bw.w : 70)
   const [date, setDate] = useState(editing ? edit.d : todayISO())
   // Now for today; another day starts on the time of its first weigh-in, or 08:00. Once picked
@@ -443,14 +443,14 @@ function BwSheet({ required, onDone, close, initial, edit }) {
     if (!n || n <= 0) { toast(t('Enter a valid weight')); return }
     if (bwTooHeavy(n, unit)) return
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > todayISO()) { toast(t('Choose a valid date')); return }
-    const problem = metricProblem(metrics)
+    const { metrics: toStore, problem } = required ? { metrics: undefined } : metricsToSave(metrics, unit)
     if (problem) { toast(problem); return }
     // The check-in before a workout is now; a weigh-in at the same time of a day corrects it.
     const at = required ? timeOf(Date.now()) : cleanTime(time) || (date === todayISO() ? timeOf(Date.now()) : DEFAULT_TIME)
     const commit = () => {
       update(s => {
-        if (editing) editWeighIn(s, edit.d, edit.id, { d: date, at, w: n, metrics })
-        else addWeighIn(s, { d: date, at, w: n, metrics })
+        if (editing) editWeighIn(s, edit.d, edit.id, { d: date, at, w: n, metrics: toStore })
+        else addWeighIn(s, { d: date, at, w: n, metrics: toStore })
       })
       close()
       if (onDone) onDone(n); else toast(editing ? t('Weigh-in updated') : t('Weight saved'))
@@ -498,7 +498,7 @@ function BwSheet({ required, onDone, close, initial, edit }) {
           </label>
         </div>}
     <WeightInput value={v} setValue={setV} unit={unit} />
-    {!required && <WeightMetrics values={metrics} setValues={setMetrics} />}
+    {!required && <WeightMetrics values={metrics} setValues={setMetrics} unit={unit} />}
     <div style={{ height: 14 }} />
     <Button variant="primary" onClick={save}>{required ? t('Save & start workout') : t('Save')}</Button>
     {required && <>
@@ -554,12 +554,14 @@ function WeighInRow({ d, r, unit, confirm = false, dayShown = true }) {
     title: t('Delete weigh-in?'), message: `${[fmtDate(d, true), time].filter(Boolean).join(' · ')} · ${fmtNum(r.w)} ${unit}`,
     confirmText: t('Delete'), danger: true, onConfirm: delEntry,
   })
-  const metricCount = Object.keys(r.metrics || {}).length
-  const detail = metricCount ? ' · ' + t('Advanced metrics') + ' (' + metricCount + ')' : ''
+  // A smart scale's other numbers (#8), the first two of them, so the list says what was measured.
+  const mLine = metricsLine(r.metrics, unit)
+  const detail = mLine ? ' · ' + mLine : ''
   return <div className={'row between bw-row' + (dayShown ? '' : ' bw-sub')} data-reading={r.id}>
     <button type="button" className="bw-when-btn small muted" onClick={() => bwSheet({ edit: { d, id: r.id } })} aria-label={t('Edit weigh-in') + ', ' + whenSaid + ' · ' + srcLine + detail}>
       <span>{when}</span>
-      <span className="bw-src-line" data-src={r.src || 'manual'}><Icon name={src.icon} className={'bw-src' + (src.icon === 'heart' ? '' : ' mute')} />{srcLine}{detail}</span>
+      <span className="bw-src-line" data-src={r.src || 'manual'}><Icon name={src.icon} className={'bw-src' + (src.icon === 'heart' ? '' : ' mute')} />{srcLine}</span>
+      {mLine && <span className="bw-metric-line">{mLine}</span>}
     </button>
     <span className="row" style={{ gap: 12 }}><b>{fmtNum(r.w)} {unit}</b>
       <button className="iconbtn" data-tour="weighin-del" style={{ width: 32, height: 30, borderRadius: 8, fontSize: 'var(--fs-subhead)', color: 'var(--red)' }} onClick={confirm ? ask : delEntry} aria-label={t('Delete weigh-in') + ', ' + whenSaid}><Icon name="trash" /></button></span>

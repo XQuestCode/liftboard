@@ -6569,5 +6569,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Du hast sie schnell eingetragen, deshalb liegen die Zeiten dicht beieinander. Gleichmäßig von {0} bis {1} verteilen?",
   "Spread them out": "Verteilen",
   "Easier to read back later": "Später leichter nachzulesen",
-  "Keep the times as logged": "Zeiten so lassen"
+  "Keep the times as logged": "Zeiten so lassen",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Muskeln",
+  "Visceral": "Viszeral",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Von einer smarten Waage: Trage nur ein, was sie angezeigt hat. Leere Felder bleiben leer.",
+  "{0} should be between {1} and {2}.": "{0} sollte zwischen {1} und {2} liegen.",
+  "+{0} more": "+{0} weitere"
 }

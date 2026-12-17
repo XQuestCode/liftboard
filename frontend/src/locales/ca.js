@@ -6578,5 +6578,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Les has registrat de pressa, així que les hores han quedat amuntegades. Les repartim de manera uniforme de {0} a {1}?",
   "Spread them out": "Reparteix-les",
   "Easier to read back later": "Més fàcil de revisar després",
-  "Keep the times as logged": "Mantén les hores registrades"
+  "Keep the times as logged": "Mantén les hores registrades",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Múscul",
+  "Visceral": "Visceral",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "D'una bàscula intel·ligent: omple només el que ha mostrat. Els camps buits es queden buits.",
+  "{0} should be between {1} and {2}.": "{0} ha d'estar entre {1} i {2}.",
+  "+{0} more": "+{0} més"
 }

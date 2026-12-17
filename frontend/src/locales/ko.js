@@ -6549,5 +6549,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "빠르게 기록해서 시간이 몰려 있어요. {0}부터 {1}까지 고르게 나눌까요?",
   "Spread them out": "고르게 나누기",
   "Easier to read back later": "나중에 다시 보기 쉬워요",
-  "Keep the times as logged": "기록한 시간 그대로 두기"
+  "Keep the times as logged": "기록한 시간 그대로 두기",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "근육",
+  "Visceral": "내장지방",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "스마트 체중계에서: 표시된 값만 입력하세요. 빈 칸은 비워 둡니다.",
+  "{0} should be between {1} and {2}.": "{0}은(는) {1}에서 {2} 사이여야 합니다.",
+  "+{0} more": "+{0}개 더"
 }

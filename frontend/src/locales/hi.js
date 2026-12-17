@@ -6549,5 +6549,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "तुमने इन्हें जल्दी-जल्दी दर्ज किया, इसलिए इनके समय एक साथ सिमट गए हैं। इन्हें {0} से {1} तक बराबर फैला दें?",
   "Spread them out": "फैला दो",
   "Easier to read back later": "बाद में देखना आसान",
-  "Keep the times as logged": "समय वैसे ही रखो"
+  "Keep the times as logged": "समय वैसे ही रखो",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "मांसपेशी",
+  "Visceral": "विसरल",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "स्मार्ट स्केल से: सिर्फ़ वही भरें जो उसने दिखाया। खाली फ़ील्ड खाली रहेंगे।",
+  "{0} should be between {1} and {2}.": "{0} {1} और {2} के बीच होना चाहिए।",
+  "+{0} more": "+{0} और"
 }

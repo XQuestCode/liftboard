@@ -4943,7 +4943,13 @@ export const PT_BR_OVERRIDES = {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Você registrou rápido, então os horários ficaram amontoados. Distribuir de forma igual das {0} às {1}?",
   "Spread them out": "Distribuir",
   "Easier to read back later": "Mais fácil de rever depois",
-  "Keep the times as logged": "Manter os horários registrados"
+  "Keep the times as logged": "Manter os horários registrados",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Músculo",
+  "Visceral": "Visceral",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "De uma balança inteligente: preencha só o que ela mostrou. Campos vazios continuam vazios.",
+  "{0} should be between {1} and {2}.": "{0} deve ficar entre {1} e {2}.",
+  "+{0} more": "+{0} a mais"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

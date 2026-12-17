@@ -6549,5 +6549,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Bunları hızlıca girdin, bu yüzden saatleri üst üste yığıldı. {0} ile {1} arasına eşit şekilde yayılsın mı?",
   "Spread them out": "Yay",
   "Easier to read back later": "Sonra okuması daha kolay",
-  "Keep the times as logged": "Saatleri girildiği gibi bırak"
+  "Keep the times as logged": "Saatleri girildiği gibi bırak",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Kas",
+  "Visceral": "İç yağ",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Akıllı tartıdan: yalnızca gösterdiğini doldurun. Boş alanlar boş kalır.",
+  "{0} should be between {1} and {2}.": "{0}, {1} ile {2} arasında olmalı.",
+  "+{0} more": "+{0} daha"
 }

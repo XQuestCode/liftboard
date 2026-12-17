@@ -6515,5 +6515,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Bạn ghi các hiệp này khá nhanh nên giờ bị dồn lại. Rải đều từ {0} đến {1} nhé?",
   "Spread them out": "Rải đều",
   "Easier to read back later": "Dễ xem lại sau này",
-  "Keep the times as logged": "Giữ nguyên giờ đã ghi"
+  "Keep the times as logged": "Giữ nguyên giờ đã ghi",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Cơ",
+  "Visceral": "Nội tạng",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Từ cân thông minh: chỉ điền những gì cân hiển thị. Ô trống vẫn để trống.",
+  "{0} should be between {1} and {2}.": "{0} nên nằm trong khoảng {1} đến {2}.",
+  "+{0} more": "+{0} mục khác"
 };

@@ -6552,5 +6552,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Gyorsan rögzítetted őket, ezért az időpontjaik összetorlódtak. Egyenletesen szétosszuk őket {0} és {1} között?",
   "Spread them out": "Szétosztás",
   "Easier to read back later": "Később könnyebb visszanézni",
-  "Keep the times as logged": "Időpontok maradjanak"
+  "Keep the times as logged": "Időpontok maradjanak",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Izom",
+  "Visceral": "Zsigeri",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Okosmérlegről: csak azt töltsd ki, amit mutatott. Az üres mezők üresek maradnak.",
+  "{0} should be between {1} and {2}.": "{0} értéke {1} és {2} között legyen.",
+  "+{0} more": "+{0} további"
 }

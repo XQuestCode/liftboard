@@ -6515,5 +6515,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "این‌ها را سریع ثبت کردی، برای همین زمان‌هایشان به هم چسبیده‌اند. به‌طور یکنواخت از {0} تا {1} پخش شوند؟",
   "Spread them out": "پخششان کن",
   "Easier to read back later": "بعداً راحت‌تر مرور می‌شود",
-  "Keep the times as logged": "زمان‌ها همان‌طور که ثبت شده بمانند"
+  "Keep the times as logged": "زمان‌ها همان‌طور که ثبت شده بمانند",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "عضله",
+  "Visceral": "احشایی",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "از ترازوی هوشمند: فقط چیزی را که نشان داد وارد کنید. فیلدهای خالی خالی می‌مانند.",
+  "{0} should be between {1} and {2}.": "{0} باید بین {1} و {2} باشد.",
+  "+{0} more": "+{0} مورد دیگر"
 }

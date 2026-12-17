@@ -6456,5 +6456,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "רשמת אותם מהר, אז השעות שלהם צפופות. לפזר אותם באופן שווה מ־{0} עד {1}?",
   "Spread them out": "לפזר אותם",
   "Easier to read back later": "קל יותר לעבור על זה אחר כך",
-  "Keep the times as logged": "להשאיר את השעות כפי שנרשמו"
+  "Keep the times as logged": "להשאיר את השעות כפי שנרשמו",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "שריר",
+  "Visceral": "ויסצרלי",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "ממשקל חכם: מלאו רק את מה שהוא הציג. שדות ריקים יישארו ריקים.",
+  "{0} should be between {1} and {2}.": "{0} צריך להיות בין {1} ל-{2}.",
+  "+{0} more": "+{0} נוספים"
 }

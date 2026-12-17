@@ -6456,5 +6456,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Kirjasit nämä nopeasti, joten niiden ajat ovat kasautuneet. Levitetäänkö ne tasaisesti välille {0}–{1}?",
   "Spread them out": "Levitä ne",
   "Easier to read back later": "Helpompi lukea myöhemmin",
-  "Keep the times as logged": "Pidä ajat kuten kirjattu"
+  "Keep the times as logged": "Pidä ajat kuten kirjattu",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Lihas",
+  "Visceral": "Viskeraalinen",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Älyvaa'asta: täytä vain se, mitä se näytti. Tyhjät kentät jäävät tyhjiksi.",
+  "{0} should be between {1} and {2}.": "Arvon {0} pitäisi olla välillä {1}–{2}.",
+  "+{0} more": "+{0} lisää"
 }

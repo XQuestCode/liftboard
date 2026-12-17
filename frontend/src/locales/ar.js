@@ -6604,5 +6604,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "سجّلت هذه المجموعات بسرعة، لذا أوقاتها متقاربة جدًا. هل توزّعها بالتساوي من {0} إلى {1}؟",
   "Spread them out": "وزّعها",
   "Easier to read back later": "أسهل للمراجعة لاحقًا",
-  "Keep the times as logged": "أبقِ الأوقات كما سُجّلت"
+  "Keep the times as logged": "أبقِ الأوقات كما سُجّلت",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "العضلات",
+  "Visceral": "الحشوية",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "من ميزان ذكي: املأ فقط ما أظهره. الحقول الفارغة تبقى فارغة.",
+  "{0} should be between {1} and {2}.": "يجب أن تكون قيمة {0} بين {1} و{2}.",
+  "+{0} more": "+{0} أخرى"
 }

@@ -6628,5 +6628,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "তুমি এগুলো দ্রুত লগ করেছ, তাই সময়গুলো একসাথে জমে আছে। {0} থেকে {1} পর্যন্ত সমানভাবে ছড়িয়ে দেবে?",
   "Spread them out": "ছড়িয়ে দাও",
   "Easier to read back later": "পরে দেখতে সুবিধা হবে",
-  "Keep the times as logged": "লগ করা সময়ই রাখো"
+  "Keep the times as logged": "লগ করা সময়ই রাখো",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "পেশি",
+  "Visceral": "ভিসেরাল",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "স্মার্ট স্কেল থেকে: শুধু যা দেখিয়েছে তা-ই পূরণ করুন। খালি ঘর খালিই থাকবে।",
+  "{0} should be between {1} and {2}.": "{0} {1} থেকে {2}-এর মধ্যে হওয়া উচিত।",
+  "+{0} more": "+আরও {0}টি"
 }

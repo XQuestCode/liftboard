@@ -160,3 +160,25 @@ describe('advanced metrics', () => {
     expect(readingsOf(dayOf(todayISO()))[0].metrics).toEqual({ muscleMass: 45 })
   })
 })
+
+describe('advanced metrics in pounds', () => {
+  it('takes masses in lb, stores kg, says the range in lb and shows the values in the list', () => {
+    useStore.setState({ S: { ...S(), unit: 'lb', bodyweight: [] } })
+    bwSheet()
+    const log = mountTopSheet()
+    expect(log.querySelector('.bw-metrics').textContent).toContain('lb')
+    const inputs = log.querySelectorAll('.bw-metrics input')
+    setValue(inputs[1], '900')
+    act(() => button(log, 'Save').click())
+    expect(useUI.getState().toastMsg).toBe('Muscle mass should be between 22 lb and 440.9 lb.')
+    setValue(inputs[0], '18.2')
+    setValue(inputs[1], '124.1')
+    act(() => button(log, 'Save').click())
+    const [reading] = readingsOf(dayOf(todayISO()))
+    expect(reading.metrics).toEqual({ bodyFat: 18.2, muscleMass: 56.29 })
+    bwSheet()
+    const again = mountTopSheet()
+    expect(again.querySelector('.bw-metric-line').textContent).toBe('Fat 18.2% · Muscle 124.1 lb')
+  })
+})
+

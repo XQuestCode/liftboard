@@ -6560,5 +6560,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "คุณบันทึกเร็ว เวลาจึงกระจุกอยู่ด้วยกัน กระจายให้เท่าๆ กันตั้งแต่ {0} ถึง {1} ไหม?",
   "Spread them out": "กระจายเลย",
   "Easier to read back later": "ย้อนดูทีหลังได้ง่ายขึ้น",
-  "Keep the times as logged": "ใช้เวลาตามที่บันทึกไว้"
+  "Keep the times as logged": "ใช้เวลาตามที่บันทึกไว้",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "กล้ามเนื้อ",
+  "Visceral": "ไขมันช่องท้อง",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "จากเครื่องชั่งอัจฉริยะ: กรอกเฉพาะค่าที่แสดง ช่องว่างจะยังว่างอยู่",
+  "{0} should be between {1} and {2}.": "{0} ควรอยู่ระหว่าง {1} ถึง {2}",
+  "+{0} more": "+อีก {0}"
 }

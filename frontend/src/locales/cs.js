@@ -6515,5 +6515,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Zapsal jsi je rychle, takže jejich časy jsou nahuštěné u sebe. Rozložit je rovnoměrně od {0} do {1}?",
   "Spread them out": "Rozložit",
   "Easier to read back later": "Snazší pro pozdější prohlížení",
-  "Keep the times as logged": "Nechat časy, jak jsou"
+  "Keep the times as logged": "Nechat časy, jak jsou",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Svaly",
+  "Visceral": "Viscerální",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Z chytré váhy: vyplňte jen to, co ukázala. Prázdná pole zůstanou prázdná.",
+  "{0} should be between {1} and {2}.": "{0} by měl být mezi {1} a {2}.",
+  "+{0} more": "+{0} další"
 }

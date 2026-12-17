@@ -6514,5 +6514,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Kamu mencatatnya dengan cepat, jadi waktunya menumpuk. Sebar merata dari {0} sampai {1}?",
   "Spread them out": "Sebar",
   "Easier to read back later": "Lebih mudah dibaca nanti",
-  "Keep the times as logged": "Biarkan waktu seperti yang dicatat"
+  "Keep the times as logged": "Biarkan waktu seperti yang dicatat",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Otot",
+  "Visceral": "Viseral",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Dari timbangan pintar: isi hanya yang ditampilkannya. Kolom kosong tetap kosong.",
+  "{0} should be between {1} and {2}.": "{0} harus antara {1} dan {2}.",
+  "+{0} more": "+{0} lagi"
 };

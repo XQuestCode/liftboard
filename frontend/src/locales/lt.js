@@ -6545,5 +6545,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Įrašei jas greitai, todėl jų laikai susigrūdę. Paskirstyti tolygiai nuo {0} iki {1}?",
   "Spread them out": "Paskirstyti",
   "Easier to read back later": "Vėliau lengviau peržiūrėti",
-  "Keep the times as logged": "Palikti laikus kaip įrašyta"
+  "Keep the times as logged": "Palikti laikus kaip įrašyta",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Raumenys",
+  "Visceral": "Visceriniai",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Iš išmaniųjų svarstyklių: įrašykite tik tai, ką jos parodė. Tušti laukai lieka tušti.",
+  "{0} should be between {1} and {2}.": "{0} turėtų būti tarp {1} ir {2}.",
+  "+{0} more": "+dar {0}"
 }

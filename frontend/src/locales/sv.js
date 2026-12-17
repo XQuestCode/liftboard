@@ -6596,5 +6596,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "Du loggade dem snabbt, så tiderna ligger tätt ihop. Fördela dem jämnt från {0} till {1}?",
   "Spread them out": "Fördela dem",
   "Easier to read back later": "Lättare att läsa i efterhand",
-  "Keep the times as logged": "Behåll tiderna som loggade"
+  "Keep the times as logged": "Behåll tiderna som loggade",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "Muskler",
+  "Visceral": "Visceralt",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "Från en smart våg: fyll bara i det den visade. Tomma fält förblir tomma.",
+  "{0} should be between {1} and {2}.": "{0} ska vara mellan {1} och {2}.",
+  "+{0} more": "+{0} till"
 }

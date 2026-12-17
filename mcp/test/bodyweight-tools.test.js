@@ -42,6 +42,17 @@ describe('log_bodyweight (#1736)', () => {
     expect(now.weigh_in.time).toBe('07:30')
   })
 
+  test('a smart scale\'s other numbers ride along, masses in the said unit, merged into a later correction', async () => {
+    const { s, env, fetchImpl } = stub({ unit: 'kg', bodyweight: [] })
+    const r = await logBodyweight.handler({ weight: 172.8, unit: 'lb', time: '07:10', metrics: { bodyFat: 18.2, muscleMass: 124.1 } }, { env, fetchImpl })
+    expect(r.weigh_in.metrics).toEqual({ bodyFat: 18.2, muscleMass: 56.29 })
+    const more = await logBodyweight.handler({ weight: 78.4, time: '07:10', metrics: { bmr: 1712 } }, { env, fetchImpl })
+    expect(more.weigh_in.metrics).toEqual({ bodyFat: 18.2, muscleMass: 56.29, bmr: 1712 })
+    const bad = await logBodyweight.handler({ weight: 78.4, metrics: { bodyFat: 182 } }, { env, fetchImpl })
+    expect(bad.problems[0]).toEqual({ field: 'metrics.bodyFat', problem: 'between 2% and 75%' })
+    expect(s.puts).toHaveLength(2)
+  })
+
   test('in the profile\'s unit, and an earlier day at its first weigh-in\'s time', () => {
     const S = { unit: 'kg', bodyweight: [{ d: '2026-12-01', w: 80, t: 1, ins: [{ id: 'a', at: '06:45', w: 80, t: 1 }] }] }
     const out = addBodyweight(S, { weight: 176, unit: 'lb', date: '2026-12-01' }, NOW)

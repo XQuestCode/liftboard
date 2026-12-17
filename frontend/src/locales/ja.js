@@ -6481,5 +6481,11 @@ export default {
   "You logged these quickly, so their times are bunched together. Space them evenly from {0} to {1}?": "すばやく記録したので、時刻が詰まっています。{0}から{1}まで均等に分散しますか？",
   "Spread them out": "分散する",
   "Easier to read back later": "あとで見返しやすくなります",
-  "Keep the times as logged": "記録した時刻のままにする"
+  "Keep the times as logged": "記録した時刻のままにする",
+  // --- xquest: Liftboard strings (weigh-in scale metrics), 2026-12-16 ---
+  "Muscle": "筋肉",
+  "Visceral": "内臓脂肪",
+  "From a smart scale: fill only what it showed. Empty fields stay empty.": "スマート体重計から：表示された項目だけ入力してください。空欄は空欄のままです。",
+  "{0} should be between {1} and {2}.": "{0}は{1}〜{2}の範囲で入力してください。",
+  "+{0} more": "+{0}件"
 }
