@@ -89,9 +89,10 @@ describe('viewport guard', () => {
 
   it('fires when the keyboard has just closed, again after its animation, and on focusout', async () => {
     vi.useFakeTimers()
-    const w = fakeWindow({ vvHeight: 480 })
+    const w = fakeWindow({ vvHeight: 480, active: { tagName: 'INPUT' } })   // a keyboard is up for a field
     const off = installViewportGuard(w)
-    // keyboard closes but iOS leaves the offset behind
+    // keyboard closes, the field lets go, but iOS leaves the offset behind
+    w.document.activeElement = null
     w.visualViewport.height = 800; w.visualViewport.offsetTop = 190
     w.fire(w.visualViewport, 'resize')
     expect(w.scrollTo).toHaveBeenCalledTimes(1)
@@ -114,5 +115,32 @@ describe('viewport guard', () => {
     w.fire(w.visualViewport, 'scroll')
     expect(w.scrollTo).not.toHaveBeenCalled()
     expect(typeof installViewportGuard({ visualViewport: null, document: {} })).toBe('function')
+  })
+
+  it('xquest: a keyboard whose closing resize was missed does not leave every later scroll ignored', () => {
+    vi.useFakeTimers()
+    const input = { tagName: 'INPUT' }
+    const w = fakeWindow({ vvHeight: 480, active: input })
+    installViewportGuard(w)
+    // The field went away with its sheet (no focusout) and the keyboard closed without a final
+    // resize: the page is left displaced, the tab bar mid-screen.
+    w.document.activeElement = null
+    w.visualViewport.height = 800; w.visualViewport.offsetTop = 190
+    w.fire(w.visualViewport, 'scroll')
+    expect(w.scrollTo).toHaveBeenCalled()
+    vi.useRealTimers()
+  })
+
+  it('xquest: coming back to the app realigns a page left displaced meanwhile', () => {
+    vi.useFakeTimers()
+    const w = fakeWindow({ offsetTop: 190 })
+    installViewportGuard(w)
+    w.document.visibilityState = 'hidden'
+    w.fire(w.document, 'visibilitychange')
+    expect(w.scrollTo).not.toHaveBeenCalled()
+    w.document.visibilityState = 'visible'
+    w.fire(w.document, 'visibilitychange')
+    expect(w.scrollTo).toHaveBeenCalledTimes(1)
+    vi.useRealTimers()
   })
 })
