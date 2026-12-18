@@ -150,8 +150,8 @@ server {
     # host's root, under BASE_PATH also with the prefix inserted after the document's name
     # (/.well-known/oauth-authorization-server/gym) or below the prefix (/gym/.well-known/...,
     # which the map takes the prefix off). Only these documents, proxied to the api, which answers
-    # 404 unless MCP=on.
-    location ~ ^(\Q${BASE_PATH}\E)?/\.well-known/(oauth-authorization-server|oauth-protected-resource|openid-configuration)(\Q${BASE_PATH}\E)?(/mcp)?$ {
+    # 404 unless MCP=on. xquest: also webauthn, the passkey related-origins list (api ALT_ORIGINS).
+    location ~ ^(\Q${BASE_PATH}\E)?/\.well-known/(oauth-authorization-server|oauth-protected-resource|openid-configuration|webauthn)(\Q${BASE_PATH}\E)?(/mcp)?$ {
         resolver ${RESOLVER} valid=10s ipv6=off;
         set $api_upstream http://${BACKEND}:${PORT};
         proxy_pass $api_upstream$api_request_uri;
