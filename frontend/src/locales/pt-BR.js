@@ -4993,7 +4993,11 @@ export const PT_BR_OVERRIDES = {
 
   "{0} per side ({1} with plates)": "{0} por lado ({1} com anilhas)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} por lado ({1} com anilhas) em uma barra de {2}",
-  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} também fica sabendo quem você é: seu nome e, se você tiver um aqui, seu endereço de e-mail."
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} também fica sabendo quem você é: seu nome e, se você tiver um aqui, seu endereço de e-mail.",
+  "We have moved!": "Mudamos de endereço!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "O Liftboard agora mora em {0}. Entre lá uma vez; sua chave de acesso e tudo o que você registrou vêm junto.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Instalou no celular? Adicione de novo à tela inicial a partir do novo endereço.",
+  "Go to {0}": "Ir para {0}"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

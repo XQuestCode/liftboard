@@ -6604,4 +6604,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} на сторону ({1} блинами)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} блинами) на грифе {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} также узнает, кто вы: ваше имя и, если он у вас здесь есть, адрес электронной почты.",
+  "We have moved!": "Мы переехали!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard теперь живёт на {0}. Войдите там один раз — ваш ключ доступа и всё, что вы записали, переедут с вами.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Установили на телефон? Добавьте его на главный экран заново с нового адреса.",
+  "Go to {0}": "Перейти на {0}",
 }

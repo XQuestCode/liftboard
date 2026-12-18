@@ -6600,4 +6600,8 @@ export default {
   "{0} per side ({1} with plates)": "Taraf başına {0} (plakalarla {1})",
   "{0} per side ({1} with plates) on a {2} bar": "Taraf başına {0} (plakalarla {1}), {2} bar üzerinde",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} kim olduğunu da öğrenir: adını ve burada varsa e-posta adresini.",
+  "We have moved!": "Taşındık!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard artık {0} adresinde. Orada bir kez giriş yap; geçiş anahtarın ve kaydettiğin her şey seninle gelir.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Telefonuna yükledin mi? Yeni adresten ana ekrana yeniden ekle.",
+  "Go to {0}": "{0} adresine git",
 }

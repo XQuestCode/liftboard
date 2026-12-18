@@ -2692,6 +2692,8 @@ const routes = {
     // that has no Coach. The key's absence is that answer.
     json(res, 200, {
       invite_only: INVITE_ONLY, allow_guest: ALLOW_GUEST,
+      // xquest: after a move (ALT_ORIGINS) the app at an old address says where it lives now.
+      ...(ALT_ORIGINS.length ? { moved: { to: ORIGINS[0], from: ALT_ORIGINS } } : {}),
       // Whether this request came with a session GET /api/me would accept (the same check). The
       // cookie is HttpOnly, so the app cannot look for itself: a guest's every start asked
       // /api/me only to be told 401, which browsers print in the console as an error. With a

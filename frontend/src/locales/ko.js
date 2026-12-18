@@ -6600,4 +6600,8 @@ export default {
   "{0} per side ({1} with plates)": "한쪽당 {0} (원판으로 {1})",
   "{0} per side ({1} with plates) on a {2} bar": "한쪽당 {0} (원판으로 {1}), {2} 바 기준",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0}은(는) 당신이 누구인지도 알게 됩니다: 이름, 그리고 여기에 있다면 이메일 주소.",
+  "We have moved!": "이사했어요!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard는 이제 {0}에 있습니다. 그곳에서 한 번 로그인하세요. 패스키와 기록한 모든 것이 함께 옵니다.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "휴대폰에 설치하셨나요? 새 주소에서 홈 화면에 다시 추가하세요.",
+  "Go to {0}": "{0}(으)로 이동",
 }

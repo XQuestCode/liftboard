@@ -6600,4 +6600,8 @@ export default {
   "{0} per side ({1} with plates)": "प्रति तरफ़ {0} (प्लेटों से {1})",
   "{0} per side ({1} with plates) on a {2} bar": "प्रति तरफ़ {0} (प्लेटों से {1}) {2} बार पर",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} यह भी जान लेगा कि आप कौन हैं: आपका नाम, और यहाँ हो तो आपका ई-मेल पता।",
+  "We have moved!": "हम नए पते पर आ गए हैं!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard अब {0} पर है। वहाँ एक बार साइन इन करें; आपकी पासकी और जो कुछ आपने लॉग किया, सब साथ आता है।",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "फ़ोन पर इंस्टॉल किया है? नए पते से इसे फिर से होम स्क्रीन पर जोड़ें।",
+  "Go to {0}": "{0} पर जाएँ",
 }

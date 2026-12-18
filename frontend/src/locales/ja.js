@@ -6532,4 +6532,8 @@ export default {
   "{0} per side ({1} with plates)": "片側{0}（プレートで{1}）",
   "{0} per side ({1} with plates) on a {2} bar": "片側{0}（プレートで{1}）、{2}のバー",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} はあなたが誰かも知ります。名前と、ここに登録していればメールアドレスです。",
+  "We have moved!": "引っ越しました！",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard は {0} に移りました。一度そこでサインインしてください。パスキーも記録もそのまま使えます。",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "スマホにインストール済みですか？新しいアドレスからもう一度ホーム画面に追加してください。",
+  "Go to {0}": "{0} へ",
 }

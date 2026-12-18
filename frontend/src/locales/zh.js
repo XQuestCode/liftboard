@@ -6600,4 +6600,8 @@ export default {
   "{0} per side ({1} with plates)": "每侧 {0}（杠片 {1}）",
   "{0} per side ({1} with plates) on a {2} bar": "每侧 {0}（杠片 {1}），{2} 杠",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} 还会知道你是谁：你的名字，以及你在这里留有的电子邮件地址。",
+  "We have moved!": "我们搬家了！",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard 现在在 {0}。在那里登录一次，你的通行密钥和所有记录都会跟过去。",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "装在手机上了吗？请从新网址重新添加到主屏幕。",
+  "Go to {0}": "前往 {0}",
 }

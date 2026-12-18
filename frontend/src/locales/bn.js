@@ -6679,4 +6679,8 @@ export default {
   "{0} per side ({1} with plates)": "প্রতি পাশে {0} (প্লেটে {1})",
   "{0} per side ({1} with plates) on a {2} bar": "প্রতি পাশে {0} (প্লেটে {1}) {2} বারে",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} আপনি কে তাও জানবে: আপনার নাম, এবং এখানে থাকলে আপনার ই-মেইল ঠিকানা।",
+  "We have moved!": "আমরা ঠিকানা বদলেছি!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard এখন {0}-এ। সেখানে একবার সাইন ইন করুন; আপনার পাসকি আর যা কিছু লগ করেছেন সব সঙ্গে আসবে।",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "ফোনে ইনস্টল করেছেন? নতুন ঠিকানা থেকে আবার হোম স্ক্রিনে যোগ করুন।",
+  "Go to {0}": "{0}-এ যান",
 }

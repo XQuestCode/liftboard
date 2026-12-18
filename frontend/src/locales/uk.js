@@ -6597,4 +6597,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} на сторону ({1} млинцями)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} млинцями) на грифі {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} також дізнається, хто ви: ваше ім’я та, якщо вона тут є, адресу електронної пошти.",
+  "We have moved!": "Ми переїхали!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard тепер живе на {0}. Увійдіть там один раз — ваш ключ доступу і все, що ви записали, переїдуть разом з вами.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Встановили на телефон? Додайте його на головний екран знову з нової адреси.",
+  "Go to {0}": "Перейти на {0}",
 }

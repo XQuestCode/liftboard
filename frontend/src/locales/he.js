@@ -6507,4 +6507,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} לכל צד ({1} עם משקולות)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} לכל צד ({1} עם משקולות) על מוט של {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} גם ידע מי את/ה: השם שלך, וכתובת הדוא״ל שלך אם יש לך כאן.",
+  "We have moved!": "עברנו דירה!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard נמצא עכשיו ב-{0}. התחברו שם פעם אחת; מפתח הגישה וכל מה שרשמתם עוברים איתכם.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "התקנתם בטלפון? הוסיפו שוב למסך הבית מהכתובת החדשה.",
+  "Go to {0}": "מעבר אל {0}",
 }

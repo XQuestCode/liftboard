@@ -6603,4 +6603,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} oldalanként ({1} tárcsákkal)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} oldalanként ({1} tárcsákkal) {2} rúdon",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} azt is megtudja, ki vagy: a nevedet, és ha van itt, az e-mail-címedet.",
+  "We have moved!": "Elköltöztünk!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "A Liftboard mostantól itt lakik: {0}. Jelentkezz be ott egyszer; az azonosítókulcsod és minden, amit rögzítettél, jön veled.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Telepítetted a telefonodra? Add hozzá újra a kezdőképernyőhöz az új címről.",
+  "Go to {0}": "Irány: {0}",
 }

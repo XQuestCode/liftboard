@@ -6655,4 +6655,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} لكل جانب ({1} بالأقراص)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} لكل جانب ({1} بالأقراص) على قضيب {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "يعرف {0} أيضًا من أنت: اسمك، وبريدك الإلكتروني إن كان لديك واحد هنا.",
+  "We have moved!": "لقد انتقلنا!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "يعيش Liftboard الآن على {0}. سجّل الدخول هناك مرة واحدة؛ مفتاح المرور وكل ما سجّلته ينتقلان معك.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "هل ثبّتّه على هاتفك؟ أضفه إلى الشاشة الرئيسية مرة أخرى من العنوان الجديد.",
+  "Go to {0}": "اذهب إلى {0}",
 }

@@ -6540,4 +6540,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} pr. side ({1} med skiver)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} pr. side ({1} med skiver) på en {2} stang",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} får også at vide, hvem du er: dit navn og din e-mailadresse, hvis du har en her.",
+  "We have moved!": "Vi er flyttet!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard bor nu på {0}. Log ind der én gang; din adgangsnøgle og alt, du har logget, følger med.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Har du installeret den på din telefon? Føj den til hjemmeskærmen igen fra den nye adresse.",
+  "Go to {0}": "Gå til {0}",
 }

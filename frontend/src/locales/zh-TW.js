@@ -6593,4 +6593,8 @@ export default {
   "{0} per side ({1} with plates)": "單側 {0}（槓片 {1}）",
   "{0} per side ({1} with plates) on a {2} bar": "單側 {0}（槓片 {1}），{2} 槓",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} 也會知道你是誰：你的名字，以及你在這裡有的電子郵件地址。",
+  "We have moved!": "我們搬家了！",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard 現在在 {0}。在那裡登入一次，你的通行金鑰和所有紀錄都會跟著過去。",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "裝在手機上了嗎？請從新網址再加入主畫面一次。",
+  "Go to {0}": "前往 {0}",
 }

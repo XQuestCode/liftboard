@@ -6611,4 +6611,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} ต่อข้าง ({1} ด้วยแผ่นน้ำหนัก)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} ต่อข้าง ({1} ด้วยแผ่นน้ำหนัก) บนบาร์ {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} จะรู้ด้วยว่าคุณเป็นใคร: ชื่อของคุณ และอีเมลของคุณถ้าคุณมีที่นี่",
+  "We have moved!": "เราย้ายบ้านแล้ว!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "ตอนนี้ Liftboard อยู่ที่ {0} ลงชื่อเข้าใช้ที่นั่นครั้งเดียว พาสคีย์และทุกอย่างที่คุณบันทึกไว้จะตามไปด้วย",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "ติดตั้งไว้บนมือถือหรือเปล่า? เพิ่มลงหน้าจอหลักอีกครั้งจากที่อยู่ใหม่",
+  "Go to {0}": "ไปที่ {0}",
 }

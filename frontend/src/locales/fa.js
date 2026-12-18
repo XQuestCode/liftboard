@@ -6566,4 +6566,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} در هر طرف ({1} با صفحه‌ها)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} در هر طرف ({1} با صفحه‌ها) روی هالتر {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} همچنین می‌فهمد شما کیستید: نامتان، و اگر اینجا دارید، نشانی ایمیلتان.",
+  "We have moved!": "ما جابه‌جا شدیم!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard اکنون در {0} است. یک بار آنجا وارد شوید؛ کلید عبور و هرچه ثبت کرده‌اید همراهتان می‌آید.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "آن را روی گوشی نصب کرده‌اید؟ از نشانی جدید دوباره به صفحه اصلی اضافه کنید.",
+  "Go to {0}": "رفتن به {0}",
 }

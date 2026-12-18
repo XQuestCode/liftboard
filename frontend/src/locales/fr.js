@@ -6600,4 +6600,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} par côté ({1} avec les disques)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} par côté ({1} avec les disques) sur une barre de {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} saura aussi qui vous êtes : votre nom et, si vous en avez une ici, votre adresse e-mail.",
+  "We have moved!": "On a déménagé !",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard vit maintenant sur {0}. Connectez-vous-y une fois ; votre clé d'accès et tout ce que vous avez enregistré vous suivent.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Installé sur votre téléphone ? Ajoutez-le de nouveau à l'écran d'accueil depuis la nouvelle adresse.",
+  "Go to {0}": "Aller sur {0}",
 }

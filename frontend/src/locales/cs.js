@@ -6566,4 +6566,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} na stranu ({1} s kotouči)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} na stranu ({1} s kotouči) na {2} ose",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} se také dozví, kdo jste: vaše jméno a e-mailovou adresu, pokud ji tu máte.",
+  "We have moved!": "Přestěhovali jsme se!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard teď najdete na {0}. Jednou se tam přihlaste; váš přístupový klíč i vše, co jste zapsali, jde s vámi.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Máte ho nainstalovaný v telefonu? Přidejte si ho znovu na plochu z nové adresy.",
+  "Go to {0}": "Přejít na {0}",
 }

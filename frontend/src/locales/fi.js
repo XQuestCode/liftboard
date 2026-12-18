@@ -6507,4 +6507,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} / puoli ({1} levyillä)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} / puoli ({1} levyillä) {2} tangolla",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} saa myös tietää, kuka olet: nimesi ja sähköpostiosoitteesi, jos sinulla on sellainen täällä.",
+  "We have moved!": "Olemme muuttaneet!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard asuu nyt osoitteessa {0}. Kirjaudu sinne kerran; pääsyavaimesi ja kaikki kirjaamasi tulevat mukana.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Asensitko sen puhelimeen? Lisää se uudelleen aloitusnäyttöön uudesta osoitteesta.",
+  "Go to {0}": "Siirry: {0}",
 }

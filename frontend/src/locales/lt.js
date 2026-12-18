@@ -6596,4 +6596,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} kiekvienoje pusėje ({1} su diskais)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} kiekvienoje pusėje ({1} su diskais) ant {2} grifo",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} taip pat sužinos, kas esate: jūsų vardą ir el. pašto adresą, jei jį čia turite.",
+  "We have moved!": "Persikėlėme!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard dabar yra {0}. Kartą ten prisijunkite; jūsų prieigos raktas ir viskas, ką įrašėte, keliauja kartu.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Įsidiegėte telefone? Iš naujo adreso vėl pridėkite prie pradžios ekrano.",
+  "Go to {0}": "Eiti į {0}",
 }

@@ -6566,4 +6566,8 @@ export default {
   "{0} per side ({1} with plates)": "{0} mỗi bên ({1} bằng tạ đĩa)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} mỗi bên ({1} bằng tạ đĩa) trên thanh {2}",
   "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} cũng biết bạn là ai: tên của bạn, và địa chỉ email nếu bạn có ở đây.",
+  "We have moved!": "Chúng tôi đã chuyển nhà!",
+  "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard giờ ở {0}. Đăng nhập ở đó một lần; khóa truy cập và mọi thứ bạn đã ghi đều đi theo.",
+  "Installed it on your phone? Add it to your home screen again from the new address.": "Đã cài trên điện thoại? Thêm lại vào màn hình chính từ địa chỉ mới.",
+  "Go to {0}": "Đến {0}",
 };
