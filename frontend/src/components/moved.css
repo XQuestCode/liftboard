@@ -1,7 +1,8 @@
 /* xquest: "We've moved" (components/MovedNotice.jsx) */
 .moved-veil{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .moved-card{background:var(--card,#fff);color:var(--text,#111);border-radius:20px;max-width:380px;width:100%;padding:28px 22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:moved-pop .35s cubic-bezier(.2,1.4,.4,1)}
-.moved-emoji{font-size:48px;line-height:1;margin-bottom:8px}
+.moved-emoji{line-height:1;margin-bottom:8px;color:#e0a800}
+.moved-emoji svg{width:52px;height:52px}
 .moved-card h2{margin:0 0 10px;font-size:24px}
 .moved-card p{margin:0 0 10px;line-height:1.45}
 .moved-card .moved-sub{opacity:.7;font-size:14px}

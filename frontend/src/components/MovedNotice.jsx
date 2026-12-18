@@ -4,6 +4,7 @@
 // old one this says so, once per page load, with a way there. Nothing on any other address.
 import { useEffect, useState } from 'react'
 import { t } from '../lib/i18n.js'
+import Icon from './Icon.jsx'
 import './moved.css'
 
 export function movedTarget(cfg, here) {
@@ -26,7 +27,7 @@ export default function MovedNotice() {
   const go = () => { window.location.href = to + '/' + window.location.hash }
   return <div className="moved-veil" role="dialog" aria-modal="true" aria-labelledby="moved-h">
     <div className="moved-card">
-      <div className="moved-emoji" aria-hidden="true">🎉</div>
+      <div className="moved-emoji" aria-hidden="true"><Icon name="sparkles" /></div>
       <h2 id="moved-h">{t('We have moved!')}</h2>
       <p>{t('Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.', host)}</p>
       <p className="moved-sub">{t('Installed it on your phone? Add it to your home screen again from the new address.')}</p>
