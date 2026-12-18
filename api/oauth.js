@@ -48,7 +48,9 @@ const rsha = v => crypto.createHash('sha256').update('opengym-refresh:' + v).dig
 /** Scope words for the connector, one per category and level: "workouts:view", "plans:apply". */
 export const SCOPES = TOKEN_CATEGORIES.flatMap(c => (c.max === 'apply' ? [`${c.id}:view`, `${c.id}:apply`] : [`${c.id}:view`]));
 /** What the 401 asks for when the assistant asks for nothing: enough to read the training and plan it. */
-export const DEFAULT_SCOPE = 'workouts:view plans:apply bodyweight:view';
+// xquest: every category at its most, the same the approval page preselects: a client that asks for
+// what it is told (ChatGPT) gets every tool from its first listing, not a third of them.
+export const DEFAULT_SCOPE = 'workouts:apply plans:apply bodyweight:apply measurements:apply notes:view nutrition:apply friends:view';
 /* xquest: OpenID Connect on top, for clients that ask for it (ChatGPT ticks "OIDC" by default):
    `openid` adds a signed ID token naming the account, `profile` its name, `email` its e-mail
    address when it has one. They give no access to any data: that is the category scopes alone. */

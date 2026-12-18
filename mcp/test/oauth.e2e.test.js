@@ -107,7 +107,8 @@ describe.skipIf(!HAVE_API)('the connector sign-in with the official MCP client',
     const consent = { Cookie: cookie(), 'Sec-Fetch-Site': 'same-origin', 'Content-Type': 'application/json' }
     const asked = await (await fetch(origin + '/api/oauth/request?id=' + id, { headers: consent })).json()
     expect(asked.assistant).toBe('claude')
-    expect(asked.scopes).toMatchObject({ workouts: 'view', plans: 'apply', bodyweight: 'view' })
+    // xquest: the 401 asks for everything, so every tool is there from the first listing.
+    expect(asked.scopes).toMatchObject({ workouts: 'apply', plans: 'apply', bodyweight: 'apply', measurements: 'apply', notes: 'view', nutrition: 'apply', friends: 'view' })
     const ok = await (await fetch(origin + '/api/oauth/approve', { method: 'POST', headers: consent, body: JSON.stringify({ id, scopes: asked.scopes, days: 0 }) })).json()
     const back = new URL(ok.redirect)
     expect(back.origin + back.pathname).toBe(REDIRECT)
