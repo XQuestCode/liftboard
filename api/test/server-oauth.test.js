@@ -171,3 +171,19 @@ test('approve keeps the pending request on 409 too-many so revoking a token lets
   const tok = await fetch(api + '/api/oauth/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', code, code_verifier: verifier, client_id: reg.client_id, redirect_uri: 'https://claude.ai/api/mcp/auth_callback' }) });
   assert.equal(tok.status, 200);
 });
+
+test('xquest: after a move (ALT_ORIGINS) the old MCP address, the old origin and the old passkeys still work', async t => {
+  const api = await start(t, { MCP: 'on', ORIGIN: 'https://new.example', RP_ID: 'old.example', ALT_ORIGINS: 'https://old.example, not a url' });
+  const reg = await (await fetch(api + '/api/oauth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] }) })).json();
+  const az = resource => fetch(api + '/api/oauth/authorize?' + new URLSearchParams({ client_id: reg.client_id, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', response_type: 'code', code_challenge: 'x'.repeat(43), code_challenge_method: 'S256', resource }), { redirect: 'manual' });
+  for (const r of ['https://new.example/mcp', 'https://old.example/mcp']) assert.match((await az(r)).headers.get('location'), /\/#\/connect\//, r);
+  assert.match((await az('https://elsewhere.example/mcp')).headers.get('location'), /error=invalid_target/);
+  // Passkeys made for old.example may be used at new.example (WebAuthn related origins).
+  const wk = await (await fetch(api + '/.well-known/webauthn')).json();
+  assert.deepEqual(wk, { origins: ['https://new.example'] });
+  // The CSRF check takes a request from the old address too, and still refuses a stranger.
+  const post = origin => fetch(api + '/api/login/options', { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: '{}' });
+  assert.notEqual((await post('https://old.example')).status, 403);
+  assert.notEqual((await post('https://new.example')).status, 403);
+  assert.equal((await post('https://evil.example')).status, 403);
+});

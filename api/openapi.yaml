@@ -4608,6 +4608,16 @@ paths:
         (`offline_access`), revocation and the `iss` response parameter (RFC 9207).
       responses:
         '200': { description: 'Issuer, endpoints, S256, public clients, the scopes.' }
+  /.well-known/webauthn:
+    get:
+      tags: [auth]
+      operationId: getWebauthnRelatedOrigins
+      summary: 'Passkeys: the other addresses allowed to use this RP ID (WebAuthn related origins)'
+      description: >-
+        Liftboard: lists ORIGIN and ALT_ORIGINS apart from the RP ID's own host, so a server that
+        moved to a new domain with RP_ID kept still accepts everyone's passkeys there.
+      responses:
+        '200': { description: '`{ origins: [...] }`' }
   /.well-known/openid-configuration:
     get:
       tags: [mcp]

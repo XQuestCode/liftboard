@@ -87,6 +87,13 @@ const ORIGIN = process.env.ORIGIN || 'http://localhost:8080';
 const BASE_PATH = String(process.env.BASE_PATH || '').trim().replace(/\/+$/, '');
 const APP_BASE = BASE_PATH && !BASE_PATH.startsWith('/') ? '/' + BASE_PATH : BASE_PATH;
 const APP_ORIGIN = ORIGIN.replace(/\/+$/, '') + APP_BASE;
+// xquest: earlier addresses of this server (ALT_ORIGINS, comma-separated), still accepted after a
+// move to a new domain: passkeys made there (with RP_ID kept, and /.well-known/webauthn naming the
+// new address), the CSRF check, and the MCP connector's `resource`, so nobody is signed out of
+// anything by the move.
+const ALT_ORIGINS = (process.env.ALT_ORIGINS || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(s => /^https?:\/\/[^/]+$/.test(s));
+const ORIGINS = [ORIGIN.replace(/\/+$/, ''), ...ALT_ORIGINS];
+const WEBAUTHN_ORIGINS = ORIGINS.length > 1 ? ORIGINS : ORIGIN;
 const RP_NAME = process.env.RP_NAME || 'openGym';
 // Admin dashboard (issue): admins are matched by uid (or the admin flag FIRST_USER_ADMIN sets);
 // INVITE_ONLY gates new signups behind a code the admin generates. Off by default, so a fresh
@@ -939,7 +946,7 @@ function csrfOk(req, key) {
   // Browsers put an Origin on every state-changing request and a page cannot suppress it, so the
   // forgery this exists to stop always carries one.
   if (!origin) return true;
-  return originsMatch(origin, ORIGIN);
+  return ORIGINS.some(o => originsMatch(origin, o));   // xquest: ALT_ORIGINS too
 }
 
 /* ---------- challenge store (in-memory, 5 min TTL) ---------- */
@@ -1531,7 +1538,7 @@ async function passkeyStepUp(user, body) {
   if (!cred) return false;
   try {
     const v = await verifyAuthenticationResponse({
-      response: body.credential, expectedChallenge: c.challenge, expectedOrigin: ORIGIN, expectedRPID: RP_ID,
+      response: body.credential, expectedChallenge: c.challenge, expectedOrigin: WEBAUTHN_ORIGINS, expectedRPID: RP_ID,
       requireUserVerification: false,
       credential: { id: cred.id, publicKey: b64uToBuf(cred.publicKey), counter: cred.counter, transports: cred.transports }
     });
@@ -2039,7 +2046,7 @@ async function newPasskey(req, res, c, body, ev, user) {
   let verification;
   try {
     verification = await verifyRegistrationResponse({
-      response: body.credential, expectedChallenge: c.challenge, expectedOrigin: ORIGIN, expectedRPID: RP_ID,
+      response: body.credential, expectedChallenge: c.challenge, expectedOrigin: WEBAUTHN_ORIGINS, expectedRPID: RP_ID,
       requireUserVerification: false
     });
   } catch (e) {
@@ -2488,6 +2495,8 @@ if (TRAINERS) { const offerSweep = setInterval(() => { try { org.expireOffers();
 const OAUTH_ORIGIN = APP_ORIGIN;
 // The address people paste into Claude or ChatGPT; a `resource` parameter has to name it.
 const MCP_RESOURCE = OAUTH_ORIGIN + '/mcp';
+// xquest: the MCP address at an earlier domain (ALT_ORIGINS) still names this server.
+const MCP_RESOURCES = [MCP_RESOURCE, ...ALT_ORIGINS.map(o => o + APP_BASE + '/mcp')];
 const oauthPending = new Map();
 const oauthCodes = new Map();
 // A form body, the way RFC 6749 sends the token request (JSON taken too), at most 16 KB.
@@ -2541,6 +2550,9 @@ function oauthRoutes() {
     'GET /.well-known/openid-configuration': meta,
     'GET /.well-known/oauth-protected-resource': resource,
     'GET /.well-known/oauth-protected-resource/mcp': resource,
+    // xquest: WebAuthn related origins. Served at the RP_ID's own host, it lets the addresses named
+    // here use the passkeys made for RP_ID (a move to a new domain keeps everyone's passkeys).
+    'GET /.well-known/webauthn': (req, res) => json(res, 200, { origins: ORIGINS.filter(o => new URL(o).hostname !== RP_ID) }),
     'POST /api/oauth/register': async (req, res) => {
       if (!oauthBudget(req, res)) return;
       const body = await readBody(req).catch(() => ({}));
@@ -2552,7 +2564,7 @@ function oauthRoutes() {
     'GET /api/oauth/authorize': async (req, res) => {
       if (!oauthBudget(req, res)) return;
       const q = new URL(req.url, 'http://x').searchParams;
-      const opts = { issuer: OAUTH_ORIGIN, resource: MCP_RESOURCE };
+      const opts = { issuer: OAUTH_ORIGIN, resource: MCP_RESOURCES };
       if (oauth.isCimdId(q.get('client_id'))) {
         const c = await oauth.resolveCimd(q.get('client_id'), { lookup: CIMD_LOOKUP });
         if (!c.ok) { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end('openGym could not start this sign-in: ' + c.error); }
@@ -2741,7 +2753,7 @@ const routes = {
       verification = await verifyRegistrationResponse({
         response: body.credential,
         expectedChallenge: c.challenge,
-        expectedOrigin: ORIGIN,
+        expectedOrigin: WEBAUTHN_ORIGINS,
         expectedRPID: RP_ID,
         requireUserVerification: false
       });
@@ -2813,7 +2825,7 @@ const routes = {
       verification = await verifyAuthenticationResponse({
         response: body.credential,
         expectedChallenge: c.challenge,
-        expectedOrigin: ORIGIN,
+        expectedOrigin: WEBAUTHN_ORIGINS,
         expectedRPID: RP_ID,
         requireUserVerification: false,
         credential: {

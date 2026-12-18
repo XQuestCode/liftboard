@@ -218,7 +218,7 @@ function getJson(url, lookup) {
 export function resourceOk(asked, expected) {
   if (!asked || !expected) return true;
   const norm = s => String(s).replace(/\/+$/, '').toLowerCase();
-  return norm(asked) === norm(expected);
+  return (Array.isArray(expected) ? expected : [expected]).some(e => norm(asked) === norm(e));   // xquest: earlier addresses too
 }
 
 /**
