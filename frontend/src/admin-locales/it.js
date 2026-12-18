@@ -306,4 +306,11 @@ export default {
   '{0} item(s) changed': 'Elementi modificati: {0}',
   'A short reason, for the activity log': 'Un breve motivo, per il registro attività', 'reason': 'motivo', 'Cancel': 'Annulla',
   'Analytics': 'Statistiche', 'Growth, active users, retention, AI use, installs': 'Crescita, utenti attivi, fidelizzazione, uso dell’IA, installazioni',   // xquest
+  'Rename {0}': 'Rinomina {0}',   // xquest
+  'For a profile with a password, the new name is also what it signs in with. Its sign-in e-mail keeps working.': 'Per un profilo con password, il nuovo nome è anche quello con cui accede. La sua e-mail di accesso continua a funzionare.',   // xquest
+  'Save name': 'Salva nome',   // xquest
+  'Renamed to {0}': 'Rinominato in {0}',   // xquest
+  'Rename': 'Rinomina',   // xquest
+  'Renamed an account': 'Ha rinominato un account',   // xquest
+  'Changed their name': 'Ha cambiato il proprio nome',   // xquest
 }

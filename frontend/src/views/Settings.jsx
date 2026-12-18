@@ -94,6 +94,7 @@ import { OidcRow } from '../components/OidcAccount.jsx'
 import { DeleteAccountRow } from '../components/DeleteAccount.jsx'
 import { warmupAutoOf } from '../lib/warmup-ramp.js'
 import { MACHINE_EQ, machinesSummary } from '../lib/machine-kinds.js'
+import RenameSheet from '../components/RenameSheet.jsx'   // xquest
 import { Section, Row, SelectRow, Switch, Segmented, Button, TextField, SearchField } from '../components/ui.jsx'
 import LiveWidgetSettings, { LiveWidgetCustomise } from '../components/LiveWidgetSettings.jsx'
 import { liveOff } from '../lib/live-activity.js'
@@ -431,6 +432,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   }
   // Whether any custom exercise has a photo or video: the rows about them only show then.
   const hasMedia = referencedFiles(S).length > 0
+  // xquest: your own name (an e-mail sign-up starts with its address as its name).
+  const renameMe = () => useUI.getState().openSheet(close => <RenameSheet title={t('Your name')} current={user?.name || ''}
+    hint={pwOn ? t('Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.') : t('Shown to your friends and on leaderboards.')}
+    saveLabel={t('Save')} close={close}
+    save={name => api('/api/account/name', { method: 'POST', body: JSON.stringify({ name }) }).then(r => { setUser(r.user); toast(t('Name changed to {0}', r.user.name)) })} />)
   const registerHere = () => useUI.getState().openSheet(close => <RegisterInline close={close} setUser={setUser} pushState={pushState} pullState={pullState} toast={toast} />)
   /* Disconnect (phone), Sign out, Sign out everywhere. None of them wipes this device while the
      server is missing a change: the confirm no longer promises a sync it never checked, and when
@@ -1470,6 +1476,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           {user.admin && <Row icon="crown" iconTint="var(--indigo)" title={t('Admin dashboard')} accessory="chevron" onClick={() => nav('/admin')} />}
           {pageVisible('trainer', ctx) && <Row icon="personCircle" iconTint="var(--acc)" title={t('Trainer & gym')} subtitle={t('Who sees what of your training')} accessory="chevron" onClick={() => nav('/settings/trainer')} />}
           {pageVisible('trainer', ctx) && showsDashboard(config) && <Row icon="clipboard" iconTint="var(--orange)" title={t('Trainer dashboard')} subtitle={t('The people you train, and how they are doing')} accessory="chevron" onClick={() => nav('/trainer')} />}
+          <Row icon="person" iconTint="var(--blue)" title={t('Your name')} subtitle={user.name} accessory="chevron" onClick={renameMe} />{/* xquest */}
           <PasskeysRow state={passkeys.st} changed={credsChanged} />
           <OidcRow state={passkeys.st} changed={credsChanged} />
           <DeviceLinkRow state={passkeys.st} />

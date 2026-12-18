@@ -6600,4 +6600,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard dabar yra {0}. Kartą ten prisijunkite; jūsų prieigos raktas ir viskas, ką įrašėte, keliauja kartu.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Įsidiegėte telefone? Iš naujo adreso vėl pridėkite prie pradžios ekrano.",
   "Go to {0}": "Eiti į {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Rodomas draugams ir lyderių lentelėse. Su slaptažodžiu juo ir prisijungiate; jūsų prisijungimo el. paštas toliau veikia.",
+  "Shown to your friends and on leaderboards.": "Rodomas draugams ir lyderių lentelėse.",
+  "Name changed to {0}": "Vardas pakeistas į {0}",
 }

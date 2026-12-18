@@ -386,6 +386,7 @@ export const SEARCH = [
   { page: 'live', title: 'Pause', icon: 'pause', tint: 'var(--grey)', kw: 'live widget lock screen dynamic island notification buttons pause workout' },
   { page: 'live', title: 'Show a strip in the workout', icon: 'phoneScreen', tint: 'var(--green)', kw: 'live widget lock screen dynamic island notification strip card in app workout' },
   { page: 'account', title: 'Add another device', net: true, icon: 'qr', tint: 'var(--blue)', kw: 'device link code phone computer', when: c => !!c.user && !c.demo },
+  { page: 'account', title: 'Your name', icon: 'person', tint: 'var(--blue)', kw: 'name rename display username change', when: signedInWeb },   // xquest
   { page: 'account', title: 'Pair the mobile app', icon: 'qr', tint: 'var(--blue)', kw: 'pair phone app android iphone', when: signedInWeb },
   { page: 'account', title: 'Password', icon: 'key', tint: 'var(--orange)', kw: 'password login', when: c => signedInWeb(c) && c.pwOn },
   { page: 'account', title: 'Sign out', icon: 'signOut', tint: 'var(--red)', kw: 'log out logout sign out', when: signedInWeb },

@@ -6570,4 +6570,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard giờ ở {0}. Đăng nhập ở đó một lần; khóa truy cập và mọi thứ bạn đã ghi đều đi theo.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Đã cài trên điện thoại? Thêm lại vào màn hình chính từ địa chỉ mới.",
   "Go to {0}": "Đến {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Hiển thị với bạn bè và trên bảng xếp hạng. Có mật khẩu thì bạn cũng đăng nhập bằng tên này; email đăng nhập vẫn dùng được.",
+  "Shown to your friends and on leaderboards.": "Hiển thị với bạn bè và trên bảng xếp hạng.",
+  "Name changed to {0}": "Đã đổi tên thành {0}",
 };

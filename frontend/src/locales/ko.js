@@ -6604,4 +6604,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard는 이제 {0}에 있습니다. 그곳에서 한 번 로그인하세요. 패스키와 기록한 모든 것이 함께 옵니다.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "휴대폰에 설치하셨나요? 새 주소에서 홈 화면에 다시 추가하세요.",
   "Go to {0}": "{0}(으)로 이동",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "친구와 순위표에 표시됩니다. 비밀번호가 있으면 이 이름으로도 로그인하며, 로그인 이메일도 계속 사용할 수 있습니다.",
+  "Shown to your friends and on leaderboards.": "친구와 순위표에 표시됩니다.",
+  "Name changed to {0}": "이름이 {0}(으)로 변경되었습니다",
 }

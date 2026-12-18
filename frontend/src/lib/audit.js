@@ -80,6 +80,8 @@ const LABELS = {
   'auth.proof.fail': 'Confirming a change failed',
   // The password throttle paused an address; `msg` says for what (password, signup).
   'auth.throttled': 'Too many failed attempts from one address',
+  'admin.user.rename': 'Renamed an account',   // xquest
+  'auth.rename': 'Changed their name',   // xquest
   'admin.user.disable': 'Disabled an account',
   'admin.user.enable': 'Re-enabled an account',
   'admin.user.delete': 'Deleted an account',

@@ -6651,4 +6651,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard bor nu på {0}. Logga in där en gång; din nyckel och allt du loggat följer med.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Installerat på telefonen? Lägg till den på hemskärmen igen från den nya adressen.",
   "Go to {0}": "Gå till {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Visas för dina vänner och i topplistor. Med lösenord loggar du också in med det; din inloggningsadress fungerar fortfarande.",
+  "Shown to your friends and on leaderboards.": "Visas för dina vänner och i topplistor.",
+  "Name changed to {0}": "Namnet ändrat till {0}",
 }

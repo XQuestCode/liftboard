@@ -6604,4 +6604,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard vit maintenant sur {0}. Connectez-vous-y une fois ; votre clé d'accès et tout ce que vous avez enregistré vous suivent.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Installé sur votre téléphone ? Ajoutez-le de nouveau à l'écran d'accueil depuis la nouvelle adresse.",
   "Go to {0}": "Aller sur {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Visible par vos amis et dans les classements. Avec un mot de passe, vous vous connectez aussi avec ; votre e-mail de connexion reste valable.",
+  "Shown to your friends and on leaderboards.": "Visible par vos amis et dans les classements.",
+  "Name changed to {0}": "Nom changé en {0}",
 }

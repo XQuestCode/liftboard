@@ -6597,4 +6597,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard 現在在 {0}。在那裡登入一次，你的通行金鑰和所有紀錄都會跟著過去。",
   "Installed it on your phone? Add it to your home screen again from the new address.": "裝在手機上了嗎？請從新網址再加入主畫面一次。",
   "Go to {0}": "前往 {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "朋友和排行榜上會看到這個名字。設有密碼時也用它登入；你的登入電子郵件仍可使用。",
+  "Shown to your friends and on leaderboards.": "朋友和排行榜上會看到這個名字。",
+  "Name changed to {0}": "名字已改為 {0}",
 }

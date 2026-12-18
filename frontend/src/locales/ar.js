@@ -6659,4 +6659,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "يعيش Liftboard الآن على {0}. سجّل الدخول هناك مرة واحدة؛ مفتاح المرور وكل ما سجّلته ينتقلان معك.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "هل ثبّتّه على هاتفك؟ أضفه إلى الشاشة الرئيسية مرة أخرى من العنوان الجديد.",
   "Go to {0}": "اذهب إلى {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "يظهر لأصدقائك وفي لوحات الصدارة. مع كلمة مرور تسجّل الدخول به أيضًا؛ ويبقى بريد تسجيل الدخول صالحًا.",
+  "Shown to your friends and on leaderboards.": "يظهر لأصدقائك وفي لوحات الصدارة.",
+  "Name changed to {0}": "تم تغيير الاسم إلى {0}",
 }

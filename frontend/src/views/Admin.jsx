@@ -15,6 +15,7 @@ import { adminT, adminSentence } from '../lib/admin-i18n.js'
 import AdminCoach from './AdminCoach.jsx'
 import AdminCommunity from './AdminCommunity.jsx'
 import AdminOidc from '../components/AdminOidc.jsx'
+import RenameSheet from '../components/RenameSheet.jsx'   // xquest
 import '../admin.css'
 import './analytics.css'   // xquest: the Analytics link
 
@@ -101,6 +102,11 @@ function UserDetail({ id, viewerOwner, onChanged, close }) {
       .then(() => { toast(adminT(disabled ? 'User disabled' : 'User enabled')); onChanged(); close() })
       .catch(e => toast(e.message))
   }
+  // xquest: a new name for this profile (an e-mail sign-up's name is its address).
+  const rename = () => useUI.getState().openSheet(done => <RenameSheet title={adminT('Rename {0}', u.name)} current={u.name}
+    hint={adminT('For a profile with a password, the new name is also what it signs in with. Its sign-in e-mail keeps working.')}
+    saveLabel={adminT('Save name')} close={done}
+    save={name => api('/api/admin/user/name', { method: 'POST', body: JSON.stringify({ id: u.id, name }) }).then(r => { toast(adminT('Renamed to {0}', r.name)); onChanged(); close() })} />)
   // One owner, any number of admins: only the owner appoints, removes or hands the role on.
   const setRole = admin => api('/api/admin/user/role', { method: 'POST', body: JSON.stringify({ id: u.id, admin }) })
     .then(() => { toast(admin ? adminT("{0} is an admin now", u.name) : adminT("{0} is no longer an admin", u.name)); onChanged(); close() })
@@ -196,6 +202,7 @@ function UserDetail({ id, viewerOwner, onChanged, close }) {
         })}>{adminT("Delete account")}</button>
       {view && <button className="btn" style={{ marginBottom: 4 }} onClick={exportUser}>{adminT("Download their data")}</button>}
       <div className="adm-hint">{adminT("Deleting removes the account and every trace of its training history from this server.")}</div>
+      <button className="btn" style={{ margin: '14px 0 4px' }} onClick={rename}>{adminT('Rename')}</button>
       {pwInstance && <>
         <button className="btn" style={{ margin: '14px 0 4px' }} onClick={resetPassword}>{adminT('Reset password')}</button>
         <div className="adm-hint">{u.password

@@ -6607,4 +6607,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "A Liftboard mostantól itt lakik: {0}. Jelentkezz be ott egyszer; az azonosítókulcsod és minden, amit rögzítettél, jön veled.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Telepítetted a telefonodra? Add hozzá újra a kezdőképernyőhöz az új címről.",
   "Go to {0}": "Irány: {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "A barátaid és a ranglisták látják. Jelszóval ezzel is bejelentkezel; a bejelentkezési e-mail-címed továbbra is működik.",
+  "Shown to your friends and on leaderboards.": "A barátaid és a ranglisták látják.",
+  "Name changed to {0}": "Név módosítva: {0}",
 }

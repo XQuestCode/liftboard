@@ -6570,4 +6570,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard teď najdete na {0}. Jednou se tam přihlaste; váš přístupový klíč i vše, co jste zapsali, jde s vámi.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Máte ho nainstalovaný v telefonu? Přidejte si ho znovu na plochu z nové adresy.",
   "Go to {0}": "Přejít na {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Zobrazuje se přátelům a v žebříčcích. S heslem se jím také přihlašujete; váš přihlašovací e-mail dál funguje.",
+  "Shown to your friends and on leaderboards.": "Zobrazuje se přátelům a v žebříčcích.",
+  "Name changed to {0}": "Jméno změněno na {0}",
 }

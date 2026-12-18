@@ -4597,6 +4597,28 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /api/account/name:
+    post:
+      tags: [auth]
+      operationId: postAccountName
+      summary: Rename your own profile
+      description: 'Signed in. `{ name }`, 1 to 40 characters, not an e-mail address other than the profile''s own sign-in e-mail. For a profile with a password the name is also what it signs in with. Liftboard.'
+      responses:
+        '200': { description: '`{ ok, user }`' }
+        '400': { description: Empty, or an e-mail address. }
+        '401': { description: Not signed in. }
+        '409': { description: Another profile signs in with this name. }
+  /api/admin/user/name:
+    post:
+      tags: [admin]
+      operationId: postAdminUserName
+      summary: 'Admin: rename a profile'
+      description: '`{ id, name }`, the same rules as renaming your own. Liftboard.'
+      responses:
+        '200': { description: '`{ ok, id, name }`' }
+        '403': { description: Not an admin. }
+        '404': { description: No such user. }
+        '409': { description: Another profile signs in with this name. }
   /api/oauth/jwks:
     get:
       tags: [mcp]

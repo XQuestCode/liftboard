@@ -6569,4 +6569,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard sekarang ada di {0}. Masuk sekali di sana; passkey dan semua yang kamu catat ikut pindah.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Sudah memasangnya di ponsel? Tambahkan lagi ke layar utama dari alamat baru.",
   "Go to {0}": "Buka {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Terlihat oleh temanmu dan di papan peringkat. Dengan kata sandi kamu juga masuk dengannya; email masukmu tetap berfungsi.",
+  "Shown to your friends and on leaderboards.": "Terlihat oleh temanmu dan di papan peringkat.",
+  "Name changed to {0}": "Nama diubah menjadi {0}",
 };

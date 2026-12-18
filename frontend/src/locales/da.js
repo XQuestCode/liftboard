@@ -6544,4 +6544,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard bor nu på {0}. Log ind der én gang; din adgangsnøgle og alt, du har logget, følger med.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Har du installeret den på din telefon? Føj den til hjemmeskærmen igen fra den nye adresse.",
   "Go to {0}": "Gå til {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Vises for dine venner og på ranglister. Med en adgangskode logger du også ind med det; din login-e-mail virker stadig.",
+  "Shown to your friends and on leaderboards.": "Vises for dine venner og på ranglister.",
+  "Name changed to {0}": "Navn ændret til {0}",
 }

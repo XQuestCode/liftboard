@@ -6511,4 +6511,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard נמצא עכשיו ב-{0}. התחברו שם פעם אחת; מפתח הגישה וכל מה שרשמתם עוברים איתכם.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "התקנתם בטלפון? הוסיפו שוב למסך הבית מהכתובת החדשה.",
   "Go to {0}": "מעבר אל {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "מוצג לחברים שלך ובטבלאות המובילים. עם סיסמה מתחברים גם איתו; כתובת הדוא״ל להתחברות ממשיכה לעבוד.",
+  "Shown to your friends and on leaderboards.": "מוצג לחברים שלך ובטבלאות המובילים.",
+  "Name changed to {0}": "השם שונה ל-{0}",
 }

@@ -4997,7 +4997,10 @@ export const PT_BR_OVERRIDES = {
   "We have moved!": "Mudamos de endereço!",
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "O Liftboard agora mora em {0}. Entre lá uma vez; sua chave de acesso e tudo o que você registrou vêm junto.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Instalou no celular? Adicione de novo à tela inicial a partir do novo endereço.",
-  "Go to {0}": "Ir para {0}"
+  "Go to {0}": "Ir para {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Aparece para seus amigos e nos rankings. Com senha, você também entra com ele; seu e-mail de login continua funcionando.",
+  "Shown to your friends and on leaderboards.": "Aparece para seus amigos e nos rankings.",
+  "Name changed to {0}": "Nome alterado para {0}"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -6604,4 +6604,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard artık {0} adresinde. Orada bir kez giriş yap; geçiş anahtarın ve kaydettiğin her şey seninle gelir.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Telefonuna yükledin mi? Yeni adresten ana ekrana yeniden ekle.",
   "Go to {0}": "{0} adresine git",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Arkadaşlarına ve sıralamalarda görünür. Şifreyle bununla da giriş yaparsın; giriş e-postan çalışmaya devam eder.",
+  "Shown to your friends and on leaderboards.": "Arkadaşlarına ve sıralamalarda görünür.",
+  "Name changed to {0}": "Ad {0} olarak değiştirildi",
 }

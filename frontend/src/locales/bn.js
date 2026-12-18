@@ -6683,4 +6683,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard এখন {0}-এ। সেখানে একবার সাইন ইন করুন; আপনার পাসকি আর যা কিছু লগ করেছেন সব সঙ্গে আসবে।",
   "Installed it on your phone? Add it to your home screen again from the new address.": "ফোনে ইনস্টল করেছেন? নতুন ঠিকানা থেকে আবার হোম স্ক্রিনে যোগ করুন।",
   "Go to {0}": "{0}-এ যান",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "আপনার বন্ধুদের ও লিডারবোর্ডে দেখা যায়। পাসওয়ার্ড থাকলে এটি দিয়েই সাইন ইন করবেন; আপনার সাইন-ইন ই-মেইলও কাজ করবে।",
+  "Shown to your friends and on leaderboards.": "আপনার বন্ধুদের ও লিডারবোর্ডে দেখা যায়।",
+  "Name changed to {0}": "নাম বদলে {0} হয়েছে",
 }

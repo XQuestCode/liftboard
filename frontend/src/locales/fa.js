@@ -6570,4 +6570,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard اکنون در {0} است. یک بار آنجا وارد شوید؛ کلید عبور و هرچه ثبت کرده‌اید همراهتان می‌آید.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "آن را روی گوشی نصب کرده‌اید؟ از نشانی جدید دوباره به صفحه اصلی اضافه کنید.",
   "Go to {0}": "رفتن به {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "به دوستانتان و در جدول‌های رده‌بندی نشان داده می‌شود. با رمز عبور با آن هم وارد می‌شوید؛ ایمیل ورودتان همچنان کار می‌کند.",
+  "Shown to your friends and on leaderboards.": "به دوستانتان و در جدول‌های رده‌بندی نشان داده می‌شود.",
+  "Name changed to {0}": "نام به {0} تغییر کرد",
 }

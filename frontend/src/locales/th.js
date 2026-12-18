@@ -6615,4 +6615,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "ตอนนี้ Liftboard อยู่ที่ {0} ลงชื่อเข้าใช้ที่นั่นครั้งเดียว พาสคีย์และทุกอย่างที่คุณบันทึกไว้จะตามไปด้วย",
   "Installed it on your phone? Add it to your home screen again from the new address.": "ติดตั้งไว้บนมือถือหรือเปล่า? เพิ่มลงหน้าจอหลักอีกครั้งจากที่อยู่ใหม่",
   "Go to {0}": "ไปที่ {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "เพื่อนและกระดานผู้นำจะเห็นชื่อนี้ ถ้ามีรหัสผ่านคุณจะใช้ชื่อนี้ลงชื่อเข้าใช้ด้วย และอีเมลสำหรับลงชื่อเข้าใช้ยังใช้ได้",
+  "Shown to your friends and on leaderboards.": "เพื่อนและกระดานผู้นำจะเห็นชื่อนี้",
+  "Name changed to {0}": "เปลี่ยนชื่อเป็น {0} แล้ว",
 }

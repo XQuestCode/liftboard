@@ -6633,4 +6633,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard ara viu a {0}. Inicia la sessió allà una vegada; la teva clau d'accés i tot el que has registrat venen amb tu.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "El tens instal·lat al mòbil? Torna'l a afegir a la pantalla d'inici des de la nova adreça.",
   "Go to {0}": "Ves a {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Es mostra als teus amics i a les classificacions. Amb contrasenya també hi inicies la sessió; el teu correu d'inici de sessió continua funcionant.",
+  "Shown to your friends and on leaderboards.": "Es mostra als teus amics i a les classificacions.",
+  "Name changed to {0}": "Nom canviat a {0}",
 }

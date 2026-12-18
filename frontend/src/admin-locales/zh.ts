@@ -305,4 +305,11 @@ export default {
   '{0} item(s) changed': '{0} 项已更改',
   'A short reason, for the activity log': '简短说明，用于活动日志', 'reason': '原因', 'Cancel': '取消',
   'Analytics': '数据分析', 'Growth, active users, retention, AI use, installs': '增长、活跃用户、留存、AI 使用、安装',   // xquest
+  'Rename {0}': '重命名 {0}',   // xquest
+  'For a profile with a password, the new name is also what it signs in with. Its sign-in e-mail keeps working.': '对于设有密码的个人资料，新名字也是它的登录名。它的登录邮箱仍然可用。',   // xquest
+  'Save name': '保存名字',   // xquest
+  'Renamed to {0}': '已重命名为 {0}',   // xquest
+  'Rename': '重命名',   // xquest
+  'Renamed an account': '重命名了一个账户',   // xquest
+  'Changed their name': '更改了自己的名字',   // xquest
 }

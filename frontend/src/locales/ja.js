@@ -6536,4 +6536,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard は {0} に移りました。一度そこでサインインしてください。パスキーも記録もそのまま使えます。",
   "Installed it on your phone? Add it to your home screen again from the new address.": "スマホにインストール済みですか？新しいアドレスからもう一度ホーム画面に追加してください。",
   "Go to {0}": "{0} へ",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "友達とランキングに表示されます。パスワードがある場合はこの名前でもサインインします。サインイン用のメールもそのまま使えます。",
+  "Shown to your friends and on leaderboards.": "友達とランキングに表示されます。",
+  "Name changed to {0}": "名前を {0} に変更しました",
 }

@@ -1279,6 +1279,8 @@ const THROTTLED = {
   // Setting an e-mail only spends the budget and asks the address's e-mail pause; an address
   // already in use counts against it (see POST /api/account/email).
   'POST /api/account/email': 'email', 'DELETE /api/account/email': null,
+  // xquest: a rename answers whether a name is taken, so it spends the same budget.
+  'POST /api/account/name': null,
   // Redeeming a device link (#95). Adding or removing a passkey and making a link only spend the
   // budget: the password that may prove them counts its own failures (passwordAttempt).
   'POST /api/device-link/options': 'link', 'POST /api/device-link/verify': 'link',
@@ -1451,6 +1453,16 @@ const passwordHolder = k => db.users.find(u => hasPassword(u) && nameKey(u.name)
 const holdsName = u => hasPassword(u) || !!(u.pwReset && u.pwReset.exp > Date.now());
 // An e-mail is a second name to sign in with (see "e-mail as a sign-in name" below), so a name
 // is also taken by another profile's e-mail — only ever relevant for a name with an "@" in it.
+// xquest: renaming. A name may not be an e-mail address (other than the profile's own sign-in
+// address), and not one another password profile signs in with. Sets u.name; { error } otherwise.
+function renameTo(u, raw) {
+  const name = text(raw).trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (!name) return { status: 400, error: { error: 'name required', code: 'missing' } };
+  if (name.includes('@') && nameKey(name) !== u.email) return { status: 400, error: { error: 'a name cannot be an e-mail address', code: 'name-address' } };
+  if (nameKey(name) !== nameKey(u.name) && nameTaken(name, u.id)) return { status: 409, error: { error: 'another profile already signs in with this name', code: 'name-taken' } };
+  u.name = name;
+  return { ok: true };
+}
 const nameTaken = (name, exceptId) => {
   const k = nameKey(name);
   return db.users.some(u => u.id !== exceptId && ((holdsName(u) && nameKey(u.name) === k) || u.email === k));
@@ -1800,6 +1812,19 @@ const passwordRoutes = {
     saveDb();
     audit(req, 'auth.register.ok', { user, msg: inv ? inv.code + ' · password' : 'password' });
     json(res, 200, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(user) });
+  },
+
+  // xquest: a new name for your own profile. For a profile with a password the name is also what
+  // it signs in with (its e-mail, if set, keeps working too).
+  'POST /api/account/name': async (req, res) => {
+    const user = readSession(req);
+    if (!user) return json(res, 401, { error: 'not signed in' });
+    const body = await readBody(req);
+    const r = renameTo(user, body.name);
+    if (r.error) return json(res, r.status, r.error);
+    saveDb();
+    audit(req, 'auth.rename', { user });
+    json(res, 200, { ok: true, user: publicUser(user) });
   },
 
   // What Settings shows: whether a password is set, and whether it could be removed.
@@ -3603,6 +3628,19 @@ const routes = {
     json(res, 200, { ok: true, name: u.name, code, expires: link.exp });
   },
 
+  // xquest: an admin renames a profile (one made with an e-mail as its name, say). Same rules as
+  // the owner's own rename (renameTo).
+  'POST /api/admin/user/name': async (req, res) => {
+    const admin = requireAdmin(req, res); if (!admin) return;
+    const body = await readBody(req);
+    const u = db.users.find(x => x.id === body.id);
+    if (!u) return json(res, 404, { error: 'no such user' });
+    const r = renameTo(u, body.name);
+    if (r.error) return json(res, r.status, r.error);
+    saveDb();
+    audit(req, 'admin.user.rename', { user: admin, target: u });
+    json(res, 200, { ok: true, id: u.id, name: u.name });
+  },
   'POST /api/admin/user/disable': async (req, res) => {
     const admin = requireAdmin(req, res); if (!admin) return;
     const body = await readBody(req);

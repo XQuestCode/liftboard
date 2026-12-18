@@ -6511,4 +6511,7 @@ export default {
   "Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.": "Liftboard asuu nyt osoitteessa {0}. Kirjaudu sinne kerran; pääsyavaimesi ja kaikki kirjaamasi tulevat mukana.",
   "Installed it on your phone? Add it to your home screen again from the new address.": "Asensitko sen puhelimeen? Lisää se uudelleen aloitusnäyttöön uudesta osoitteesta.",
   "Go to {0}": "Siirry: {0}",
+  "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Näkyy ystävillesi ja tulostaulukoissa. Salasanan kanssa kirjaudut myös sillä; kirjautumissähköpostisi toimii edelleen.",
+  "Shown to your friends and on leaderboards.": "Näkyy ystävillesi ja tulostaulukoissa.",
+  "Name changed to {0}": "Nimi vaihdettu: {0}",
 }
