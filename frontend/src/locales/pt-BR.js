@@ -4968,7 +4968,6 @@ export const PT_BR_OVERRIDES = {
   "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é estreita demais.",
   "In use on this screen.": "Em uso nesta tela.",
   // --- xquest: Liftboard strings (global board), 2026-12-17 ---
-  "{0} wk": "{0} sem",
   "You are on the board": "Você está no ranking",
   "You left the board": "Você saiu do ranking",
   "You are #{0} of {1}": "Você é #{0} de {1}",
@@ -4990,7 +4989,10 @@ export const PT_BR_OVERRIDES = {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Um ranking global na página Amigos: esta semana, sequência e força para o seu peso corporal. Só se você participar.",
   "Your AI can log supersets, and sees them in your past workouts.": "Sua AI pode registrar supersets e os vê nos seus treinos anteriores.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "No computador, experimente o layout para computador com barra lateral (Beta) em Configurações.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "No iPhone, a barra de abas não fica mais travada no meio da tela depois de digitar."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "No iPhone, a barra de abas não fica mais travada no meio da tela depois de digitar.",
+
+  "{0} per side ({1} with plates)": "{0} por lado ({1} com anilhas)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} por lado ({1} com anilhas) em uma barra de {2}"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

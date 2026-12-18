@@ -6591,5 +6591,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Pasaulinė lyderių lentelė Draugų puslapyje: šią savaitę, serija ir jėga pagal tavo kūno svorį. Tik jei prisijungsi.",
   "Your AI can log supersets, and sees them in your past workouts.": "Tavo AI gali registruoti supersetus ir mato juos tavo ankstesnėse treniruotėse.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Kompiuteryje išbandyk kompiuterio išdėstymą su šonine juosta (Beta) skiltyje Nustatymai.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone telefone skirtukų juosta nebelieka įstrigusi ekrano viduryje po teksto įvedimo."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone telefone skirtukų juosta nebelieka įstrigusi ekrano viduryje po teksto įvedimo.",
+
+  "{0} per side ({1} with plates)": "{0} kiekvienoje pusėje ({1} su diskais)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} kiekvienoje pusėje ({1} su diskais) ant {2} grifo",
 }

@@ -6561,5 +6561,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globální žebříček na stránce Přátelé: tento týden, série a síla vzhledem k vaší tělesné hmotnosti. Jen pokud se připojíte.",
   "Your AI can log supersets, and sees them in your past workouts.": "Vaše AI umí zaznamenávat superséria a vidí je ve vašich dřívějších trénincích.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Na počítači vyzkoušejte v Nastavení rozvržení pro počítač s postranním panelem (Beta).",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Na iPhonu se lišta karet po psaní už nezasekává uprostřed obrazovky."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Na iPhonu se lišta karet po psaní už nezasekává uprostřed obrazovky.",
+
+  "{0} per side ({1} with plates)": "{0} na stranu ({1} s kotouči)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} na stranu ({1} s kotouči) na {2} ose",
 }

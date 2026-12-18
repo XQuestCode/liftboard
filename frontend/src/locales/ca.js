@@ -6624,5 +6624,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Una classificació global a la pàgina d'Amics: aquesta setmana, ratxa i força segons el teu pes corporal. Només si t'hi uneixes.",
   "Your AI can log supersets, and sees them in your past workouts.": "La teva IA pot registrar supersèries i les veu als teus entrenaments anteriors.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "A l'ordinador, prova el disseny d'escriptori amb barra lateral (Beta) a Configuració.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "A l'iPhone, la barra de pestanyes ja no es queda enganxada a mig de la pantalla després d'escriure."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "A l'iPhone, la barra de pestanyes ja no es queda enganxada a mig de la pantalla després d'escriure.",
+
+  "{0} per side ({1} with plates)": "{0} per costat ({1} amb discos)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per costat ({1} amb discos) en una barra de {2}",
 }

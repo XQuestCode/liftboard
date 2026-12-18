@@ -6560,5 +6560,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Papan peringkat global di halaman Teman: minggu ini, beruntun, dan kekuatan berdasarkan berat badanmu. Hanya jika kamu bergabung.",
   "Your AI can log supersets, and sees them in your past workouts.": "AI-mu bisa mencatat superset dan melihatnya di latihan-latihan sebelumnya.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Di komputer, coba tata letak desktop dengan bilah samping (Beta) di Pengaturan.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Di iPhone, bilah tab tidak lagi macet di tengah layar setelah mengetik."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Di iPhone, bilah tab tidak lagi macet di tengah layar setelah mengetik.",
+
+  "{0} per side ({1} with plates)": "{0} per sisi ({1} dengan piringan)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per sisi ({1} dengan piringan) pada bar {2}",
 };

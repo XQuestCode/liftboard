@@ -6595,5 +6595,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Un classement mondial sur la page Amis : cette semaine, série et force selon ton poids de corps. Seulement si tu participes.",
   "Your AI can log supersets, and sees them in your past workouts.": "Ton IA peut enregistrer des supersets et les voit dans tes séances passées.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Sur ordinateur, essaie l'affichage ordinateur avec barre latérale (Bêta) dans Réglages.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Sur iPhone, la barre d'onglets ne reste plus bloquée au milieu de l'écran après la saisie."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Sur iPhone, la barre d'onglets ne reste plus bloquée au milieu de l'écran après la saisie.",
+
+  "{0} per side ({1} with plates)": "{0} par côté ({1} avec les disques)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} par côté ({1} avec les disques) sur une barre de {2}",
 }

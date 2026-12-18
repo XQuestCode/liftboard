@@ -83,20 +83,35 @@ export function installViewportGuard(win = window) {
   // however far the page was scrolled (Discord bug 'tabbar-midscreen').
   const isOpen = () => keyboardOpen(win) && isText(win.document.activeElement)
   let wasOpen = isOpen()
+  // Upstream #2127: scroll only corrects while settling after a keyboard close, a text blur or a
+  // return to the app, and at most once per settle. Correcting on every scroll called scrollTo in
+  // the middle of the user's own gesture on iOS whenever pageTop/offsetTop lagged scrollY (e.g.
+  // after collapsed exercises shortened the workout list), fighting the scroll and jittering.
+  let armed = false
+  let disarmTm = null
   const timers = new Set()
-  const later = (fn, ms) => { const t = win.setTimeout(() => { timers.delete(t); fn() }, ms); timers.add(t) }
-  const settle = () => { realign(win); later(() => realign(win), SETTLE_MS) }
+  const later = (fn, ms) => {
+    const t = win.setTimeout(() => { timers.delete(t); fn() }, ms)
+    timers.add(t)
+    return t
+  }
+  const settle = () => {
+    armed = !realign(win)
+    if (disarmTm) { win.clearTimeout(disarmTm); timers.delete(disarmTm) }
+    disarmTm = later(() => { disarmTm = null; armed = false; realign(win) }, SETTLE_MS)
+  }
 
   const onResize = () => {
     const open = isOpen()
     if (wasOpen && !open) settle()
     wasOpen = open
   }
-  // Read afresh on every scroll, never trusted from the last resize: see isOpen above.
+  // Read afresh on every scroll, never trusted from the last resize: see isOpen above. A keyboard
+  // close first noticed here still settles (the tab bar fix); otherwise only an armed settle acts.
   const onScroll = () => {
     const open = isOpen()
     if (wasOpen && !open) settle()
-    else if (!open) realign(win)
+    else if (!open && armed && realign(win)) armed = false
     wasOpen = open
   }
   // Back from another app or the lock screen: iOS may have left the page displaced meanwhile.
@@ -108,6 +123,8 @@ export function installViewportGuard(win = window) {
   win.document.addEventListener('focusout', onFocusOut)
   win.document.addEventListener('visibilitychange', onVisible)
   return () => {
+    armed = false
+    disarmTm = null
     vv.removeEventListener('resize', onResize)
     vv.removeEventListener('scroll', onScroll)
     win.document.removeEventListener('focusout', onFocusOut)

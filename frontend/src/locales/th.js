@@ -6606,5 +6606,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "อันดับทั่วโลกในหน้าเพื่อน: สัปดาห์นี้ สถิติต่อเนื่อง และความแข็งแรงเทียบกับน้ำหนักตัวของคุณ เฉพาะเมื่อคุณเข้าร่วมเท่านั้น",
   "Your AI can log supersets, and sees them in your past workouts.": "AI ของคุณบันทึกซูเปอร์เซ็ตได้ และเห็นซูเปอร์เซ็ตในการเทรนครั้งก่อน ๆ ของคุณ",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "บนคอมพิวเตอร์ ลองใช้เลย์เอาต์เดสก์ท็อปแบบมีแถบด้านข้าง (เบต้า) ได้ในตั้งค่า",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "บน iPhone แถบแท็บจะไม่ค้างอยู่กลางหน้าจอหลังพิมพ์อีกต่อไป"
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "บน iPhone แถบแท็บจะไม่ค้างอยู่กลางหน้าจอหลังพิมพ์อีกต่อไป",
+
+  "{0} per side ({1} with plates)": "{0} ต่อข้าง ({1} ด้วยแผ่นน้ำหนัก)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} ต่อข้าง ({1} ด้วยแผ่นน้ำหนัก) บนบาร์ {2}",
 }

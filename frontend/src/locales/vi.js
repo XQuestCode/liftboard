@@ -6561,5 +6561,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Bảng xếp hạng toàn cầu trên trang Bạn bè: tuần này, chuỗi và sức mạnh theo cân nặng của bạn. Chỉ khi bạn tham gia.",
   "Your AI can log supersets, and sees them in your past workouts.": "AI của bạn có thể ghi lại superset và xem chúng trong các buổi tập trước đây.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Trên máy tính, hãy thử bố cục máy tính có thanh bên (Beta) trong Cài đặt.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Trên iPhone, thanh tab không còn bị kẹt giữa màn hình sau khi nhập nữa."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Trên iPhone, thanh tab không còn bị kẹt giữa màn hình sau khi nhập nữa.",
+
+  "{0} per side ({1} with plates)": "{0} mỗi bên ({1} bằng tạ đĩa)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} mỗi bên ({1} bằng tạ đĩa) trên thanh {2}",
 };

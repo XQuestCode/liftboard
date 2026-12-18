@@ -6588,5 +6588,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "好友頁面新增全球排行榜:本週、連續紀錄,以及依你的體重計算的力量。僅在你加入時顯示。",
   "Your AI can log supersets, and sees them in your past workouts.": "你的 AI 可以記錄超級組,並在你過去的訓練中看到它們。",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "在電腦上,可到設定試試附側邊欄的桌面版面(Beta)。",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "在 iPhone 上,輸入後分頁列不再卡在螢幕中間。"
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "在 iPhone 上,輸入後分頁列不再卡在螢幕中間。",
+
+  "{0} per side ({1} with plates)": "單側 {0}（槓片 {1}）",
+  "{0} per side ({1} with plates) on a {2} bar": "單側 {0}（槓片 {1}），{2} 槓",
 }
