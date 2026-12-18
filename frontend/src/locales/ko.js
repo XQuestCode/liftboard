@@ -6595,5 +6595,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "친구 페이지에 글로벌 리더보드가 생겼어요: 이번 주, 연속 기록, 체중 대비 근력. 참여하는 경우에만 표시돼요.",
   "Your AI can log supersets, and sees them in your past workouts.": "AI가 슈퍼세트를 기록할 수 있고, 지난 운동에서도 확인할 수 있어요.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "컴퓨터에서는 설정에서 사이드바가 있는 데스크톱 레이아웃(베타)을 사용해 보세요.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone에서 입력한 후 탭 바가 화면 중간에 멈추는 문제를 해결했어요."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone에서 입력한 후 탭 바가 화면 중간에 멈추는 문제를 해결했어요.",
+
+  "{0} per side ({1} with plates)": "한쪽당 {0} (원판으로 {1})",
+  "{0} per side ({1} with plates) on a {2} bar": "한쪽당 {0} (원판으로 {1}), {2} 바 기준",
 }

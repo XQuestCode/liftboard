@@ -6650,5 +6650,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "لوحة صدارة عالمية في صفحة الأصدقاء: هذا الأسبوع، السلسلة، والقوة بحسب وزن جسمك. فقط إذا انضممت.",
   "Your AI can log supersets, and sees them in your past workouts.": "يستطيع الذكاء الاصطناعي لديك تسجيل السوبر سِت ويراها في تمارينك السابقة.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "على الكمبيوتر، جرّب تخطيط سطح المكتب مع شريط جانبي (تجريبي) في الإعدادات.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "على iPhone، لم يعد شريط التبويبات يعلق في منتصف الشاشة بعد الكتابة."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "على iPhone، لم يعد شريط التبويبات يعلق في منتصف الشاشة بعد الكتابة.",
+
+  "{0} per side ({1} with plates)": "{0} لكل جانب ({1} بالأقراص)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} لكل جانب ({1} بالأقراص) على قضيب {2}",
 }

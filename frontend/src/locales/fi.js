@@ -6502,5 +6502,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Maailmanlaajuinen tulostaulu Kaverit-sivulla: tämä viikko, putki ja voima suhteessa kehonpainoosi. Vain jos liityt mukaan.",
   "Your AI can log supersets, and sees them in your past workouts.": "AI-avustajasi osaa kirjata supersarjoja ja näkee ne aiemmissa treeneissäsi.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Tietokoneella voit kokeilla Asetuksissa työpöytäasettelua sivupalkilla (Beta).",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhonessa välilehtipalkki ei enää jää jumiin keskelle näyttöä kirjoittamisen jälkeen."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhonessa välilehtipalkki ei enää jää jumiin keskelle näyttöä kirjoittamisen jälkeen.",
+
+  "{0} per side ({1} with plates)": "{0} / puoli ({1} levyillä)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} / puoli ({1} levyillä) {2} tangolla",
 }

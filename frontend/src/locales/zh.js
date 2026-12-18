@@ -6595,5 +6595,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "好友页面新增全球排行榜:本周、连续记录,以及按你的体重计算的力量。仅在你加入时显示。",
   "Your AI can log supersets, and sees them in your past workouts.": "你的 AI 可以记录超级组,并在你过去的训练中看到它们。",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "在电脑上,可到设置里试试带侧边栏的桌面布局(Beta)。",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "在 iPhone 上,输入后标签栏不再卡在屏幕中间。"
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "在 iPhone 上,输入后标签栏不再卡在屏幕中间。",
+
+  "{0} per side ({1} with plates)": "每侧 {0}（杠片 {1}）",
+  "{0} per side ({1} with plates) on a {2} bar": "每侧 {0}（杠片 {1}），{2} 杠",
 }

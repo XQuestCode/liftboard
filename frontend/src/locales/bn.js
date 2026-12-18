@@ -6674,5 +6674,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "বন্ধুরা পেজে একটি গ্লোবাল লিডারবোর্ড: এই সপ্তাহ, স্ট্রিক এবং আপনার শরীরের ওজন অনুযায়ী শক্তি। শুধু যোগ দিলে।",
   "Your AI can log supersets, and sees them in your past workouts.": "আপনার AI সুপারসেট লগ করতে পারে এবং আপনার আগের ওয়ার্কআউটে সেগুলো দেখতে পায়।",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "কম্পিউটারে সেটিংসে সাইডবার সহ ডেস্কটপ লেআউট (বিটা) চেষ্টা করুন।",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-এ টাইপ করার পর ট্যাব বার আর স্ক্রিনের মাঝখানে আটকে যায় না।"
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-এ টাইপ করার পর ট্যাব বার আর স্ক্রিনের মাঝখানে আটকে যায় না।",
+
+  "{0} per side ({1} with plates)": "প্রতি পাশে {0} (প্লেটে {1})",
+  "{0} per side ({1} with plates) on a {2} bar": "প্রতি পাশে {0} (প্লেটে {1}) {2} বারে",
 }

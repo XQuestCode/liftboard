@@ -6527,5 +6527,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "フレンドページにグローバルランキングが登場:今週、連続記録、体重あたりの筋力。参加した場合のみ表示されます。",
   "Your AI can log supersets, and sees them in your past workouts.": "AIがスーパーセットを記録でき、過去のワークアウトでも確認できます。",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "パソコンでは、設定でサイドバー付きのデスクトップレイアウト(ベータ)をお試しください。",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhoneで、入力後にタブバーが画面の途中で固まる問題を修正しました。"
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhoneで、入力後にタブバーが画面の途中で固まる問題を修正しました。",
+
+  "{0} per side ({1} with plates)": "片側{0}（プレートで{1}）",
+  "{0} per side ({1} with plates) on a {2} bar": "片側{0}（プレートで{1}）、{2}のバー",
 }

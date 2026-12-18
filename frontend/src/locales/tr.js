@@ -6595,5 +6595,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Arkadaşlar sayfasında global bir sıralama: bu hafta, seri ve vücut ağırlığına göre güç. Yalnızca katılırsan.",
   "Your AI can log supersets, and sees them in your past workouts.": "AI'n süpersetleri kaydedebilir ve geçmiş antrenmanlarında görebilir.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Bilgisayarda, Ayarlar'da kenar çubuklu masaüstü düzenini (Beta) dene.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone'da yazı yazdıktan sonra sekme çubuğu artık ekranın ortasında takılı kalmıyor."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone'da yazı yazdıktan sonra sekme çubuğu artık ekranın ortasında takılı kalmıyor.",
+
+  "{0} per side ({1} with plates)": "Taraf başına {0} (plakalarla {1})",
+  "{0} per side ({1} with plates) on a {2} bar": "Taraf başına {0} (plakalarla {1}), {2} bar üzerinde",
 }

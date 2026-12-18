@@ -11,6 +11,16 @@ Numbering (semantic versioning):
 
 Each release is tagged `liftboard-vX.Y.Z` (not `vX.Y.Z`, which are openGym's tags).
 
+## v1.9.1 (2026-12-18), built on openGym 1.4.7
+
+- **iPhone: scrolling mid-workout no longer jitters** (openGym #2127 by @cubetes): the page only
+  corrects its position just after the keyboard closes, a field loses focus or you come back to
+  the app, not in the middle of your own scroll. The tab bar fix from 1.9.0 stays.
+- **Plates** (openGym #2118 by @dagov42): when your plates cannot make the exact weight, the line
+  names the exact per-side target and what the plates make, e.g. "25.25 per side (25 with
+  plates)", instead of showing the same load for two different targets. Translated.
+- Portuguese (Brazil): "{0} wk" reads "{0} sem." again.
+
 ## v1.9.0 (2026-12-17), built on openGym 1.4.7
 
 - **Global leaderboard** on the Friends page, for everyone who joins: workouts this week, streak

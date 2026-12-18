@@ -6599,5 +6599,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Глобальный рейтинг на странице «Друзья»: эта неделя, серия и сила с учётом вашего веса. Только если вы участвуете.",
   "Your AI can log supersets, and sees them in your past workouts.": "Ваш AI может записывать суперсеты и видит их в ваших прошлых тренировках.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "На компьютере попробуйте компьютерный макет с боковой панелью (Бета) в Настройках.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "На iPhone панель вкладок больше не застревает посреди экрана после ввода текста."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "На iPhone панель вкладок больше не застревает посреди экрана после ввода текста.",
+
+  "{0} per side ({1} with plates)": "{0} на сторону ({1} блинами)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} блинами) на грифе {2}",
 }

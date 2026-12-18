@@ -6598,5 +6598,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Globális ranglista a Barátok oldalon: ezen a héten, sorozat és erő a testsúlyodhoz viszonyítva. Csak ha csatlakozol.",
   "Your AI can log supersets, and sees them in your past workouts.": "Az MI-d tud szuperszetteket naplózni, és látja őket a korábbi edzéseidben.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Számítógépen próbáld ki a Beállításokban az oldalsávos asztali elrendezést (Béta).",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-on a fülsáv gépelés után már nem ragad be a képernyő közepén."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "iPhone-on a fülsáv gépelés után már nem ragad be a képernyő közepén.",
+
+  "{0} per side ({1} with plates)": "{0} oldalanként ({1} tárcsákkal)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} oldalanként ({1} tárcsákkal) {2} rúdon",
 }

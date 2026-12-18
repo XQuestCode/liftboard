@@ -6502,5 +6502,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "לוח מובילים גלובלי בעמוד חברים: השבוע, רצף וכוח ביחס למשקל הגוף שלך. רק אם תצטרף.",
   "Your AI can log supersets, and sees them in your past workouts.": "ה-AI שלך יכול לתעד סופרסטים ורואה אותם באימונים הקודמים שלך.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "במחשב, אפשר לנסות בהגדרות את פריסת המחשב עם סרגל צד (בטא).",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "ב-iPhone, סרגל הלשוניות כבר לא נתקע באמצע המסך אחרי הקלדה."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "ב-iPhone, סרגל הלשוניות כבר לא נתקע באמצע המסך אחרי הקלדה.",
+
+  "{0} per side ({1} with plates)": "{0} לכל צד ({1} עם משקולות)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} לכל צד ({1} עם משקולות) על מוט של {2}",
 }

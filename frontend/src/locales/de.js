@@ -6615,5 +6615,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "Eine globale Rangliste auf der Freunde-Seite: diese Woche, Serie und Stärke bezogen auf dein Körpergewicht. Nur wenn du mitmachst.",
   "Your AI can log supersets, and sees them in your past workouts.": "Deine KI kann Supersätze loggen und sieht sie in deinen früheren Workouts.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "Am Computer kannst du in den Einstellungen das Desktop-Layout mit Seitenleiste (Beta) ausprobieren.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Auf dem iPhone bleibt die Tab-Leiste nach dem Tippen nicht mehr mitten auf dem Bildschirm hängen."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "Auf dem iPhone bleibt die Tab-Leiste nach dem Tippen nicht mehr mitten auf dem Bildschirm hängen.",
+
+  "{0} per side ({1} with plates)": "{0} pro Seite ({1} mit Scheiben)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} pro Seite ({1} mit Scheiben) auf einer {2}-Stange",
 }

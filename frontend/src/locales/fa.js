@@ -6561,5 +6561,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "یک جدول رده‌بندی جهانی در صفحه دوستان: این هفته، زنجیره و قدرت نسبت به وزن بدن شما. فقط اگر بپیوندید.",
   "Your AI can log supersets, and sees them in your past workouts.": "هوش مصنوعی شما می‌تواند سوپرست‌ها را ثبت کند و آن‌ها را در تمرین‌های قبلی شما می‌بیند.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "روی رایانه، چیدمان دسکتاپ با نوار کناری (بتا) را در تنظیمات امتحان کنید.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "در iPhone، نوار تب‌ها دیگر بعد از تایپ وسط صفحه گیر نمی‌کند."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "در iPhone، نوار تب‌ها دیگر بعد از تایپ وسط صفحه گیر نمی‌کند.",
+
+  "{0} per side ({1} with plates)": "{0} در هر طرف ({1} با صفحه‌ها)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} در هر طرف ({1} با صفحه‌ها) روی هالتر {2}",
 }

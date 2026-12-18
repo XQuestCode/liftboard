@@ -6535,5 +6535,8 @@ export default {
   "A global leaderboard on the Friends page: this week, streak, and strength for your bodyweight. Only if you join.": "En global rangliste på Venner-siden: denne uge, streak og styrke i forhold til din kropsvægt. Kun hvis du deltager.",
   "Your AI can log supersets, and sees them in your past workouts.": "Din AI kan logge supersæt og kan se dem i dine tidligere træninger.",
   "On a computer, try the desktop layout with a sidebar (Beta) in Settings.": "På en computer kan du prøve computerlayoutet med sidebjælke (Beta) i Indstillinger.",
-  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "På iPhone sidder fanelinjen ikke længere fast midt på skærmen efter indtastning."
+  "On iPhone, the tab bar no longer gets stuck mid-screen after typing.": "På iPhone sidder fanelinjen ikke længere fast midt på skærmen efter indtastning.",
+
+  "{0} per side ({1} with plates)": "{0} pr. side ({1} med skiver)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} pr. side ({1} med skiver) på en {2} stang",
 }
