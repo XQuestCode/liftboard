@@ -94,6 +94,9 @@ const APP_ORIGIN = ORIGIN.replace(/\/+$/, '') + APP_BASE;
 const ALT_ORIGINS = (process.env.ALT_ORIGINS || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(s => /^https?:\/\/[^/]+$/.test(s));
 const ORIGINS = [ORIGIN.replace(/\/+$/, ''), ...ALT_ORIGINS];
 const WEBAUTHN_ORIGINS = ORIGINS.length > 1 ? ORIGINS : ORIGIN;
+// Other servers that share this RP_ID (a beta on its own new address) and may use its passkeys:
+// listed in /.well-known/webauthn only, never trusted by this server for anything else.
+const WEBAUTHN_RELATED = (process.env.WEBAUTHN_RELATED_ORIGINS || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(s => /^https:\/\/[^/]+$/.test(s));
 const RP_NAME = process.env.RP_NAME || 'openGym';
 // Admin dashboard (issue): admins are matched by uid (or the admin flag FIRST_USER_ADMIN sets);
 // INVITE_ONLY gates new signups behind a code the admin generates. Off by default, so a fresh
@@ -2552,7 +2555,7 @@ function oauthRoutes() {
     'GET /.well-known/oauth-protected-resource/mcp': resource,
     // xquest: WebAuthn related origins. Served at the RP_ID's own host, it lets the addresses named
     // here use the passkeys made for RP_ID (a move to a new domain keeps everyone's passkeys).
-    'GET /.well-known/webauthn': (req, res) => json(res, 200, { origins: ORIGINS.filter(o => new URL(o).hostname !== RP_ID) }),
+    'GET /.well-known/webauthn': (req, res) => json(res, 200, { origins: [...new Set([...ORIGINS, ...WEBAUTHN_RELATED])].filter(o => new URL(o).hostname !== RP_ID) }),
     'POST /api/oauth/register': async (req, res) => {
       if (!oauthBudget(req, res)) return;
       const body = await readBody(req).catch(() => ({}));
