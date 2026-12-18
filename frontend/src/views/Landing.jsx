@@ -9,6 +9,7 @@ import { BrandMark, BetaPill } from '../components/BrandLogo.jsx'
 import { BRAND_SHOWN } from '../lib/brand.js'
 import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL } from '../lib/brand.js'
 import './landing.css'
+import MovedNotice from '../components/MovedNotice.jsx'   // xquest: "We've moved" at an old address
 
 // When the landing page shows lives in lib/landing-gate.js, so the startup file can ask without loading this page.
 import { landingAvailable, wantsLanding, forgetLandingPassed, LANDING_KEY as KEY } from '../lib/landing-gate.js'
@@ -164,6 +165,7 @@ export default function Landing({ onEnter }) {
   const top = ranked[0].t
 
   return <div className="lp">
+    <MovedNotice />
     <section className="lp-hero">
       <nav className="lp-nav">
         <span className="lp-logo"><BrandMark height={24} color="#0d0f0a" /><span>Liftboard</span><BetaPill /></span>

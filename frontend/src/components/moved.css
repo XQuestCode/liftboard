@@ -1,0 +1,11 @@
+/* xquest: "We've moved" (components/MovedNotice.jsx) */
+.moved-veil{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.moved-card{background:var(--card,#fff);color:var(--text,#111);border-radius:20px;max-width:380px;width:100%;padding:28px 22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:moved-pop .35s cubic-bezier(.2,1.4,.4,1)}
+.moved-emoji{font-size:48px;line-height:1;margin-bottom:8px}
+.moved-card h2{margin:0 0 10px;font-size:24px}
+.moved-card p{margin:0 0 10px;line-height:1.45}
+.moved-card .moved-sub{opacity:.7;font-size:14px}
+.moved-card button{display:block;width:100%;margin-top:8px;padding:13px 16px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;background:transparent;color:inherit}
+.moved-card .moved-go{background:#111;color:#d4f53c}
+@keyframes moved-pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.moved-card{animation:none}}

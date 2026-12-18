@@ -4,6 +4,7 @@
 // old one this says so, once per page load, with a way there. Nothing on any other address.
 import { useEffect, useState } from 'react'
 import { t } from '../lib/i18n.js'
+import './moved.css'
 
 export function movedTarget(cfg, here) {
   const m = cfg?.moved
@@ -29,8 +30,8 @@ export default function MovedNotice() {
       <h2 id="moved-h">{t('We have moved!')}</h2>
       <p>{t('Liftboard now lives at {0}. Sign in there once; your passkey and everything you logged come along.', host)}</p>
       <p className="moved-sub">{t('Installed it on your phone? Add it to your home screen again from the new address.')}</p>
-      <button className="btn primary moved-go" onClick={go}>{t('Go to {0}', host)}</button>
-      <button className="btn moved-later" onClick={() => setTo(null)}>{t('Not now')}</button>
+      <button className="moved-go" onClick={go}>{t('Go to {0}', host)}</button>
+      <button className="moved-later" onClick={() => setTo(null)}>{t('Not now')}</button>
     </div>
   </div>
 }
