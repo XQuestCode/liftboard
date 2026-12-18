@@ -4004,6 +4004,17 @@ const adminSocket = startAdminSocket({
       await Promise.all(admins.map(u => sendPush(u.id, { title: (process.env.RP_NAME || 'openGym') + ' server', body, tag: 'server-' + (msg.tag || 'alert') }).catch(() => {})));
       return { sent: admins.length, devices: db.subs.filter(sb => admins.some(u => u.id === sb.userId)).length };
     }
+    // xquest: a rename from the server's own operator, same rules as Admin → Rename:
+    //   node -e "import('./admin-socket.js').then(m => m.askAdminSocket({ cmd: 'rename', id, name })).then(console.log)"
+    if (msg && msg.cmd === 'rename') {
+      const u = db.users.find(x => x.id === msg.id);
+      if (!u) return { error: 'no such user' };
+      const r = renameTo(u, msg.name);
+      if (r.error) return { error: r.error.error };
+      saveDb();
+      audit(CLI_REQ, 'admin.user.rename', { target: u, msg: 'server socket' });
+      return { ok: true, id: u.id, name: u.name };
+    }
     // xquest: the admin's analytics report, totals only, for the Discord bot (xquest/stats.js).
     if (msg && msg.cmd === 'analytics') {
       if (!analyticsNow.report) return { error: 'analytics not ready' };

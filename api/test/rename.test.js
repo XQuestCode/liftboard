@@ -59,3 +59,19 @@ test('an admin renames someone; nobody else may', async t => {
   assert.equal((await post(api, '/api/admin/user/name', 'boss', { id: 'nope', name: 'Gus' })).status, 404);
   assert.equal((await post(api, '/api/admin/user/name', 'boss', { id: 'k3', name: 'Taken' })).status, 409);
 });
+
+test('the server\'s operator renames through the admin socket', async t => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-rename-sock-'));
+  const sockDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-rename-s-'));
+  fs.writeFileSync(path.join(dataDir, 'secret'), SECRET, { mode: 0o600 });
+  fs.writeFileSync(path.join(dataDir, 'db.json'), JSON.stringify({ users: USERS, creds: [], subs: [], invites: [] }));
+  const env = { ...process.env, PORT: '0', DATA_DIR: dataDir, ADMIN_SOCKET_DIR: sockDir, ORIGIN: 'https://gym.example', RP_ID: 'gym.example', PASSWORD_LOGIN: 'on' };
+  const child = spawn(process.execPath, ['server.js'], { cwd: API, stdio: ['ignore', 'pipe', 'pipe'], env });
+  let log = '';
+  child.stdout.on('data', d => log += d); child.stderr.on('data', d => log += d);
+  t.after(() => { child.kill('SIGKILL'); fs.rmSync(dataDir, { recursive: true, force: true }); fs.rmSync(sockDir, { recursive: true, force: true }); });
+  await boundPort(child, () => log);
+  const { askAdminSocket } = await import('../admin-socket.js');
+  assert.deepEqual(await askAdminSocket({ cmd: 'rename', id: 'e1', name: 'Gus' }, { env }), { ok: true, id: 'e1', name: 'Gus' });
+  assert.equal((await askAdminSocket({ cmd: 'rename', id: 'e1', name: 'Taken' }, { env })).error, 'another profile already signs in with this name');
+});
