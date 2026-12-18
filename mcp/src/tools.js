@@ -2,7 +2,7 @@
    {0}/{1} template the lib returns so the LLM gets final text, not template strings.
    ISO dates are validated on the way in; the handlers never see 'yesterday'. */
 import { z } from 'zod'
-import { clockOf } from '../../frontend/src/lib/set-time.js'   // xquest
+import { clockIn, zoneOf } from './zone.js'   // xquest: times in the workout's own zone
 import { getState, getUser } from './state.js'
 import { setNoteOf } from '../../frontend/src/lib/set-notes.js'
 import { setTagCell } from '../../frontend/src/lib/set-tags.js'
@@ -74,7 +74,7 @@ export function withCustomsIndexed(S, build) {
   try { return build() } finally { registerCustom([]) }
 }
 
-export function entryView(e, S, speedUnit = speedUnitOf(S)) {
+export function entryView(e, S, speedUnit = speedUnitOf(S), tz = 'UTC') {
   const ex = exerciseOf(e.id, S)
   // Spread id into the cfg the way every call site in the app does (Workout.jsx, Stats.jsx,
   // progression.js) — the sheet saves a cardio target as {sets, min, speed} with no id and no
@@ -104,7 +104,7 @@ export function entryView(e, S, speedUnit = speedUnitOf(S)) {
       ...(setTagCell(s) ? { color_tag: setTagCell(s) } : {}),
       // When the set was ticked, ms since epoch (#1837): the one timestamp the app keeps per set,
       // which places it inside the session. Absent on sets logged before the app stored it.
-      ...(Number(s.at) > 0 ? { at: Number(s.at), time: clockOf(s.at) } : {}),   // xquest: time as HH:MM too (edit_set_times takes it)
+      ...(Number(s.at) > 0 ? { at: Number(s.at), time: clockIn(s.at, tz) } : {}),   // xquest: time as HH:MM too (edit_set_times takes it)
       // Its heart rate, { avg, max } bpm, from the watch or the phone's health hub, dropped when
       // implausible the way the app's own label drops it (heart-rate.js sanitizeHr).
       ...(sanitizeHr(s.hr) ? { hr: sanitizeHr(s.hr) } : {})
@@ -519,6 +519,11 @@ export const getWorkout = {
         // The session's window, ms since epoch: with each set's `at`, where in it the work sat.
         ...(Number(w.start) > 0 ? { started_at: Number(w.start) } : {}),
         ...(Number(w.end) > 0 ? { finished_at: Number(w.end) } : {}),
+        // xquest: the same as clock times in the zone the workout was logged in, which is the zone
+        // every `time` here (and edit_set_times) is read in.
+        timezone: zoneOf(w.tz, S.tz),
+        ...(Number(w.start) > 0 ? { start_time: clockIn(w.start, zoneOf(w.tz, S.tz)) } : {}),
+        ...(Number(w.end) > 0 ? { end_time: clockIn(w.end, zoneOf(w.tz, S.tz)) } : {}),
         // The session's own heart rate, kept even when no single set got one.
         ...(sessionHr(w.hr) ? { hr: sessionHr(w.hr) } : {}),
         prs: (w.prs || []).map(id => {
@@ -527,7 +532,7 @@ export const getWorkout = {
         }),
         // The note on the whole session, when it has one.
         ...(noteOf(w.note) ? { note: noteOf(w.note) } : {}),
-        entries: (w.entries || []).map(e => entryView(e, S)),
+        entries: (w.entries || []).map(e => entryView(e, S, undefined, zoneOf(w.tz, S.tz))),
         // The number of sets filmed that day (form videos), nothing about the videos themselves.
         ...(setVideoCount(w) ? { form_videos: setVideoCount(w) } : {}),
         // How many photos and videos are attached to the workout (#1585), counted as the app

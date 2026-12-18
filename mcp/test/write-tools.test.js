@@ -384,7 +384,8 @@ describe('the token has to belong to the profile being read', () => {
 
 // xquest: edit_set_times, correcting when the sets of a saved workout were done.
 describe('edit_set_times', () => {
-  const at = (iso, hh, mm) => { const d = new Date(iso + 'T12:00:00'); d.setHours(hh, mm, 0, 0); return d.getTime() }
+  // A workout with no zone is read in UTC (zone.js), whatever the machine's own zone.
+  const at = (iso, hh, mm) => Date.parse(iso + 'T00:00:00Z') + (hh * 60 + mm) * 60000
   const START = at('2026-12-09', 23, 0)
   const WDOC = () => ({ ...DOC(), workouts: [{ id: 'w1', d: '2026-12-09', start: START, end: START + 5400000, _ts: 1,
     entries: [{ id: 'bench', sets: [{ done: true, w: 60, r: 8, at: START + 600000 }, { done: true, w: 60, r: 8, at: START + 900000 }, { done: false, w: 60, r: 8 }] }] }] })
@@ -416,4 +417,48 @@ describe('edit_set_times', () => {
     expect(api.puts).toHaveLength(0)
     expect((await edit({ workout_id: 'nope', shift_min: 5 })).saved).toBe(false)
   })
+
+  // xquest: a Monday session in Melbourne, ticked after midnight, listed as Tuesday (Discord, Yohjit).
+  describe('in the workout\'s own zone', () => {
+    const MEL = 'Australia/Melbourne'
+    // 2026-12-15 00:25 in Melbourne (UTC+11) is 2026-12-14 13:25 UTC.
+    const T0 = Date.UTC(2026, 11, 14, 13, 25)
+    const MDOC = () => ({ ...DOC(), workouts: [
+      { id: 'old', d: '2026-12-10', start: Date.UTC(2026, 11, 10, 8), end: Date.UTC(2026, 11, 10, 9), tz: MEL, prs: [], entries: [{ id: 'calf', sets: [{ done: true, w: 30, r: 10, at: Date.UTC(2026, 11, 10, 8, 10) }] }] },
+      { id: 'w2', d: '2026-12-15', start: T0, end: T0 + 3600000, tz: MEL, _ts: 1, prs: ['calf'],
+        entries: [{ id: 'calf', sets: [{ done: true, w: 20, r: 20, at: T0 + 60000 }, { done: true, w: 20, r: 20, at: T0 + 120000 }] }] }] })
+    beforeEach(async () => { api = await stubApi(MDOC()) })
+
+    test('move_to files it on Monday at 23:00 Melbourne time: day, start, end and sets together', async () => {
+      const r = await edit({ workout_id: 'w2', move_to: { date: '2026-12-14', time: '23:00' } })
+      expect(r.saved).toBe(true)
+      const w = api.doc.workouts.find(x => x.id === 'w2')
+      expect(w.d).toBe('2026-12-14')
+      expect(w.start).toBe(Date.UTC(2026, 11, 14, 12, 0))   // 23:00 at UTC+11
+      expect(w.end - w.start).toBe(3600000)
+      expect(w.entries[0].sets[0].at).toBe(Date.UTC(2026, 11, 14, 12, 1))
+      expect(r.changed[0].moved.to).toMatchObject({ date: '2026-12-14', start_time: '23:00', end_time: '00:00', timezone: MEL })
+      expect(r.warning).toBeUndefined()
+      // still lighter than nothing before it, heavier than nothing: the badge is worked out again
+      expect(w.prs).toEqual([])
+    })
+    test('set times are read in that zone, and shift_min with start_too moves the day too', async () => {
+      const r = await edit({ workout_id: 'w2', sets: [{ exercise: 'calf', set: 1, time: '00:40' }] })
+      expect(r.changed[0].time).toBe('00:40')
+      expect(api.doc.workouts.find(x => x.id === 'w2').entries[0].sets[0].at).toBe(Date.UTC(2026, 11, 14, 13, 40))
+      await edit({ workout_id: 'w2', shift_min: -120, start_too: true })
+      expect(api.doc.workouts.find(x => x.id === 'w2').d).toBe('2026-12-14')
+    })
+    test('sets ticked long after the session are pointed out, and the future is refused', async () => {
+      const r = await edit({ workout_id: 'w2', move_to: { date: '2026-12-14', time: '13:00' }, dry_run: true })
+      expect(r.warning).toBeUndefined()
+      api.doc.workouts[1].start = T0 - 15 * 3600000; api.doc.workouts[1].end = T0 - 14 * 3600000
+      const far = await edit({ workout_id: 'w2', move_to: { date: '2026-12-14' }, dry_run: true })
+      expect(far.warning).toMatch(/outside the session/)
+      const fut = await edit({ workout_id: 'w2', move_to: { date: '2099-01-01', time: '10:00' } })
+      expect(fut.saved).toBe(false)
+      expect((await edit({ workout_id: 'w2', shift_min: 5, move_to: { date: '2026-12-14' } }).catch(e => e)).code).toBe('EINVALID')
+    })
+  })
 })
+

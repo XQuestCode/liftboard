@@ -60,7 +60,7 @@ export const INSTRUCTIONS = [
   'For cardio routine targets, put `minutes`, `speed`, and optional `incline` on the exercise object; use `speed_unit` for kmh or mph. A note does not set a numeric duration. Do not apply these fields to slots already in distance mode; change the mode in the app first.',
   'Routines can sit in folders in Plan (a programme, a training block): list_routines has the folders in use and each routine\'s own, and `folder` on create_routine or update_routine files one. Put a new routine beside the ones it belongs with, and ask when it is not clear which folder. A folder named Archive (or that word in the user\'s language) is for routines no longer in use: it stays folded and its routines are left off the watch, so file nothing there the user still trains with.',
   'To log a session the user describes, use log_workout (dry_run first if you had to guess anything); a weigh-in, log_bodyweight.',
-  'To correct when sets of a saved workout were done (a late session after midnight, a past one logged at the wrong times), use edit_set_times.',   // xquest
+  'To correct when sets of a saved workout were done (a late session after midnight, a past one logged at the wrong times), use edit_set_times; to file a workout on another day (a Monday session finished after midnight that shows as Tuesday), use its move_to, which moves the day, start, end and every set together.',   // xquest
   'Weights are in the profile\'s unit (kg or lb) unless you say otherwise. Deleting needs the user\'s explicit yes.',
   NUTRITION_INSTRUCTIONS,   // xquest
   FRIENDS_INSTRUCTIONS,   // xquest

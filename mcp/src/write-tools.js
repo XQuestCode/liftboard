@@ -14,7 +14,10 @@ import { localUid, invalidate } from './state.js'
 import { apiConfig, apiFetch, profilePaths } from './api-client.js'
 import { buildLoggedWorkout, appendLoggedWorkout, findDuplicate, sameSupersets, BODY_PARTS, LOG_LIMITS } from '../../frontend/src/lib/log-workout.ts'
 import { friendlyDuration } from './labels.js'
-import { clockOf, atClock, shiftSetTimes } from '../../frontend/src/lib/set-time.js'   // xquest
+import { shiftSetTimes } from '../../frontend/src/lib/set-time.js'   // xquest
+import { clockIn, atClockIn, dayIn, startIn, zoneOf } from './zone.js'   // xquest: the workout's own zone
+import { insertChronological } from '../../frontend/src/lib/backfill.js'
+import { rebuildPrHistory } from '../../frontend/src/lib/workout-date.ts'
 import { stampWorkout } from '../../frontend/src/lib/sync-merge.ts'
 import { toSpeed, speedUnitOf, KMH_PER_MPH } from '../../frontend/src/lib/speed.js'
 
@@ -277,6 +280,8 @@ const editSetTimes = {
     'Get the workout first (get_workout or list_workouts): give its id, and per set the exercise (its id from get_workout, or its 1-based position in the workout) and the set\'s 1-based number in that exercise\'s sets list, with the new time as HH:MM (24 h).',
     'A time after midnight in a late session counts as the next day automatically.',
     'To move every set by the same amount, pass shift_min instead of sets (e.g. -390 to move them 6.5 hours earlier); with start_too the session\'s start and end move with them.',
+    'To file the whole workout on another day or start time (a Monday session finished after midnight that shows as Tuesday, or one logged on the wrong day), pass move_to { date, time }: the day it is listed on, its start and end and every set time move together, like Change date & time in the app, and PR badges are worked out again.',
+    'Times are clock times in the workout\'s own timezone (get_workout gives it, with start_time and each set\'s time).',
     'Use dry_run: true to preview. Only done sets can be given a time.',
   ].join(' '),
   schema: {
@@ -288,10 +293,14 @@ const editSetTimes = {
     })).min(1).max(100).optional(),
     shift_min: z.number().int().min(-2880).max(2880).optional().describe('move every timed set by this many minutes instead'),
     start_too: z.boolean().optional().describe('with shift_min: move the session\'s start and end as well'),
+    move_to: z.object({
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD').describe('the day the workout belongs to'),
+      time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM, 24 h').optional().describe('its new start; left out, the start time stays'),
+    }).optional().describe('move the whole workout (day, start, end, every set) instead'),
     dry_run: z.boolean().optional(),
   },
   handler: async (params, { env = process.env, fetchImpl } = {}) => {
-    if (!params.sets === (params.shift_min == null)) throw fail('EINVALID', 'give either sets or shift_min')
+    if ([params.sets, params.shift_min, params.move_to].filter(v => v != null).length !== 1) throw fail('EINVALID', 'give one of sets, shift_min or move_to')
     const cfg = apiConfig(env)
     const opts = fetchImpl ? { fetchImpl } : {}
     const paths = profilePaths(cfg)
@@ -305,11 +314,34 @@ const editSetTimes = {
       if (!w) return { saved: false, problem: `no workout with id ${params.workout_id}: list_workouts gives the ids` }
       const changed = []
       const problems = []
-      if (params.shift_min != null) {
+      const tz = zoneOf(w.tz, S.tz)
+      let warning = null
+      if (params.move_to) {
+        const time = params.move_to.time || clockIn(w.start, tz) || '18:00'
+        const start = startIn(params.move_to.date, time, tz)
+        const length = Math.max(0, (Number(w.end) || Number(w.start) || start) - (Number(w.start) || start))
+        if (!(start > 0)) return { saved: false, problems: ['that date and time could not be read'] }
+        if (start + length > now + 60000) return { saved: false, problems: [`${params.move_to.date} ${time} (${tz}) would end in the future`] }
+        const delta = Number(w.start) > 0 ? start - Number(w.start) : 0
+        const was = { date: w.d, start_time: clockIn(w.start, tz) }
+        w.entries = shiftSetTimes(w.entries, delta)
+        w.d = params.move_to.date
+        w.start = start
+        w.end = start + length
+        // Set times that were typed in long after the session (or before it) stay outside it after
+        // the move: say so, so they can be brought in with shift_min.
+        const out = (w.entries || []).flatMap(e => (e?.sets || []).map(x => Number(x?.at) || 0)).filter(at => at > 0 && (at < w.start - 3600000 || at > w.end + 3600000)).length
+        if (out) warning = `${out} set time(s) lie more than an hour outside the session (they were ticked at another time); move them with shift_min (without start_too) if they should sit inside it`
+        changed.push({ moved: { from: was, to: { date: w.d, start_time: clockIn(w.start, tz), end_time: clockIn(w.end, tz), timezone: tz } } })
+      } else if (params.shift_min != null) {
         const delta = params.shift_min * 60000
         w.entries = shiftSetTimes(w.entries, delta)
-        if (params.start_too) { w.start += delta; if (w.end) w.end += delta }
-        changed.push(`every timed set moved ${params.shift_min} min${params.start_too ? ', with the start and end' : ''}`)
+        if (params.start_too) {
+          w.start += delta; if (w.end) w.end += delta
+          // The day it is listed on follows its start, as the app files a session.
+          w.d = dayIn(w.start, tz)
+        }
+        changed.push(`every timed set moved ${params.shift_min} min${params.start_too ? `, with the start and end (now ${w.d} ${clockIn(w.start, tz)} ${tz})` : ''}`)
       } else {
         for (const c of params.sets) {
           const e = typeof c.exercise === 'number' ? w.entries?.[c.exercise - 1] : (w.entries || []).find(x => x && x.id === c.exercise)
@@ -317,17 +349,23 @@ const editSetTimes = {
           if (!e) { problems.push(`exercise ${c.exercise} is not in this workout`); continue }
           if (!row) { problems.push(`${e.id} has no set ${c.set}`); continue }
           if (!row.done) { problems.push(`${e.id} set ${c.set} is not done`); continue }
-          const at = atClock(c.time, Number(row.at) > 0 ? Number(row.at) : w.start)
+          const at = atClockIn(c.time, Number(row.at) > 0 ? Number(row.at) : w.start, tz)
           if (at > now + 60000) { problems.push(`${e.id} set ${c.set}: ${c.time} would be in the future`); continue }
           row.at = at
-          changed.push({ exercise: e.id, set: c.set, time: clockOf(at), at })
+          changed.push({ exercise: e.id, set: c.set, time: clockIn(at, tz), at })
         }
       }
       if (problems.length) return { saved: false, problems, next: 'Nothing was saved. Fix these (get_workout shows the exercises and sets) and call again.' }
-      if (params.dry_run) return { saved: false, dry_run: true, would_change: changed }
+      if (params.dry_run) return { saved: false, dry_run: true, would_change: changed, ...(warning ? { warning } : {}) }
       stampWorkout(w, now)
+      // A workout on another day takes its place in history, and the PR badges follow the new order
+      // (lib/workout-date.ts moveWorkout, what the app's Change date & time does).
+      if (params.move_to || params.start_too) {
+        const filed = insertChronological((S.workouts || []).filter(x => x !== w), w)
+        S.workouts = rebuildPrHistory(filed, (w.entries || []).map(e => e.id), w) || filed
+      }
       const put = await apiFetch(cfg, paths.data, { ...opts, method: 'PUT', body: { state: S, baseRev: got.body.rev ?? 0, ...(typeof doc._wid === 'string' ? { baseWid: doc._wid } : {}) } })
-      if (put.status !== 409) { invalidate(); return { saved: true, workout_id: w.id, changed, revision: put.body?.rev ?? null } }
+      if (put.status !== 409) { invalidate(); return { saved: true, workout_id: w.id, changed, ...(warning ? { warning } : {}), revision: put.body?.rev ?? null } }
       if (!put.body?.state || typeof put.body.rev !== 'number') throw fail('EAPI', 'the openGym server answered 409 without the current profile; nothing was saved')
       got = { status: 200, body: { state: put.body.state, rev: put.body.rev } }
     }
