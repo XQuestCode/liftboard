@@ -5006,3 +5006,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .ex-gap{display:flex;align-items:center;gap:8px;height:26px;margin:10px 0 -6px;padding-inline-start:14px;
   font-size:var(--fs-caption2);color:var(--label-2)}
 
+
+/* xquest: the trainer's demo member (views/Trainer.jsx) */
+.tr-pill.tr-demo{margin-inline-start:8px;vertical-align:middle;background:var(--acc-soft, rgba(180,230,60,.18));color:var(--acc-text, var(--acc))}
+.tr-demo-try{margin:14px 0;padding:14px;border:var(--hair) dashed var(--sep);border-radius:14px;text-align:center}
+.tr-demo-try p{margin:0 0 10px}

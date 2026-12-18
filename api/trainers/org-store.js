@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { atomicWrite } from '../durable.js';
-import { cleanScopes, leadScopes, leadModeOf, sharesNothing } from './scopes.js';
+import { cleanScopes, leadScopes, leadModeOf, sharesNothing, CATEGORIES } from './scopes.js';
 import { consentRecord } from '../consent.js';
 
 const DAY = 86400000;
@@ -285,6 +285,19 @@ export function createOrgStore({ file, now = Date.now, leadMode = 'row' } = {}) 
           }
         }
         return { grant: t, lead };
+      });
+    },
+    /** xquest: a trainer's practice member (POST /api/trainer/demo): connected at once, sharing
+     *  everything, marked `demo` so the dashboard can say so. `gymId` for a trainer who is only a
+     *  gym's staff, whose private connections would not count. */
+    connectDemo({ memberId, trainerId, gymId = null }) {
+      return mutate(o => {
+        const scopes = cleanScopes(Object.fromEntries(CATEGORIES.map(c => [c.id, c.max])));
+        const g = { id: id('gr_'), memberId, kind: 'trainer', granteeId: trainerId, gymId, scopes, status: 'active', demo: true, created: now(), updated: now() };
+        g.consentId = addConsent(o, consentRecord({ kind: 'trainer', memberId, subjectId: g.id, scopes, lang: 'en', now: now() })).id;
+        if (gymId && !membership(gymId, memberId)) o.memberships.push({ gymId, userId: memberId, since: now(), until: null });
+        o.grants.push(g);
+        return g;
       });
     },
     /** The trainer confirms or turns down a pending connection. */

@@ -1670,7 +1670,10 @@ async function removeEmail(req, res, user, body) {
 // Everything of an account, gone for good: the user record, their passkeys, push subscriptions,
 // device links and live presence, and outside db.json their training history, any Coach
 // credential and their photos and videos. The admin's delete and the account's own both end here.
+// xquest: a trainer's practice member goes with its trainer, and with its connection.
+const removeDemo = u => removeAccount(u);
 function removeAccount(u) {
+  for (const d of db.users.filter(x => x.demo?.of === u.id)) removeAccount(d);
   db.users = db.users.filter(x => x.id !== u.id);
   db.creds = (db.creds || []).filter(c => c.userId !== u.id);
   db.subs = (db.subs || []).filter(x => x.userId !== u.id);
@@ -3813,6 +3816,44 @@ const routes = {
   // trainers/routes.js. Every decision about another profile is permissions.js; with TRAINERS
   // off the routes answer 404 'trainers-off'.
   ...trainerApi.routes,
+  // xquest: a practice member, so a new trainer sees what the dashboard does before anyone real
+  // connects. The app builds the sample profile (frontend lib/demoSeed.js, the demo build's) and
+  // sends it; the server makes a profile nobody can sign in to, connected to this trainer with
+  // everything shared. One per trainer; DELETE (or Disconnect) removes it with its data.
+  'POST /api/trainer/demo': async (req, res) => {
+    if (!TRAINERS) return json(res, 404, { error: 'not found' });
+    const me = readSession(req);
+    if (!me) return json(res, 401, { error: 'not signed in' });
+    const r = org.rolesOf(me.id);
+    const staffGym = r.staff.find(x => x.role === 'trainer' && org.activeGym(x.gymId))?.gymId || null;
+    if (!r.freeTrainer && !staffGym) return json(res, 403, { error: 'only a trainer can have a demo member', code: 'not-trainer' });
+    const have = db.users.find(u => u.demo?.of === me.id);
+    // One that was disconnected some other way is gone for good: a fresh one replaces it.
+    const live = have && org.get().grants.some(g => g.memberId === have.id && g.granteeId === me.id && g.status === 'active');
+    if (live) return json(res, 200, { ok: true, memberId: have.id, existed: true });
+    if (have) removeAccount(have);
+    const body = await readBody(req, { gzip: true });
+    const st = body.state;
+    const list = v => v == null || Array.isArray(v);
+    if (!st || typeof st !== 'object' || Array.isArray(st) || !list(st.workouts) || !list(st.routines)) return json(res, 400, { error: 'invalid state' });
+    if (JSON.stringify(st).length > 4 * 1024 * 1024) return json(res, 413, { error: 'too large' });
+    for (const k of ['workouts', 'routines']) if (Array.isArray(st[k])) st[k] = records(st[k]);
+    const user = { id: crypto.randomBytes(12).toString('base64url'), name: text(body.name).trim().replace(/\s+/g, ' ').slice(0, 40) || 'Alex (demo)', created: new Date().toISOString(), demo: { of: me.id } };
+    db.users.push(user);
+    saveDb();
+    commitState(user.id, null, st);
+    org.connectDemo({ memberId: user.id, trainerId: me.id, gymId: r.freeTrainer ? null : staffGym });
+    audit(req, 'trainer.demo.create', { user: me, target: user });
+    json(res, 200, { ok: true, memberId: user.id });
+  },
+  'DELETE /api/trainer/demo': async (req, res) => {
+    const me = readSession(req);
+    if (!me) return json(res, 401, { error: 'not signed in' });
+    const u = db.users.find(x => x.demo?.of === me.id);
+    if (!u) return json(res, 404, { error: 'no demo member' });
+    removeDemo(u);
+    json(res, 200, { ok: true });
+  },
   ...dashboardRoutes({
     json, readBody, audit, origin: APP_ORIGIN, userById: id => db.users.find(u => u.id === id) || null,
     org, perms, log: shareLog, budgets, notify: trainerNotify, nutrition: NUTRITION, helpers: trainerApi.helpers,

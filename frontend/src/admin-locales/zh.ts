@@ -312,4 +312,5 @@ export default {
   'Rename': '重命名',   // xquest
   'Renamed an account': '重命名了一个账户',   // xquest
   'Changed their name': '更改了自己的名字',   // xquest
+  'Made a demo member': '创建了一个演示会员',   // xquest
 }

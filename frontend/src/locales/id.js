@@ -6572,4 +6572,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Terlihat oleh temanmu dan di papan peringkat. Dengan kata sandi kamu juga masuk dengannya; email masukmu tetap berfungsi.",
   "Shown to your friends and on leaderboards.": "Terlihat oleh temanmu dan di papan peringkat.",
   "Name changed to {0}": "Nama diubah menjadi {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Mau lihat-lihat dulu? Tambahkan anggota demo dengan dua belas minggu latihan contoh: lihat progresnya, beri rutinitas, tinggalkan komentar, coba semuanya. Hapus kapan saja.",
+  "Try a demo member": "Coba anggota demo",
+  "Remove the demo member?": "Hapus anggota demo?",
+  "It goes with all of its sample data. You can add a new one any time.": "Ia terhapus bersama semua data contohnya. Kamu bisa menambah yang baru kapan saja.",
+  "Demo member removed": "Anggota demo dihapus",
 };

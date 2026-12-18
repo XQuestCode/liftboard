@@ -6600,4 +6600,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "朋友和排行榜上會看到這個名字。設有密碼時也用它登入；你的登入電子郵件仍可使用。",
   "Shown to your friends and on leaderboards.": "朋友和排行榜上會看到這個名字。",
   "Name changed to {0}": "名字已改為 {0}",
+  "Alex (demo)": "Alex（示範）",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "想先看看嗎？加入一位有十二週範例訓練的示範學員：查看進度、指派課表、留下評論，什麼都能試。隨時可以移除。",
+  "Try a demo member": "試用示範學員",
+  "Remove the demo member?": "要移除示範學員嗎？",
+  "It goes with all of its sample data. You can add a new one any time.": "它會連同所有範例資料一起移除。你隨時可以再加一位。",
+  "Demo member removed": "已移除示範學員",
 }

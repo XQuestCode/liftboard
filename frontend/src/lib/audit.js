@@ -100,6 +100,7 @@ const LABELS = {
   'admin.trainer.add': 'Made someone a free trainer',
   'admin.trainer.remove': 'Took free trainer away',
   'trainer.code': 'Made a trainer invite code',
+  'trainer.demo.create': 'Made a demo member',   // xquest
   'admin.invite.revoke': 'Revoked an invite code',
   'admin.audit.clear': 'Cleared the activity log',
   // FIRST_USER_ADMIN=1: the first profile on a fresh instance is made admin as it signs up.

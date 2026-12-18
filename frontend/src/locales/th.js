@@ -6618,4 +6618,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "เพื่อนและกระดานผู้นำจะเห็นชื่อนี้ ถ้ามีรหัสผ่านคุณจะใช้ชื่อนี้ลงชื่อเข้าใช้ด้วย และอีเมลสำหรับลงชื่อเข้าใช้ยังใช้ได้",
   "Shown to your friends and on leaderboards.": "เพื่อนและกระดานผู้นำจะเห็นชื่อนี้",
   "Name changed to {0}": "เปลี่ยนชื่อเป็น {0} แล้ว",
+  "Alex (demo)": "อเล็กซ์ (เดโม)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "อยากลองดูก่อนไหม? เพิ่มสมาชิกเดโมที่มีข้อมูลฝึกตัวอย่างสิบสองสัปดาห์: ดูพัฒนาการ มอบหมายรูทีน แสดงความคิดเห็น ลองทุกอย่าง ลบได้ทุกเมื่อ",
+  "Try a demo member": "ลองสมาชิกเดโม",
+  "Remove the demo member?": "ลบสมาชิกเดโมไหม?",
+  "It goes with all of its sample data. You can add a new one any time.": "จะถูกลบพร้อมข้อมูลตัวอย่างทั้งหมด เพิ่มใหม่ได้ทุกเมื่อ",
+  "Demo member removed": "ลบสมาชิกเดโมแล้ว",
 }

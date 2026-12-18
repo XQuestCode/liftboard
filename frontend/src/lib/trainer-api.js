@@ -26,6 +26,12 @@ export const makeCode = ({ gymId, maxUses, days }) => post('/api/trainer/codes',
 export const revokeCode = id => post('/api/trainer/codes/revoke', { id })
 export const answerRequest = (id, accept) => post('/api/trainer/requests/answer', { id, accept })
 export const dropMember = id => post('/api/trainer/disconnect', { id })
+// xquest: a practice member with sample training (the demo build's profile, lib/demoSeed.js).
+export async function makeDemoMember() {
+  const { buildDemoState } = await import('./demoSeed.js')
+  return post('/api/trainer/demo', { name: t('Alex (demo)'), state: { unit: 'kg', ...buildDemoState() } })
+}
+export const dropDemoMember = () => api('/api/trainer/demo', { method: 'DELETE' })
 export const leaveGymAsTrainer = gymId => post('/api/trainer/leave-gym', { gymId })
 
 /* ---------- the gym lead ---------- */

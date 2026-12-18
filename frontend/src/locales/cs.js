@@ -6573,4 +6573,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Zobrazuje se přátelům a v žebříčcích. S heslem se jím také přihlašujete; váš přihlašovací e-mail dál funguje.",
   "Shown to your friends and on leaderboards.": "Zobrazuje se přátelům a v žebříčcích.",
   "Name changed to {0}": "Jméno změněno na {0}",
+  "Alex (demo)": "Alex (ukázka)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Chcete se nejdřív porozhlédnout? Přidejte ukázkového člena s dvanácti týdny vzorového tréninku: sledujte jeho pokrok, přiřaďte rutinu, napište komentář, vyzkoušejte všechno. Kdykoli ho odeberete.",
+  "Try a demo member": "Vyzkoušet ukázkového člena",
+  "Remove the demo member?": "Odebrat ukázkového člena?",
+  "It goes with all of its sample data. You can add a new one any time.": "Odejde se všemi vzorovými daty. Nového můžete přidat kdykoli.",
+  "Demo member removed": "Ukázkový člen odebrán",
 }

@@ -6686,4 +6686,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "আপনার বন্ধুদের ও লিডারবোর্ডে দেখা যায়। পাসওয়ার্ড থাকলে এটি দিয়েই সাইন ইন করবেন; আপনার সাইন-ইন ই-মেইলও কাজ করবে।",
   "Shown to your friends and on leaderboards.": "আপনার বন্ধুদের ও লিডারবোর্ডে দেখা যায়।",
   "Name changed to {0}": "নাম বদলে {0} হয়েছে",
+  "Alex (demo)": "অ্যালেক্স (ডেমো)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "আগে একটু ঘুরে দেখতে চান? বারো সপ্তাহের নমুনা ট্রেনিংসহ একজন ডেমো সদস্য যোগ করুন: তার অগ্রগতি দেখুন, রুটিন দিন, মন্তব্য করুন, সব চেষ্টা করুন। যেকোনো সময় সরাতে পারবেন।",
+  "Try a demo member": "ডেমো সদস্য চেষ্টা করুন",
+  "Remove the demo member?": "ডেমো সদস্য সরাবেন?",
+  "It goes with all of its sample data. You can add a new one any time.": "এর সব নমুনা ডেটাসহ সরে যাবে। যেকোনো সময় নতুন একজন যোগ করতে পারবেন।",
+  "Demo member removed": "ডেমো সদস্য সরানো হয়েছে",
 }

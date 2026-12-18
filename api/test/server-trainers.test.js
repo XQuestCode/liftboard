@@ -250,3 +250,33 @@ test('under BASE_PATH: trainer invite links and sharing export carry the prefix'
   assert.equal(ex.status, 200);
   assert.equal(ex.body.server, 'https://gym.example.com/gym');
 });
+
+// xquest: a trainer's demo member, made from the sample profile the app sends.
+test('demo member: only for a trainer, connected with everything, one at a time, removed with its data', async t => {
+  const h = await start(t);
+  const { call } = h;
+  const state = { unit: 'kg', workouts: [{ id: 'd1', name: 'Push', d: '2026-12-10', start: 1, end: 2, entries: [] }], routines: [{ id: 'r1', name: 'Push', ex: [] }], bodyweight: [{ d: '2026-12-10', w: 80 }] };
+  assert.equal((await call('u_tim', 'POST', '/api/trainer/demo', { state })).status, 403);
+  const gym = (await call('u_admin', 'POST', '/api/admin/gyms/new', { name: 'FitBox' })).body.gym;
+  assert.equal((await call('u_admin', 'POST', '/api/admin/gyms/staff', { gymId: gym.id, userId: 'u_marco', role: 'trainer' })).status, 200);
+  assert.equal((await call('u_marco', 'POST', '/api/trainer/demo', { state: [] })).status, 400);
+  const made = await call('u_marco', 'POST', '/api/trainer/demo', { name: 'Alex (demo)', state });
+  assert.equal(made.status, 200);
+  const id = made.body.memberId;
+  // Again: the same one.
+  assert.equal((await call('u_marco', 'POST', '/api/trainer/demo', { state })).body.memberId, id);
+  const members = (await call('u_marco', 'GET', '/api/trainer/members')).body.members;
+  const row = members.find(m => m.member.id === id);
+  assert.ok(row, 'listed');
+  assert.equal(row.member.demo, true);
+  assert.equal(row.member.name, 'Alex (demo)');
+  const detail = await call('u_marco', 'GET', '/api/trainer/member?id=' + id);
+  assert.equal(detail.body.member.demo, true);
+  assert.equal(detail.status, 200);
+  assert.ok(fs.existsSync(path.join(h.dataDir, `state-${id}.json`)));
+  // Removed with its data, and its connection.
+  assert.equal((await call('u_tim', 'DELETE', '/api/trainer/demo')).status, 404);
+  assert.equal((await call('u_marco', 'DELETE', '/api/trainer/demo')).status, 200);
+  assert.equal(fs.existsSync(path.join(h.dataDir, `state-${id}.json`)), false);
+  assert.equal((await call('u_marco', 'GET', '/api/trainer/members')).body.members.some(m => m.member.id === id), false);
+});

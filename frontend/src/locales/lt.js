@@ -6603,4 +6603,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Rodomas draugams ir lyderių lentelėse. Su slaptažodžiu juo ir prisijungiate; jūsų prisijungimo el. paštas toliau veikia.",
   "Shown to your friends and on leaderboards.": "Rodomas draugams ir lyderių lentelėse.",
   "Name changed to {0}": "Vardas pakeistas į {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Norite pirma apsidairyti? Pridėkite demonstracinį narį su dvylika savaičių pavyzdinių treniruočių: matykite pažangą, priskirkite rutiną, palikite komentarą, išbandykite viską. Pašalinti galite bet kada.",
+  "Try a demo member": "Išbandyti demonstracinį narį",
+  "Remove the demo member?": "Pašalinti demonstracinį narį?",
+  "It goes with all of its sample data. You can add a new one any time.": "Jis pašalinamas su visais pavyzdiniais duomenimis. Naują galite pridėti bet kada.",
+  "Demo member removed": "Demonstracinis narys pašalintas",
 }

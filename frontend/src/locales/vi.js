@@ -6573,4 +6573,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Hiển thị với bạn bè và trên bảng xếp hạng. Có mật khẩu thì bạn cũng đăng nhập bằng tên này; email đăng nhập vẫn dùng được.",
   "Shown to your friends and on leaderboards.": "Hiển thị với bạn bè và trên bảng xếp hạng.",
   "Name changed to {0}": "Đã đổi tên thành {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Muốn xem thử trước? Thêm một học viên demo có mười hai tuần tập mẫu: xem tiến bộ, giao bài tập, để lại bình luận, thử mọi thứ. Xóa bất cứ lúc nào.",
+  "Try a demo member": "Thử học viên demo",
+  "Remove the demo member?": "Xóa học viên demo?",
+  "It goes with all of its sample data. You can add a new one any time.": "Sẽ xóa cùng toàn bộ dữ liệu mẫu. Bạn có thể thêm người mới bất cứ lúc nào.",
+  "Demo member removed": "Đã xóa học viên demo",
 };

@@ -6514,4 +6514,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "מוצג לחברים שלך ובטבלאות המובילים. עם סיסמה מתחברים גם איתו; כתובת הדוא״ל להתחברות ממשיכה לעבוד.",
   "Shown to your friends and on leaderboards.": "מוצג לחברים שלך ובטבלאות המובילים.",
   "Name changed to {0}": "השם שונה ל-{0}",
+  "Alex (demo)": "אלכס (הדגמה)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "רוצים להסתכל קודם? הוסיפו מתאמן להדגמה עם שנים־עשר שבועות של אימונים לדוגמה: ראו את ההתקדמות, הקצו שגרה, השאירו תגובה, נסו הכול. אפשר להסיר בכל עת.",
+  "Try a demo member": "נסו מתאמן להדגמה",
+  "Remove the demo member?": "להסיר את מתאמן ההדגמה?",
+  "It goes with all of its sample data. You can add a new one any time.": "הוא יוסר עם כל נתוני הדוגמה. אפשר להוסיף חדש בכל עת.",
+  "Demo member removed": "מתאמן ההדגמה הוסר",
 }

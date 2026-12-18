@@ -5000,7 +5000,13 @@ export const PT_BR_OVERRIDES = {
   "Go to {0}": "Ir para {0}",
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Aparece para seus amigos e nos rankings. Com senha, você também entra com ele; seu e-mail de login continua funcionando.",
   "Shown to your friends and on leaderboards.": "Aparece para seus amigos e nos rankings.",
-  "Name changed to {0}": "Nome alterado para {0}"
+  "Name changed to {0}": "Nome alterado para {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Quer dar uma olhada antes? Adicione um aluno de demonstração com doze semanas de treino de exemplo: veja o progresso, atribua uma rotina, deixe um comentário, teste tudo. Remova quando quiser.",
+  "Try a demo member": "Testar um aluno de demonstração",
+  "Remove the demo member?": "Remover o aluno de demonstração?",
+  "It goes with all of its sample data. You can add a new one any time.": "Ele sai com todos os dados de exemplo. Você pode adicionar outro quando quiser.",
+  "Demo member removed": "Aluno de demonstração removido"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -6514,4 +6514,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Näkyy ystävillesi ja tulostaulukoissa. Salasanan kanssa kirjaudut myös sillä; kirjautumissähköpostisi toimii edelleen.",
   "Shown to your friends and on leaderboards.": "Näkyy ystävillesi ja tulostaulukoissa.",
   "Name changed to {0}": "Nimi vaihdettu: {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Haluatko katsella ensin? Lisää demojäsen, jolla on kaksitoista viikkoa esimerkkitreeniä: katso edistyminen, anna rutiini, kommentoi, kokeile kaikkea. Poista milloin vain.",
+  "Try a demo member": "Kokeile demojäsentä",
+  "Remove the demo member?": "Poistetaanko demojäsen?",
+  "It goes with all of its sample data. You can add a new one any time.": "Se lähtee kaikkine esimerkkitietoineen. Voit lisätä uuden milloin vain.",
+  "Demo member removed": "Demojäsen poistettu",
 }

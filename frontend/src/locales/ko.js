@@ -6607,4 +6607,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "친구와 순위표에 표시됩니다. 비밀번호가 있으면 이 이름으로도 로그인하며, 로그인 이메일도 계속 사용할 수 있습니다.",
   "Shown to your friends and on leaderboards.": "친구와 순위표에 표시됩니다.",
   "Name changed to {0}": "이름이 {0}(으)로 변경되었습니다",
+  "Alex (demo)": "알렉스 (데모)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "먼저 둘러보고 싶으세요? 12주 분량의 샘플 운동 기록이 있는 데모 회원을 추가해 보세요: 진행 상황을 보고, 루틴을 지정하고, 댓글을 남기며 모든 걸 시험해 볼 수 있어요. 언제든 삭제할 수 있습니다.",
+  "Try a demo member": "데모 회원 체험하기",
+  "Remove the demo member?": "데모 회원을 삭제할까요?",
+  "It goes with all of its sample data. You can add a new one any time.": "모든 샘플 데이터와 함께 삭제됩니다. 언제든 새로 추가할 수 있어요.",
+  "Demo member removed": "데모 회원을 삭제했습니다",
 }

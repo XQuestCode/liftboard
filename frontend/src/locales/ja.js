@@ -6539,4 +6539,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "友達とランキングに表示されます。パスワードがある場合はこの名前でもサインインします。サインイン用のメールもそのまま使えます。",
   "Shown to your friends and on leaderboards.": "友達とランキングに表示されます。",
   "Name changed to {0}": "名前を {0} に変更しました",
+  "Alex (demo)": "アレックス（デモ）",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "まずは見てみたいですか？12週間分のサンプルトレーニングがあるデモメンバーを追加しましょう。進捗を見て、ルーティンを割り当て、コメントして、全部試せます。いつでも削除できます。",
+  "Try a demo member": "デモメンバーを試す",
+  "Remove the demo member?": "デモメンバーを削除しますか？",
+  "It goes with all of its sample data. You can add a new one any time.": "サンプルデータごと削除されます。いつでも新しく追加できます。",
+  "Demo member removed": "デモメンバーを削除しました",
 }

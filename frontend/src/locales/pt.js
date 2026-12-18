@@ -6607,4 +6607,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Visível para os seus amigos e nas classificações. Com palavra-passe também inicia sessão com ele; o seu e-mail de início de sessão continua a funcionar.",
   "Shown to your friends and on leaderboards.": "Visível para os seus amigos e nas classificações.",
   "Name changed to {0}": "Nome alterado para {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Quer explorar primeiro? Adicione um membro de demonstração com doze semanas de treino de exemplo: veja o progresso, atribua uma rotina, deixe um comentário, experimente tudo. Remova quando quiser.",
+  "Try a demo member": "Experimentar um membro de demonstração",
+  "Remove the demo member?": "Remover o membro de demonstração?",
+  "It goes with all of its sample data. You can add a new one any time.": "Sai com todos os dados de exemplo. Pode adicionar um novo quando quiser.",
+  "Demo member removed": "Membro de demonstração removido",
 }

@@ -6573,4 +6573,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "به دوستانتان و در جدول‌های رده‌بندی نشان داده می‌شود. با رمز عبور با آن هم وارد می‌شوید؛ ایمیل ورودتان همچنان کار می‌کند.",
   "Shown to your friends and on leaderboards.": "به دوستانتان و در جدول‌های رده‌بندی نشان داده می‌شود.",
   "Name changed to {0}": "نام به {0} تغییر کرد",
+  "Alex (demo)": "الکس (نمونه)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "می‌خواهید اول نگاهی بیندازید؟ یک عضو نمونه با دوازده هفته تمرین نمونه اضافه کنید: پیشرفتش را ببینید، روتین بدهید، نظر بگذارید، همه‌چیز را امتحان کنید. هر وقت خواستید حذفش کنید.",
+  "Try a demo member": "امتحان یک عضو نمونه",
+  "Remove the demo member?": "عضو نمونه حذف شود؟",
+  "It goes with all of its sample data. You can add a new one any time.": "با همه داده‌های نمونه‌اش حذف می‌شود. هر وقت خواستید می‌توانید یکی تازه اضافه کنید.",
+  "Demo member removed": "عضو نمونه حذف شد",
 }

@@ -36,7 +36,8 @@ export function trainerRoutes({ json, readBody, readSession, requireAdmin, userB
     }
   };
   const nameOf = uid => userById(uid)?.name || '';
-  const person = uid => ({ id: uid, name: nameOf(uid) });
+  // xquest: `demo` for a trainer's practice member (POST /api/trainer/demo).
+  const person = uid => ({ id: uid, name: nameOf(uid), ...(userById(uid)?.demo ? { demo: true } : {}) });
   const self = u => ({ kind: 'self', id: u.id, name: u.name });
   const gymCard = gid => {
     const g = org.gym(gid);

@@ -6607,4 +6607,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "朋友和排行榜上会看到这个名字。设有密码时也用它登录；你的登录邮箱仍然可用。",
   "Shown to your friends and on leaderboards.": "朋友和排行榜上会看到这个名字。",
   "Name changed to {0}": "名字已改为 {0}",
+  "Alex (demo)": "Alex（演示）",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "想先看看吗？添加一位有十二周示例训练的演示学员：查看进度、分配计划、留下评论，什么都能试。随时可以移除。",
+  "Try a demo member": "试用演示学员",
+  "Remove the demo member?": "要移除演示学员吗？",
+  "It goes with all of its sample data. You can add a new one any time.": "它会连同所有示例数据一起移除。你随时可以再添加一位。",
+  "Demo member removed": "已移除演示学员",
 }

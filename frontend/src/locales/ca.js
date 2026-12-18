@@ -6636,4 +6636,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Es mostra als teus amics i a les classificacions. Amb contrasenya també hi inicies la sessió; el teu correu d'inici de sessió continua funcionant.",
   "Shown to your friends and on leaderboards.": "Es mostra als teus amics i a les classificacions.",
   "Name changed to {0}": "Nom canviat a {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Vols fer un tomb primer? Afegeix un membre de demostració amb dotze setmanes d'entrenament d'exemple: mira el seu progrés, assigna-li una rutina, deixa un comentari, prova-ho tot. Elimina'l quan vulguis.",
+  "Try a demo member": "Prova un membre de demostració",
+  "Remove the demo member?": "Vols eliminar el membre de demostració?",
+  "It goes with all of its sample data. You can add a new one any time.": "S'elimina amb totes les dades d'exemple. Pots afegir-ne un de nou quan vulguis.",
+  "Demo member removed": "Membre de demostració eliminat",
 }

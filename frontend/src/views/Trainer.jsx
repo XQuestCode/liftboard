@@ -15,7 +15,7 @@ import { fmtDaysAgo, todayISO } from '../lib/format.ts'
 import { categoryLabel } from '../lib/sharing-api.js'
 import {
   getOverview, getMembers, getMember, getGym, sendOps, answerRequest, dropMember, setGymTrainer,
-  sortMembers, trainerError, trainerRoles, showsDashboard,
+  sortMembers, trainerError, trainerRoles, showsDashboard, makeDemoMember, dropDemoMember,
 } from '../lib/trainer-api.js'
 import { confirmSheet } from '../sheets.jsx'
 import { Section, Row, Button, SearchField, Segmented, Check, TextField, openSelectSheet } from '../components/ui.jsx'
@@ -75,7 +75,7 @@ function MemberRow({ m, today, selecting, picked, onPick, onOpen, current, showG
       aria-current={current ? 'true' : undefined}>
       <Avatar id={m.member.id} name={m.member.name} />
       <span className="tr-row-m">
-        <span className="tr-row-t">{m.member.name}</span>
+        <span className="tr-row-t">{m.member.name}{m.member.demo && <span className="tr-pill tr-demo">{t('Demo')}</span>}</span>
         <span className="tr-row-s">{m.paused ? t('Paused for now. Nothing is shared while it is.') : metaLine(m.summary, today)}{showGym ? ' · ' + (m.gym ? m.gym.name : t('Private client')) : ''}</span>
         {!m.paused && flags.length > 0 && <span className="tr-flags">{flags.slice(0, 2).map(f => <FlagPill key={f.kind} f={f} exNames={m.exNames} />)}{flags.length > 2 && <span className="tr-pill more">+{flags.length - 2}</span>}</span>}
       </span>
@@ -118,6 +118,14 @@ function MemberList({ list, overview, reload, selected, setSelected, openMember,
   const assign = () => openSheet(close => <AssignSheet members={chosen} close={close} done={() => { stop(); reload() }} />)
   const invite = () => openSheet(close => <InviteSheet overview={overview} close={close} />)
   const n = list?.members?.length || 0
+  // xquest: a practice member, to see everything a trainer can do before anyone real connects.
+  const toast = useUI(s => s.toast)
+  const [making, setMaking] = useState(false)
+  const tryDemo = () => {
+    setMaking(true)
+    makeDemoMember().then(r => { reload(); openMember({ member: { id: r.memberId } }) }).catch(e => toast(trainerError(e))).finally(() => setMaking(false))
+  }
+  const hasDemo = (list?.members || []).some(m => m.member.demo)
   const mixed = new Set((list?.members || []).map(m => m.gym?.id || '')).size > 1
   return <div className="tr-list">
     <div className="hdr">
@@ -144,6 +152,10 @@ function MemberList({ list, overview, reload, selected, setSelected, openMember,
       <Icon name="qr" />
       <p>{t('Make a code, they scan it, they choose what you see. That is the whole handshake.')}</p>
       <Button variant="primary" onClick={invite}>{t('Connect a member')}</Button>
+    </div>}
+    {list && !hasDemo && <div className="tr-demo-try">
+      <p className="muted small">{t('Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.')}</p>
+      <Button icon="sparkles" disabled={making} onClick={tryDemo} data-testid="trainer-demo">{making ? t('Loading…') : t('Try a demo member')}</Button>
     </div>}
     {n > 0 && !shown.length && <p className="tr-empty">{t('Nobody here with that. Try another filter.')}</p>}
     <div className="tr-rows">
@@ -239,7 +251,11 @@ function Detail({ id, entry, onBack, reloadList }) {
     confirmText: t('Remove'), danger: true,
     onConfirm: () => sendOps(member.id, [{ op: 'routine.remove', id: r.id }]).then(x => { toast(x.applied ? t('Removed') : t('Sent. {0} decides.', member.name)); load() }).catch(e => toast(trainerError(e))),
   })
-  const disconnect = () => confirmSheet({
+  const disconnect = () => member.demo ? confirmSheet({
+    title: t('Remove the demo member?'), message: t('It goes with all of its sample data. You can add a new one any time.'),
+    confirmText: t('Remove'), danger: true,
+    onConfirm: () => dropDemoMember().then(() => { toast(t('Demo member removed')); reloadList(); nav('/trainer', { replace: true }) }).catch(e => toast(trainerError(e))),
+  }) : confirmSheet({
     title: t('Disconnect {0}?', member.name), message: t('You stop seeing anything at once. What you assigned stays theirs.'),
     confirmText: t('Disconnect'), danger: true,
     onConfirm: () => dropMember(mine.id).then(() => { toast(t('Disconnected')); reloadList(); nav('/trainer', { replace: true }) }).catch(e => toast(trainerError(e))),

@@ -6662,4 +6662,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "يظهر لأصدقائك وفي لوحات الصدارة. مع كلمة مرور تسجّل الدخول به أيضًا؛ ويبقى بريد تسجيل الدخول صالحًا.",
   "Shown to your friends and on leaderboards.": "يظهر لأصدقائك وفي لوحات الصدارة.",
   "Name changed to {0}": "تم تغيير الاسم إلى {0}",
+  "Alex (demo)": "أليكس (تجريبي)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "تريد التجوّل أولًا؟ أضف عضوًا تجريبيًا لديه اثنا عشر أسبوعًا من التدريب النموذجي: شاهد تقدمه، وعيّن له روتينًا، واترك تعليقًا، وجرّب كل شيء. احذفه متى شئت.",
+  "Try a demo member": "جرّب عضوًا تجريبيًا",
+  "Remove the demo member?": "حذف العضو التجريبي؟",
+  "It goes with all of its sample data. You can add a new one any time.": "سيُحذف مع كل بياناته النموذجية. يمكنك إضافة عضو جديد في أي وقت.",
+  "Demo member removed": "تم حذف العضو التجريبي",
 }

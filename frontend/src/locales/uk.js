@@ -6604,4 +6604,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Видно друзям і в рейтингах. З паролем ви також входите за ним; ваша e-mail для входу й далі працює.",
   "Shown to your friends and on leaderboards.": "Видно друзям і в рейтингах.",
   "Name changed to {0}": "Ім’я змінено на {0}",
+  "Alex (demo)": "Алекс (демо)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Хочете спершу роздивитися? Додайте демо-клієнта з дванадцятьма тижнями зразкових тренувань: дивіться прогрес, призначайте програму, коментуйте, пробуйте все. Видалити можна будь-коли.",
+  "Try a demo member": "Спробувати демо-клієнта",
+  "Remove the demo member?": "Видалити демо-клієнта?",
+  "It goes with all of its sample data. You can add a new one any time.": "Він зникне разом з усіма зразковими даними. Нового можна додати будь-коли.",
+  "Demo member removed": "Демо-клієнта видалено",
 }

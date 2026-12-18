@@ -6610,4 +6610,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "A barátaid és a ranglisták látják. Jelszóval ezzel is bejelentkezel; a bejelentkezési e-mail-címed továbbra is működik.",
   "Shown to your friends and on leaderboards.": "A barátaid és a ranglisták látják.",
   "Name changed to {0}": "Név módosítva: {0}",
+  "Alex (demo)": "Alex (demó)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Előbb körülnéznél? Adj hozzá egy demótagot tizenkét hét mintaedzéssel: nézd a fejlődését, adj neki rutint, írj megjegyzést, próbálj ki mindent. Bármikor törölheted.",
+  "Try a demo member": "Demótag kipróbálása",
+  "Remove the demo member?": "Törlöd a demótagot?",
+  "It goes with all of its sample data. You can add a new one any time.": "Az összes mintaadatával együtt törlődik. Bármikor hozzáadhatsz újat.",
+  "Demo member removed": "Demótag törölve",
 }

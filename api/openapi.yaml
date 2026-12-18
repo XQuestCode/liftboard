@@ -4619,6 +4619,24 @@ paths:
         '403': { description: Not an admin. }
         '404': { description: No such user. }
         '409': { description: Another profile signs in with this name. }
+  /api/trainer/demo:
+    post:
+      tags: [trainers]
+      operationId: postTrainerDemo
+      summary: 'Trainer: add a demo member with sample training'
+      description: 'Only for a trainer, with `TRAINERS=on`. `{ name?, state }`: the app sends the sample profile; the server makes a profile nobody can sign in to, connected with everything shared. One per trainer: asking again answers the same one. Liftboard.'
+      responses:
+        '200': { description: '`{ ok, memberId, existed? }`' }
+        '400': { description: No usable state. }
+        '403': { description: Not a trainer. }
+    delete:
+      tags: [trainers]
+      operationId: deleteTrainerDemo
+      summary: 'Trainer: remove the demo member and its data'
+      description: Liftboard.
+      responses:
+        '200': { description: Removed. }
+        '404': { description: No demo member. }
   /api/oauth/jwks:
     get:
       tags: [mcp]

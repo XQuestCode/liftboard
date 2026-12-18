@@ -6547,4 +6547,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Vises for dine venner og på ranglister. Med en adgangskode logger du også ind med det; din login-e-mail virker stadig.",
   "Shown to your friends and on leaderboards.": "Vises for dine venner og på ranglister.",
   "Name changed to {0}": "Navn ændret til {0}",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Vil du se dig omkring først? Tilføj et demomedlem med tolv ugers eksempeltræning: se fremskridt, tildel en rutine, skriv en kommentar, prøv det hele. Fjern det når som helst.",
+  "Try a demo member": "Prøv et demomedlem",
+  "Remove the demo member?": "Fjern demomedlemmet?",
+  "It goes with all of its sample data. You can add a new one any time.": "Det forsvinder med alle sine eksempeldata. Du kan tilføje et nyt når som helst.",
+  "Demo member removed": "Demomedlem fjernet",
 }

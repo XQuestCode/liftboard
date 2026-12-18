@@ -313,4 +313,5 @@ export default {
   'Rename': 'Rinomina',   // xquest
   'Renamed an account': 'Ha rinominato un account',   // xquest
   'Changed their name': 'Ha cambiato il proprio nome',   // xquest
+  'Made a demo member': 'Ha creato un membro dimostrativo',   // xquest
 }

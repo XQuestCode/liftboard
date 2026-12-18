@@ -6607,4 +6607,10 @@ export default {
   "Shown to your friends and on leaderboards. With a password you also sign in with it; your sign-in e-mail keeps working.": "Arkadaşlarına ve sıralamalarda görünür. Şifreyle bununla da giriş yaparsın; giriş e-postan çalışmaya devam eder.",
   "Shown to your friends and on leaderboards.": "Arkadaşlarına ve sıralamalarda görünür.",
   "Name changed to {0}": "Ad {0} olarak değiştirildi",
+  "Alex (demo)": "Alex (demo)",
+  "Want to look around first? Add a demo member with twelve weeks of sample training: see their progress, assign a routine, leave a comment, try everything. Remove it any time.": "Önce bir göz atmak mı istersin? On iki haftalık örnek antrenmanı olan bir demo üye ekle: ilerlemesini gör, rutin ata, yorum bırak, her şeyi dene. İstediğin zaman kaldır.",
+  "Try a demo member": "Demo üye dene",
+  "Remove the demo member?": "Demo üye kaldırılsın mı?",
+  "It goes with all of its sample data. You can add a new one any time.": "Tüm örnek verileriyle birlikte gider. İstediğin zaman yenisini ekleyebilirsin.",
+  "Demo member removed": "Demo üye kaldırıldı",
 }
