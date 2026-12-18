@@ -4597,6 +4597,31 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /api/oauth/jwks:
+    get:
+      tags: [mcp]
+      operationId: getOauthJwks
+      summary: 'MCP connector: the public key ID tokens are signed with (OpenID Connect, ES256)'
+      description: Only with `MCP=on`. Liftboard.
+      responses:
+        '200': { description: '`{ keys: [JWK] }`' }
+  /api/oauth/userinfo:
+    get:
+      tags: [mcp]
+      operationId: getOauthUserinfo
+      summary: 'MCP connector: who the token belongs to (OpenID Connect userinfo)'
+      description: Only with `MCP=on`, for a connector token that asked for `openid`. Liftboard.
+      responses:
+        '200': { description: '`sub`, and `name` / `email` when asked for.' }
+        '401': { description: No such token, or it did not ask for openid. }
+    post:
+      tags: [mcp]
+      operationId: postOauthUserinfo
+      summary: 'MCP connector: userinfo, as POST'
+      description: Only with `MCP=on`. Liftboard.
+      responses:
+        '200': { description: 'As GET.' }
+        '401': { description: No such token, or it did not ask for openid. }
   /.well-known/oauth-authorization-server:
     get:
       tags: [mcp]

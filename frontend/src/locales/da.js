@@ -6539,4 +6539,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} pr. side ({1} med skiver)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} pr. side ({1} med skiver) på en {2} stang",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} får også at vide, hvem du er: dit navn og din e-mailadresse, hvis du har en her.",
 }

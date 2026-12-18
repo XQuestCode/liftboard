@@ -6599,4 +6599,5 @@ export default {
 
   "{0} per side ({1} with plates)": "한쪽당 {0} (원판으로 {1})",
   "{0} per side ({1} with plates) on a {2} bar": "한쪽당 {0} (원판으로 {1}), {2} 바 기준",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0}은(는) 당신이 누구인지도 알게 됩니다: 이름, 그리고 여기에 있다면 이메일 주소.",
 }

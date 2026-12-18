@@ -6592,4 +6592,5 @@ export default {
 
   "{0} per side ({1} with plates)": "單側 {0}（槓片 {1}）",
   "{0} per side ({1} with plates) on a {2} bar": "單側 {0}（槓片 {1}），{2} 槓",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} 也會知道你是誰：你的名字，以及你在這裡有的電子郵件地址。",
 }

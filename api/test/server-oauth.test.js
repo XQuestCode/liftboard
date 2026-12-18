@@ -67,11 +67,11 @@ test('register, authorize, approve with a session, exchange: the token reads the
 });
 
 // sub-connect-146: the whole connector life against server.js, the way Claude runs it.
-async function signIn(api, { scope = 'workouts:view plans:view offline_access', redirect = 'https://claude.ai/api/mcp/auth_callback', resource } = {}) {
+async function signIn(api, { scope = 'workouts:view plans:view offline_access', redirect = 'https://claude.ai/api/mcp/auth_callback', resource, extra = {} } = {}) {
   const reg = await (await fetch(api + '/api/oauth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_name: 'Claude', redirect_uris: [redirect], grant_types: ['authorization_code', 'refresh_token'] }) })).json();
   const verifier = crypto.randomBytes(32).toString('base64url');
   const challenge = crypto.createHash('sha256').update(verifier).digest('base64url');
-  const az = await fetch(api + '/api/oauth/authorize?' + new URLSearchParams({ client_id: reg.client_id, redirect_uri: redirect, response_type: 'code', code_challenge: challenge, code_challenge_method: 'S256', state: 'abc', scope, ...(resource ? { resource } : {}) }), { redirect: 'manual' });
+  const az = await fetch(api + '/api/oauth/authorize?' + new URLSearchParams({ client_id: reg.client_id, redirect_uri: redirect, response_type: 'code', code_challenge: challenge, code_challenge_method: 'S256', state: 'abc', scope, ...(resource ? { resource } : {}), ...extra }), { redirect: 'manual' });
   const id = az.headers.get('location').split('/#/connect/')[1];
   const cookie = { Cookie: `gymsid=${session('u1')}`, 'Sec-Fetch-Site': 'same-origin' };
   const ok = await (await fetch(api + '/api/oauth/approve', { method: 'POST', headers: { ...cookie, 'content-type': 'application/json' }, body: JSON.stringify({ id, scopes: { workouts: 'view', plans: 'view' }, days: 0 }) })).json();
@@ -187,4 +187,38 @@ test('xquest: after a move (ALT_ORIGINS) the old MCP address, the old origin and
   assert.notEqual((await post('https://old.example')).status, 403);
   assert.notEqual((await post('https://new.example')).status, 403);
   assert.equal((await post('https://evil.example')).status, 403);
+});
+
+test('xquest: OpenID Connect: an ID token signed with the published key, userinfo, and the same on refresh', async t => {
+  const api = await start(t, { MCP: 'on' });
+  const meta = await (await fetch(api + '/.well-known/openid-configuration')).json();
+  assert.equal(meta.jwks_uri, 'https://gym.example/api/oauth/jwks');
+  assert.ok(meta.scopes_supported.includes('openid') && meta.id_token_signing_alg_values_supported.includes('ES256'));
+  const { reg, tok } = await signIn(api, { scope: 'openid profile email workouts:view offline_access', extra: { nonce: 'n-123' } });
+  assert.match(tok.access_token, /^ogt_/);
+  assert.ok(tok.id_token, 'an id_token');
+  assert.match(tok.scope, /\bopenid\b/);
+  const keys = (await (await fetch(api + '/api/oauth/jwks')).json()).keys;
+  const check = jwt => {
+    const [h, p, sig] = jwt.split('.');
+    const head = JSON.parse(Buffer.from(h, 'base64url'));
+    const key = crypto.createPublicKey({ key: keys.find(k => k.kid === head.kid), format: 'jwk' });
+    assert.equal(head.alg, 'ES256');
+    assert.ok(crypto.verify('sha256', Buffer.from(h + '.' + p), { key, dsaEncoding: 'ieee-p1363' }, Buffer.from(sig, 'base64url')), 'signature');
+    return JSON.parse(Buffer.from(p, 'base64url'));
+  };
+  const c = check(tok.id_token);
+  assert.equal(c.iss, 'https://gym.example'); assert.equal(c.aud, reg.client_id); assert.equal(c.sub, 'u1');
+  assert.equal(c.nonce, 'n-123'); assert.equal(c.name, 'One'); assert.ok(c.exp > c.iat);
+  // userinfo with the access token; nothing without one, or for a connector that did not ask.
+  const ui = await fetch(api + '/api/oauth/userinfo', { headers: { Authorization: 'Bearer ' + tok.access_token } });
+  assert.deepEqual(await ui.json(), { sub: 'u1', name: 'One' });
+  assert.equal((await fetch(api + '/api/oauth/userinfo')).status, 401);
+  const plain = await signIn(api, { scope: 'workouts:view offline_access' });
+  assert.equal(plain.tok.id_token, undefined);
+  assert.equal((await fetch(api + '/api/oauth/userinfo', { headers: { Authorization: 'Bearer ' + plain.tok.access_token } })).status, 401);
+  // A refresh brings a fresh ID token (no nonce) by the same key.
+  const r = await (await fetch(api + '/api/oauth/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: tok.refresh_token, client_id: reg.client_id }) })).json();
+  const c2 = check(r.id_token);
+  assert.equal(c2.sub, 'u1'); assert.equal(c2.nonce, undefined);
 });

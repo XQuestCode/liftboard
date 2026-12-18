@@ -6565,4 +6565,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} در هر طرف ({1} با صفحه‌ها)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} در هر طرف ({1} با صفحه‌ها) روی هالتر {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} همچنین می‌فهمد شما کیستید: نامتان، و اگر اینجا دارید، نشانی ایمیلتان.",
 }

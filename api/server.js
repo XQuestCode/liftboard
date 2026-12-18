@@ -897,7 +897,7 @@ const clearCookie = COOKIE === LEGACY_COOKIE
 // Authorization header is the only credential the route reads, and no browser attaches one.
 // The connector's OAuth registration and token exchange (oauth.js) are called by the assistant's
 // own server: the code and verifier in the body are the credential, and no cookie is read.
-const CSRF_EXEMPT = new Set(['POST /api/oauth/register', 'POST /api/oauth/token', 'POST /api/oauth/revoke', 'POST /api/pair/redeem', 'POST /api/watch/redeem', 'POST /api/watch/box', 'POST /api/oidc/app/redeem', 'PUT /api/token/data']);
+const CSRF_EXEMPT = new Set(['POST /api/oauth/register', 'POST /api/oauth/token', 'POST /api/oauth/revoke', 'POST /api/oauth/userinfo', 'POST /api/pair/redeem', 'POST /api/watch/redeem', 'POST /api/watch/box', 'POST /api/oidc/app/redeem', 'PUT /api/token/data']);
 // The routes that answer to the credential in the body and never to a Bearer. No Bearer is the
 // credential that acts there, so none buys the shortcut below: any valid token would do, the
 // attacker's own included.
@@ -2501,6 +2501,16 @@ const MCP_RESOURCE = OAUTH_ORIGIN + '/mcp';
 // xquest: the MCP address at an earlier domain (ALT_ORIGINS) still names this server.
 const MCP_RESOURCES = [MCP_RESOURCE, ...ALT_ORIGINS.map(o => o + APP_BASE + '/mcp')];
 const oauthPending = new Map();
+// xquest: OpenID Connect. The signing key is made on first use and kept in DATA_DIR (0600).
+let oidcSigner = null;
+const oidcKeyOf = () => (oidcSigner ||= oauth.oidcKey(path.join(DATA, 'oidc-key.json'), fs));
+function idTokenFor({ userId, clientId, nonce, profile, email }) {
+  const user = userById(userId);
+  if (!user || user.disabled) return null;
+  const now = Math.floor(Date.now() / 1000);
+  return oauth.signJwt({ iss: OAUTH_ORIGIN, aud: clientId, iat: now, exp: now + oauth.ID_TOKEN_TTL_S, ...(nonce ? { nonce } : {}),
+    ...oauth.identityClaims(user, { profile, email }) }, oidcKeyOf());
+}
 const oauthCodes = new Map();
 // A form body, the way RFC 6749 sends the token request (JSON taken too), at most 16 KB.
 function readForm(req) {
@@ -2542,6 +2552,16 @@ function wellKnownPath(p) {
     if (p === at + '/mcp') return '/.well-known/' + doc + '/mcp';
   }
   return p;
+}
+function userinfo(req, res) {
+  const auth = String(req.headers.authorization || '');
+  const row = auth.startsWith('Bearer ') ? findToken(db, auth.slice(7).trim(), userById) : null;
+  const user = row && userById(row.userId);
+  if (!row || !user || !row.connector?.oidc) {
+    res.setHeader('WWW-Authenticate', 'Bearer error="invalid_token"');
+    return json(res, 401, { error: 'invalid_token', error_description: 'a connector token that asked for openid' });
+  }
+  json(res, 200, oauth.identityClaims(user, row.connector.oidc));
 }
 function oauthRoutes() {
   const meta = (req, res) => json(res, 200, oauth.authServerMetadata(OAUTH_ORIGIN));
@@ -2617,14 +2637,18 @@ function oauthRoutes() {
       const form = await readForm(req);
       if (!form.get('client_id')) { const id = oauth.basicClientId(req.headers.authorization); if (id) form.set('client_id', id); }
       if (form.get('grant_type') === 'refresh_token') {
-        const r = oauth.refresh(db, form, userById);
+        const r = oauth.refresh(db, form, userById, Date.now(), { idToken: idTokenFor });
         if (r.changed) saveDb();
         return oauthJson(res, r.status, r.body);
       }
-      const r = oauth.exchange(oauthCodes, form, db);
+      const r = oauth.exchange(oauthCodes, form, db, Date.now(), { idToken: idTokenFor });
       if (r.status === 200) saveDb();
       oauthJson(res, r.status, r.body);
     },
+    // xquest: OpenID Connect, the public key ID tokens are signed with, and who a token belongs to.
+    'GET /api/oauth/jwks': (req, res) => { res.setHeader('Cache-Control', 'public, max-age=3600'); json(res, 200, { keys: [oidcKeyOf().jwk] }); },
+    'GET /api/oauth/userinfo': (req, res) => userinfo(req, res),
+    'POST /api/oauth/userinfo': (req, res) => userinfo(req, res),
     // RFC 7009. Always 200, known token or not, so it says nothing about which ones exist.
     'POST /api/oauth/revoke': async (req, res) => {
       const form = await readForm(req);

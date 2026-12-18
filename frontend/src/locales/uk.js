@@ -6596,4 +6596,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} на сторону ({1} млинцями)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} млинцями) на грифі {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} також дізнається, хто ви: ваше ім’я та, якщо вона тут є, адресу електронної пошти.",
 }

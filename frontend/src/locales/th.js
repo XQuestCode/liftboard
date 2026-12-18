@@ -6610,4 +6610,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} ต่อข้าง ({1} ด้วยแผ่นน้ำหนัก)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} ต่อข้าง ({1} ด้วยแผ่นน้ำหนัก) บนบาร์ {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} จะรู้ด้วยว่าคุณเป็นใคร: ชื่อของคุณ และอีเมลของคุณถ้าคุณมีที่นี่",
 }

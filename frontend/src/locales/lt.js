@@ -6595,4 +6595,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} kiekvienoje pusėje ({1} su diskais)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} kiekvienoje pusėje ({1} su diskais) ant {2} grifo",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} taip pat sužinos, kas esate: jūsų vardą ir el. pašto adresą, jei jį čia turite.",
 }

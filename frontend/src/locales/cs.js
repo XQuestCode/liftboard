@@ -6565,4 +6565,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} na stranu ({1} s kotouči)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} na stranu ({1} s kotouči) na {2} ose",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} se také dozví, kdo jste: vaše jméno a e-mailovou adresu, pokud ji tu máte.",
 }

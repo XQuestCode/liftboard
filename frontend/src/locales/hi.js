@@ -6599,4 +6599,5 @@ export default {
 
   "{0} per side ({1} with plates)": "प्रति तरफ़ {0} (प्लेटों से {1})",
   "{0} per side ({1} with plates) on a {2} bar": "प्रति तरफ़ {0} (प्लेटों से {1}) {2} बार पर",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} यह भी जान लेगा कि आप कौन हैं: आपका नाम, और यहाँ हो तो आपका ई-मेल पता।",
 }

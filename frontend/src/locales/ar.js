@@ -6654,4 +6654,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} لكل جانب ({1} بالأقراص)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} لكل جانب ({1} بالأقراص) على قضيب {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "يعرف {0} أيضًا من أنت: اسمك، وبريدك الإلكتروني إن كان لديك واحد هنا.",
 }

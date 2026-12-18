@@ -6599,4 +6599,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} par côté ({1} avec les disques)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} par côté ({1} avec les disques) sur une barre de {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} saura aussi qui vous êtes : votre nom et, si vous en avez une ici, votre adresse e-mail.",
 }

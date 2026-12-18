@@ -6609,4 +6609,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per lato ({1} con i dischi)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per lato ({1} con i dischi) su un bilanciere da {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} saprà anche chi sei: il tuo nome e, se ne hai uno qui, il tuo indirizzo e-mail.",
 }

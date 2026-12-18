@@ -6506,4 +6506,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} לכל צד ({1} עם משקולות)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} לכל צד ({1} עם משקולות) על מוט של {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} גם ידע מי את/ה: השם שלך, וכתובת הדוא״ל שלך אם יש לך כאן.",
 }

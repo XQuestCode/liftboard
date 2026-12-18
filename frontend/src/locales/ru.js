@@ -6603,4 +6603,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} на сторону ({1} блинами)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} блинами) на грифе {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} также узнает, кто вы: ваше имя и, если он у вас здесь есть, адрес электронной почты.",
 }

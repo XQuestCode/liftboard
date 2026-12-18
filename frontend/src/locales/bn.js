@@ -6678,4 +6678,5 @@ export default {
 
   "{0} per side ({1} with plates)": "প্রতি পাশে {0} (প্লেটে {1})",
   "{0} per side ({1} with plates) on a {2} bar": "প্রতি পাশে {0} (প্লেটে {1}) {2} বারে",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} আপনি কে তাও জানবে: আপনার নাম, এবং এখানে থাকলে আপনার ই-মেইল ঠিকানা।",
 }

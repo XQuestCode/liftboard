@@ -6564,4 +6564,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per sisi ({1} dengan piringan)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per sisi ({1} dengan piringan) pada bar {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} juga mengetahui siapa kamu: namamu, dan alamat emailmu jika kamu punya di sini.",
 };

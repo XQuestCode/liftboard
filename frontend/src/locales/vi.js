@@ -6565,4 +6565,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} mỗi bên ({1} bằng tạ đĩa)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} mỗi bên ({1} bằng tạ đĩa) trên thanh {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} cũng biết bạn là ai: tên của bạn, và địa chỉ email nếu bạn có ở đây.",
 };

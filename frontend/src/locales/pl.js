@@ -6599,4 +6599,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} na stronę ({1} z talerzami)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} na stronę ({1} z talerzami) na gryfie {2}",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} dowie się też, kim jesteś: twoje imię i, jeśli go tu masz, adres e-mail.",
 }

@@ -49,6 +49,11 @@ const rsha = v => crypto.createHash('sha256').update('opengym-refresh:' + v).dig
 export const SCOPES = TOKEN_CATEGORIES.flatMap(c => (c.max === 'apply' ? [`${c.id}:view`, `${c.id}:apply`] : [`${c.id}:view`]));
 /** What the 401 asks for when the assistant asks for nothing: enough to read the training and plan it. */
 export const DEFAULT_SCOPE = 'workouts:view plans:apply bodyweight:view';
+/* xquest: OpenID Connect on top, for clients that ask for it (ChatGPT ticks "OIDC" by default):
+   `openid` adds a signed ID token naming the account, `profile` its name, `email` its e-mail
+   address when it has one. They give no access to any data: that is the category scopes alone. */
+export const OIDC_SCOPES = ['openid', 'profile', 'email'];
+export const ID_TOKEN_TTL_S = 3600;
 /** A scope string as a token scope map (unknown words ignored, the highest level per category). */
 export function scopesFrom(str) {
   const out = {};
@@ -74,8 +79,14 @@ export function authServerMetadata(issuer) {
     token_endpoint_auth_methods_supported: ['none'],
     revocation_endpoint_auth_methods_supported: ['none'],
     // Listed so Claude adds it and gets a refresh token (its connector docs).
-    scopes_supported: [...SCOPES, 'offline_access'],
+    scopes_supported: [...SCOPES, 'offline_access', ...OIDC_SCOPES],
     client_id_metadata_document_supported: true,
+    // xquest: OpenID Connect (ID tokens signed ES256, keys at jwks_uri).
+    jwks_uri: `${issuer}/api/oauth/jwks`,
+    userinfo_endpoint: `${issuer}/api/oauth/userinfo`,
+    id_token_signing_alg_values_supported: ['ES256'],
+    subject_types_supported: ['public'],
+    claims_supported: ['iss', 'sub', 'aud', 'exp', 'iat', 'auth_time', 'nonce', 'name', 'email', 'email_verified'],
     authorization_response_iss_parameter_supported: true,
     service_documentation: 'https://github.com/DuarteSantos8/openGym/blob/main/docs/MCP_REMOTE.md'
   };
@@ -245,6 +256,7 @@ export function startAuthorize(db, q, pending, now = Date.now(), opts = {}) {
   const request = {
     id, clientId: client.id, clientName: client.name, redirect, challenge, state: q.get('state') || null,
     scopes: scopesFrom(q.get('scope')), resource: q.get('resource') || null, refresh, issuer: opts.issuer || null,
+    oidc: words.includes('openid') ? { profile: words.includes('profile'), email: words.includes('email'), nonce: (q.get('nonce') || '').slice(0, 256) || null } : null,
     assistant: assistantOf(client.cimd ? client.id : redirect, client.name), at: now
   };
   pending.set(id, request);
@@ -257,7 +269,7 @@ export function describeRequest(pending, id, now = Date.now()) {
   if (!r || now - r.at > REQUEST_TTL_MS) return null;
   let host = '', loopback = false;
   try { const u = new URL(r.redirect); host = u.host; loopback = LOOPBACK.includes(u.hostname); } catch { /* checked at authorize */ }
-  return { id, client: r.clientName, assistant: r.assistant, redirectHost: host, loopback, scopes: r.scopes, categories: TOKEN_CATEGORIES, days: TOKEN_DAYS };
+  return { id, client: r.clientName, assistant: r.assistant, redirectHost: host, loopback, scopes: r.scopes, categories: TOKEN_CATEGORIES, days: TOKEN_DAYS, identity: !!r.oidc };
 }
 
 /**
@@ -270,7 +282,7 @@ export function approve(pending, codes, id, { scopes, days }, makeToken, now = D
   const connector = { assistant: r.assistant, client: r.clientId, name: r.clientName };
   const token = makeToken(`${r.clientName} (connector)`, scopes, days, connector);
   let refreshToken = null, expiresIn = token.expiresIn;
-  if (token.row) token.row.connector = { ...(token.row.connector || {}), ...connector };
+  if (token.row) token.row.connector = { ...(token.row.connector || {}), ...connector, ...(r.oidc ? { oidc: { profile: r.oidc.profile, email: r.oidc.email } } : {}) };
   if (r.refresh && token.row) {
     refreshToken = REFRESH_PREFIX + rnd(32);
     token.row.connector.rh = rsha(refreshToken);
@@ -280,7 +292,8 @@ export function approve(pending, codes, id, { scopes, days }, makeToken, now = D
   pending.delete(id);
   for (const [k, v] of codes) if (now - v.at > CODE_TTL_MS) codes.delete(k);
   const code = rnd(32);
-  codes.set(code, { token: token.value, refresh: refreshToken, scope: scopeString(token.scopes), expiresIn, clientId: r.clientId, redirect: r.redirect, challenge: r.challenge, at: now });
+  codes.set(code, { token: token.value, refresh: refreshToken, scope: scopeString(token.scopes), expiresIn, clientId: r.clientId, redirect: r.redirect, challenge: r.challenge, at: now,
+    ...(r.oidc ? { oidc: r.oidc, userId: token.row?.userId || null } : {}) });
   return { ok: true, redirect: withQuery(r.redirect, { code, state: r.state || undefined, iss: r.issuer || undefined }) };
 }
 /** The person said no. */
@@ -302,7 +315,7 @@ export function basicClientId(header) {
 }
 
 /** The token endpoint for `grant_type=authorization_code` (form fields as a Map-like `get`). { status, body } */
-export function exchange(codes, form, db, now = Date.now()) {
+export function exchange(codes, form, db, now = Date.now(), { idToken = null } = {}) {
   const bad = (error, desc) => ({ status: 400, body: { error, error_description: desc } });
   if (form.get('grant_type') !== 'authorization_code') return bad('unsupported_grant_type', 'only authorization_code and refresh_token');
   const code = form.get('code') || '';
@@ -316,7 +329,9 @@ export function exchange(codes, form, db, now = Date.now()) {
   if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier) || b64sha(verifier) !== c.challenge) return bad('invalid_grant', 'code_verifier does not match the challenge');
   const client = clientOf(db, c.clientId);
   if (client) client.used = now;
-  return { status: 200, body: { access_token: c.token, token_type: 'Bearer', scope: c.scope, ...(c.expiresIn ? { expires_in: c.expiresIn } : {}), ...(c.refresh ? { refresh_token: c.refresh } : {}) } };
+  const id = c.oidc && c.userId && idToken ? idToken({ userId: c.userId, clientId: c.clientId, nonce: c.oidc.nonce, profile: c.oidc.profile, email: c.oidc.email }) : null;
+  const scope = c.oidc ? [c.scope, 'openid', c.oidc.profile && 'profile', c.oidc.email && 'email'].filter(Boolean).join(' ') : c.scope;
+  return { status: 200, body: { access_token: c.token, token_type: 'Bearer', scope, ...(c.expiresIn ? { expires_in: c.expiresIn } : {}), ...(c.refresh ? { refresh_token: c.refresh } : {}), ...(id ? { id_token: id } : {}) } };
 }
 
 /**
@@ -324,7 +339,7 @@ export function exchange(codes, form, db, now = Date.now()) {
  * the old pair dead. `ownerOf(userId)` is the account, or null when it may not sign in.
  * { status, body, changed } — `changed` says db needs saving.
  */
-export function refresh(db, form, ownerOf, now = Date.now()) {
+export function refresh(db, form, ownerOf, now = Date.now(), { idToken = null } = {}) {
   const bad = (desc, changed = false) => ({ status: 400, body: { error: 'invalid_grant', error_description: desc }, changed });
   const value = form.get('refresh_token') || '';
   if (!value.startsWith(REFRESH_PREFIX) || value.length !== REFRESH_PREFIX.length + 43) return bad('the refresh token is unknown');
@@ -352,7 +367,10 @@ export function refresh(db, form, ownerOf, now = Date.now()) {
   row.aexp = Math.min(now + ACCESS_TTL_MS, row.exp || Infinity);
   const client = clientOf(db, row.connector.client);
   if (client) client.used = now;
-  return { status: 200, changed: true, body: { access_token: access, token_type: 'Bearer', scope: scopeString(row.scopes), expires_in: Math.round((row.aexp - now) / 1000), refresh_token: next } };
+  const o = row.connector.oidc;
+  const id = o && idToken ? idToken({ userId: row.userId, clientId: row.connector.client, nonce: null, profile: o.profile, email: o.email }) : null;
+  const scope = o ? [scopeString(row.scopes), 'openid', o.profile && 'profile', o.email && 'email'].filter(Boolean).join(' ') : scopeString(row.scopes);
+  return { status: 200, changed: true, body: { access_token: access, token_type: 'Bearer', scope, expires_in: Math.round((row.aexp - now) / 1000), refresh_token: next, ...(id ? { id_token: id } : {}) } };
 }
 
 /** RFC 7009: the connector's token row a refresh token (or, via `findAccess`, an access token) belongs to. */
@@ -370,4 +388,35 @@ function withQuery(base, params) {
   const u = new URL(base);
   for (const [k, v] of Object.entries(params)) if (v != null) u.searchParams.set(k, v);
   return u.toString();
+}
+
+/* ---------- xquest: OpenID Connect signing ---------- */
+
+/** The ES256 key: read from `file`, made (and kept, 0600) the first time. { kid, privateKey, jwk } */
+export function oidcKey(file, fs) {
+  let saved = null;
+  try { saved = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { saved = null; }
+  if (!saved?.d) {
+    const { privateKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
+    const jwk = privateKey.export({ format: 'jwk' });
+    saved = { ...jwk, kid: rnd(9) };
+    fs.writeFileSync(file, JSON.stringify(saved), { mode: 0o600 });
+  }
+  const { kid, ...priv } = saved;
+  const privateKey = crypto.createPrivateKey({ key: priv, format: 'jwk' });
+  const { kty, crv, x, y } = priv;
+  return { kid, privateKey, jwk: { kty, crv, x, y, kid, use: 'sig', alg: 'ES256' } };
+}
+
+/** A compact JWS (ES256) of `claims`. */
+export function signJwt(claims, key) {
+  const enc = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const head = enc({ alg: 'ES256', typ: 'JWT', kid: key.kid }) + '.' + enc(claims);
+  const sig = crypto.sign('sha256', Buffer.from(head), { key: key.privateKey, dsaEncoding: 'ieee-p1363' });
+  return head + '.' + sig.toString('base64url');
+}
+
+/** The claims about `user` an ID token or the userinfo endpoint gives, by what was asked. */
+export function identityClaims(user, { profile = false, email = false } = {}) {
+  return { sub: user.id, ...(profile && user.name ? { name: user.name } : {}), ...(email && user.email ? { email: user.email, email_verified: false } : {}) };
 }

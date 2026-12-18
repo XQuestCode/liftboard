@@ -6619,4 +6619,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} pro Seite ({1} mit Scheiben)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} pro Seite ({1} mit Scheiben) auf einer {2}-Stange",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} erfährt außerdem, wer du bist: deinen Namen und, falls du hier eine hast, deine E-Mail-Adresse.",
 }

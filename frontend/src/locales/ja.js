@@ -6531,4 +6531,5 @@ export default {
 
   "{0} per side ({1} with plates)": "片側{0}（プレートで{1}）",
   "{0} per side ({1} with plates) on a {2} bar": "片側{0}（プレートで{1}）、{2}のバー",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} はあなたが誰かも知ります。名前と、ここに登録していればメールアドレスです。",
 }

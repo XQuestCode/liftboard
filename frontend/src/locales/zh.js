@@ -6599,4 +6599,5 @@ export default {
 
   "{0} per side ({1} with plates)": "每侧 {0}（杠片 {1}）",
   "{0} per side ({1} with plates) on a {2} bar": "每侧 {0}（杠片 {1}），{2} 杠",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} 还会知道你是谁：你的名字，以及你在这里留有的电子邮件地址。",
 }

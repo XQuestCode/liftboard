@@ -6506,4 +6506,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} / puoli ({1} levyillä)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} / puoli ({1} levyillä) {2} tangolla",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} saa myös tietää, kuka olet: nimesi ja sähköpostiosoitteesi, jos sinulla on sellainen täällä.",
 }

@@ -6646,4 +6646,5 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per sida ({1} med skivor)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per sida ({1} med skivor) på en {2} stång",
+  "{0} also learns who you are: your name, and your e-mail address if you have one here.": "{0} får också veta vem du är: ditt namn och din e-postadress om du har en här.",
 }
