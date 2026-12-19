@@ -6579,4 +6579,18 @@ export default {
   "Remove the demo member?": "Xóa học viên demo?",
   "It goes with all of its sample data. You can add a new one any time.": "Sẽ xóa cùng toàn bộ dữ liệu mẫu. Bạn có thể thêm người mới bất cứ lúc nào.",
   "Demo member removed": "Đã xóa học viên demo",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 người cần xem",
+  "1 wants to connect": "1 người muốn kết nối",
+  "Bottom bar": "Thanh dưới cùng",
+  "Clients": "Học viên",
+  "Clients tab": "Tab Học viên",
+  "Instead of {0}": "Thay cho {0}",
+  "Nobody connected yet. Try a demo member.": "Chưa có ai kết nối. Hãy thử một thành viên mẫu.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Đưa học viên của bạn vào thanh dưới cùng, thay cho một tab.",
+  "Your clients": "Học viên của bạn",
+  "Your clients are always on Home too.": "Học viên của bạn cũng luôn có ở Trang chủ.",
+  "someone needs you": "có người cần bạn",
+  "{0} need a look": "{0} người cần xem",
+  "{0} want to connect": "{0} người muốn kết nối"
 };

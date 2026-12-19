@@ -6520,4 +6520,18 @@ export default {
   "Remove the demo member?": "Poistetaanko demojäsen?",
   "It goes with all of its sample data. You can add a new one any time.": "Se lähtee kaikkine esimerkkitietoineen. Voit lisätä uuden milloin vain.",
   "Demo member removed": "Demojäsen poistettu",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 kaipaa katsetta",
+  "1 wants to connect": "1 haluaa yhdistää",
+  "Bottom bar": "Alapalkki",
+  "Clients": "Asiakkaat",
+  "Clients tab": "Asiakkaat-välilehti",
+  "Instead of {0}": "{0} tilalla",
+  "Nobody connected yet. Try a demo member.": "Kukaan ei ole vielä yhdistänyt. Kokeile demojäsentä.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Tuo asiakkaasi alapalkkiin yhden välilehden tilalle.",
+  "Your clients": "Asiakkaasi",
+  "Your clients are always on Home too.": "Asiakkaasi ovat aina myös Kotisivulla.",
+  "someone needs you": "joku tarvitsee sinua",
+  "{0} need a look": "{0} kaipaa katsetta",
+  "{0} want to connect": "{0} haluaa yhdistää"
 }

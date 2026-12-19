@@ -6545,4 +6545,18 @@ export default {
   "Remove the demo member?": "デモメンバーを削除しますか？",
   "It goes with all of its sample data. You can add a new one any time.": "サンプルデータごと削除されます。いつでも新しく追加できます。",
   "Demo member removed": "デモメンバーを削除しました",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1人を確認",
+  "1 wants to connect": "1人が接続を希望",
+  "Bottom bar": "下部バー",
+  "Clients": "クライアント",
+  "Clients tab": "クライアントタブ",
+  "Instead of {0}": "{0}の代わりに",
+  "Nobody connected yet. Try a demo member.": "まだ誰も接続していません。デモメンバーを試してみましょう。",
+  "Puts your clients in the bottom bar, in place of one tab.": "タブを1つ置き換えて、クライアントを下部バーに表示します。",
+  "Your clients": "あなたのクライアント",
+  "Your clients are always on Home too.": "クライアントはホームにもいつでも表示されます。",
+  "someone needs you": "あなたを必要としている人がいます",
+  "{0} need a look": "{0}人を確認",
+  "{0} want to connect": "{0}人が接続を希望"
 }

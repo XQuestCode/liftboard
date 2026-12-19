@@ -6578,4 +6578,18 @@ export default {
   "Remove the demo member?": "Hapus anggota demo?",
   "It goes with all of its sample data. You can add a new one any time.": "Ia terhapus bersama semua data contohnya. Kamu bisa menambah yang baru kapan saja.",
   "Demo member removed": "Anggota demo dihapus",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 perlu dilihat",
+  "1 wants to connect": "1 ingin terhubung",
+  "Bottom bar": "Bilah bawah",
+  "Clients": "Klien",
+  "Clients tab": "Tab Klien",
+  "Instead of {0}": "Menggantikan {0}",
+  "Nobody connected yet. Try a demo member.": "Belum ada yang terhubung. Coba anggota demo.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Menaruh klien Anda di bilah bawah, menggantikan satu tab.",
+  "Your clients": "Klien Anda",
+  "Your clients are always on Home too.": "Klien Anda juga selalu ada di Beranda.",
+  "someone needs you": "seseorang membutuhkan Anda",
+  "{0} need a look": "{0} perlu dilihat",
+  "{0} want to connect": "{0} ingin terhubung"
 };

@@ -9,6 +9,7 @@ import AiHomeCard from '../components/AiHomeCard.jsx'   // xquest
 import CommunityHomeCard from '../components/CommunityHomeCard.jsx'   // xquest
 import StartHereCard, { useStartHere } from '../components/StartHereCard.jsx'   // xquest
 import TrainerNotice from '../components/TrainerNotice.jsx'
+import { TrainerCard, ClientsButton } from '../components/TrainerHome.jsx'   // xquest
 import { lookOnStart } from '../components/WhatsNew.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -176,10 +177,11 @@ export default function Home() {
       <SeasonDeco spot="header-bats" />
       <div><h1>{user ? t('Hi {0}', user.name) : BRAND_SHOWN}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}{IS_BETA && <span className="beta-pill">{t('Beta')}</span>}</div></div>
       {/* xquest: the bell (friend requests and what friends do) beside the gear */}
-      <div className="hdr-actions"><NotificationsBell />
+      <div className="hdr-actions"><ClientsButton /><NotificationsBell />
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button></div>
     </div>
     <TrainerNotice />
+    <TrainerCard />
 
     <div className="card">
       {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}

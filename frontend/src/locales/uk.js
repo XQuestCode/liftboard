@@ -6610,4 +6610,18 @@ export default {
   "Remove the demo member?": "Видалити демо-клієнта?",
   "It goes with all of its sample data. You can add a new one any time.": "Він зникне разом з усіма зразковими даними. Нового можна додати будь-коли.",
   "Demo member removed": "Демо-клієнта видалено",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 потребує уваги",
+  "1 wants to connect": "1 хоче підключитися",
+  "Bottom bar": "Нижня панель",
+  "Clients": "Клієнти",
+  "Clients tab": "Вкладка «Клієнти»",
+  "Instead of {0}": "Замість «{0}»",
+  "Nobody connected yet. Try a demo member.": "Поки ніхто не підключений. Спробуйте демо-учасника.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Показує ваших клієнтів у нижній панелі замість однієї вкладки.",
+  "Your clients": "Ваші клієнти",
+  "Your clients are always on Home too.": "Ваші клієнти завжди є і на Головній.",
+  "someone needs you": "ви комусь потрібні",
+  "{0} need a look": "{0} потребують уваги",
+  "{0} want to connect": "{0} хочуть підключитися"
 }

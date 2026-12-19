@@ -6520,4 +6520,18 @@ export default {
   "Remove the demo member?": "להסיר את מתאמן ההדגמה?",
   "It goes with all of its sample data. You can add a new one any time.": "הוא יוסר עם כל נתוני הדוגמה. אפשר להוסיף חדש בכל עת.",
   "Demo member removed": "מתאמן ההדגמה הוסר",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 צריך מבט",
+  "1 wants to connect": "1 רוצה להתחבר",
+  "Bottom bar": "הסרגל התחתון",
+  "Clients": "מתאמנים",
+  "Clients tab": "לשונית מתאמנים",
+  "Instead of {0}": "במקום {0}",
+  "Nobody connected yet. Try a demo member.": "עדיין אף אחד לא מחובר. נסו חבר הדגמה.",
+  "Puts your clients in the bottom bar, in place of one tab.": "מציג את המתאמנים שלך בסרגל התחתון במקום לשונית אחת.",
+  "Your clients": "המתאמנים שלך",
+  "Your clients are always on Home too.": "המתאמנים שלך תמיד גם בדף הבית.",
+  "someone needs you": "מישהו צריך אותך",
+  "{0} need a look": "{0} צריכים מבט",
+  "{0} want to connect": "{0} רוצים להתחבר"
 }

@@ -11,6 +11,7 @@ import Elapsed from './Elapsed.jsx'
 import { useConnectionTrouble } from './SyncBanner.jsx'
 import { retapTab } from '../lib/scroll-top.js'
 import { useFriendsData, useFriendsPoll } from '../lib/friends.js'   // xquest
+import { clientsTabSlot, useTrainerHome } from '../lib/trainer-home.js'   // xquest
 
 // Module scope, not TabBar's render body. Declared inside it, `Tab` was a new function on every
 // render, so React saw a different component type each time and threw the button away and built a
@@ -42,12 +43,17 @@ export default function TabBar({ onStart, onPick }) {
   useFriendsPoll(!!user)
   const friends = useFriendsData()
   const asks = user ? friends?.incoming?.length || 0 : 0
+  // xquest: a trainer may swap one tab for Clients (Settings → Look → Bottom bar), off by default.
+  const clients = useTrainerHome()
+  const slot = clientsTabSlot(S, clients.on)
   if (!user && !isGuest) return null
   const cur = loc.pathname.split('/')[1] || 'home'
   // A screen without a tab of its own lights the tab it is opened from (Muscles from both).
   const PARENT = { history: 'stats', 'structural-balance': 'stats', tools: 'stats', 'progress-photos': 'stats', measurements: 'stats', settings: 'home', checkin: 'home', muscles: 'library', trainer: 'home' }
-  const parent = cur === 'muscles' && loc.state?.from === '/stats' ? 'stats' : PARENT[cur]
+  const parent = cur === 'trainer' && slot ? null : cur === 'muscles' && loc.state?.from === '/stats' ? 'stats' : PARENT[cur]
   const on = k => cur === k || parent === k
+  const clientsTab = <Tab key="trainer" active={on('trainer')} icon="clipboard" label={t('Clients')} dot={clients.attention} dotLabel={t('someone needs you')} onClick={() => switchTab('/trainer')} tour="tab-clients" />
+  const swap = (k, tab) => (slot === k ? clientsTab : tab)
 
   // Root tabs are peers, not another level to unwind with Android Back. The tab you are already
   // on takes you to the top of its page instead (lib/scroll-top.js).
@@ -91,8 +97,8 @@ export default function TabBar({ onStart, onPick }) {
   return (
     <nav id="tabbar">
       <Tab active={on('home')} icon="house" label={t('Home')} dot={trouble} onClick={() => switchTab('/home')} tour="tab-home" />
-      <Tab active={on('friends')} icon="people" label={t('Friends')} dot={asks > 0} dotLabel={asks === 1 ? t('1 friend request') : t('{0} friend requests', asks)} onClick={() => switchTab('/friends')} tour="tab-friends" />{/* xquest */}
-      <Tab active={on('plan')} icon="calendar" label={t('Plan')} onClick={() => switchTab('/plan')} tour="tab-plan" />
+      {swap('friends', <Tab active={on('friends')} icon="people" label={t('Friends')} dot={asks > 0} dotLabel={asks === 1 ? t('1 friend request') : t('{0} friend requests', asks)} onClick={() => switchTab('/friends')} tour="tab-friends" />)}{/* xquest */}
+      {swap('plan', <Tab active={on('plan')} icon="calendar" label={t('Plan')} onClick={() => switchTab('/plan')} tour="tab-plan" />)}
       {/* On the workout screen itself there is nothing to resume, so the button reads as the
           tab it is and stays lit (#29); anywhere else it brings you back to the exercise you
           were on — the marker is kept in S.active.cur and never moves on its own (#21). The
@@ -108,9 +114,9 @@ export default function TabBar({ onStart, onPick }) {
         {running ? <span className="tab-time"><Elapsed start={S.active.start} pausedAt={S.active.pausedAt} /></span>
           : <span>{S.active ? (cur === 'workout' ? t('Workout') : S.active.editingWorkoutId ? t('Edit workout') : t('Resume')) : t('Start')}</span>}
       </button>
-      <Tab active={on('nutrition')} icon="apple" label={t('Diet')} onClick={() => switchTab('/nutrition')} tour="tab-nutrition" />{/* xquest */}
-      <Tab active={on('stats')} icon="chart" label={t('Stats')} onClick={() => switchTab('/stats')} tour="tab-stats" />
-      <Tab active={on('library')} icon="dumbbell" label={t('Exercises')} onClick={() => switchTab('/library')} tour="tab-library" />
+      {swap('nutrition', <Tab active={on('nutrition')} icon="apple" label={t('Diet')} onClick={() => switchTab('/nutrition')} tour="tab-nutrition" />)}{/* xquest */}
+      {swap('stats', <Tab active={on('stats')} icon="chart" label={t('Stats')} onClick={() => switchTab('/stats')} tour="tab-stats" />)}
+      {swap('library', <Tab active={on('library')} icon="dumbbell" label={t('Exercises')} onClick={() => switchTab('/library')} tour="tab-library" />)}
     </nav>
   )
 }

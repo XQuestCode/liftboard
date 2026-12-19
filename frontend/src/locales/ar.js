@@ -6668,4 +6668,18 @@ export default {
   "Remove the demo member?": "حذف العضو التجريبي؟",
   "It goes with all of its sample data. You can add a new one any time.": "سيُحذف مع كل بياناته النموذجية. يمكنك إضافة عضو جديد في أي وقت.",
   "Demo member removed": "تم حذف العضو التجريبي",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 يحتاج إلى نظرة",
+  "1 wants to connect": "1 يريد الاتصال",
+  "Bottom bar": "الشريط السفلي",
+  "Clients": "العملاء",
+  "Clients tab": "تبويب العملاء",
+  "Instead of {0}": "بدلاً من {0}",
+  "Nobody connected yet. Try a demo member.": "لا أحد متصل بعد. جرّب عضوًا تجريبيًا.",
+  "Puts your clients in the bottom bar, in place of one tab.": "يضع عملاءك في الشريط السفلي بدلاً من أحد التبويبات.",
+  "Your clients": "عملاؤك",
+  "Your clients are always on Home too.": "عملاؤك موجودون دائمًا في الرئيسية أيضًا.",
+  "someone needs you": "هناك من يحتاجك",
+  "{0} need a look": "{0} يحتاجون إلى نظرة",
+  "{0} want to connect": "{0} يريدون الاتصال"
 }

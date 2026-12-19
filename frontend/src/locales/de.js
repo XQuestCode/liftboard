@@ -6633,4 +6633,18 @@ export default {
   "Remove the demo member?": "Demo-Mitglied entfernen?",
   "It goes with all of its sample data. You can add a new one any time.": "Es geht mit allen Beispieldaten. Du kannst jederzeit ein neues hinzufügen.",
   "Demo member removed": "Demo-Mitglied entfernt",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 braucht einen Blick",
+  "1 wants to connect": "1 möchte sich verbinden",
+  "Bottom bar": "Untere Leiste",
+  "Clients": "Kunden",
+  "Clients tab": "Kunden-Tab",
+  "Instead of {0}": "Statt {0}",
+  "Nobody connected yet. Try a demo member.": "Noch niemand verbunden. Probier ein Demo-Mitglied aus.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Zeigt deine Kunden in der unteren Leiste, anstelle eines Tabs.",
+  "Your clients": "Deine Kunden",
+  "Your clients are always on Home too.": "Deine Kunden sind auch immer auf Home.",
+  "someone needs you": "jemand braucht dich",
+  "{0} need a look": "{0} brauchen einen Blick",
+  "{0} want to connect": "{0} möchten sich verbinden"
 }

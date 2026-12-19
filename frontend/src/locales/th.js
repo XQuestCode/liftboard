@@ -6624,4 +6624,18 @@ export default {
   "Remove the demo member?": "ลบสมาชิกเดโมไหม?",
   "It goes with all of its sample data. You can add a new one any time.": "จะถูกลบพร้อมข้อมูลตัวอย่างทั้งหมด เพิ่มใหม่ได้ทุกเมื่อ",
   "Demo member removed": "ลบสมาชิกเดโมแล้ว",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 คนต้องดู",
+  "1 wants to connect": "1 คนอยากเชื่อมต่อ",
+  "Bottom bar": "แถบด้านล่าง",
+  "Clients": "ลูกค้า",
+  "Clients tab": "แท็บลูกค้า",
+  "Instead of {0}": "แทน {0}",
+  "Nobody connected yet. Try a demo member.": "ยังไม่มีใครเชื่อมต่อ ลองสมาชิกตัวอย่างดู",
+  "Puts your clients in the bottom bar, in place of one tab.": "ใส่ลูกค้าของคุณไว้ในแถบด้านล่างแทนแท็บหนึ่ง",
+  "Your clients": "ลูกค้าของคุณ",
+  "Your clients are always on Home too.": "ลูกค้าของคุณอยู่ที่หน้าแรกเสมอด้วย",
+  "someone needs you": "มีคนต้องการคุณ",
+  "{0} need a look": "{0} คนต้องดู",
+  "{0} want to connect": "{0} คนอยากเชื่อมต่อ"
 }

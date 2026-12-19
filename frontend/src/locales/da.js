@@ -6553,4 +6553,18 @@ export default {
   "Remove the demo member?": "Fjern demomedlemmet?",
   "It goes with all of its sample data. You can add a new one any time.": "Det forsvinder med alle sine eksempeldata. Du kan tilføje et nyt når som helst.",
   "Demo member removed": "Demomedlem fjernet",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 skal kigges på",
+  "1 wants to connect": "1 vil forbinde",
+  "Bottom bar": "Nederste bjælke",
+  "Clients": "Klienter",
+  "Clients tab": "Klienter-fane",
+  "Instead of {0}": "I stedet for {0}",
+  "Nobody connected yet. Try a demo member.": "Ingen forbundet endnu. Prøv et demomedlem.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Sætter dine klienter i den nederste bjælke i stedet for en fane.",
+  "Your clients": "Dine klienter",
+  "Your clients are always on Home too.": "Dine klienter er også altid på Hjem.",
+  "someone needs you": "nogen har brug for dig",
+  "{0} need a look": "{0} skal kigges på",
+  "{0} want to connect": "{0} vil forbinde"
 }

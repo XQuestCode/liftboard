@@ -6613,4 +6613,18 @@ export default {
   "Remove the demo member?": "Demo üye kaldırılsın mı?",
   "It goes with all of its sample data. You can add a new one any time.": "Tüm örnek verileriyle birlikte gider. İstediğin zaman yenisini ekleyebilirsin.",
   "Demo member removed": "Demo üye kaldırıldı",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 kişiye bakmalısın",
+  "1 wants to connect": "1 kişi bağlanmak istiyor",
+  "Bottom bar": "Alt çubuk",
+  "Clients": "Danışanlar",
+  "Clients tab": "Danışanlar sekmesi",
+  "Instead of {0}": "{0} yerine",
+  "Nobody connected yet. Try a demo member.": "Henüz kimse bağlanmadı. Bir demo üye dene.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Danışanlarını bir sekmenin yerine alt çubuğa koyar.",
+  "Your clients": "Danışanların",
+  "Your clients are always on Home too.": "Danışanların her zaman Ana Sayfa’da da var.",
+  "someone needs you": "birinin sana ihtiyacı var",
+  "{0} need a look": "{0} kişiye bakmalısın",
+  "{0} want to connect": "{0} kişi bağlanmak istiyor"
 }

@@ -6616,4 +6616,18 @@ export default {
   "Remove the demo member?": "Törlöd a demótagot?",
   "It goes with all of its sample data. You can add a new one any time.": "Az összes mintaadatával együtt törlődik. Bármikor hozzáadhatsz újat.",
   "Demo member removed": "Demótag törölve",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 figyelmet kér",
+  "1 wants to connect": "1 csatlakozna",
+  "Bottom bar": "Alsó sáv",
+  "Clients": "Ügyfelek",
+  "Clients tab": "Ügyfelek lap",
+  "Instead of {0}": "{0} helyett",
+  "Nobody connected yet. Try a demo member.": "Még senki sem csatlakozott. Próbálj ki egy bemutató tagot.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Az ügyfeleidet az alsó sávba teszi egy lap helyére.",
+  "Your clients": "Ügyfeleid",
+  "Your clients are always on Home too.": "Az ügyfeleid mindig a Kezdőlapon is ott vannak.",
+  "someone needs you": "valakinek szüksége van rád",
+  "{0} need a look": "{0} figyelmet kér",
+  "{0} want to connect": "{0} csatlakozna"
 }

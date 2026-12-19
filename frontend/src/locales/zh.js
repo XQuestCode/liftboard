@@ -6613,4 +6613,18 @@ export default {
   "Remove the demo member?": "要移除演示学员吗？",
   "It goes with all of its sample data. You can add a new one any time.": "它会连同所有示例数据一起移除。你随时可以再添加一位。",
   "Demo member removed": "已移除演示学员",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 人需要关注",
+  "1 wants to connect": "1 人想要连接",
+  "Bottom bar": "底部栏",
+  "Clients": "学员",
+  "Clients tab": "学员标签",
+  "Instead of {0}": "替换{0}",
+  "Nobody connected yet. Try a demo member.": "还没有人连接。试试演示学员。",
+  "Puts your clients in the bottom bar, in place of one tab.": "把你的学员放到底部栏，替换一个标签。",
+  "Your clients": "你的学员",
+  "Your clients are always on Home too.": "你的学员也一直在首页上。",
+  "someone needs you": "有人需要你",
+  "{0} need a look": "{0} 人需要关注",
+  "{0} want to connect": "{0} 人想要连接"
 }

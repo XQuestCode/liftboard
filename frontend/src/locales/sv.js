@@ -6660,4 +6660,18 @@ export default {
   "Remove the demo member?": "Ta bort demomedlemmen?",
   "It goes with all of its sample data. You can add a new one any time.": "Den försvinner med all exempeldata. Du kan lägga till en ny när du vill.",
   "Demo member removed": "Demomedlem borttagen",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 behöver en titt",
+  "1 wants to connect": "1 vill ansluta",
+  "Bottom bar": "Nedre fältet",
+  "Clients": "Klienter",
+  "Clients tab": "Klienter-flik",
+  "Instead of {0}": "I stället för {0}",
+  "Nobody connected yet. Try a demo member.": "Ingen ansluten än. Testa en demomedlem.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Lägger dina klienter i nedre fältet, i stället för en flik.",
+  "Your clients": "Dina klienter",
+  "Your clients are always on Home too.": "Dina klienter finns alltid på Hem också.",
+  "someone needs you": "någon behöver dig",
+  "{0} need a look": "{0} behöver en titt",
+  "{0} want to connect": "{0} vill ansluta"
 }

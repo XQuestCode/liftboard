@@ -1,4 +1,8 @@
 import { showsDashboard } from '../lib/trainer-api.js'
+import { CLIENT_TAB_SLOTS, clientsTabSlot } from '../lib/trainer-home.js'   // xquest
+// xquest: the tabs a Clients tab can stand in for, as the bar names them.
+const TAB_ICONS = { friends: 'people', plan: 'calendar', nutrition: 'apple', stats: 'chart', library: 'dumbbell' }
+const tabName = k => ({ friends: t('Friends'), plan: t('Plan'), nutrition: t('Diet'), stats: t('Stats'), library: t('Exercises') })[k] || ''
 import { SOURCE_URL, UPSTREAM_URL, DISCORD_URL, PRIVACY_URL, TERMS_URL, BRAND_SHOWN } from '../lib/brand.js'   // xquest
 import { CommunityRows, openFeedback } from '../components/Feedback.jsx'   // xquest
 import { recordHintsOn } from '../lib/set-records.js'
@@ -501,6 +505,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     autoBackup: !!S.autoBackup, synced: !!sync, installTip: !MOBILE && !standalone(), androidWeb: IS_ANDROID, desktopWeb: !IS_ANDROID && !APPLE_UA,
     integrations: config?.integrations?.providers || [],
     trainers: !!config?.trainers?.on,
+    trainerRole: !!user && showsDashboard(config),   // xquest
     apiTokens: !!config?.api_tokens,
     library: libraryOn(config, user),
     rotation: scheduleModeOf(S) === 'rotation' && !externalQ,
@@ -1182,6 +1187,19 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           />
         </Row>
       </Section>
+      {/* xquest: a trainer may swap one tab of the bottom bar for Clients (lib/trainer-home.js). */}
+      {user && showsDashboard(config) && <Section title={t('Bottom bar')} footer={t('Your clients are always on Home too.')}>
+        <Row icon="clipboard" iconTint="var(--orange)" title={t('Clients tab')} accessory="chevron"
+          value={clientsTabSlot(S, true) ? t('Instead of {0}', tabName(S.clientsTab)) : t('Off')}
+          onClick={() => menuSheet({
+            title: t('Clients tab'),
+            subtitle: t('Puts your clients in the bottom bar, in place of one tab.'),
+            items: [
+              { icon: 'xmark', label: t('Off'), on: !clientsTabSlot(S, true), onClick: () => update(s => { delete s.clientsTab }) },
+              ...CLIENT_TAB_SLOTS.map(k => ({ icon: TAB_ICONS[k], label: t('Instead of {0}', tabName(k)), on: S.clientsTab === k, onClick: () => update(s => { s.clientsTab = k }) })),
+            ],
+          })} />
+      </Section>}
       {/* Halloween and whatever comes after it (lib/seasonal.js), on a page of their own. */}
       {on('seasonal') && <Section>
         <Row icon="pumpkin" iconTint="var(--orange)" title={t('Seasonal themes')} subtitle={t('Little extras for the time of year.')}

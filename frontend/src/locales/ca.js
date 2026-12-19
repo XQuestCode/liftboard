@@ -6642,4 +6642,18 @@ export default {
   "Remove the demo member?": "Vols eliminar el membre de demostració?",
   "It goes with all of its sample data. You can add a new one any time.": "S'elimina amb totes les dades d'exemple. Pots afegir-ne un de nou quan vulguis.",
   "Demo member removed": "Membre de demostració eliminat",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 necessita una ullada",
+  "1 wants to connect": "1 es vol connectar",
+  "Bottom bar": "Barra inferior",
+  "Clients": "Clients",
+  "Clients tab": "Pestanya Clients",
+  "Instead of {0}": "En lloc de {0}",
+  "Nobody connected yet. Try a demo member.": "Encara no hi ha ningú connectat. Prova un membre de demostració.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Posa els teus clients a la barra inferior, en lloc d’una pestanya.",
+  "Your clients": "Els teus clients",
+  "Your clients are always on Home too.": "Els teus clients també són sempre a Inici.",
+  "someone needs you": "algú et necessita",
+  "{0} need a look": "{0} necessiten una ullada",
+  "{0} want to connect": "{0} es volen connectar"
 }

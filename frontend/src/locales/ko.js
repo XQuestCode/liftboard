@@ -6613,4 +6613,18 @@ export default {
   "Remove the demo member?": "데모 회원을 삭제할까요?",
   "It goes with all of its sample data. You can add a new one any time.": "모든 샘플 데이터와 함께 삭제됩니다. 언제든 새로 추가할 수 있어요.",
   "Demo member removed": "데모 회원을 삭제했습니다",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1명 확인 필요",
+  "1 wants to connect": "1명이 연결을 원함",
+  "Bottom bar": "하단 바",
+  "Clients": "회원",
+  "Clients tab": "회원 탭",
+  "Instead of {0}": "{0} 대신",
+  "Nobody connected yet. Try a demo member.": "아직 연결된 사람이 없습니다. 데모 회원을 사용해 보세요.",
+  "Puts your clients in the bottom bar, in place of one tab.": "탭 하나 대신 회원을 하단 바에 표시합니다.",
+  "Your clients": "내 회원",
+  "Your clients are always on Home too.": "회원은 홈에도 항상 표시됩니다.",
+  "someone needs you": "누군가 당신이 필요합니다",
+  "{0} need a look": "{0}명 확인 필요",
+  "{0} want to connect": "{0}명이 연결을 원함"
 }

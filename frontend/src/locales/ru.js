@@ -6617,4 +6617,18 @@ export default {
   "Remove the demo member?": "Удалить демо-клиента?",
   "It goes with all of its sample data. You can add a new one any time.": "Он удалится вместе со всеми примерными данными. Нового можно добавить в любой момент.",
   "Demo member removed": "Демо-клиент удалён",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 требует внимания",
+  "1 wants to connect": "1 хочет подключиться",
+  "Bottom bar": "Нижняя панель",
+  "Clients": "Клиенты",
+  "Clients tab": "Вкладка «Клиенты»",
+  "Instead of {0}": "Вместо «{0}»",
+  "Nobody connected yet. Try a demo member.": "Пока никто не подключён. Попробуйте демо-участника.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Показывает ваших клиентов в нижней панели вместо одной вкладки.",
+  "Your clients": "Ваши клиенты",
+  "Your clients are always on Home too.": "Ваши клиенты всегда есть и на Главной.",
+  "someone needs you": "вы кому-то нужны",
+  "{0} need a look": "{0} требуют внимания",
+  "{0} want to connect": "{0} хотят подключиться"
 }

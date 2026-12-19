@@ -6609,4 +6609,18 @@ export default {
   "Remove the demo member?": "Pašalinti demonstracinį narį?",
   "It goes with all of its sample data. You can add a new one any time.": "Jis pašalinamas su visais pavyzdiniais duomenimis. Naują galite pridėti bet kada.",
   "Demo member removed": "Demonstracinis narys pašalintas",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 reikia dėmesio",
+  "1 wants to connect": "1 nori prisijungti",
+  "Bottom bar": "Apatinė juosta",
+  "Clients": "Klientai",
+  "Clients tab": "Klientų skirtukas",
+  "Instead of {0}": "Vietoj {0}",
+  "Nobody connected yet. Try a demo member.": "Dar niekas neprisijungė. Išbandyk demonstracinį narį.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Rodo tavo klientus apatinėje juostoje vietoj vieno skirtuko.",
+  "Your clients": "Tavo klientai",
+  "Your clients are always on Home too.": "Tavo klientai visada yra ir Pradžioje.",
+  "someone needs you": "kažkam tavęs reikia",
+  "{0} need a look": "{0} reikia dėmesio",
+  "{0} want to connect": "{0} nori prisijungti"
 }

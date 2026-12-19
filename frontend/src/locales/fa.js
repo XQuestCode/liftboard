@@ -6579,4 +6579,18 @@ export default {
   "Remove the demo member?": "عضو نمونه حذف شود؟",
   "It goes with all of its sample data. You can add a new one any time.": "با همه داده‌های نمونه‌اش حذف می‌شود. هر وقت خواستید می‌توانید یکی تازه اضافه کنید.",
   "Demo member removed": "عضو نمونه حذف شد",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "۱ نفر نیاز به بررسی دارد",
+  "1 wants to connect": "۱ نفر می‌خواهد وصل شود",
+  "Bottom bar": "نوار پایین",
+  "Clients": "شاگردان",
+  "Clients tab": "زبانهٔ شاگردان",
+  "Instead of {0}": "به‌جای {0}",
+  "Nobody connected yet. Try a demo member.": "هنوز کسی وصل نشده. یک عضو نمایشی را امتحان کنید.",
+  "Puts your clients in the bottom bar, in place of one tab.": "شاگردانتان را به‌جای یک زبانه در نوار پایین می‌گذارد.",
+  "Your clients": "شاگردان شما",
+  "Your clients are always on Home too.": "شاگردانتان همیشه در خانه هم هستند.",
+  "someone needs you": "کسی به شما نیاز دارد",
+  "{0} need a look": "{0} نفر نیاز به بررسی دارند",
+  "{0} want to connect": "{0} نفر می‌خواهند وصل شوند"
 }

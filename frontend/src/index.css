@@ -4348,6 +4348,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   transition:transform var(--fast) var(--ease)}
 .tr-notice:active{transform:scale(var(--press-scale-card))}
 .tr-notice-t{flex:1;min-width:0;font-size:var(--fs-callout);font-weight:500;line-height:var(--lh-small)}
+/* xquest: the trainer card on Home (components/TrainerHome.jsx): two lines, a dot when someone needs a look */
+.tr-home .tr-inbox-i{position:relative}
+.tr-home .tr-inbox-i .tab-dot{top:-3px;right:-3px;background:var(--red);box-shadow:0 0 0 2px var(--surface)}
+.tr-home-h{display:block;font-weight:600}
+.tr-home-s{display:block;font-size:var(--fs-footnote);font-weight:400;color:var(--label-2);margin-top:1px}
 .tr-controls .tr-chips{flex:1;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .tr-controls .tr-chips::-webkit-scrollbar{display:none}
 .tr-sort{flex:none}

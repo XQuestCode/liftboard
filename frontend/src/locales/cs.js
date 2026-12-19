@@ -6579,4 +6579,18 @@ export default {
   "Remove the demo member?": "Odebrat ukázkového člena?",
   "It goes with all of its sample data. You can add a new one any time.": "Odejde se všemi vzorovými daty. Nového můžete přidat kdykoli.",
   "Demo member removed": "Ukázkový člen odebrán",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 potřebuje pozornost",
+  "1 wants to connect": "1 se chce připojit",
+  "Bottom bar": "Spodní lišta",
+  "Clients": "Klienti",
+  "Clients tab": "Karta Klienti",
+  "Instead of {0}": "Místo {0}",
+  "Nobody connected yet. Try a demo member.": "Zatím nikdo není připojený. Vyzkoušej ukázkového člena.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Dá tvé klienty do spodní lišty místo jedné karty.",
+  "Your clients": "Tvoji klienti",
+  "Your clients are always on Home too.": "Tvoji klienti jsou vždy i na Domů.",
+  "someone needs you": "někdo tě potřebuje",
+  "{0} need a look": "{0} potřebuje pozornost",
+  "{0} want to connect": "{0} se chce připojit"
 }

@@ -5006,7 +5006,18 @@ export const PT_BR_OVERRIDES = {
   "Try a demo member": "Testar um aluno de demonstração",
   "Remove the demo member?": "Remover o aluno de demonstração?",
   "It goes with all of its sample data. You can add a new one any time.": "Ele sai com todos os dados de exemplo. Você pode adicionar outro quando quiser.",
-  "Demo member removed": "Aluno de demonstração removido"
+  "Demo member removed": "Aluno de demonstração removido",
+  // --- xquest: the trainer on Home and the Clients tab, 2026-12-19 ---
+  "1 needs a look": "1 precisa de uma olhada",
+  "1 wants to connect": "1 quer se conectar",
+  "Clients tab": "Aba Clientes",
+  "Nobody connected yet. Try a demo member.": "Ninguém conectado ainda. Experimente um membro de demonstração.",
+  "Puts your clients in the bottom bar, in place of one tab.": "Coloca seus clientes na barra inferior, no lugar de uma aba.",
+  "Your clients": "Seus clientes",
+  "Your clients are always on Home too.": "Seus clientes também ficam sempre no Início.",
+  "someone needs you": "alguém precisa de você",
+  "{0} need a look": "{0} precisam de uma olhada",
+  "{0} want to connect": "{0} querem se conectar"
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
