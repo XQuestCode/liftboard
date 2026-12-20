@@ -1,4 +1,4 @@
-# xquest: push to the xquest branch -> test -> deploy to liftboard.xquest.dev;
+# xquest: push to the xquest branch -> test -> deploy to liftboard.fit;
 # push to the beta branch -> test -> deploy the beta to dev.liftboard.xquest.dev.
 # The VPS key in VPS_SSH_KEY can only run scripts/xquest-deploy.sh there (a forced command), so this
 # workflow cannot do anything else on the server. Upstream's own workflows are disabled in this repo.

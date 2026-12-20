@@ -130,7 +130,7 @@ export function foodFromOff(p, code) {
 
 const FOUND_TTL = 30 * 86400000, MISSING_TTL = 86400000;
 
-export function createBarcodeLookup({ db, fetchImpl = globalThis.fetch, userAgent = 'Liftboard (https://liftboard.xquest.dev)',
+export function createBarcodeLookup({ db, fetchImpl = globalThis.fetch, userAgent = 'Liftboard (https://liftboard.fit)',
   base = 'https://world.openfoodfacts.org', timeoutMs = 8000, perMinute = 90, now = Date.now } = {}) {
   const sel = db.prepare('SELECT at, food FROM food_barcodes WHERE code = ?');
   const put = db.prepare(`INSERT INTO food_barcodes (code, at, food) VALUES (?, ?, ?)

@@ -241,7 +241,7 @@ const every = (ms, fn, name) => {
 
 client.once('clientReady', async () => {
   console.log('logged in as', client.user.tag)
-  client.user.setActivity('liftboard.xquest.dev', { type: ActivityType.Watching })
+  client.user.setActivity('liftboard.fit', { type: ActivityType.Watching })
   await client.rest.put(`/applications/${CFG.clientId}/guilds/${CFG.guildId}/commands`, { body: [...COMMANDS, ...MEMBER_COMMANDS] })
   startCallbackServer()
   if (!state.channels) console.error('no channel ids: run `node setup.js` first')

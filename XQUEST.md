@@ -1,7 +1,7 @@
 # Liftboard (xquest): this copy of openGym
 
 This is the `xquest` branch of [openGym](https://github.com/DuarteSantos8/openGym) as run at
-**https://liftboard.xquest.dev** under the name **Liftboard** (fit.xquest.dev and gym.xquest.dev
+**https://liftboard.fit** under the name **Liftboard** (fit.xquest.dev and gym.xquest.dev
 forward there). `main` stays exactly upstream; everything added is on `xquest`, kept
 in new files where possible, and every line changed in an upstream file carries an `xquest` comment
 so a merge conflict is easy to place.
@@ -46,10 +46,10 @@ so a merge conflict is easy to place.
 
 ## What it adds: Friends (see each other's lifts)
 
-- Anyone can make a profile on fit.xquest.dev (open sign-up; passkey or, with `PASSWORD_LOGIN=1`,
+- Anyone can make a profile on liftboard.fit (open sign-up; passkey or, with `PASSWORD_LOGIN=1`,
   name and password). Each profile is private until its owner adds friends.
 - **Friend codes**: every profile has one (`FR-XXXX-XXXX`) and a link
-  (`https://fit.xquest.dev/#/friends?add=…`). Typing a code sends a request; the other person
+  (`https://liftboard.fit/#/friends?add=…`). Typing a code sends a request; the other person
   accepts or declines. Asking back someone who asked is a yes. A new code can be made any time.
   Wrong codes are throttled like trainer codes (per address and per account).
 - **What a friend sees** is decided by each side, per friend: key numbers and workouts to start
@@ -164,7 +164,7 @@ network is entitled to its source, this branch included.
 - **Stays signed in**: `SESSION_DAYS=365` in `.env`, and `GET /api/me` (every app start) reissues
   a browser cookie that is past half its life, so only a year without opening the app signs out.
   "Sign out everywhere" still ends every session.
-- **AI**: `components/AiHomeCard.jsx` on Home shows the MCP address (`https://liftboard.xquest.dev/mcp`)
+- **AI**: `components/AiHomeCard.jsx` on Home shows the MCP address (`https://liftboard.fit/mcp`)
   and leads to Coach → Use your subscription (Claude / ChatGPT / Gemini connector with OAuth; each
   user approves what their assistant may see and change). It hides once an assistant has used
   its connection. MCP tool `log_bodyweight` (upstream's since 1.4.7, `mcp/src/bodyweight-tools.js`).

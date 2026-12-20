@@ -161,7 +161,7 @@ const bannerData = 'data:image/png;base64,' + fs.readFileSync(new URL('./assets/
 await client.rest.patch('/users/@me', { body: { avatar: iconData, banner: bannerData } }).catch(e => log('bot profile:', e.message))
 await client.rest.patch('/applications/@me', { body: {
   icon: iconData, tags: ['fitness', 'gym', 'nutrition', 'leaderboard', 'tracker'],
-  description: 'Liftboard\'s own bot. /link your account, then log food, water, weight and lifts, see your day with /today, and compete with friends: /compare (you vs a friend) and /board (a leaderboard for one lift). liftboard.xquest.dev',
+  description: 'Liftboard\'s own bot. /link your account, then log food, water, weight and lifts, see your day with /today, and compete with friends: /compare (you vs a friend) and /board (a leaderboard for one lift). liftboard.fit',
 } }).catch(e => log('bot description:', e.message))
 // Not settable by a bot: the privacy policy (discord/PRIVACY.md) and terms links go in the Developer Portal.
 

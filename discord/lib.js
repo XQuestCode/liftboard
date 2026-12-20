@@ -11,7 +11,7 @@ export const CFG = {
   token: process.env.DISCORD_TOKEN,
   clientId: process.env.DISCORD_CLIENT_ID,
   guildId: process.env.DISCORD_GUILD_ID,
-  site: process.env.SITE_URL || 'https://liftboard.xquest.dev',
+  site: process.env.SITE_URL || 'https://liftboard.fit',
   repo: process.env.GITHUB_REPO || 'XQuestCode/liftboard',
   branch: process.env.GITHUB_BRANCH || 'xquest',
   appDir: process.env.LIFTBOARD_DIR || path.join(os.homedir(), 'openGym'),

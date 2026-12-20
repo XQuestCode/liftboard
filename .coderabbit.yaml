@@ -16,7 +16,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    # xquest is live (liftboard.xquest.dev), beta is dev.liftboard.xquest.dev: both deploy on merge.
+    # xquest is live (liftboard.fit), beta is dev.liftboard.xquest.dev: both deploy on merge.
     base_branches: ['xquest', 'beta']
   path_filters:
     - '!**/*.json.gz'
