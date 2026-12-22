@@ -1345,8 +1345,13 @@ const MCP_ON = /^(1|true|yes|on)$/i.test(process.env.MCP || '');
 // before the profile's devices notice it; a refused token is not counted against an address,
 // since 256 random bits are nothing to guess, and the MCP container sends every client's request
 // from one address (only the audit of failures is throttled, auditFail).
-const TOKEN_READS = createWindow({ max: Math.max(1, +(process.env.TOKEN_READS_PER_MIN || 120) || 120), windowMs: 60000 });
-const TOKEN_WRITES = createWindow({ max: Math.max(1, +(process.env.TOKEN_WRITES_PER_HOUR || 60) || 60), windowMs: 3600000 });
+// xquest: 600 and 600, up from 120 and 60. An assistant that logs a day (a workout, the meals, the
+// water, a weigh-in) spends several reads on every tool call (the MCP container asks /me, the
+// revision and the document) and one write per item, and an OAuth connector keeps one token row
+// for good, so ChatGPT ran out of writes in the middle of saving. 0 or off turns a budget off.
+const tokenBudget = (v, dflt) => /^(0|off|false|no)$/i.test(String(v ?? '').trim()) ? Infinity : Math.max(1, +(v || dflt) || dflt);
+const TOKEN_READS = createWindow({ max: tokenBudget(process.env.TOKEN_READS_PER_MIN, 600), windowMs: 60000 });
+const TOKEN_WRITES = createWindow({ max: tokenBudget(process.env.TOKEN_WRITES_PER_HOUR, 600), windowMs: 3600000 });
 setInterval(() => { TOKEN_READS.sweep(); TOKEN_WRITES.sweep(); }, 60000).unref();
 const xquestDb = openXquestDb(DATA);   // xquest: data/xquest.db
 const nutritionStore = createNutritionStore(xquestDb, { dataDir: DATA });   // xquest

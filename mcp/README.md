@@ -131,8 +131,8 @@ between two entries: "ez barbell spider curl" is two in the library, and a name 
 matches nothing, comes back as a question with candidates. It only creates one of your own
 exercises when you confirm the library has none.
 
-It saves at most 20 workouts an hour (a forgotten week is fine, a client stuck in a loop is
-not), and each save leaves one line on the MCP server's stderr with the workout's id, day and
+It saves at most 300 times an hour per token (`MCP_WRITES_PER_HOUR`, `0` or `off` for no limit;
+a forgotten week is fine, a client stuck in a loop is not), and each save leaves one line on the MCP server's stderr with the workout's id, day and
 the server revision it landed at. Workouts it logged have ids starting with `mw`.
 
 ### Pairing

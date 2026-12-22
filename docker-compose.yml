@@ -68,6 +68,8 @@ services:
       # slash). Empty serves the app at the site root, which is what it has always done; a proxy
       # that strips the prefix needs nothing set (docs/SELF_HOSTING.md §5).
       - BASE_PATH=${BASE_PATH:-}
+      # Saves per token per hour through the write tools (300; 0 or off for none).
+      - MCP_WRITES_PER_HOUR=${MCP_WRITES_PER_HOUR:-300}
       # The largest photo or video upload nginx passes to the API. Keep it above
       # MEDIA_VIDEO_MAX_MB (100 by default), which the api service reads from .env.
       - MEDIA_UPLOAD_MAX=${MEDIA_UPLOAD_MAX:-112m}
