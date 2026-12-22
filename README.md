@@ -9,7 +9,7 @@ ranks you against your friends every week, and lets your AI assistant (Claude, C
 do the typing.
 
 <p>
-<a href="https://liftboard.xquest.dev"><b>Open Liftboard →</b></a>
+<a href="https://liftboard.fit"><b>Open Liftboard →</b></a>
 &nbsp;·&nbsp;
 <a href="#connect-your-ai">Connect your AI</a>
 &nbsp;·&nbsp;
@@ -73,12 +73,12 @@ app: full screen, works offline, and stays signed in.
 
 ## Connect your AI
 
-1. Sign in at [liftboard.xquest.dev](https://liftboard.xquest.dev) and open **Connect an AI**
+1. Sign in at [liftboard.fit](https://liftboard.fit) and open **Connect an AI**
    (on Home, or in Settings).
 2. In Claude, ChatGPT or Gemini, add a custom connector with this address:
 
    ```
-   https://liftboard.xquest.dev/mcp
+   https://liftboard.fit/mcp
    ```
 
 3. Sign in to Liftboard when the assistant asks, and choose what it may see and change.

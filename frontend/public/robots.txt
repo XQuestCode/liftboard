@@ -5,4 +5,4 @@ Disallow: /api/
 Disallow: /mcp
 Disallow: /discord/
 
-Sitemap: https://liftboard.xquest.dev/sitemap.xml
+Sitemap: https://liftboard.fit/sitemap.xml

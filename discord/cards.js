@@ -75,7 +75,7 @@ export async function compareCard({ me, them, lifts, unit }) {
       side(them, a2, THEM, 'right')),
     col({ width: 1032, background: CARD, borderRadius: 24, padding: '6px 28px' },
       shown.length ? shown.map(liftRow) : [text({ fontSize: 24, color: MUTED, margin: 'auto' }, 'No lifts to compare yet.')]),
-    row({ justifyContent: 'center', marginTop: 16 }, text({ fontSize: 16, color: MUTED }, 'liftboard.xquest.dev'))))
+    row({ justifyContent: 'center', marginTop: 16 }, text({ fontSize: 16, color: MUTED }, 'liftboard.fit'))))
 }
 
 /** One lift, ranked: [{ name, avatarUrl, value, me }] best first, in `unit`. */
@@ -97,5 +97,5 @@ export async function boardCard({ lift, unit, rows }) {
         row({ flex: 1, height: 20, borderRadius: 10, background: '#232730' },
           row({ width: `${Math.round(100 * r.value / max)}%`, height: 20, borderRadius: 10, background: r.me ? LIME : THEM })),
         text({ width: 100, flexShrink: 0, justifyContent: 'flex-end', fontSize: 28, fontWeight: 800 }, fmt(r.value))))),
-    row({ justifyContent: 'center', marginTop: 14 }, text({ fontSize: 15, color: MUTED }, 'liftboard.xquest.dev'))), 1000, height)
+    row({ justifyContent: 'center', marginTop: 14 }, text({ fontSize: 15, color: MUTED }, 'liftboard.fit'))), 1000, height)
 }

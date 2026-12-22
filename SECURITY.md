@@ -1,8 +1,8 @@
 # Security policy
 
-> **Liftboard (this fork, liftboard.xquest.dev):** report a problem with Liftboard or its server
+> **Liftboard (this fork, liftboard.fit):** report a problem with Liftboard or its server
 > privately at <https://github.com/XQuestCode/liftboard/security/advisories/new>. Only the latest
-> Liftboard release is supported; it is what runs at liftboard.xquest.dev. A problem that is in
+> Liftboard release is supported; it is what runs at liftboard.fit. A problem that is in
 > openGym itself is fixed upstream and arrives with the next merge, so it can also go to openGym's
 > own address below. The rest of this file is openGym's policy.
 
