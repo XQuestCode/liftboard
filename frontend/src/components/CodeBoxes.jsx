@@ -1,9 +1,11 @@
-// xquest: a code typed in boxes (the "Add this device" code, XXXX-XXXX-XXXX). Nobody types a dash:
-// a full box moves on to the next one, Backspace in an empty box goes back, and a pasted or
-// autofilled code, dashes or not, fills every box. The value handed up is the code with dashes,
-// which the server ignores anyway (api/device-link.js `clean`).
-import { useRef } from 'react'
-import { t } from '../lib/i18n.js'
+// xquest: a code typed in boxes (the "Add this device" code, XXXX-XXXX-XXXX). Nobody types a dash,
+// and a pasted or autofilled code, dashes or not, fills every box. The value handed up is the code
+// with dashes, which the server ignores anyway (api/device-link.js `clean`).
+//
+// One real text field lies over the boxes and takes every key; the boxes only draw what it holds.
+// Moving focus from one field to the next closed the keyboard on iPhone after each box, so focus
+// never moves here: the box the next character goes into is the one that lights up.
+import { useState } from 'react'
 import './code-boxes.css'
 
 const clean = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '')
@@ -13,49 +15,54 @@ export function splitCode(value, groups, size) {
   return Array.from({ length: groups }, (_, i) => c.slice(i * size, i * size + size))
 }
 
+/** The boxes as the value handed up: groups joined by dashes, no dash after the last one typed. */
+export const joinCode = parts => parts.filter(Boolean).length ? parts.join('-').replace(/-+$/, '') : ''
+
+/** What the field holds after a paste: a whole code (or a paste over a selection) replaces what
+ *  was there, anything shorter is added to the end, where the caret always is. */
+export function pastedCode(current, text, { groups, size, replace = false }) {
+  const got = clean(text)
+  const base = replace || got.length >= groups * size ? '' : clean(current)
+  return joinCode(splitCode(base + got, groups, size))
+}
+
 export default function CodeBoxes({ value, onChange, groups = 3, size = 4, firstRef, autoComplete = 'one-time-code', label }) {
-  const refs = useRef([])
+  const [focused, setFocused] = useState(false)
   const parts = splitCode(value, groups, size)
-  const emit = ps => onChange(ps.filter(Boolean).length ? ps.join('-').replace(/-+$/, '') : '')
-  // Focus moves at once, so the next key typed lands in the next box; the caret goes to the end
-  // once the new values are drawn.
-  const focus = i => {
-    const el = refs.current[Math.max(0, Math.min(groups - 1, i))]
-    if (!el) return
-    el.focus()
-    setTimeout(() => { const n = el.value.length; try { el.setSelectionRange(n, n) } catch { /* not a text field */ } }, 0)
+  // The field holds the code without dashes, so typing is never rewritten under the keyboard
+  // (an inserted dash can make Android keyboards repeat what they were composing).
+  const typed = parts.join('')
+  const filled = typed.length
+  const active = Math.min(groups - 1, Math.floor(filled / size))
+
+  // The caret stays at the end, so what is typed always lands in the lit box. A selection (select
+  // all, to type or paste over the code) is left alone.
+  const toEnd = el => {
+    const n = el.value.length
+    if (el.selectionStart !== el.selectionEnd || el.selectionStart === n) return
+    try { el.setSelectionRange(n, n) } catch { /* not a text field */ }
+  }
+  const paste = e => {
+    const text = e.clipboardData?.getData('text')
+    if (!clean(text)) return
+    e.preventDefault()
+    const el = e.currentTarget
+    onChange(pastedCode(el.value, text, { groups, size, replace: el.selectionStart !== el.selectionEnd }))
   }
 
-  const input = i => e => {
-    const typed = clean(e.target.value)
-    if (typed.length > size) {
-      // A paste, an autofill, or typing on into a full box: spread over the boxes, keeping what
-      // the later boxes already hold (fast typing can land in a box before focus moves on).
-      const all = clean(parts.slice(0, i).join('') + typed + parts.slice(i + 1).join(''))
-      const ps = splitCode(all, groups, size)
-      emit(ps)
-      const last = ps.findIndex(p => p.length < size)
-      focus(last === -1 ? groups - 1 : last)
-      return
-    }
-    const ps = [...parts]; ps[i] = typed
-    emit(ps)
-    if (typed.length === size && i < groups - 1) focus(i + 1)
-  }
-  const key = i => e => {
-    if (e.key === 'Backspace' && !e.currentTarget.value && i > 0) { e.preventDefault(); focus(i - 1) }
-    else if (e.key === 'ArrowLeft' && e.currentTarget.selectionStart === 0 && i > 0) { e.preventDefault(); focus(i - 1) }
-    else if (e.key === 'ArrowRight' && e.currentTarget.selectionStart === e.currentTarget.value.length && i < groups - 1) { e.preventDefault(); focus(i + 1) }
-  }
-
-  return <div className="code-boxes" role="group" aria-label={label} dir="ltr">
-    {parts.map((p, i) => <span key={i} className="code-box-wrap">
-      {i > 0 && <span className="code-dash" aria-hidden="true">–</span>}
-      <input ref={el => { refs.current[i] = el; if (i === 0 && firstRef) firstRef.current = el }}
-        className="input code-box" value={p} onChange={input(i)} onKeyDown={key(i)}
-        name={i === 0 ? 'device-code' : undefined} autoComplete={i === 0 ? autoComplete : 'off'}
-        autoCapitalize="characters" autoCorrect="off" spellCheck={false} inputMode="text"
-        placeholder={'•'.repeat(size)} aria-label={t('Code, part {0} of {1}', i + 1, groups)} />
+  return <div className="code-boxes" dir="ltr">
+    {parts.map((p, i) => <span key={i} className="code-box-wrap" aria-hidden="true">
+      {i > 0 && <span className="code-dash">–</span>}
+      <span className={'input code-box' + (focused && i === active ? ' on' : '')}>
+        {p || <span className="code-ph">{'•'.repeat(size)}</span>}
+      </span>
     </span>)}
+    <input ref={firstRef} className="code-field" value={typed}
+      onChange={e => onChange(joinCode(splitCode(e.target.value, groups, size)))}
+      onPaste={paste} onSelect={e => toEnd(e.currentTarget)}
+      onFocus={e => { setFocused(true); toEnd(e.currentTarget) }} onBlur={() => setFocused(false)}
+      name="device-code" autoComplete={autoComplete}
+      autoCapitalize="characters" autoCorrect="off" spellCheck={false} inputMode="text"
+      aria-label={label} />
   </div>
 }
