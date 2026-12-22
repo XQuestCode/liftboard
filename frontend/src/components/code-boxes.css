@@ -1,7 +1,17 @@
 /* xquest: components/CodeBoxes.jsx */
-.code-boxes{display:flex;align-items:center;justify-content:center;gap:0;width:100%}
+.code-boxes{position:relative;display:flex;align-items:center;justify-content:center;gap:0;width:100%}
 .code-box-wrap{display:flex;align-items:center;flex:1;min-width:0}
 .code-dash{flex:none;width:14px;text-align:center;color:var(--label-3);font-weight:700}
-.code-box{flex:1;min-width:0;width:100%;text-align:center;font-weight:700;font-size:1.25rem;letter-spacing:.18em;padding-inline:4px;
+.code-box{display:block;flex:1;min-width:0;width:100%;text-align:center;font-weight:700;font-size:1.25rem;letter-spacing:.18em;padding-inline:4px;
+  line-height:1.2;white-space:pre;overflow:hidden;user-select:none;-webkit-user-select:none;
   font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase}
-.code-box::placeholder{letter-spacing:.3em;color:var(--label-3)}
+.code-box.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.code-ph{letter-spacing:.3em;color:var(--label-3)}
+/* The one field that takes the keys, laid over the boxes and invisible: no text, no caret, no
+   highlight. 20px, as the boxes, keeps iOS from zooming in when it gets focus (it does under 16px). */
+.code-field{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:none;
+  background:transparent;box-shadow:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;
+  font-size:1.25rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center;
+  -webkit-appearance:none;appearance:none;cursor:text}
+.code-field::selection{background:transparent;color:transparent}
+.code-field:-webkit-autofill{-webkit-text-fill-color:transparent;transition:background-color 9999s}

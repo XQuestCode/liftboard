@@ -74,7 +74,7 @@ function type(el, value) {
     el.dispatchEvent(new Event('input', { bubbles: true }))
   })
 }
-const codeOf = host => [...host.querySelectorAll('.code-boxes input')].map(i => i.value).join('-')
+const codeOf = host => [...host.querySelectorAll('.code-boxes .code-box')].map(b => b.querySelector('.code-ph') ? '' : b.textContent).join('-')
 const byPlaceholder = (host, p) => host.querySelector(`input[placeholder="${p}"]`)
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent === text)
 const click = async (host, text) => { act(() => button(host, text).click()); await settle() }
