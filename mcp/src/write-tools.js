@@ -27,7 +27,11 @@ const MAX_ATTEMPTS = 3
 // Saves per hour, per profile (one process may serve several over HTTP). Logging a week someone
 // forgot is a handful; a client looping on the tool is not, and each save is a full profile write
 // on the server that every device pulls. The server counts a scoped token's writes too.
-export const WRITE_LIMIT = 20
+// xquest: 300 (MCP_WRITES_PER_HOUR), up from a fixed 20. The budget is shared by log_workout,
+// the routine tools and log_bodyweight, and an assistant that plans a week, logs the sessions and
+// then fixes a set or two used 20 up in one conversation. 0 or off turns it off.
+export const writeLimitOf = v => /^(0|off|false|no)$/i.test(String(v ?? '').trim()) ? Infinity : Math.max(1, Math.floor(+(v || 300)) || 300)
+export const WRITE_LIMIT = writeLimitOf(process.env.MCP_WRITES_PER_HOUR)
 const WINDOW_MS = 60 * 60000
 const savesBy = new Map()
 export const _resetWriteWindow = () => { savesBy.clear() }

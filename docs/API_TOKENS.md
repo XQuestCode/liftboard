@@ -50,7 +50,7 @@ changes `queue` or `routines`, and PUTs it back with the revision it read.
 
 ## Limits and logs
 
-- Per token: `TOKEN_READS_PER_MIN` (120) and `TOKEN_WRITES_PER_HOUR` (60); past them, `429` with
+- Per token: `TOKEN_READS_PER_MIN` (600) and `TOKEN_WRITES_PER_HOUR` (600; `0` or `off` for none); past them, `429` with
   `Retry-After`. A refused token is not counted against an address (256 random bits are nothing
   to guess), only its audit lines are throttled.
 - At most 10 tokens per profile. Each ends after 7, 30, 90 (default) or 365 days, or when revoked.
@@ -68,6 +68,6 @@ session version moves), a disabled account, a deleted account. Each counts from 
 | Variable | Default | |
 |---|---|---|
 | `API_TOKENS` | on | `off` removes the routes and the Settings page (404) |
-| `TOKEN_READS_PER_MIN` | 120 | reads per token per minute |
-| `TOKEN_WRITES_PER_HOUR` | 60 | writes per token per hour |
+| `TOKEN_READS_PER_MIN` | 600 | reads per token per minute (`0` or `off`: no limit) |
+| `TOKEN_WRITES_PER_HOUR` | 600 | writes per token per hour (`0` or `off`: no limit) |
 | `MCP` | off | `on` when the mcp container runs: Settings shows its address |

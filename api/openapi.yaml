@@ -1183,7 +1183,7 @@ paths:
                   user: { type: object, properties: { id: { type: string }, name: { type: string } } }
                   token: { type: object, properties: { id: { type: string }, name: { type: string }, scopes: { $ref: '#/components/schemas/TokenScopes' }, exp: { type: integer, nullable: true } } }
         '401': { $ref: '#/components/responses/TokenRefused' }
-        '429': { description: Too many reads with this token this minute (`TOKEN_READS_PER_MIN`, 120). }
+        '429': { description: Too many reads with this token this minute (`TOKEN_READS_PER_MIN`, 600). }
   /api/token/data:
     get:
       tags: [tokens]
@@ -1218,7 +1218,7 @@ paths:
         and is ignored; any other key is a 403 `scope`. The rest of the profile stays as stored,
         and the change is stamped like any API client's (sync-stamps.js), so every device merges
         it. A changed revision is a 409 with the current scoped document. Writes are counted per
-        token (`TOKEN_WRITES_PER_HOUR`, 60).
+        token (`TOKEN_WRITES_PER_HOUR`, 600).
       security: [{ tokenAuth: [] }]
       requestBody:
         required: true

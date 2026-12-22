@@ -172,6 +172,7 @@ A field a write tool does not know is not applied, and the answer names it in `i
 | `OPENGYM_API_URL` | `http://api:3000` | the api inside the compose network |
 | `MCP_PATH` | `/mcp` | path it answers on |
 | `MCP_ALLOWED_ORIGINS` | `ORIGIN` | browser origins allowed, comma separated |
+| `MCP_WRITES_PER_HOUR` | 300 | saves per token per hour through the write tools (`0` or `off`: no limit) |
 | `BASE_PATH` | empty | the subpath prefix, for the sign-in pointer of the 401 |
 
 The web container reads `MCP_BACKEND` (`mcp`) and `MCP_PORT` (3100) to find it.
